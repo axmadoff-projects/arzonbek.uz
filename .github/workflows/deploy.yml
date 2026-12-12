@@ -125,6 +125,9 @@ jobs:
           # First price collection right after the first deploy, in the background (takes ~15 minutes).
           if [ -f storage/db.php ] && [ ! -f storage/first-fetch.started ]; then
             touch storage/first-fetch.started && chown "$2:$2" storage/first-fetch.started 2>/dev/null || true
+            # Create the log as the site owner first: the redirect below is opened by root's shell,
+            # and a root-owned log would make every cron run fail with "Permission denied".
+            $RUN touch storage/fetch.log
             $RUN setsid nohup "$PHP" cron/fetch.php >> storage/fetch.log 2>&1 < /dev/null &
             echo "first fetch started in the background"
           fi
