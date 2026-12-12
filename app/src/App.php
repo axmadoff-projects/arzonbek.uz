@@ -15,7 +15,7 @@ final class App
     }
 
     /** @param array<string,string> $server $_SERVER-like: REMOTE_ADDR, HTTP_USER_AGENT */
-    public function handle(string $method, string $uri, array $server = []): Response
+    public function handle(string $method, string $uri, array $server = [], array $post = []): Response
     {
         $req = Router::parse($uri, $this->config['default']);
         if ($req['redirect'] !== null && $method === 'GET') {
@@ -24,6 +24,20 @@ final class App
         $lang = new Lang($req['lang']);
         $view = new View($lang, $this->config);
 
+        if ($req['lang'] === 'uz' && str_starts_with($req['path'], '/admin/')) {
+            $db = $this->db();
+            if ($db === null) {
+                return new Response(503, 'Database is not configured', ['Content-Type' => 'text/plain; charset=utf-8']);
+            }
+            $auth = new Auth($this->config['storage']);
+            if (PHP_SAPI !== 'cli') {
+                $auth->start();
+            }
+            parse_str(explode('?', $uri, 2)[1] ?? '', $get);
+            $res = (new Admin($db, $auth, $this->config))->handle($method, $req['path'], $get, $post, (string) ($server['REMOTE_ADDR'] ?? ''));
+            $res->headers += ['X-Robots-Tag' => 'noindex, nofollow', 'Cache-Control' => 'no-store', 'X-Frame-Options' => 'DENY'];
+            return $res;
+        }
         $router = new Router();
         $router->add('GET', '/robots\.txt', fn () => $this->robots($lang));
         $router->add('GET', '/health/', fn () => $this->health($lang));

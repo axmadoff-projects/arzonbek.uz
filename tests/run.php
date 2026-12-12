@@ -33,6 +33,8 @@ check(str_contains($app->handle('GET', '/robots.txt')->body, 'Disallow: /admin/'
 check(json_decode($app->handle('GET', '/health/')->body, true)['db'] === 'missing', 'health without db');
 check($app->handle('GET', '/x')->status === 301, 'slash redirect response');
 
+check(\App\Admin::cleanHtml('<p onclick="x">Hi <a href="javascript:1">x</a> <a class="c" href="/ru/">ok</a></p><script>bad()</script>') === '<p>Hi <a>x</a> <a href="/ru/">ok</a></p>bad()', 'SEO html cleaned');
+
 // Migrations split
 $parts = \App\Migrator::split("-- c\nCREATE TABLE a (x INT);\nINSERT INTO a VALUES (1);\n");
 check(count($parts) === 2, 'migration split');
@@ -132,6 +134,10 @@ if (getenv('TEST_DB_NAME')) {
     $app->handle('GET', '/', ['REMOTE_ADDR' => '1.2.3.4', 'HTTP_USER_AGENT' => 'Mozilla/5.0']);
     $app->handle('GET', '/', ['REMOTE_ADDR' => '1.2.3.4', 'HTTP_USER_AGENT' => 'Googlebot']);
     check((int) $pdo->query("SELECT value FROM stats_daily WHERE metric = 'views'")->fetchColumn() === 1, 'views counted, bots skipped');
+
+    $adm = $app->handle('GET', '/admin/');
+    check($adm->status === 302 && $adm->headers['Location'] === '/admin/login/', 'admin requires login');
+    check($app->handle('GET', '/admin/login/')->status === 200, 'admin login page');
 }
 
 echo $fail ? "\n$fail failed\n" : "\nall passed\n";

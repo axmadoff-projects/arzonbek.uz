@@ -1,0 +1,29 @@
+.adm{background:#f4f6f8}
+.adm-nav{display:flex;gap:18px;align-items:center;background:var(--ink);padding:12px 20px;flex-wrap:wrap}
+.adm-nav a{color:#fff;text-decoration:none;font-weight:500}
+.adm-nav form{margin-left:auto}
+.adm-nav button{background:none;border:1px solid #fff6;color:#fff;border-radius:8px;padding:5px 12px;cursor:pointer;font:inherit}
+.adm h1{font:700 26px/1.2 var(--f-body);margin:24px 0 12px}
+.adm h2{font-size:18px;margin:28px 0 10px}
+.adm-t{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);margin-bottom:12px}
+.adm-t th,.adm-t td{padding:8px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.adm-t .num{text-align:right;font-variant-numeric:tabular-nums}
+.adm-t input:not([type=checkbox]){font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;width:100%}
+.adm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.adm-kpis div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.adm-kpis b{display:block;font-size:28px}
+.adm-kpis span{color:var(--muted);font-size:14px}
+.adm-ok{color:var(--deal)} .adm-bad{color:#b42318;font-weight:600}
+.adm-small{font-size:13px;color:var(--muted);max-width:420px}
+.adm-dec{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.adm-pick{display:flex;gap:4px} .adm-pick input{width:200px;font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px}
+.adm-on{border-color:var(--lapis);color:var(--lapis)}
+.adm-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.adm fieldset{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 14px}
+.adm fieldset label{display:grid;gap:4px;margin:0 0 10px;font-size:14px;color:var(--muted)}
+.adm fieldset input,.adm fieldset textarea,.adm select{font:inherit;color:var(--ink);padding:7px 9px;border:1px solid var(--line);border-radius:8px;width:100%}
+.adm-row{margin:0 0 14px;max-width:420px}
+.adm-login{max-width:360px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:12px}
+.adm-login input{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;width:100%}
+.adm-err{color:#b42318}
+@media (max-width:760px){.adm-two{grid-template-columns:1fr}}
