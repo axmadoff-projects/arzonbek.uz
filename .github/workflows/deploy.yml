@@ -118,7 +118,14 @@ jobs:
           else
             echo "::warning::storage/db.php not found: database is not set up yet, migrations skipped"
           fi
-          # Cron lines are added here as the parsers land. Idempotent: lines are replaced by their marker.
-          { $CT -l 2>/dev/null | grep -v '# arzonbek-' || true; } | $CT -
-          echo "cron:"; $CT -l 2>/dev/null | grep '# arzonbek-' || echo "(none yet)"
+          # Cron as the site owner. Idempotent: our lines are replaced by their marker.
+          FETCH="17 */6 * * * $PHP $1/cron/fetch.php >> $1/storage/fetch.log 2>&1 # arzonbek-fetch"
+          { $CT -l 2>/dev/null | grep -v '# arzonbek-' || true; echo "$FETCH"; } | $CT -
+          echo "cron:"; $CT -l | grep '# arzonbek-'
+          # First price collection right after the first deploy, in the background (takes ~15 minutes).
+          if [ -f storage/db.php ] && [ ! -f storage/first-fetch.started ]; then
+            touch storage/first-fetch.started && chown "$2:$2" storage/first-fetch.started 2>/dev/null || true
+            $RUN setsid nohup "$PHP" cron/fetch.php >> storage/fetch.log 2>&1 < /dev/null &
+            echo "first fetch started in the background"
+          fi
           REMOTE
