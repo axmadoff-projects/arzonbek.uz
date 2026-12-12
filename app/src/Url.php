@@ -8,6 +8,12 @@ final class Url
 {
     public const CHEAP = ['uz' => 'arzon', 'ru' => 'deshevle'];
     public const SEARCH = ['uz' => 'qidiruv', 'ru' => 'poisk'];
+    public const ABOUT = ['uz' => 'haqida', 'ru' => 'o-proekte'];
+
+    public static function about(string $lang): string
+    {
+        return Lang::urlFor($lang, '/' . self::ABOUT[$lang] . '/');
+    }
 
     /** @param array<string,mixed> $cat a categories row, or a model row with slug_uz/slug_ru */
     public static function category(string $lang, array $cat): string

@@ -39,6 +39,7 @@ $qs = static function (array $over) use ($query): string {
 
 <?php if ($models): ?>
 <ul class="grid"><?php foreach ($models as $mc) { require ROOT . '/app/templates/_card.php'; } ?></ul>
+<?php $listAd = $repo->ad('list', $L->code); if ($listAd !== ''): ?><div class="ad"><?= $listAd ?></div><?php endif; ?>
 <?php if ($pages > 1): ?>
 <nav class="pager">
   <?php if ($pageNo > 1): ?><a class="btn btn-ghost" href="<?= e($basePath . $qs(['p' => $pageNo > 2 ? $pageNo - 1 : null])) ?>"><?= e($L->t('page_prev')) ?></a><?php endif; ?>

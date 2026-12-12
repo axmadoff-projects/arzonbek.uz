@@ -135,6 +135,26 @@ if (getenv('TEST_DB_NAME')) {
     $app->handle('GET', '/', ['REMOTE_ADDR' => '1.2.3.4', 'HTTP_USER_AGENT' => 'Googlebot']);
     check((int) $pdo->query("SELECT value FROM stats_daily WHERE metric = 'views'")->fetchColumn() === 1, 'views counted, bots skipped');
 
+
+    // Bot with a fake Telegram
+    $tg = new class('x') extends \App\Telegram {
+        public array $sent = [];
+        public function call(string $method, array $params = []): array { $this->sent[] = [$method, $params]; return ['ok' => true, 'result' => []]; }
+    };
+    $bot = new \App\Bot($pdo, $tg, $config);
+    $a36 = (int) $pdo->query("SELECT id FROM models WHERE slug = 'samsung-galaxy-a36-5g-8-128gb'")->fetchColumn();
+    $bot->handle(['message' => ['chat' => ['id' => 77, 'type' => 'private'], 'from' => ['language_code' => 'ru', 'first_name' => 'T'], 'text' => "/start m$a36"]]);
+    check((int) $pdo->query('SELECT COUNT(*) FROM subscriptions WHERE chat_id = 77')->fetchColumn() === 1 && str_contains($tg->sent[0][1]['text'], 'Слежу'), 'bot: /start m<id> subscribes, Russian by language_code');
+    $bot->handle(['message' => ['chat' => ['id' => 77, 'type' => 'private'], 'from' => [], 'text' => 'galaxy a36']]);
+    check(str_contains(end($tg->sent)[1]['text'], 'Galaxy A36') && end($tg->sent)[1]['reply_markup']['inline_keyboard'][0][0]['callback_data'] === "sub:$a36", 'bot: text search with follow buttons');
+    check($bot->notifyDrops() === 0, 'bot: no message without a drop');
+    $pdo->exec("UPDATE models SET min_price = min_price - 300000 WHERE id = $a36");
+    $tg->sent = [];
+    check($bot->notifyDrops() === 1 && str_contains($tg->sent[0][1]['text'], 'Цена снизилась'), 'bot: price drop message');
+    check($bot->notifyDrops() === 0, 'bot: the same drop is not sent twice');
+    $bot->handle(['callback_query' => ['id' => 'c1', 'from' => ['id' => 77], 'message' => ['chat' => ['id' => 77]], 'data' => "unsub:$a36"]]);
+    check((int) $pdo->query('SELECT COUNT(*) FROM subscriptions WHERE chat_id = 77')->fetchColumn() === 0, 'bot: unsubscribe button');
+
     $adm = $app->handle('GET', '/admin/');
     check($adm->status === 302 && $adm->headers['Location'] === '/admin/login/', 'admin requires login');
     check($app->handle('GET', '/admin/login/')->status === 200, 'admin login page');

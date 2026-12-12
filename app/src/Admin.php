@@ -286,6 +286,8 @@ final class Admin
                 . "<div class=\"adm-two\"><label>Код (uz) <textarea name=\"a[$s][code_uz]\" rows=\"5\">" . e((string) $a['code_uz']) . '</textarea></label>'
                 . "<label>Код (ru), если отличается <textarea name=\"a[$s][code_ru]\" rows=\"5\">" . e((string) $a['code_ru']) . '</textarea></label></div></fieldset>';
         }
+        $adsTxt = $this->one("SELECT body FROM seo_texts WHERE page_key = 'ads.txt' AND lang = 'uz'", [])['body'] ?? '';
+        $html .= '<fieldset><legend>ads.txt</legend><label>Строки из кабинета AdSense / Яндекса (например <code>google.com, pub-…, DIRECT, f08c47fec0942fa0</code>). Будет доступно по адресу /ads.txt<textarea name="ads_txt" rows="4">' . e((string) $adsTxt) . '</textarea></label></fieldset>';
         $html .= '<button class="btn btn-small" type="submit">Сохранить</button></form>';
         return new Response(200, $this->render('Реклама', $html));
     }
@@ -296,6 +298,8 @@ final class Admin
             $this->db->prepare('UPDATE ad_slots SET enabled = ?, code_uz = ?, code_ru = ?, updated_at = NOW() WHERE slot = ?')
                 ->execute([!empty($a['enabled']) ? 1 : 0, trim((string) ($a['code_uz'] ?? '')) ?: null, trim((string) ($a['code_ru'] ?? '')) ?: null, (string) $slot]);
         }
+        $txt = trim(strip_tags((string) ($post['ads_txt'] ?? '')));
+        $this->db->prepare("INSERT INTO seo_texts (page_key, lang, body, updated_at) VALUES ('ads.txt', 'uz', ?, NOW()) ON DUPLICATE KEY UPDATE body = VALUES(body), updated_at = NOW()")->execute([$txt !== '' ? $txt : null]);
         return Response::redirect('/admin/ads/', 303);
     }
 

@@ -251,6 +251,23 @@ final class Pages
         ]);
     }
 
+    public function about(): Response
+    {
+        $L = $this->L;
+        $path = static fn ($l) => Url::about($l);
+        $seo = $this->repo->seo('about', $L->code);
+        return $this->page('about', [
+            'title'       => $seo['title'] ?? $L->t('about_title'),
+            'description' => $seo['description'] ?? $L->t('about_desc'),
+            'h1'          => $seo['h1'] ?? $L->t('about_h1'),
+            'seo'         => $seo,
+            'canonical'   => $path($L->code),
+            'alternates'  => Url::alternates($path),
+            'totals'      => $this->repo->totals(),
+            'crumbs'      => [[$L->t('about_h1'), null]],
+        ]);
+    }
+
     public function sitemap(): Response
     {
         $base = $this->config['base_url'];
@@ -262,6 +279,7 @@ final class Pages
         };
         $add(static fn ($l) => Lang::urlFor($l, '/'), '1.0');
         $add(static fn ($l) => Url::cheap($l), '0.8');
+        $add(static fn ($l) => Url::about($l), '0.3');
         foreach ($this->repo->categories() as $c) {
             $add(static fn ($l) => Url::category($l, $c), '0.9');
         }

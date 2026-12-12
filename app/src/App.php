@@ -15,7 +15,7 @@ final class App
     }
 
     /** @param array<string,string> $server $_SERVER-like: REMOTE_ADDR, HTTP_USER_AGENT */
-    public function handle(string $method, string $uri, array $server = [], array $post = []): Response
+    public function handle(string $method, string $uri, array $server = [], array $post = [], string $rawBody = ''): Response
     {
         $req = Router::parse($uri, $this->config['default']);
         if ($req['redirect'] !== null && $method === 'GET') {
@@ -54,6 +54,10 @@ final class App
             $ua = (string) ($server['HTTP_USER_AGENT'] ?? '');
             $L = $lang->code;
             $router->add('GET', '/', static fn () => $pages->home());
+            $router->add('GET', '/ads\.txt', static function () use ($repo, $L): ?Response {
+                $t = $L === 'uz' ? ($repo->seo('ads.txt', 'uz')['body'] ?? '') : '';
+                return $t !== '' ? Response::text($t . "\n") : null;
+            });
             $router->add('GET', '/sitemap\.xml', static fn () => $L === 'uz' ? $pages->sitemap() : null);
             $router->add('GET', '/go/(\d+)/', static function (string $id) use ($repo, $stats, $ip, $ua, $L): ?Response {
                 $o = $L === 'uz' ? $repo->offerForRedirect((int) $id) : null;
@@ -63,10 +67,29 @@ final class App
                 $stats->click((int) $o['id'], (int) $o['store_id'], $ip, $ua);
                 return new Response(302, '', ['Location' => $o['url'], 'X-Robots-Tag' => 'noindex', 'Cache-Control' => 'no-store']);
             });
+            $router->add('POST', '/bot/webhook/', function () use ($db, $server, $rawBody, $L): ?Response {
+                $cfg = $this->botConfig();
+                if ($L !== 'uz' || $cfg === null) {
+                    return null;
+                }
+                if (!hash_equals($cfg['secret'], (string) ($server['HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN'] ?? ''))) {
+                    return new Response(403, 'forbidden', ['Content-Type' => 'text/plain']);
+                }
+                $update = json_decode($rawBody, true);
+                if (is_array($update)) {
+                    try {
+                        (new Bot($db, new Telegram($cfg['token']), $this->config))->handle($update);
+                    } catch (Throwable $e) {
+                        error_log('arzonbek bot: ' . $e->getMessage()); // answer 200 anyway, or Telegram retries forever
+                    }
+                }
+                return Response::text('ok');
+            });
             $router->add('GET', '/brend/([a-z0-9-]{1,64})/', static fn ($slug) => $pages->brand($slug));
             $router->add('GET', '/([a-z0-9-]{1,64})/', static fn ($slug) => match ($slug) {
                 Url::CHEAP[$L] => $pages->cheap(),
                 Url::SEARCH[$L] => $pages->search(),
+                Url::ABOUT[$L] => $pages->about(),
                 default => $pages->category($slug),
             });
             $router->add('GET', '/([a-z0-9-]{1,64})/([a-z0-9-]{1,160})/', static fn ($c, $m) => $pages->model($c, $m));
@@ -83,6 +106,14 @@ final class App
             $stats->view($ip, $ua);
         }
         return $res ?? $this->notFound($view, $lang);
+    }
+
+    /** @return array{token:string, secret:string}|null */
+    public function botConfig(): ?array
+    {
+        $f = $this->config['storage'] . '/bot.php';
+        $c = is_file($f) ? require $f : null;
+        return is_array($c) && !empty($c['token']) && !empty($c['secret']) ? ['token' => (string) $c['token'], 'secret' => (string) $c['secret']] : null;
     }
 
     private function db(): ?\PDO

@@ -55,3 +55,10 @@ foreach ($stores as $s) {
 }
 $catalog->refresh();
 $log('done, ' . $fetcher->requests . ' requests');
+
+// Price-drop messages to bot subscribers.
+$bot = (new App\App($config, $db))->botConfig();
+if ($bot !== null) {
+    $sent = (new App\Bot($db, new App\Telegram($bot['token']), $config))->notifyDrops();
+    $log("bot: $sent price-drop messages");
+}

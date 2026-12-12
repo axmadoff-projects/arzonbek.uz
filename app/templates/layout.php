@@ -50,6 +50,7 @@ $other = $L->code === 'ru' ? 'uz' : 'ru';
 <?php if (!empty($crumbs)): ?>
 <nav class="wrap crumbs" aria-label="breadcrumbs"><a href="<?= e($L->url('/')) ?>"><?= e($L->t('crumb_home')) ?></a><?php foreach ($crumbs as [$label, $href]): ?> <span aria-hidden="true">/</span> <?php if ($href): ?><a href="<?= e($href) ?>"><?= e($label) ?></a><?php else: ?><span aria-current="page"><?= e($label) ?></span><?php endif; endforeach; ?></nav>
 <?php endif; ?>
+<?php $topAd = isset($repo) ? $repo->ad('top', $L->code) : ''; if ($topAd !== ''): ?><div class="wrap ad"><?= $topAd ?></div><?php endif; ?>
 <main id="main" class="wrap"><?= $content ?></main>
 <footer class="ftr">
   <div class="wrap ftr-in">
@@ -65,6 +66,7 @@ $other = $L->code === 'ru' ? 'uz' : 'ru';
     <div>
       <p class="ftr-h">Telegram</p>
       <p><a href="<?= e(Url::bot()) ?>" rel="noopener">@arzonbek_bot</a>: <?= e($L->t('nav_bot')) ?></p>
+      <p><a href="<?= e(Url::about($L->code)) ?>"><?= e($L->t('about_h1')) ?></a></p>
       <p>© <?= date('Y') ?> arzonbek.uz</p>
     </div>
   </div>
