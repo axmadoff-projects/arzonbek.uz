@@ -112,6 +112,26 @@ if (getenv('TEST_DB_NAME')) {
     check((int) $pdo->query('SELECT COUNT(*) FROM model_price_daily')->fetchColumn() > 0, 'price chart point saved');
     $cat->import(1, [$tx['offers'][0]], '2026-12-12 18:00:00');
     check((int) $pdo->query("SELECT in_stock FROM offers WHERE store_id = 1 AND external_id = '358322'")->fetchColumn() === 0, 'vanished listings become out of stock');
+
+    // Pages on real data
+    $app = new App($config, $pdo);
+    $home = $app->handle('GET', '/');
+    check($home->status === 200 && str_contains($home->body, 'Samsung Galaxy A36 5G 8/128GB'), 'home lists models');
+    $mp = $app->handle('GET', '/ru/smartfony/samsung-galaxy-a36-5g-8-128gb/');
+    check($mp->status === 200 && str_contains($mp->body, 'Mediapark') && str_contains($mp->body, '"@type":"AggregateOffer"') && str_contains($mp->body, 'index,follow'), 'model page: offers and Product JSON-LD');
+    check($app->handle('GET', '/smartfony/samsung-galaxy-a36-5g-8-128gb/')->status === 404, 'model page: category slug must match the language');
+    check($app->handle('GET', '/smartfonlar/')->status === 200 && str_contains($app->handle('GET', '/smartfonlar/?brand=apple')->body, 'noindex,follow'), 'category; filtered view is noindex');
+    check($app->handle('GET', '/brend/samsung/')->status === 200 && $app->handle('GET', '/brend/nokia/')->status === 404, 'brand page only with live models');
+    check($app->handle('GET', '/arzon/')->status === 200 && $app->handle('GET', '/ru/deshevle/')->status === 200, 'cheap page in both languages');
+    check(str_contains($app->handle('GET', '/qidiruv/?q=galaxy')->body, 'Galaxy'), 'search');
+    $sm = $app->handle('GET', '/sitemap.xml');
+    check(str_contains($sm->body, '/ru/smartfony/samsung-galaxy-a36-5g-8-128gb/') && str_contains($sm->body, 'hreflang="uz"'), 'sitemap with alternates');
+    $offerId = (int) $pdo->query('SELECT id FROM offers WHERE in_stock = 1 AND model_id IS NOT NULL LIMIT 1')->fetchColumn();
+    $go = $app->handle('GET', "/go/$offerId/", ['REMOTE_ADDR' => '1.2.3.4', 'HTTP_USER_AGENT' => 'Mozilla/5.0']);
+    check($go->status === 302 && str_starts_with($go->headers['Location'], 'https://') && (int) $pdo->query('SELECT COUNT(*) FROM clicks')->fetchColumn() === 1, 'go: redirect and click counted');
+    $app->handle('GET', '/', ['REMOTE_ADDR' => '1.2.3.4', 'HTTP_USER_AGENT' => 'Mozilla/5.0']);
+    $app->handle('GET', '/', ['REMOTE_ADDR' => '1.2.3.4', 'HTTP_USER_AGENT' => 'Googlebot']);
+    check((int) $pdo->query("SELECT value FROM stats_daily WHERE metric = 'views'")->fetchColumn() === 1, 'views counted, bots skipped');
 }
 
 echo $fail ? "\n$fail failed\n" : "\nall passed\n";

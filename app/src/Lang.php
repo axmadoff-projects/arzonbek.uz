@@ -34,6 +34,18 @@ final class Lang
         return ($lang === 'ru' ? '/ru' : '') . $path;
     }
 
+    /** "5 моделей" / "5 ta model": $base is models, stores or days. */
+    public function count(string $base, int $n): string
+    {
+        if ($this->code !== 'ru') {
+            return $this->t($base . '_1', ['n' => $n]);
+        }
+        $m10 = $n % 10;
+        $m100 = $n % 100;
+        $form = ($m10 === 1 && $m100 !== 11) ? '_1' : (($m10 >= 2 && $m10 <= 4 && ($m100 < 12 || $m100 > 14)) ? '_2' : '_5');
+        return $this->t($base . $form, ['n' => $n]);
+    }
+
     /** "12 990 000 so'm" / "12 990 000 сум" */
     public function price(?int $sum): string
     {

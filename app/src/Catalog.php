@@ -135,7 +135,7 @@ final class Catalog
               SELECT o.model_id, MIN(o.price) mn, MAX(o.price) mx, COUNT(*) n, COUNT(DISTINCT o.store_id) s
               FROM offers o JOIN stores st ON st.id = o.store_id AND st.enabled = 1
               WHERE $live GROUP BY o.model_id) a ON a.model_id = m.id
-            SET m.min_price = a.mn, m.max_price = a.mx, m.offers_count = COALESCE(a.n, 0), m.stores_count = COALESCE(a.s, 0)");
+            SET m.updated_at = IF(m.min_price <=> a.mn, m.updated_at, NOW()), m.min_price = a.mn, m.max_price = a.mx, m.offers_count = COALESCE(a.n, 0), m.stores_count = COALESCE(a.s, 0)");
         $st = $this->db->prepare("INSERT INTO model_price_daily (model_id, day, min_price, stores)
               SELECT o.model_id, ?, MIN(o.price), COUNT(DISTINCT o.store_id) FROM offers o JOIN stores st ON st.id = o.store_id AND st.enabled = 1
               WHERE $live GROUP BY o.model_id

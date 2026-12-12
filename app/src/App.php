@@ -10,11 +10,12 @@ use Throwable;
 final class App
 {
     /** @param array<string,mixed> $config */
-    public function __construct(private array $config)
+    public function __construct(private array $config, private ?\PDO $pdo = null)
     {
     }
 
-    public function handle(string $method, string $uri): Response
+    /** @param array<string,string> $server $_SERVER-like: REMOTE_ADDR, HTTP_USER_AGENT */
+    public function handle(string $method, string $uri, array $server = []): Response
     {
         $req = Router::parse($uri, $this->config['default']);
         if ($req['redirect'] !== null && $method === 'GET') {
@@ -24,9 +25,38 @@ final class App
         $view = new View($lang, $this->config);
 
         $router = new Router();
-        $router->add('GET', '/', fn () => $this->home($lang, $view));
         $router->add('GET', '/robots\.txt', fn () => $this->robots($lang));
         $router->add('GET', '/health/', fn () => $this->health($lang));
+        $db = $this->db();
+        if ($db === null) {
+            $router->add('GET', '/', fn () => $this->home($lang, $view));
+        } else {
+            parse_str(explode('?', $uri, 2)[1] ?? '', $query);
+            $query = array_map(static fn ($v) => is_string($v) ? $v : '', $query);
+            $repo = new Repo($db);
+            $pages = new Pages($repo, $lang, $view, $this->config, $query);
+            $stats = new Stats($db);
+            $ip = (string) ($server['REMOTE_ADDR'] ?? '');
+            $ua = (string) ($server['HTTP_USER_AGENT'] ?? '');
+            $L = $lang->code;
+            $router->add('GET', '/', static fn () => $pages->home());
+            $router->add('GET', '/sitemap\.xml', static fn () => $L === 'uz' ? $pages->sitemap() : null);
+            $router->add('GET', '/go/(\d+)/', static function (string $id) use ($repo, $stats, $ip, $ua, $L): ?Response {
+                $o = $L === 'uz' ? $repo->offerForRedirect((int) $id) : null;
+                if (!$o || !preg_match('~^https?://~', (string) $o['url'])) {
+                    return null;
+                }
+                $stats->click((int) $o['id'], (int) $o['store_id'], $ip, $ua);
+                return new Response(302, '', ['Location' => $o['url'], 'X-Robots-Tag' => 'noindex', 'Cache-Control' => 'no-store']);
+            });
+            $router->add('GET', '/brend/([a-z0-9-]{1,64})/', static fn ($slug) => $pages->brand($slug));
+            $router->add('GET', '/([a-z0-9-]{1,64})/', static fn ($slug) => match ($slug) {
+                Url::CHEAP[$L] => $pages->cheap(),
+                Url::SEARCH[$L] => $pages->search(),
+                default => $pages->category($slug),
+            });
+            $router->add('GET', '/([a-z0-9-]{1,64})/([a-z0-9-]{1,160})/', static fn ($c, $m) => $pages->model($c, $m));
+        }
 
         $hit = $router->match($method, $req['path']);
         try {
@@ -35,7 +65,26 @@ final class App
             error_log('arzonbek: ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
             return new Response(500, 'Server error', ['Content-Type' => 'text/plain; charset=utf-8']);
         }
+        if ($res !== null && isset($stats) && $res->status === 200 && str_starts_with($res->headers['Content-Type'], 'text/html')) {
+            $stats->view($ip, $ua);
+        }
         return $res ?? $this->notFound($view, $lang);
+    }
+
+    private function db(): ?\PDO
+    {
+        if ($this->pdo !== null) {
+            return $this->pdo;
+        }
+        if (!Db::available($this->config['storage'])) {
+            return null;
+        }
+        try {
+            return Db::get($this->config['storage']);
+        } catch (Throwable $e) {
+            error_log('arzonbek db: ' . $e->getMessage());
+            return null;
+        }
     }
 
     private function home(Lang $L, View $view): Response
