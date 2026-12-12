@@ -1,0 +1,2 @@
+<?php /** Price tag. @var int|null $tagPrice @var string $tagSize (s|l) @var ?string $tagNote */ ?>
+<span class="tag tag-<?= e($tagSize ?? 's') ?>"><span class="tag-hole" aria-hidden="true"></span><span class="tag-sum"><?= e(number_format((int) $tagPrice, 0, '', ' ')) ?></span><span class="tag-cur"><?= e($L->t('sum')) ?></span><?php if (!empty($tagNote)): ?><span class="tag-note"><?= e($tagNote) ?></span><?php endif; ?></span>
