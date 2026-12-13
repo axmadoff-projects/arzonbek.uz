@@ -172,10 +172,7 @@ final class App
         if ($path === '/robots.txt') {
             return new Response(200, "User-agent: *\nDisallow: /\n", $h + ['Content-Type' => 'text/plain; charset=utf-8']);
         }
-        $res = $this->home($L, $view);
-        $res->status = 503;
-        $res->headers += $h + ['Retry-After' => '86400'];
-        return $res;
+        return new Response(503, $view->render('maintenance', [], ''), $h + ['Retry-After' => '86400']);
     }
 
     private function robots(Lang $L): ?Response

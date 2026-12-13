@@ -26,6 +26,7 @@ check(Router::parse('//a//b/')['path'] === '/a/b/', 'double slashes collapsed');
 $app = new App($config);
 $r = $app->handle('GET', '/smartfonlar/');
 check($r->status === 503 && ($r->headers['X-Robots-Tag'] ?? '') === 'noindex, nofollow', 'closed site: placeholder with 503 + noindex');
+check(str_contains($r->body, 'texnik ishlar') && !str_contains($r->body, '<header'), 'closed site: bare maintenance page');
 check(str_contains($app->handle('GET', '/robots.txt')->body, "Disallow: /\n"), 'closed site: robots disallows all');
 file_put_contents($config['storage'] . '/admin.json', json_encode(['hash' => password_hash('x', PASSWORD_DEFAULT)]));
 $owner = new \App\Auth($config['storage']);
