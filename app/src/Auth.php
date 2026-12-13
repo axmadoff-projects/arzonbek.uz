@@ -29,6 +29,22 @@ final class Auth
         return is_array($d) ? (string) ($d['hash'] ?? '') : '';
     }
 
+    /** Cookie value that lets the signed-in owner see the closed site (path /, 8 hours). */
+    public function previewToken(int $now): string
+    {
+        $exp = $now + self::IDLE;
+        return $exp . '.' . hash_hmac('sha256', 'preview|' . $exp, $this->hash());
+    }
+
+    public function previewValid(string $token, int $now): bool
+    {
+        $h = $this->hash();
+        if ($h === '' || !preg_match('~^(\d+)\.([0-9a-f]{64})$~', $token, $m) || (int) $m[1] < $now) {
+            return false;
+        }
+        return hash_equals(hash_hmac('sha256', 'preview|' . $m[1], $h), $m[2]);
+    }
+
     public function start(): void
     {
         $dir = $this->storage . '/sessions';

@@ -36,7 +36,17 @@ final class App
             parse_str(explode('?', $uri, 2)[1] ?? '', $get);
             $res = (new Admin($db, $auth, $this->config))->handle($method, $req['path'], $get, $post, (string) ($server['REMOTE_ADDR'] ?? ''));
             $res->headers += ['X-Robots-Tag' => 'noindex, nofollow', 'Cache-Control' => 'no-store', 'X-Frame-Options' => 'DENY'];
+            if (PHP_SAPI !== 'cli' && !isset($res->headers['Set-Cookie'])) {
+                // Signed-in owner gets a cookie for the whole site, so the closed site is visible to them only.
+                $secure = ($server['HTTPS'] ?? '') !== '' && ($server['HTTPS'] ?? '') !== 'off' ? '; Secure' : '';
+                $res->headers['Set-Cookie'] = $auth->loggedIn()
+                    ? 'ab_preview=' . $auth->previewToken(time()) . '; Path=/; HttpOnly; SameSite=Lax' . $secure
+                    : 'ab_preview=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax' . $secure;
+            }
             return $res;
+        }
+        if ($this->isClosed() && !$this->ownerPreview($server)) {
+            return $this->closed($req['path'], $lang, $view);
         }
         $router = new Router();
         $router->add('GET', '/robots\.txt', fn () => $this->robots($lang));
@@ -140,6 +150,32 @@ final class App
             'canonical'   => $L->url('/'),
             'alternates'  => ['uz' => '/', 'ru' => '/ru/', 'x-default' => '/'],
         ]));
+    }
+
+    /** The site is closed to everyone but the signed-in owner until storage/public.flag exists. */
+    private function isClosed(): bool
+    {
+        return !is_file($this->config['storage'] . '/public.flag');
+    }
+
+    /** @param array<string,mixed> $server */
+    private function ownerPreview(array $server): bool
+    {
+        parse_str(strtr((string) ($server['HTTP_COOKIE'] ?? ''), ['; ' => '&', ';' => '&']), $c);
+        $t = is_string($c['ab_preview'] ?? null) ? $c['ab_preview'] : '';
+        return $t !== '' && (new Auth($this->config['storage']))->previewValid($t, time());
+    }
+
+    private function closed(string $path, Lang $L, View $view): Response
+    {
+        $h = ['X-Robots-Tag' => 'noindex, nofollow', 'Cache-Control' => 'no-store'];
+        if ($path === '/robots.txt') {
+            return new Response(200, "User-agent: *\nDisallow: /\n", $h + ['Content-Type' => 'text/plain; charset=utf-8']);
+        }
+        $res = $this->home($L, $view);
+        $res->status = 503;
+        $res->headers += $h + ['Retry-After' => '86400'];
+        return $res;
     }
 
     private function robots(Lang $L): ?Response

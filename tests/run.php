@@ -21,6 +21,21 @@ check(Router::parse('/ru')['redirect'] === '/ru/', '/ru redirects to /ru/');
 check(Router::parse('/robots.txt')['redirect'] === null, 'files have no slash');
 check(Router::parse('//a//b/')['path'] === '/a/b/', 'double slashes collapsed');
 
+// Closed site: everyone but the signed-in owner sees the placeholder
+@mkdir($config['storage'], 0700, true);
+$app = new App($config);
+$r = $app->handle('GET', '/smartfonlar/');
+check($r->status === 503 && ($r->headers['X-Robots-Tag'] ?? '') === 'noindex, nofollow', 'closed site: placeholder with 503 + noindex');
+check(str_contains($app->handle('GET', '/robots.txt')->body, "Disallow: /\n"), 'closed site: robots disallows all');
+file_put_contents($config['storage'] . '/admin.json', json_encode(['hash' => password_hash('x', PASSWORD_DEFAULT)]));
+$owner = new \App\Auth($config['storage']);
+$tok = $owner->previewToken(time());
+check($app->handle('GET', '/nope/', ['HTTP_COOKIE' => 'a=1; ab_preview=' . $tok])->status === 404, 'closed site: owner cookie opens the site');
+check($app->handle('GET', '/nope/', ['HTTP_COOKIE' => 'ab_preview=1.' . str_repeat('0', 64)])->status === 503, 'closed site: forged cookie refused');
+check(!$owner->previewValid($owner->previewToken(time() - 9 * 3600), time()), 'closed site: expired cookie refused');
+unlink($config['storage'] . '/admin.json');
+touch($config['storage'] . '/public.flag');
+
 // Pages
 $app = new App($config);
 $r = $app->handle('GET', '/');
