@@ -53,4 +53,13 @@ return [
             'pause_ms' => 2000,
         ],
     ],
+    // Stores whose prices are entered by hand in /admin/ (their sites block robots). host: links must point there.
+    'manual' => [
+        'mediapark' => ['name' => 'Mediapark', 'site' => 'https://mediapark.uz', 'host' => 'mediapark.uz', 'color' => '#7b2cbf'],
+        'asaxiy' => ['name' => 'Asaxiy', 'site' => 'https://asaxiy.uz', 'host' => 'asaxiy.uz', 'color' => '#0a6cff'],
+        'olcha' => ['name' => 'Olcha', 'site' => 'https://olcha.uz', 'host' => 'olcha.uz', 'color' => '#f05a22'],
+        'uzum' => ['name' => 'Uzum Market', 'site' => 'https://uzum.uz', 'host' => 'uzum.uz', 'color' => '#7000ff'],
+        'elmakon' => ['name' => 'Elmakon', 'site' => 'https://elmakon.uz', 'host' => 'elmakon.uz', 'color' => '#d9232d'],
+        'goodzone' => ['name' => 'Goodzone', 'site' => 'https://goodzone.uz', 'host' => 'goodzone.uz', 'color' => '#00a651'],
+    ],
 ];

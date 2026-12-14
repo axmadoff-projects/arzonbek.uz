@@ -263,7 +263,7 @@ function v_product(string $key): string
     $i = 0;
     foreach ($offers as $s => $o) {
         $h .= '<div class="tr' . ($i === 0 && $o['avail'] ? ' is-best' : '') . '"><span class="td-n">' . W::av($s) . '<b>' . e(W::store($s)['name']) . '</b></span><b class="td-p">' . W::price($o['price']) . '</b>'
-            . '<span class="td-d">' . ($o['avail'] ? e(W::t('Sotuvda bor', 'В наличии')) : e(W::t('Sotuvda yo‘q', 'Нет в наличии'))) . ((int) ($o['colors'] ?? 1) > 1 ? ' · ' . e(W::t($o['colors'] . ' xil rang', $o['colors'] . ' ' . W::plural((int) $o['colors'], 'цвет', 'цвета', 'цветов'))) : '') . '</span>'
+            . '<span class="td-d">' . ($o['avail'] ? e(W::t('Sotuvda bor', 'В наличии')) : e(W::t('Sotuvda yo‘q', 'Нет в наличии'))) . (!empty($o['manual']) ? ' · ' . e(W::t('qo‘lda tekshirildi', 'проверено вручную')) : '') . ((int) ($o['colors'] ?? 1) > 1 ? ' · ' . e(W::t($o['colors'] . ' xil rang', $o['colors'] . ' ' . W::plural((int) $o['colors'], 'цвет', 'цвета', 'цветов'))) : '') . '</span>'
             . '<span class="td-t muted">' . e(W::ago((int) $o['seen'])) . '</span>'
             . '<a class="pill pill--sm' . ($i === 0 ? ' pill--blue' : '') . '" href="' . W::go($s, $key) . '" rel="nofollow noopener" target="_blank">' . e(W::t('Do‘konga o‘tish ↗', 'В магазин ↗')) . '</a></div>';
         $i++;
@@ -338,6 +338,13 @@ function v_stores(): string
         $h .= '<div class="tr tr--store"><span class="td-n">' . W::av($id) . '<b>' . e($s['name']) . '</b></span><span>' . e(W::t("$n ta model", "$n " . W::plural($n, 'модель', 'модели', 'моделей'))) . '</span>'
             . '<span class="muted">' . e(!empty($st['ok']) ? W::t('Yangilandi: ', 'Обновлено: ') . W::ago((int) $st['ok']) : W::t('Hali yangilanmagan', 'Ещё не обновлялся')) . '</span>'
             . '<a class="pill pill--sm" href="' . e($s['site']) . '" rel="nofollow noopener" target="_blank">' . e(parse_url($s['site'], PHP_URL_HOST)) . ' ↗</a></div>';
+    }
+    foreach (W::$config['manual'] ?? [] as $id => $s) {
+        $n = count(array_filter(W::$cat['products'], fn($p) => isset($p['offers'][$id])));
+        if (!$n) continue;
+        $h .= '<div class="tr tr--store"><span class="td-n">' . W::av($id) . '<b>' . e($s['name']) . '</b></span><span>' . e(W::t("$n ta model", "$n " . W::plural($n, 'модель', 'модели', 'моделей'))) . '</span>'
+            . '<span class="muted">' . e(W::t('Narxlar qo‘lda tekshiriladi', 'Цены проверяются вручную')) . '</span>'
+            . '<a class="pill pill--sm" href="' . e($s['site']) . '" rel="nofollow noopener" target="_blank">' . e($s['host']) . ' ↗</a></div>';
     }
     $h .= '</div><div class="prose">'
         . '<h2>' . e(W::t('Qanday ishlaymiz', 'Как мы работаем')) . '</h2>'

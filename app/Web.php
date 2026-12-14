@@ -22,6 +22,7 @@ final class W
         $store = new Store($config['storage']);
         self::$cat = $store->load('phones') ?? ['products' => []];
         self::$cat['products'] ??= [];
+        self::$cat = Manual::apply(self::$cat, $store->load('manual') ?? [], time());
         foreach (self::$cat['products'] as $k => &$p) $p['key'] = $k;
         unset($p);
         self::$hist = $store->load('history') ?? [];
@@ -76,7 +77,7 @@ final class W
         return $n10 === 1 && $n100 !== 11 ? $one : ($n10 >= 2 && $n10 <= 4 && ($n100 < 10 || $n100 >= 20) ? $few : $many);
     }
 
-    public static function store(string $id): array { return self::$config['stores'][$id] ?? ['name' => $id, 'color' => '#5f6c85', 'site' => '']; }
+    public static function store(string $id): array { return self::$config['stores'][$id] ?? self::$config['manual'][$id] ?? ['name' => $id, 'color' => '#5f6c85', 'site' => '']; }
     public static function av(string $id): string
     {
         $s = self::store($id);
