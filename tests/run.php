@@ -39,5 +39,16 @@ $sx = simplexml_load_string($xml);
 check($sx !== false && count($sx->url) === 2, 'sitemap: 2 URLs');
 check(json_decode((string) file_get_contents(__DIR__ . '/../site.webmanifest')) !== null, 'webmanifest is JSON');
 
+// Design preview: renders, stays out of search, never names real stores.
+require_once __DIR__ . '/../app/preview/parts.php';
+$D = require __DIR__ . '/../app/preview/data.php';
+foreach (['uz', 'ru'] as $lang) {
+    foreach ([['home', null, ''], ['category', null, 'telefonlar/'], ['compare', null, 'solishtirish/'], ['product', 'iphone-16', 'p/iphone-16/']] as [$page, $slug, $sub]) {
+        ob_start(); $ok = pv_page($D, $lang, $page, $slug, $sub); $html = (string) ob_get_clean();
+        check($ok && str_contains($html, '<meta name="robots" content="noindex, nofollow">'), "preview $lang $page: renders, noindex");
+        check(!preg_match('/Texnomart|Olcha|Uzum|Mediapark|Asaxiy|Elmakon|Alifshop/u', $html), "preview $lang $page: no real store names");
+    }
+}
+
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
 exit($fail ? 1 : 0);
