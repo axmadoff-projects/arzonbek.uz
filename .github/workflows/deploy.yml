@@ -1,0 +1,107 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  DEPLOY_PATH: /var/www/arzonbek_usr/data/www/arzonbek.uz
+  # Site owner in FASTPANEL. Files are chowned to it when deploying as root.
+  SITE_OWNER: arzonbek_usr
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: dom, curl, mbstring
+      - name: Lint
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+      - name: Tests
+        run: php tests/run.php
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check secrets
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_KEY }}
+          SSH_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          missing=""
+          [ -n "$SSH_HOST" ] || missing="$missing VPS_HOST"
+          [ -n "$SSH_PRIVATE_KEY" ] || missing="$missing VPS_SSH_KEY"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing secrets:$missing (add them in the organization or repository settings)"
+            exit 1
+          fi
+
+      - name: Set up SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_KEY }}
+          SSH_HOST: ${{ secrets.VPS_HOST }}
+          SSH_PORT: ${{ secrets.VPS_PORT || '22' }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          # One key type = one connection: ufw on the server allows ~6 new SSH connections per 30 s.
+          ssh-keyscan -t ed25519 -T 15 -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+          if ! grep -q . ~/.ssh/known_hosts; then
+            echo "::error::ssh-keyscan got no answer from the host on port $SSH_PORT. Check the VPS_HOST and VPS_PORT secrets (the server listens on 22)."
+            exit 1
+          fi
+
+      - name: Test SSH connection
+        env:
+          SSH_HOST: ${{ secrets.VPS_HOST }}
+          SSH_USER: ${{ secrets.VPS_USER || 'root' }}
+          SSH_PORT: ${{ secrets.VPS_PORT || '22' }}
+        run: |
+          if ! out=$(ssh -o BatchMode=yes -o ConnectTimeout=20 -i ~/.ssh/id_deploy -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "test -d '$(dirname "$DEPLOY_PATH")' && echo parent-ok || echo parent-missing" 2>&1); then
+            echo "::error::SSH failed: $(printf '%s' "$out" | tr '\n' ' ' | sed "s/$SSH_HOST/<host>/g")"
+            exit 1
+          fi
+          echo "$out"
+          if [ "$(printf '%s' "$out" | tail -1)" = "parent-missing" ]; then
+            echo "::error::Folder $(dirname "$DEPLOY_PATH") does not exist on the server"
+            exit 1
+          fi
+
+      - name: Upload files
+        env:
+          SSH_HOST: ${{ secrets.VPS_HOST }}
+          SSH_USER: ${{ secrets.VPS_USER || 'root' }}
+          SSH_PORT: ${{ secrets.VPS_PORT || '22' }}
+        run: |
+          rsync -rlptz --no-owner --no-group --delete \
+            --exclude='.git/' --exclude='.github/' --exclude='tests/' \
+            --exclude='/storage/' --exclude='README.md' --exclude='.gitignore' --exclude='/router.php' \
+            -e "ssh -o BatchMode=yes -o ConnectTimeout=20 -i ~/.ssh/id_deploy -p $SSH_PORT" \
+            ./ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
+
+      - name: Fix permissions
+        env:
+          SSH_HOST: ${{ secrets.VPS_HOST }}
+          SSH_USER: ${{ secrets.VPS_USER || 'root' }}
+          SSH_PORT: ${{ secrets.VPS_PORT || '22' }}
+        run: |
+          ssh -o BatchMode=yes -o ConnectTimeout=20 -i ~/.ssh/id_deploy -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" bash -s -- "$DEPLOY_PATH" "$SITE_OWNER" <<'REMOTE'
+          set -e
+          cd "$1"
+          mkdir -p storage
+          [ -f storage/.htaccess ] || printf 'Require all denied\n' > storage/.htaccess
+          if [ "$(id -u)" = "0" ]; then chown -R "$2:$2" "$1"; fi
+          # Placeholder stage: no cron jobs yet (lines will be added by marker "# arzonbek-...").
+          echo "deployed to $1"
+          REMOTE

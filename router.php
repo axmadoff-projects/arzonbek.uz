@@ -1,0 +1,7 @@
+<?php
+// Local dev only: php -S 127.0.0.1:8099 router.php (not deployed).
+if (PHP_SAPI !== 'cli-server') { http_response_code(404); exit; }
+$path = (string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+if (preg_match('~^/(app|storage|tests)/~', $path)) { http_response_code(403); exit; }
+if ($path !== '/' && is_file(__DIR__ . $path) && !str_ends_with($path, '.php')) return false;
+require __DIR__ . '/index.php';

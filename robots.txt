@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /storage/
+Disallow: /app/
+
+Sitemap: https://arzonbek.uz/sitemap.xml

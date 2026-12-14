@@ -1,0 +1,6 @@
+# Arzonbek
+
+> Arzonbek (arzonbek.uz) is an upcoming AI price-comparison helper for Uzbekistan. It will compare prices of smartphones and electronics across Uzbek online stores and show the cheapest offer. The site is a placeholder now; prices shown on it are a labelled sample, not real offers.
+
+- [Arzonbek (o‘zbekcha)](https://arzonbek.uz/)
+- [Arzonbek (на русском)](https://arzonbek.uz/ru/)
