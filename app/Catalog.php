@@ -1,0 +1,112 @@
+<?php
+/**
+ * Phone catalog built from store offers: storage/phones.json + daily price history storage/history.json.
+ * merge() is pure (tested); cron/update.php feeds it with what the store adapters found.
+ */
+declare(strict_types=1);
+
+final class Catalog
+{
+    /** Offers not seen for this long are dropped (the store removed the product or the page). */
+    public const OFFER_TTL = 3 * 86400;
+
+    /**
+     * Groups one store's parsed items by phone model and keeps the cheapest colour per model.
+     * @param list<array{name:string, price:int, url:string, avail:bool, image:?string}> $items
+     * @return array<string, array> key => ['model' => phoneKey(), 'offer' => [...]]
+     */
+    public static function group(array $items, int $now): array
+    {
+        $out = [];
+        foreach ($items as $it) {
+            $k = Shop::phoneKey($it['name']);
+            if ($k === null || $it['price'] < 300000 || $it['price'] > 100000000) continue; // a phone in UZS, not a typo
+            $offer = ['price' => $it['price'], 'url' => $it['url'], 'title' => $it['name'], 'avail' => $it['avail'], 'seen' => $now, 'colors' => 1, 'image' => $it['image'] ?? null];
+            $prev = $out[$k['key']] ?? null;
+            if ($prev) {
+                $colors = $prev['offer']['colors'] + 1;
+                // In-stock beats out-of-stock, then the lower price.
+                $better = ($offer['avail'] && !$prev['offer']['avail']) || ($offer['avail'] === $prev['offer']['avail'] && $offer['price'] < $prev['offer']['price']);
+                if ($better) $out[$k['key']]['offer'] = $offer;
+                $out[$k['key']]['offer']['colors'] = $colors;
+                if (!$out[$k['key']]['offer']['image']) $out[$k['key']]['offer']['image'] = $offer['image'] ?? $prev['offer']['image'];
+                if ($k['ram'] && !$out[$k['key']]['model']['ram']) $out[$k['key']]['model']['ram'] = $k['ram'];
+            } else {
+                $out[$k['key']] = ['model' => $k, 'offer' => $offer];
+            }
+        }
+        return $out;
+    }
+
+    /** Puts one store's fresh offers into the catalog, drops stale offers and empty products. */
+    public static function merge(array $cat, string $store, array $grouped, int $now): array
+    {
+        $cat['products'] ??= [];
+        foreach ($grouped as $key => $g) {
+            $p = $cat['products'][$key] ?? ['name' => $g['model']['name'], 'brand' => $g['model']['brand'], 'model' => $g['model']['model'],
+                'rom' => $g['model']['rom'], 'ram' => $g['model']['ram'], 'image' => null, 'first' => $now, 'offers' => []];
+            if (!$p['ram'] && $g['model']['ram']) $p['ram'] = $g['model']['ram'];
+            $img = $g['offer']['image'];
+            unset($g['offer']['image']);
+            if ($img && !$p['image']) $p['image'] = $img;
+            $p['offers'][$store] = $g['offer'];
+            $cat['products'][$key] = $p;
+        }
+        foreach ($cat['products'] as $key => &$p) {
+            foreach ($p['offers'] as $s => $o) if ($now - (int) $o['seen'] > self::OFFER_TTL) unset($p['offers'][$s]);
+            if (!$p['offers']) unset($cat['products'][$key]);
+        }
+        unset($p);
+        ksort($cat['products']);
+        $cat['updated'] = $now;
+        return $cat;
+    }
+
+    /** Cheapest in-stock offer (or cheapest at all if none in stock). @return array{0:string,1:array}|null store id, offer */
+    public static function best(array $p): ?array
+    {
+        $best = null;
+        foreach ($p['offers'] as $s => $o) {
+            if ($best === null || ($o['avail'] && !$best[1]['avail']) || ($o['avail'] === $best[1]['avail'] && $o['price'] < $best[1]['price'])) $best = [$s, $o];
+        }
+        return $best;
+    }
+
+    /** Offers cheapest first, in-stock first. */
+    public static function offers(array $p): array
+    {
+        $o = $p['offers'];
+        uasort($o, fn($a, $b) => [!$a['avail'], $a['price']] <=> [!$b['avail'], $b['price']]);
+        return $o;
+    }
+
+    /** Adds today's lowest price of every product; keeps $days days. */
+    public static function addHistory(array $hist, array $cat, string $date, int $days = 400): array
+    {
+        foreach ($cat['products'] ?? [] as $key => $p) {
+            $b = self::best($p);
+            if (!$b) continue;
+            $prev = $hist[$key][$date] ?? null;
+            $hist[$key][$date] = $prev === null ? $b[1]['price'] : min($prev, $b[1]['price']);
+        }
+        $cut = date('Y-m-d', strtotime($date . ' -' . $days . ' days'));
+        foreach ($hist as $key => &$h) {
+            $h = array_filter($h, fn($d) => $d >= $cut, ARRAY_FILTER_USE_KEY);
+            ksort($h);
+            if (!$h) unset($hist[$key]);
+        }
+        unset($h);
+        return $hist;
+    }
+
+    /** Price change over $days: [old, now, diff] from history (diff < 0 = cheaper), or null without data. */
+    public static function change(array $hist, string $key, string $today, int $days): ?array
+    {
+        $h = $hist[$key] ?? [];
+        if (count($h) < 2 || !isset($h[$today])) return null;
+        $from = date('Y-m-d', strtotime($today . " -$days days"));
+        $old = null;
+        foreach ($h as $d => $v) { if ($d >= $from && $d < $today) { $old = $v; break; } }
+        return $old === null ? null : [$old, $h[$today], $h[$today] - $old];
+    }
+}

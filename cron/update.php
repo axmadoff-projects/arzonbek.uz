@@ -1,0 +1,97 @@
+<?php
+/**
+ * Reads phone prices from the stores in app/config.php and updates storage/phones.json + storage/history.json.
+ * Cron (installed by deploy): every 3 hours. Usage: php8.3 cron/update.php [--store=texnomart] [--limit=N]
+ */
+declare(strict_types=1);
+
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
+
+require __DIR__ . '/../app/Http.php';
+require __DIR__ . '/../app/Store.php';
+require __DIR__ . '/../app/Shop.php';
+require __DIR__ . '/../app/Catalog.php';
+$config = require __DIR__ . '/../app/config.php';
+date_default_timezone_set('Asia/Tashkent');
+
+$opt = getopt('', ['store::', 'limit::']);
+$dir = $config['storage'];
+@mkdir($dir, 0775, true);
+$log = $dir . '/cron.log';
+if (is_file($log) && filesize($log) > 1048576) {
+    $tail = (string) file_get_contents($log, false, null, filesize($log) - 204800);
+    @file_put_contents($log, substr($tail, (int) strpos($tail, "\n") + 1), LOCK_EX);
+}
+$lock = fopen($dir . '/update.lock', 'c');
+if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) { echo date('c') . " another update is running\n"; exit(0); }
+
+$store = new Store($dir);
+$cat = $store->load('phones') ?? ['products' => [], 'stores' => []];
+$status = $store->load('status') ?? [];
+
+foreach ($config['stores'] as $id => $s) {
+    if (isset($opt['store']) && $opt['store'] !== $id) continue;
+    $t0 = microtime(true);
+    $now = time();
+    try {
+        // Category list: from the store's sitemap, refreshed once a day.
+        $cats = $store->load("cats_$id");
+        if (!$cats || ($cats['at'] ?? 0) < $now - 86400) {
+            $sm = Shop::parseSitemap(Http::get($s['sitemap'], $config));
+            $urls = array_values(array_filter($sm['urls'], fn($u) => preg_match($s['cat_match'], $u) && !preg_match($s['cat_skip'], $u)));
+            if (!$urls) throw new RuntimeException('no phone categories in sitemap');
+            $cats = ['at' => $now, 'urls' => array_slice(array_values(array_unique($urls)), 0, $s['max_pages'])];
+            $store->save($cats, "cats_$id");
+        }
+        $items = []; $pages = 0; $fails = 0;
+        $limit = isset($opt['limit']) ? (int) $opt['limit'] : PHP_INT_MAX;
+        foreach (array_slice($cats['urls'], 0, $limit) as $i => $u) {
+            if ($i) usleep($s['pause_ms'] * 1000);
+            try {
+                foreach (Shop::parseItemList(Http::get($u, $config)) as $it) {
+                    if (!preg_match($s['item_skip'], $it['category'])) $items[] = $it;
+                }
+                $pages++;
+            } catch (Throwable $e) {
+                $fails++;
+                echo date('c') . " $id: $u: " . mb_substr($e->getMessage(), 0, 160) . "\n";
+                if ($fails >= 5 && $pages === 0) throw new RuntimeException('store does not answer');
+            }
+        }
+        $grouped = Catalog::group($items, $now);
+        if (!$grouped) throw new RuntimeException("no phones found on $pages pages");
+        $cat = Catalog::merge($cat, $id, $grouped, $now);
+        $status[$id] = ['ok' => $now, 'err' => null, 'pages' => $pages, 'fails' => $fails, 'items' => count($items), 'models' => count($grouped), 'sec' => (int) (microtime(true) - $t0)];
+        echo date('c') . " $id: $pages pages, " . count($items) . ' items, ' . count($grouped) . " models\n";
+    } catch (Throwable $e) {
+        $status[$id] = ['ok' => $status[$id]['ok'] ?? null, 'err' => $now, 'pages' => 0, 'fails' => 0, 'items' => 0, 'models' => 0, 'sec' => (int) (microtime(true) - $t0)];
+        echo date('c') . " $id FAILED: " . mb_substr($e->getMessage(), 0, 200) . "\n";
+    }
+}
+
+// Local thumbnails: faster pages and no load on the store's image server for every visitor. A few per run.
+$media = __DIR__ . '/../media/p';
+@mkdir($media, 0775, true);
+$done = 0;
+foreach ($cat['products'] as $k => &$p) {
+    if ($done >= 40 || !$p['image'] || !preg_match('~^[a-z0-9-]{1,90}$~', $k)) continue;
+    $file = "$media/$k.webp";
+    if (is_file($file) && ($p['thumb_src'] ?? '') === $p['image']) continue;
+    try {
+        usleep(500000);
+        $bin = Http::get($p['image'], $config);
+        if (strlen($bin) > 8 * 1048576) throw new RuntimeException('image too big');
+        if (!Shop::thumb($bin, $file, 480)) throw new RuntimeException('not an image');
+        $p['thumb_src'] = $p['image'];
+        $done++;
+    } catch (Throwable $e) {
+        echo date('c') . " thumb $k: " . mb_substr($e->getMessage(), 0, 120) . "\n";
+    }
+}
+unset($p);
+
+if ($cat['products']) {
+    $store->save($cat, 'phones');
+    $store->save(Catalog::addHistory($store->load('history') ?? [], $cat, date('Y-m-d')), 'history');
+}
+$store->save($status, 'status');

@@ -1,19 +1,15 @@
 # arzonbek.uz
 
-Placeholder for Arzonbek: an AI helper that will compare prices of smartphones and electronics across stores in Uzbekistan. Uzbek at `/`, Russian at `/ru/`.
+Arzonbek: phone price comparison for Uzbekistan with an AI character in a doppi. Uzbek at `/`, Russian at `/ru/`. Nothing is sold on the site: offers link to the stores.
 
 Plain PHP 8.3, no framework, no build. Same layout as kurstoday.uz.
 
-- `index.php`: front controller, security headers, 404 guard
-- `app/page.php`, `app/404.php`, `app/i18n.php`, `app/mascot.php` (the Arzonbek character as SVG)
-- `assets/`: style, demo animation, fonts, icons, og images (cached for a year on the server: files are linked with `?v=filemtime`)
-- Push to `main` deploys via `.github/workflows/deploy.yml`
+- `index.php`: front controller, security headers, routes, `/go/<store>/<model>/` outbound redirect (catalog URLs only), honest 404
+- `app/Shop.php`: parsers (sitemap, schema.org ItemList/Product) and phone model keys; `app/Catalog.php`: merging stores, best offer, price history
+- `app/Web.php`, `app/views.php`, `app/layout.php`: pages; `assets/site.css`, `assets/site.js`
+- `cron/update.php`: reads stores from `app/config.php` (robots.txt respected, plain User-Agent, pauses), writes `storage/phones.json`, `storage/history.json`, thumbnails in `media/p/`
+- Deploy: push to `main` -> `.github/workflows/deploy.yml` (tests, rsync, cron `# arzonbek-prices` every 3 hours)
 
-Local: `php -S 127.0.0.1:8099 router.php`, tests: `php tests/run.php`.
+Stores: Texnomart (category pages, JSON-LD). Asaxiy, Mediapark, Olcha, Uzum answer with a Cloudflare challenge: not read, a partner feed is needed.
 
-## Design preview
-
-`/preview/` and `/ru/preview/`: the "showroom" design (home, phones, product, compare) with demo data and `noindex`.
-Code: `app/preview/`, `assets/preview.css`, `assets/preview.js`, `assets/preview/`.
-Store names are fictitious on purpose: do not put real store names next to made-up prices.
-To go live: connect real data, route `/` and `/ru/` to these pages, drop `noindex`.
+Local: `php -S 127.0.0.1:8099 router.php`, `php cron/update.php --limit=5`, tests: `php tests/run.php`.

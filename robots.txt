@@ -1,5 +1,9 @@
 User-agent: *
 Disallow: /storage/
 Disallow: /app/
+Disallow: /go/
+Disallow: /ru/go/
+Disallow: /solishtirish/
+Disallow: /ru/solishtirish/
 
 Sitemap: https://arzonbek.uz/sitemap.xml

@@ -2,7 +2,12 @@
 /** Front controller: security headers, routing, honest 404. nginx sends unknown paths here. */
 declare(strict_types=1);
 
-require_once __DIR__ . '/app/mascot.php';
+require_once __DIR__ . '/app/Store.php';
+require_once __DIR__ . '/app/Shop.php';
+require_once __DIR__ . '/app/Catalog.php';
+require_once __DIR__ . '/app/Web.php';
+require_once __DIR__ . '/app/views.php';
+require_once __DIR__ . '/app/layout.php';
 $config = require __DIR__ . '/app/config.php';
 $i18n   = require __DIR__ . '/app/i18n.php';
 
@@ -15,44 +20,100 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 
 $reqPath = (string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 
-if ($reqPath === '/sitemap.xml') {
-    require __DIR__ . '/sitemap.php';
-    exit;
-}
-if ($reqPath === '/index.php') {
-    header('Location: /', true, 301);
-    exit;
-}
-if ($reqPath === '/ru' || $reqPath === '/ru/index.php') {
-    header('Location: /ru/', true, 301);
-    exit;
-}
-// Design preview (demo data, noindex). The public home page stays as it is until the design is approved.
-if (preg_match('~^(/ru)?/preview(/.*)?$~', $reqPath, $m)) {
-    if (!isset($m[2])) {
-        header('Location: ' . $reqPath . '/', true, 301);
+if ($reqPath === '/sitemap.xml') { require __DIR__ . '/sitemap.php'; exit; }
+if ($reqPath === '/index.php') { header('Location: /', true, 301); exit; }
+if ($reqPath === '/ru' || $reqPath === '/ru/index.php') { header('Location: /ru/', true, 301); exit; }
+// The design preview is now the real site.
+if (preg_match('~^(/ru)?/preview(/.*)?$~', $reqPath, $m)) { header('Location: ' . ($m[1] ?? '') . '/', true, 301); exit; }
+
+$lang = str_starts_with($reqPath, '/ru/') ? 'ru' : 'uz';
+$sub = $lang === 'ru' ? substr($reqPath, 4) : substr($reqPath, 1);
+W::boot($config, $lang);
+
+// Outbound link to a store: only URLs from our catalog (no open redirect).
+if (preg_match('~^go/([a-z0-9-]{1,32})/([a-z0-9-]{1,90})/$~', $sub, $m)) {
+    $o = W::product($m[2])['offers'][$m[1]] ?? null;
+    header('X-Robots-Tag: noindex, nofollow');
+    header('Cache-Control: no-store');
+    if ($o && preg_match('~^https://~', $o['url'])) {
+        $url = $o['url'];
+        // Uzbek visitors land on the store's Uzbek page when the store has one.
+        if ($lang === 'uz' && $m[1] === 'texnomart') $url = preg_replace('~^https://texnomart\.uz/ru/~', 'https://texnomart.uz/', $url);
+        header('Location: ' . $url, true, 302);
         exit;
     }
-    $lang = $m[1] === '/ru' ? 'ru' : 'uz';
-    $sub = substr($m[2], 1);
-    header('Content-Type: text/html; charset=utf-8');
-    header('Cache-Control: no-cache');
-    header('X-Robots-Tag: noindex, nofollow');
-    if (require __DIR__ . '/app/preview/index.php') exit;
-    // Unknown preview path: fall through to the 404 below.
+    http_response_code(404);
 }
-$pages = ['/' => 'uz', '/ru/' => 'ru'];
-if (!isset($pages[$reqPath])) {
+
+$page = null; $key = null;
+if ($sub === '') $page = 'home';
+elseif ($sub === 'telefonlar/') $page = 'category';
+elseif ($sub === 'solishtirish/') $page = 'compare';
+elseif ($sub === 'dokonlar/') $page = 'stores';
+elseif ($sub === 'haqida/') $page = 'about';
+elseif ($sub === 'maxfiylik/') $page = 'privacy';
+elseif (preg_match('~^telefon/([a-z0-9-]{1,90})/$~', $sub, $m) && W::product($m[1])) { $page = 'product'; $key = $m[1]; }
+elseif (preg_match('~^(telefonlar|solishtirish|dokonlar|haqida|maxfiylik|telefon/[a-z0-9-]{1,90})$~', $sub) && !str_starts_with($sub, 'go/')) {
+    header('Location: ' . $reqPath . '/', true, 301); exit; // canonical URLs end with a slash
+}
+
+if ($page === null) {
     http_response_code(404);
     header('Content-Type: text/html; charset=utf-8');
     header('X-Robots-Tag: noindex');
-    $lang = str_starts_with($reqPath, '/ru/') ? 'ru' : 'uz';
     $T = $i18n[$lang];
     require __DIR__ . '/app/404.php';
     exit;
 }
-$lang = $pages[$reqPath];
-$T = $i18n[$lang];
+
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-cache');
-require __DIR__ . '/app/page.php';
+$count = count(W::$cat['products']);
+switch ($page) {
+    case 'home':
+        $ld = [['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], v_faq_items())]];
+        echo v_page('home', W::t('Telefon narxlarini solishtirish | Arzonbek', 'Сравнение цен на телефоны | Arzonbek'),
+            W::t("Arzonbek $count ta telefon modelining do‘konlardagi narxini solishtiradi va eng arzonini ko‘rsatadi. Narx tarixi, mavjudlik, do‘konga havola.", "Arzonbek сравнивает цены на $count моделей телефонов в магазинах и показывает самую низкую. История цены, наличие, ссылка на магазин."),
+            '', v_home(), $ld);
+        break;
+    case 'category':
+        echo v_page('category', W::t('Telefonlar narxi: eng arzonini toping | Arzonbek', 'Цены на телефоны: найдите дешевле | Arzonbek'),
+            W::t("$count ta telefon modeli: Samsung, iPhone, Redmi, Honor va boshqalar. Brend, narx va xotira bo‘yicha filtr, eng arzon narx va do‘konga havola.", "$count моделей телефонов: Samsung, iPhone, Redmi, Honor и другие. Фильтр по бренду, цене и памяти, самая низкая цена и ссылка на магазин."),
+            'telefonlar/', v_category(), [['@type' => 'BreadcrumbList', 'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => W::t('Bosh sahifa', 'Главная'), 'item' => W::abs()],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => W::t('Telefonlar', 'Телефоны'), 'item' => W::abs('telefonlar/')]]]]);
+        break;
+    case 'product':
+        $p = W::product($key);
+        $offers = Catalog::offers($p);
+        $low = W::low($p); $high = max(array_column($offers, 'price'));
+        $mem = W::mem($p['rom']);
+        $ld = [
+            ['@type' => 'Product', 'name' => $p['name'] . ' ' . $mem, 'brand' => ['@type' => 'Brand', 'name' => $p['brand']], 'image' => $p['image'] ?: null, 'url' => W::abs("telefon/$key/"),
+                'offers' => ['@type' => 'AggregateOffer', 'priceCurrency' => 'UZS', 'lowPrice' => $low, 'highPrice' => $high, 'offerCount' => count($offers),
+                    'offers' => array_values(array_map(fn($s, $o) => ['@type' => 'Offer', 'price' => $o['price'], 'priceCurrency' => 'UZS', 'url' => $o['url'],
+                        'availability' => 'https://schema.org/' . ($o['avail'] ? 'InStock' : 'OutOfStock'), 'seller' => ['@type' => 'Organization', 'name' => W::store($s)['name']]], array_keys($offers), $offers))]],
+            ['@type' => 'BreadcrumbList', 'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => W::t('Telefonlar', 'Телефоны'), 'item' => W::abs('telefonlar/')],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => $p['name'] . ' ' . $mem, 'item' => W::abs("telefon/$key/")]]],
+        ];
+        $title = $p['name'] . ' ' . $mem . W::t(' narxi', ' цена');
+        $title = mb_strlen($title . ' | Arzonbek') <= 60 ? $title . ' | Arzonbek' : $title;
+        echo v_page('product', $title,
+            W::t("{$p['name']} $mem: eng arzon narx " . W::price($low) . ', ' . W::inStores(count($offers)) . '. Narx tarixi va do‘konga havola, Arzonbek.', "{$p['name']} $mem: самая низкая цена " . W::price($low) . ', ' . W::inStores(count($offers)) . '. История цены и ссылка на магазин, Arzonbek.'),
+            "telefon/$key/", v_product($key), $ld);
+        break;
+    case 'compare':
+        $keys = is_string($_GET['p'] ?? null) ? array_slice(array_filter(explode(',', $_GET['p']), fn($k) => (bool) preg_match('~^[a-z0-9-]{1,90}$~', $k)), 0, 3) : [];
+        echo v_page('compare', W::t('Telefonlarni solishtirish | Arzonbek', 'Сравнение телефонов | Arzonbek'), W::t('2–3 ta telefonni narx va xotira bo‘yicha yonma-yon solishtiring.', 'Сравните 2–3 телефона по цене и памяти.'), 'solishtirish/', v_compare($keys), [], false);
+        break;
+    case 'stores':
+        echo v_page('stores', W::t('Do‘konlar va narxlar manbasi | Arzonbek', 'Магазины и источники цен | Arzonbek'), W::t('Arzonbek qaysi do‘konlardan narx oladi, qanchalik tez yangilaydi va qanday ishlaydi.', 'Из каких магазинов Arzonbek берёт цены, как часто обновляет и как работает.'), 'dokonlar/', v_stores());
+        break;
+    case 'about':
+        echo v_page('about', W::t('Arzonbek haqida: narx solishtiruvchi | Arzonbek', 'Об Arzonbek: сервис сравнения цен'), W::t('Arzonbek — do‘ppi kiygan AI yordamchi: O‘zbekiston do‘konlarida telefon narxlarini solishtiradi.', 'Arzonbek — ИИ-помощник в тюбетейке: сравнивает цены на телефоны в магазинах Узбекистана.'), 'haqida/', v_info('about'));
+        break;
+    case 'privacy':
+        echo v_page('privacy', W::t('Maxfiylik siyosati | Arzonbek', 'Политика конфиденциальности | Arzonbek'), W::t('Arzonbek qanday ma’lumotlarni saqlaydi: ro‘yxatdan o‘tish va cookie yo‘q.', 'Какие данные хранит Arzonbek: без регистрации и cookie.'), 'maxfiylik/', v_info('privacy'));
+        break;
+}

@@ -1,0 +1,143 @@
+<?php
+/** Helpers shared by the public pages: language, URLs, formatting, catalog access. */
+declare(strict_types=1);
+
+function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
+
+final class W
+{
+    public static string $lang = 'uz';
+    public static array $config = [];
+    public static array $cat = ['products' => []];
+    public static array $hist = [];
+    public static array $status = [];
+    public static string $today = '';
+
+    public static function boot(array $config, string $lang): void
+    {
+        self::$config = $config;
+        self::$lang = $lang;
+        $store = new Store($config['storage']);
+        self::$cat = $store->load('phones') ?? ['products' => []];
+        self::$cat['products'] ??= [];
+        foreach (self::$cat['products'] as $k => &$p) $p['key'] = $k;
+        unset($p);
+        self::$hist = $store->load('history') ?? [];
+        self::$status = $store->load('status') ?? [];
+        self::$today = (new DateTimeImmutable('now', new DateTimeZone('Asia/Tashkent')))->format('Y-m-d');
+    }
+
+    public static function t(string $uz, string $ru): string { return self::$lang === 'ru' ? $ru : $uz; }
+    public static function url(string $sub = ''): string { return (self::$lang === 'ru' ? '/ru/' : '/') . $sub; }
+    public static function abs(string $sub = '', ?string $lang = null): string
+    {
+        return rtrim(self::$config['site_url'], '/') . (($lang ?? self::$lang) === 'ru' ? '/ru/' : '/') . $sub;
+    }
+    public static function asset(string $f): string { return '/assets/' . $f . '?v=' . filemtime(__DIR__ . '/../assets/' . $f); }
+    public static function num(int $n): string { return number_format($n, 0, "", "\u{00A0}"); }
+    public static function price(int $n): string { return self::num($n) . "\u{00A0}" . self::t('so‘m', 'сум'); }
+    public static function from(int $n): string { return self::t(self::price($n) . 'dan', 'от ' . self::price($n)); }
+    public static function mln(int $n): string
+    {
+        $v = $n / 1e6;
+        return str_replace('.', ',', rtrim(rtrim(number_format($v, $v < 10 ? 2 : 1, '.', ''), '0'), '.')) . self::t(' mln', ' млн');
+    }
+    public static function inStores(int $n): string
+    {
+        return self::t("$n ta do‘konda", 'в ' . $n . ($n % 10 === 1 && $n % 100 !== 11 ? ' магазине' : ' магазинах'));
+    }
+    public static function mem(int $gb): string { return $gb >= 1024 ? ($gb / 1024) . ' TB' : $gb . ' GB'; }
+    public static function ram(?int $ram, int $rom): string { return ($ram ? $ram . '/' : '') . self::mem($rom); }
+
+    /** "5 daqiqa oldin" / "2 soat oldin" / date. */
+    public static function ago(int $ts): string
+    {
+        $d = max(0, time() - $ts);
+        if ($d < 3600) { $m = max(1, intdiv($d, 60)); return self::t("$m daqiqa oldin", "$m мин назад"); }
+        if ($d < 86400) { $h = intdiv($d, 3600); return self::t("$h soat oldin", "$h ч назад"); }
+        return self::date($ts);
+    }
+    public static function date(int $ts): string
+    {
+        $m = (int) date('n', $ts);
+        $uz = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+        $ru = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+        return date('j', $ts) . self::t('-' . $uz[$m - 1], ' ' . $ru[$m - 1]) . ', ' . date('H:i', $ts);
+    }
+    public static function day(int $ts): string
+    {
+        return preg_replace('~, \d\d:\d\d$~', '', self::date($ts));
+    }
+    public static function plural(int $n, string $one, string $few, string $many): string
+    {
+        $n10 = $n % 10; $n100 = $n % 100;
+        return $n10 === 1 && $n100 !== 11 ? $one : ($n10 >= 2 && $n10 <= 4 && ($n100 < 10 || $n100 >= 20) ? $few : $many);
+    }
+
+    public static function store(string $id): array { return self::$config['stores'][$id] ?? ['name' => $id, 'color' => '#5f6c85', 'site' => '']; }
+    public static function av(string $id): string
+    {
+        $s = self::store($id);
+        return '<span class="av" style="background:' . e($s['color']) . '" aria-hidden="true">' . e(mb_substr($s['name'], 0, 1)) . '</span>';
+    }
+    /** Outbound link: through /go/ so only catalog URLs are ever opened. */
+    public static function go(string $store, string $key): string { return '/go/' . rawurlencode($store) . '/' . rawurlencode($key) . '/'; }
+
+    public static function product(string $key): ?array { return self::$cat['products'][$key] ?? null; }
+    public static function best(array $p): array { return Catalog::best($p) ?? ['', ['price' => 0, 'avail' => false, 'seen' => 0, 'url' => '']]; }
+    public static function low(array $p): int { return self::best($p)[1]['price']; }
+    public static function storeCount(): int
+    {
+        $s = [];
+        foreach (self::$cat['products'] as $p) foreach ($p['offers'] as $id => $_) $s[$id] = true;
+        return count($s);
+    }
+    public static function updated(): int { return (int) (self::$cat['updated'] ?? 0); }
+    /** Change of the lowest price over $days: [old, now, diff] or null. */
+    public static function change(string $key, int $days = 7): ?array { return Catalog::change(self::$hist, $key, self::$today, $days); }
+
+    /** Products sorted: in stock first, then by a rough "newness" (model number), then price. */
+    public static function sorted(?callable $filter = null): array
+    {
+        $list = array_filter(self::$cat['products'], $filter ?? fn() => true);
+        uasort($list, fn($a, $b) => [!self::best($a)[1]['avail'], self::low($a)] <=> [!self::best($b)[1]['avail'], self::low($b)]);
+        return $list;
+    }
+
+    /** Editor's choice for the home page: the newest flagship-ish model of each big brand that is in stock. */
+    public static function picks(int $n = 8): array
+    {
+        $out = [];
+        foreach (['Apple', 'Samsung', 'Redmi', 'Xiaomi', 'Honor', 'Huawei', 'Oppo', 'Vivo', 'Tecno', 'Infinix', 'Realme', 'Poco'] as $brand) {
+            $best = null; $score = -1;
+            foreach (self::$cat['products'] as $k => $p) {
+                if ($p['brand'] !== $brand || !self::best($p)[1]['avail']) continue;
+                preg_match('~\d+~', $p['model'], $m);
+                $s = (int) ($m[0] ?? 0) * 10 - ($p['rom'] > 256 ? 5 : 0) + (preg_match('~ultra|max|pro~i', $p['model']) ? 0 : 3);
+                if ($s > $score) { $score = $s; $best = $k; }
+            }
+            if ($best) $out[] = $best;
+            if (count($out) >= $n) break;
+        }
+        return $out;
+    }
+
+    /** Other memory versions of the same model. @return array<string,array> key => product */
+    public static function siblings(array $p): array
+    {
+        $out = [];
+        foreach (self::$cat['products'] as $k => $q) if ($q['brand'] === $p['brand'] && $q['model'] === $p['model']) $out[$k] = $q;
+        uasort($out, fn($a, $b) => $a['rom'] <=> $b['rom']);
+        return $out;
+    }
+
+    public static function img(array $p, int $w, int $h, string $cls = ''): string
+    {
+        $src = $p['image'] ?? null;
+        $local = __DIR__ . '/../media/p/' . ($p['key'] ?? '') . '.webp';
+        if (isset($p['key']) && is_file($local)) $src = '/media/p/' . $p['key'] . '.webp?v=' . filemtime($local);
+        $alt = e($p['name'] . ' ' . self::mem($p['rom']));
+        if (!$src) return '<img' . ($cls ? " class=\"$cls\"" : '') . ' src="' . self::asset('img/phone.svg') . '" width="' . $w . '" height="' . $h . '" alt="' . $alt . '">';
+        return '<img' . ($cls ? " class=\"$cls\"" : '') . ' src="' . e($src) . '" width="' . $w . '" height="' . $h . '" alt="' . $alt . '" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
+    }
+}

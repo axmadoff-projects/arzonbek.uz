@@ -1,0 +1,214 @@
+<?php
+/**
+ * Reading store pages: sitemaps, schema.org Product (JSON-LD) and phone model keys.
+ * Pure functions, no network: cron/update.php fetches, this parses. Covered by tests/run.php.
+ */
+declare(strict_types=1);
+
+final class Shop
+{
+    /** Known phone brands: lower-case name => display name. Order matters for "redmi"/"poco" (sub-brands of Xiaomi). */
+    public const BRANDS = [
+        'apple' => 'Apple', 'iphone' => 'Apple', 'samsung' => 'Samsung', 'redmi' => 'Redmi', 'poco' => 'Poco', 'xiaomi' => 'Xiaomi',
+        'honor' => 'Honor', 'huawei' => 'Huawei', 'vivo' => 'Vivo', 'oppo' => 'Oppo', 'realme' => 'Realme', 'tecno' => 'Tecno',
+        'infinix' => 'Infinix', 'itel' => 'Itel', 'nokia' => 'Nokia', 'motorola' => 'Motorola', 'oneplus' => 'OnePlus', 'google' => 'Google',
+        'nothing' => 'Nothing', 'zte' => 'ZTE', 'nubia' => 'Nubia', 'meizu' => 'Meizu', 'blackview' => 'Blackview', 'doogee' => 'Doogee',
+    ];
+
+    /** <loc> entries of a sitemap or a sitemap index. @return array{urls: string[], sitemaps: string[]} */
+    public static function parseSitemap(string $xml): array
+    {
+        $out = ['urls' => [], 'sitemaps' => []];
+        $isIndex = stripos($xml, '<sitemapindex') !== false;
+        if (preg_match_all('~<loc>\s*(?:<!\[CDATA\[)?\s*(https?://[^<\]\s]+)~i', $xml, $m)) {
+            foreach ($m[1] as $u) $out[$isIndex ? 'sitemaps' : 'urls'][] = html_entity_decode(trim($u), ENT_QUOTES | ENT_XML1);
+        }
+        return $out;
+    }
+
+    /**
+     * The schema.org Product of a page (JSON-LD), or null.
+     * @return array{name:string, brand:?string, price:int, currency:string, avail:bool, image:?string, url:?string, sku:?string}|null
+     */
+    public static function parseProduct(string $html): ?array
+    {
+        if (!preg_match_all('~<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>~is', $html, $m)) return null;
+        foreach ($m[1] as $json) {
+            $data = json_decode(html_entity_decode(trim($json), ENT_QUOTES | ENT_HTML5), true);
+            if (!is_array($data)) $data = json_decode(trim($json), true);
+            if (!is_array($data)) continue;
+            foreach (self::nodes($data) as $n) {
+                $type = (array) ($n['@type'] ?? []);
+                if (!in_array('Product', $type, true)) continue;
+                $offer = $n['offers'] ?? null;
+                if (is_array($offer) && array_is_list($offer)) $offer = $offer[0] ?? null;
+                if (!is_array($offer)) continue;
+                $price = $offer['price'] ?? $offer['lowPrice'] ?? null;
+                $price = is_numeric($price) ? (int) round((float) $price) : self::number((string) $price);
+                $cur = strtoupper((string) ($offer['priceCurrency'] ?? 'UZS'));
+                if ($price <= 0 || !in_array($cur, ['UZS', 'SUM', 'SO‘M', "SO'M"], true)) continue;
+                $brand = $n['brand'] ?? null;
+                if (is_array($brand)) $brand = $brand['name'] ?? null;
+                $img = $n['image'] ?? null;
+                if (is_array($img)) $img = is_string($img[0] ?? null) ? $img[0] : ($img['url'] ?? ($img[0]['url'] ?? null));
+                $av = (string) ($offer['availability'] ?? 'InStock');
+                return [
+                    'name' => trim(html_entity_decode((string) ($n['name'] ?? ''), ENT_QUOTES | ENT_HTML5)),
+                    'brand' => is_string($brand) && $brand !== '' ? trim($brand) : null,
+                    'price' => $price,
+                    'currency' => 'UZS',
+                    'avail' => !preg_match('~OutOfStock|SoldOut|Discontinued~i', $av),
+                    'image' => is_string($img) && preg_match('~^https?://~', $img) ? $img : null,
+                    'url' => is_string($offer['url'] ?? $n['url'] ?? null) ? ($offer['url'] ?? $n['url']) : null,
+                    'sku' => isset($n['sku']) ? (string) $n['sku'] : null,
+                ];
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Products of a category page: schema.org ItemList with Product items (JSON-LD).
+     * @return list<array{name:string, category:string, sku:string, url:string, price:int, avail:bool, image:?string}>
+     */
+    public static function parseItemList(string $html): array
+    {
+        $out = [];
+        if (!preg_match_all('~<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>~is', $html, $m)) return [];
+        foreach ($m[1] as $json) {
+            $data = json_decode(trim($json), true);
+            if (!is_array($data)) continue;
+            foreach (self::nodes($data) as $n) {
+                if (!in_array('ItemList', (array) ($n['@type'] ?? []), true) || !is_array($n['itemListElement'] ?? null)) continue;
+                foreach ($n['itemListElement'] as $el) {
+                    $it = is_array($el['item'] ?? null) ? $el['item'] : $el;
+                    if (strcasecmp((string) ($it['@type'] ?? ''), 'Product') !== 0) continue;
+                    $of = $it['offers'] ?? [];
+                    if (is_array($of) && array_is_list($of)) $of = $of[0] ?? [];
+                    $price = $of['price'] ?? null;
+                    $price = is_numeric($price) ? (int) round((float) $price) : self::number((string) $price);
+                    $url = (string) ($it['url'] ?? $of['url'] ?? '');
+                    if ($price <= 0 || !preg_match('~^https://~', $url) || strtoupper((string) ($of['priceCurrency'] ?? 'UZS')) !== 'UZS') continue;
+                    $img = $it['image'] ?? null;
+                    if (is_array($img)) $img = $img[0] ?? null;
+                    $out[] = [
+                        'name' => trim(preg_replace('~\s+~u', ' ', html_entity_decode((string) ($it['name'] ?? ''), ENT_QUOTES | ENT_HTML5))),
+                        'category' => (string) ($it['category'] ?? ''),
+                        'sku' => (string) ($it['sku'] ?? ''),
+                        'url' => $url,
+                        'price' => $price,
+                        'avail' => !preg_match('~OutOfStock|SoldOut|Discontinued~i', (string) ($of['availability'] ?? '')),
+                        'image' => is_string($img) && preg_match('~^https://~', $img) ? $img : null,
+                    ];
+                }
+            }
+        }
+        return $out;
+    }
+
+    /** All objects of a JSON-LD document (top level, lists, @graph). */
+    private static function nodes(array $d): array
+    {
+        if (array_is_list($d)) return array_merge(...array_map(fn($x) => is_array($x) ? self::nodes($x) : [], $d ?: [[]]));
+        $out = [$d];
+        if (isset($d['@graph']) && is_array($d['@graph'])) $out = array_merge($out, self::nodes($d['@graph']));
+        return $out;
+    }
+
+    /** Resizes an image (any GD format) to fit $max px on a white background and saves WebP. */
+    public static function thumb(string $bin, string $file, int $max): bool
+    {
+        $src = @imagecreatefromstring($bin);
+        if (!$src) return false;
+        $w = imagesx($src); $h = imagesy($src);
+        $k = min(1, $max / max($w, $h));
+        $nw = max(1, (int) round($w * $k)); $nh = max(1, (int) round($h * $k));
+        $dst = imagecreatetruecolor($nw, $nh);
+        imagefill($dst, 0, 0, imagecolorallocate($dst, 255, 255, 255));
+        imagecopyresampled($dst, $src, 0, 0, 0, 0, $nw, $nh, $w, $h);
+        $tmp = $file . '.' . getmypid() . '.tmp';
+        $ok = imagewebp($dst, $tmp, 82) && rename($tmp, $file);
+        if (!$ok) @unlink($tmp);
+        return $ok;
+    }
+
+    /** "12 990 000 so‘m" -> 12990000. */
+    public static function number(string $s): int
+    {
+        $d = preg_replace('~[^\d]~', '', $s);
+        return $d === '' ? 0 : (int) $d;
+    }
+
+    /**
+     * Phone model from a store title: same phone in different stores gets the same key.
+     * "Smartfon Samsung Galaxy S25 12/256GB Navy" -> key samsung-galaxy-s25-256, model "Galaxy S25", rom 256, ram 12.
+     * @return array{key:string, brand:string, model:string, name:string, rom:int, ram:?int}|null  null when it is not a phone we can identify.
+     */
+    public static function phoneKey(string $title, ?string $brandHint = null): ?array
+    {
+        $t = mb_strtolower(html_entity_decode($title, ENT_QUOTES | ENT_HTML5));
+        $t = strtr($t, ['гб' => 'gb', 'тб' => 'tb', 'гбайт' => 'gb', '”' => '"', '″' => '"']);
+        $t = preg_replace(['~\+(?=\s|$)~u', '~\+~u'], [' plus', ' '], $t); // "Pro+" is its own model: Pro Plus
+        $t = preg_replace('~\([^)]*\)|\[[^\]]*\]~u', ' ', $t);
+        // Accessories and other things that only mention a phone.
+        if (preg_match('~(chexol|g‘ilof|gʻilof|g\'ilof|чехол|стекло|plyonka|пленк|zaryad|заряд|кабель|kabel|наушник|quloqchin|soat|часы|planshet|планшет|ноутбук|noutbuk|watch|buds|tab\s|pad\s|airpods)~u', $t)) return null;
+        $t = preg_replace('~^(smartfon|smartfoni|смартфон|mobil telefon|мобильный телефон|telefon|телефон)\s+~u', '', trim($t));
+
+        $rom = null; $ram = null;
+        if (preg_match('~(\d{1,2})\s*(?:gb)?\s*/\s*(\d{2,4}|1)\s*(gb|tb)?~u', $t, $m, PREG_OFFSET_CAPTURE)) {
+            $ram = (int) $m[1][0]; $rom = (int) $m[2][0] * (($m[3][0] ?? '') === 'tb' || $m[2][0] === '1' ? 1024 : 1);
+            $cut = $m[0][1];
+        } elseif (preg_match('~(\d{2,4}|1|2)\s*(gb|tb)~u', $t, $m, PREG_OFFSET_CAPTURE)) {
+            $rom = (int) $m[1][0] * ($m[2][0] === 'tb' ? 1024 : 1);
+            $cut = $m[0][1];
+        } else {
+            return null; // without storage we cannot tell variants apart
+        }
+        if ($rom < 16 || $rom > 2048 || ($ram !== null && ($ram < 1 || $ram > 24))) return null;
+
+        $name = trim(preg_replace('~\s+~u', ' ', substr($t, 0, $cut)));
+        $name = preg_replace('~\b(dual sim|dualsim|2 sim|nfc|lte|4g|5g|global|eac|ru|uz|version|versiya)\b~u', ' ', $name);
+        $name = trim(preg_replace('~[\s,/-]+$~u', '', preg_replace('~\s+~u', ' ', $name)));
+
+        $brand = null;
+        foreach (array_keys(self::BRANDS) as $b) {
+            if (preg_match('~(^|\s)' . preg_quote($b, '~') . '(\s|$)~u', $name)) { $brand = self::BRANDS[$b]; break; }
+        }
+        if ($brand === null && $brandHint !== null) $brand = self::BRANDS[mb_strtolower(trim($brandHint))] ?? null;
+        if ($brand === null) return null;
+
+        // Model: drop brand words, keep the rest ("Redmi Note 14 Pro", "Galaxy S25", "iPhone 16 Pro Max").
+        $model = preg_replace('~(^|\s)(apple|samsung|xiaomi)(?=\s|$)~u', ' ', $name);
+        if ($brand !== 'Redmi' && $brand !== 'Poco') $model = preg_replace('~(^|\s)' . preg_quote(mb_strtolower($brand), '~') . '(?=\s|$)~u', ' ', $model);
+        $model = trim(preg_replace('~\s+~u', ' ', $model));
+        if ($model === '' || !preg_match('~[a-z0-9]~u', $model)) return null;
+        if (!preg_match('~\d~u', $model) && mb_strlen($model) < 3) return null;
+        $model = self::prettyModel($model, $title);
+
+        $full = str_starts_with(strtolower($model), strtolower($brand)) ? $model : $brand . ' ' . $model;
+        $slug = trim(preg_replace('~[^a-z0-9]+~', '-', strtolower($full . ' ' . $rom)), '-');
+        if (strlen($slug) > 80) return null;
+        return ['key' => $slug, 'brand' => $brand, 'model' => $model, 'name' => $full, 'rom' => $rom, 'ram' => $ram];
+    }
+
+    private static function prettyModel(string $m, string $title = ''): string
+    {
+        // Keep the store's own spelling when it has capitals (X7a, 12SE, OnePlus); otherwise apply our rules.
+        $orig = [];
+        foreach (preg_split('~\s+~u', $title) as $tok) $orig[mb_strtolower($tok)] = $tok;
+        $words = explode(' ', $m);
+        foreach ($words as &$w) {
+            $o = $orig[$w] ?? null;
+            if ($o !== null && $w !== 'iphone' && preg_match('~\d~', $o) && preg_match('~[a-z]~i', $o)) { $w = $o; continue; }
+            $w = match (true) {
+                $w === 'iphone' => 'iPhone',
+                in_array($w, ['pro', 'max', 'plus', 'ultra', 'lite', 'mini', 'neo', 'edge', 'note', 'galaxy', 'redmi', 'poco', 'magic', 'nova', 'camon', 'spark', 'pova', 'phantom', 'hot', 'smart', 'zero', 'reno', 'find'], true) => ucfirst($w),
+                (bool) preg_match('~^[a-z]{1,3}\d~', $w) => strtoupper($w), // a56, s25, x9c, y36 -> A56, S25, X9C
+                (bool) preg_match('~^\d+[a-z]{1,2}$~', $w) => strtoupper($w), // 14c -> 14C
+                (bool) preg_match('~^[a-z]+$~', $w) && strlen($w) > 2 => ucfirst($w),
+                default => strtoupper($w),
+            };
+        }
+        return implode(' ', $words);
+    }
+}
