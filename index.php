@@ -27,7 +27,6 @@ if (isset($_COOKIE[Auth::COOKIE])) {
     $auth = new Auth($config['storage']);
     $auth->start();
     $admin = $auth->loggedIn();
-    session_write_close();
 }
 $siteOpen = !empty((new Store($config['storage']))->load('site')['open']);
 if (!$siteOpen && !$admin) {
