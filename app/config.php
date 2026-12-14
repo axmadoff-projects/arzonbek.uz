@@ -25,5 +25,17 @@ return [
             'max_pages' => 150,
             'pause_ms' => 1500,
         ],
+        'alifshop' => [
+            'name' => 'Alif Shop',
+            'site' => 'https://alifshop.uz',
+            'color' => '#00a35c',
+            // Listing pages ?page=N of the phones category (robots.txt allows them); product cards in the HTML.
+            'list' => 'https://alifshop.uz/ru/categories/smartfoni-i-telefoni',
+            // Only real smartphones; used, refurbished and replica listings are skipped.
+            'name_match' => '~^смартфон\s~iu',
+            'name_skip' => '~б/у|восстановл|реплик|копия|refurb|demo|демо~iu',
+            'max_pages' => 140,
+            'pause_ms' => 1500,
+        ],
     ],
 ];

@@ -131,6 +131,64 @@ final class W
         return $out;
     }
 
+    /** In-stock offers cheapest first; all offers when none is in stock. */
+    public static function live(array $p): array
+    {
+        $o = Catalog::offers($p);
+        $in = array_filter($o, fn($x) => $x['avail']);
+        return $in ?: $o;
+    }
+
+    /** Price spread between stores: [lowest, highest, difference]; difference 0 with one store. */
+    public static function spread(array $p): array
+    {
+        $prices = array_column(self::live($p), 'price');
+        if (!$prices) return [0, 0, 0];
+        return [min($prices), max($prices), max($prices) - min($prices)];
+    }
+
+    /**
+     * Phones for the home showcase: sold in 2+ stores, one per model, popular brands first, the biggest
+     * difference between stores inside each brand. Falls back to editor's picks while only one store is connected.
+     */
+    public static function showcase(int $n = 6): array
+    {
+        $by = [];
+        foreach (self::$cat['products'] as $k => $p) {
+            if (count(array_filter($p['offers'], fn($o) => $o['avail'])) < 2) continue;
+            [$lo, , $d] = self::spread($p);
+            if ($lo < 1000000) continue;
+            $by[$p['brand']][$k] = $d / $lo;
+        }
+        $out = [];
+        foreach (['Apple', 'Samsung', 'Redmi', 'Xiaomi', 'Honor', 'Poco', 'Tecno', 'Vivo', 'Huawei', 'Infinix', 'Realme', 'Oppo'] as $b) {
+            if (empty($by[$b])) continue;
+            arsort($by[$b]);
+            $models = [];
+            foreach ($by[$b] as $k => $_) {
+                $m = self::$cat['products'][$k]['model'];
+                if (isset($models[$m])) continue;
+                $models[$m] = true;
+                $out[] = $k;
+                if (count($models) >= ($b === 'Apple' || $b === 'Samsung' ? 2 : 1)) break;
+            }
+            if (count($out) >= $n) break;
+        }
+        return array_slice($out ?: self::picks($n), 0, $n);
+    }
+
+    /** Biggest differences between stores (absolute): key => difference. */
+    public static function gaps(int $n = 12): array
+    {
+        $out = [];
+        foreach (self::$cat['products'] as $k => $p) {
+            [$lo, , $d] = self::spread($p);
+            if ($d > 0 && $d < $lo) $out[$k] = $d;
+        }
+        arsort($out);
+        return array_slice($out, 0, $n, true);
+    }
+
     public static function img(array $p, int $w, int $h, string $cls = ''): string
     {
         $src = $p['image'] ?? null;

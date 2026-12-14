@@ -17,14 +17,16 @@ final class Catalog
      */
     public static function group(array $items, int $now): array
     {
-        $out = [];
+        $out = []; $seen = [];
         foreach ($items as $it) {
             $k = Shop::phoneKey($it['name']);
             if ($k === null || $it['price'] < 300000 || $it['price'] > 100000000) continue; // a phone in UZS, not a typo
             $offer = ['price' => $it['price'], 'url' => $it['url'], 'title' => $it['name'], 'avail' => $it['avail'], 'seen' => $now, 'colors' => 1, 'image' => $it['image'] ?? null];
             $prev = $out[$k['key']] ?? null;
+            // Colours = distinct titles (a marketplace lists the same colour from many sellers).
+            $seen[$k['key']][mb_strtolower(preg_replace('~\s+~u', ' ', $it['name']))] = true;
             if ($prev) {
-                $colors = $prev['offer']['colors'] + 1;
+                $colors = count($seen[$k['key']]);
                 // In-stock beats out-of-stock, then the lower price.
                 $better = ($offer['avail'] && !$prev['offer']['avail']) || ($offer['avail'] === $prev['offer']['avail'] && $offer['price'] < $prev['offer']['price']);
                 if ($better) $out[$k['key']]['offer'] = $offer;

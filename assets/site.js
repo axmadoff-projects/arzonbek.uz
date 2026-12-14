@@ -10,6 +10,89 @@
     burger.setAttribute('aria-expanded', String(open));
   });
 
+  // Header: compact shadow once the page scrolls; "up" button.
+  const hdr = $('.hdr'), up = $('.up');
+  const onScroll = () => {
+    const y = scrollY;
+    if (hdr) hdr.classList.toggle('is-stuck', y > 8);
+    if (up) up.classList.toggle('is-on', y > 900);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if (up) up.addEventListener('click', (ev) => { ev.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
+  $$('[data-focus]').forEach((a) => a.addEventListener('click', (ev) => {
+    const el = document.getElementById(a.dataset.focus);
+    if (!el) return;
+    ev.preventDefault();
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => el.focus({ preventScroll: true }), 350);
+  }));
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Sections appear as they scroll into view.
+  const rev = $$('.reveal');
+  if ('IntersectionObserver' in window && !still) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    rev.forEach((el) => io.observe(el));
+  } else rev.forEach((el) => el.classList.add('in'));
+
+  // Numbers count up once.
+  if (!still) $$('[data-count]').forEach((el) => {
+    const to = +el.dataset.count;
+    if (!(to > 3)) return;
+    const t0 = performance.now();
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / 1100);
+      el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+
+  // Showcase tabs: switch on click/arrows, rotate by themselves until the visitor touches them.
+  const tabs = $('.top .tabs');
+  if (tabs) {
+    const btns = $$('[role=tab]', tabs);
+    let cur = 0, timer = null;
+    const show = (i, focus) => {
+      cur = (i + btns.length) % btns.length;
+      btns.forEach((b, j) => {
+        const on = j === cur;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) btns[cur].focus();
+      // Keep the active tab visible inside the scrolling strip without moving the page.
+      const b = btns[cur];
+      tabs.scrollTo({ left: b.offsetLeft - tabs.clientWidth / 2 + b.clientWidth / 2, behavior: still ? 'auto' : 'smooth' });
+    };
+    const stop = () => { clearInterval(timer); timer = null; tabs.classList.remove('is-auto'); };
+    const start = () => {
+      if (still || btns.length < 2) return;
+      tabs.classList.add('is-auto');
+      timer = setInterval(() => {
+        // Restart the progress bar for the next tab.
+        tabs.classList.remove('is-auto'); void tabs.offsetWidth; tabs.classList.add('is-auto');
+        show(cur + 1);
+      }, 7000);
+    };
+    btns.forEach((b, i) => b.addEventListener('click', () => { stop(); show(i); }));
+    tabs.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowRight') { stop(); show(cur + 1, true); ev.preventDefault(); }
+      if (ev.key === 'ArrowLeft') { stop(); show(cur - 1, true); ev.preventDefault(); }
+    });
+    const top = $('.top');
+    top.addEventListener('pointerdown', stop);
+    top.addEventListener('focusin', stop);
+    // Rotate only while the showcase is on screen.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!timer && !top.dataset.touched) start(); } else stop(); }).observe(top);
+      top.addEventListener('pointerdown', () => { top.dataset.touched = '1'; });
+    } else start();
+  }
+
   // Search suggestions (all models are in the page, no request needed).
   const catalog = JSON.parse(($('#catalog') || {}).textContent || '[]');
   const input = $('#q');

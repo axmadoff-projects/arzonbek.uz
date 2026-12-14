@@ -38,7 +38,7 @@ if (preg_match('~^go/([a-z0-9-]{1,32})/([a-z0-9-]{1,90})/$~', $sub, $m)) {
     if ($o && preg_match('~^https://~', $o['url'])) {
         $url = $o['url'];
         // Uzbek visitors land on the store's Uzbek page when the store has one.
-        if ($lang === 'uz' && $m[1] === 'texnomart') $url = preg_replace('~^https://texnomart\.uz/ru/~', 'https://texnomart.uz/', $url);
+        if ($lang === 'uz') $url = preg_replace('~^(https://(?:texnomart|alifshop)\.uz)/ru/~', '$1/', $url);
         header('Location: ' . $url, true, 302);
         exit;
     }

@@ -27,6 +27,11 @@ $items = Shop::parseItemList(file_get_contents(__DIR__ . '/fixtures/itemlist.htm
 check(count($items) === 7 && $items[0]['price'] === 2857000 && $items[0]['avail'], 'itemlist: 7 products, price, stock');
 check(str_starts_with($items[0]['url'], 'https://texnomart.uz/') && str_starts_with((string) $items[0]['image'], 'https://'), 'itemlist: url and image');
 check(Shop::parseItemList('<html></html>') === [], 'itemlist: empty page');
+$cards = Shop::parseCards(file_get_contents(__DIR__ . '/fixtures/alif-cards.html'), 'https://alifshop.uz');
+check(count($cards) === 3 && $cards[0]['price'] > 1000000 && str_starts_with($cards[0]['url'], 'https://alifshop.uz/ru/moderated-offer/'), 'alif cards: 3 offers, full price, url');
+check(str_starts_with($cards[0]['name'], 'Смартфон') && Shop::phoneKey($cards[0]['name']) !== null, 'alif cards: title gives a phone key');
+check(Shop::phoneKey('Смартфон Apple iPhone 17 256 ГБ (nanoSim+eSim), Lavender')['key'] === 'apple-iphone-17-256', 'key: Alif iPhone title');
+check(Shop::phoneKey('Смартфон Samsung Galaxy A57 5G 8/256 ГБ, Navy')['key'] === 'samsung-galaxy-a57-256', 'key: Alif Samsung title');
 $sm = Shop::parseSitemap('<sitemapindex><sitemap><loc>https://a.uz/1.xml</loc></sitemap></sitemapindex>');
 check($sm['sitemaps'] === ['https://a.uz/1.xml'] && $sm['urls'] === [], 'sitemap index');
 check(Shop::number('12 990 000 so‘m') === 12990000, 'number');

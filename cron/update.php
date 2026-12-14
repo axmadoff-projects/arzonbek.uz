@@ -34,28 +34,48 @@ foreach ($config['stores'] as $id => $s) {
     $t0 = microtime(true);
     $now = time();
     try {
-        // Category list: from the store's sitemap, refreshed once a day.
-        $cats = $store->load("cats_$id");
-        if (!$cats || ($cats['at'] ?? 0) < $now - 86400) {
-            $sm = Shop::parseSitemap(Http::get($s['sitemap'], $config));
-            $urls = array_values(array_filter($sm['urls'], fn($u) => preg_match($s['cat_match'], $u) && !preg_match($s['cat_skip'], $u)));
-            if (!$urls) throw new RuntimeException('no phone categories in sitemap');
-            $cats = ['at' => $now, 'urls' => array_slice(array_values(array_unique($urls)), 0, $s['max_pages'])];
-            $store->save($cats, "cats_$id");
-        }
         $items = []; $pages = 0; $fails = 0;
         $limit = isset($opt['limit']) ? (int) $opt['limit'] : PHP_INT_MAX;
-        foreach (array_slice($cats['urls'], 0, $limit) as $i => $u) {
-            if ($i) usleep($s['pause_ms'] * 1000);
-            try {
-                foreach (Shop::parseItemList(Http::get($u, $config)) as $it) {
-                    if (!preg_match($s['item_skip'], $it['category'])) $items[] = $it;
+        if (isset($s['list'])) {
+            // Paged listing: read pages until one comes back empty.
+            for ($n = 1; $n <= min($s['max_pages'], $limit); $n++) {
+                if ($n > 1) usleep($s['pause_ms'] * 1000);
+                try {
+                    $found = Shop::parseCards(Http::get($s['list'] . ($n > 1 ? "?page=$n" : ''), $config), $s['site']);
+                    $pages++;
+                } catch (Throwable $e) {
+                    if (str_contains($e->getMessage(), 'HTTP 404')) break; // past the last page
+                    $fails++;
+                    echo date('c') . " $id: page $n: " . mb_substr($e->getMessage(), 0, 160) . "\n";
+                    if ($fails >= 5) break;
+                    continue;
                 }
-                $pages++;
-            } catch (Throwable $e) {
-                $fails++;
-                echo date('c') . " $id: $u: " . mb_substr($e->getMessage(), 0, 160) . "\n";
-                if ($fails >= 5 && $pages === 0) throw new RuntimeException('store does not answer');
+                if (!$found) break;
+                foreach ($found as $it) if (preg_match($s['name_match'], $it['name']) && !preg_match($s['name_skip'], $it['name'])) $items[] = $it;
+            }
+            if (!$pages) throw new RuntimeException('store does not answer');
+        } else {
+            // Category list: from the store's sitemap, refreshed once a day.
+            $cats = $store->load("cats_$id");
+            if (!$cats || ($cats['at'] ?? 0) < $now - 86400) {
+                $sm = Shop::parseSitemap(Http::get($s['sitemap'], $config));
+                $urls = array_values(array_filter($sm['urls'], fn($u) => preg_match($s['cat_match'], $u) && !preg_match($s['cat_skip'], $u)));
+                if (!$urls) throw new RuntimeException('no phone categories in sitemap');
+                $cats = ['at' => $now, 'urls' => array_slice(array_values(array_unique($urls)), 0, $s['max_pages'])];
+                $store->save($cats, "cats_$id");
+            }
+            foreach (array_slice($cats['urls'], 0, $limit) as $i => $u) {
+                if ($i) usleep($s['pause_ms'] * 1000);
+                try {
+                    foreach (Shop::parseItemList(Http::get($u, $config)) as $it) {
+                        if (!preg_match($s['item_skip'], $it['category'])) $items[] = $it;
+                    }
+                    $pages++;
+                } catch (Throwable $e) {
+                    $fails++;
+                    echo date('c') . " $id: $u: " . mb_substr($e->getMessage(), 0, 160) . "\n";
+                    if ($fails >= 5 && $pages === 0) throw new RuntimeException('store does not answer');
+                }
             }
         }
         $grouped = Catalog::group($items, $now);

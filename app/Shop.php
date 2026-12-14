@@ -106,6 +106,35 @@ final class Shop
         return $out;
     }
 
+    /**
+     * Product cards of an Alif Shop listing page (server-rendered Nuxt HTML, no ItemList there).
+     * Price is the full price (not the monthly instalment), title is the full product name.
+     * @return list<array{name:string, category:string, sku:string, url:string, price:int, avail:bool, image:?string}>
+     */
+    public static function parseCards(string $html, string $base): array
+    {
+        $out = [];
+        if (!preg_match_all('~<a href="(/(?:ru/)?moderated-offer/[a-z0-9-]{3,200})"(.*?)</figure>~s', $html, $m, PREG_SET_ORDER)) return [];
+        $seen = [];
+        foreach ($m as [, $href, $b]) {
+            if (isset($seen[$href])) continue;
+            $seen[$href] = true;
+            if (!preg_match('~line-clamp-2[^>]*>([^<]{5,300})<~', $b, $t)) continue;
+            if (!preg_match('~text-light-basic-500 whitespace-nowrap">\s*([\d\s\x{00A0}]{5,})~u', $b, $p)) continue;
+            $img = preg_match('~<img[^>]+src="(https://[^"]+)"~', $b, $i) ? html_entity_decode($i[1]) : null;
+            $out[] = [
+                'name' => trim(preg_replace('~\s+~u', ' ', html_entity_decode($t[1], ENT_QUOTES | ENT_HTML5))),
+                'category' => '',
+                'sku' => (string) (preg_match('~-(\d{6,})$~', $href, $id) ? $id[1] : ''),
+                'url' => rtrim($base, '/') . $href,
+                'price' => self::number($p[1]),
+                'avail' => true, // the listing shows only offers that can be ordered
+                'image' => $img,
+            ];
+        }
+        return $out;
+    }
+
     /** All objects of a JSON-LD document (top level, lists, @graph). */
     private static function nodes(array $d): array
     {
