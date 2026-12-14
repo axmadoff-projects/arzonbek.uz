@@ -10,3 +10,10 @@ Plain PHP 8.3, no framework, no build. Same layout as kurstoday.uz.
 - Push to `main` deploys via `.github/workflows/deploy.yml`
 
 Local: `php -S 127.0.0.1:8099 router.php`, tests: `php tests/run.php`.
+
+## Design preview
+
+`/preview/` and `/ru/preview/`: the "showroom" design (home, phones, product, compare) with demo data and `noindex`.
+Code: `app/preview/`, `assets/preview.css`, `assets/preview.js`, `assets/preview/`.
+Store names are fictitious on purpose: do not put real store names next to made-up prices.
+To go live: connect real data, route `/` and `/ru/` to these pages, drop `noindex`.

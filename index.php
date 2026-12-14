@@ -27,6 +27,20 @@ if ($reqPath === '/ru' || $reqPath === '/ru/index.php') {
     header('Location: /ru/', true, 301);
     exit;
 }
+// Design preview (demo data, noindex). The public home page stays as it is until the design is approved.
+if (preg_match('~^(/ru)?/preview(/.*)?$~', $reqPath, $m)) {
+    if (!isset($m[2])) {
+        header('Location: ' . $reqPath . '/', true, 301);
+        exit;
+    }
+    $lang = $m[1] === '/ru' ? 'ru' : 'uz';
+    $sub = substr($m[2], 1);
+    header('Content-Type: text/html; charset=utf-8');
+    header('Cache-Control: no-cache');
+    header('X-Robots-Tag: noindex, nofollow');
+    if (require __DIR__ . '/app/preview/index.php') exit;
+    // Unknown preview path: fall through to the 404 below.
+}
 $pages = ['/' => 'uz', '/ru/' => 'ru'];
 if (!isset($pages[$reqPath])) {
     http_response_code(404);
