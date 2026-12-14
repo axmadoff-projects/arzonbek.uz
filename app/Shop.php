@@ -135,6 +135,44 @@ final class Shop
         return $out;
     }
 
+    /**
+     * Product cards of an Idea.uz listing page (Next.js HTML). The card has the title link, the instalment line
+     * ("482 000 сум х 6 мес.") and the full price ("2 449 000 сум"); a crossed-out old price can also be there,
+     * so the lowest full price is the current one.
+     * @return list<array{name:string, category:string, sku:string, url:string, price:int, avail:bool, image:?string}>
+     */
+    public static function parseIdea(string $html, string $base): array
+    {
+        $out = [];
+        if (!preg_match_all('~<a[^>]+href="(/product/(\d+)-[a-z0-9-]{3,200})"[^>]*>([^<]{5,300})</a>~u', $html, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) return [];
+        foreach ($m as $i => $mm) {
+            $from = $mm[0][1] + strlen($mm[0][0]);
+            $to = isset($m[$i + 1]) ? $m[$i + 1][0][1] : min(strlen($html), $from + 6000);
+            $card = substr($html, $from, max(0, min($to, $from + 6000) - $from));
+            $card = (string) preg_replace('~<!--.*?-->~s', '', $card);
+            $prices = [];
+            if (preg_match_all('~>\s*([\d][\d\s\x{00A0}]{4,})\s*сум\s*(х|x)?~u', $card, $pm, PREG_SET_ORDER)) {
+                foreach ($pm as $p) if (empty($p[2])) $prices[] = self::number($p[1]);
+            }
+            $prices = array_filter($prices, fn($v) => $v > 0);
+            if (!$prices) continue;
+            // Image: the product photo sits before the title link, inside the same card.
+            $before = substr($html, max(0, $mm[0][1] - 6000), min(6000, $mm[0][1]));
+            $img = null;
+            if (preg_match_all('~url=(https%3A%2F%2Fapi\.idea\.uz%2F[^&"]+)~', $before, $im)) $img = rawurldecode(end($im[1]));
+            $out[] = [
+                'name' => trim(preg_replace('~\s+~u', ' ', html_entity_decode($mm[3][0], ENT_QUOTES | ENT_HTML5))),
+                'category' => '',
+                'sku' => $mm[2][0],
+                'url' => rtrim($base, '/') . $mm[1][0],
+                'price' => min($prices),
+                'avail' => !preg_match('~Нет в наличии|Mavjud emas|Sotuvda yo~u', $card),
+                'image' => $img,
+            ];
+        }
+        return $out;
+    }
+
     /** All objects of a JSON-LD document (top level, lists, @graph). */
     private static function nodes(array $d): array
     {

@@ -38,10 +38,15 @@ foreach ($config['stores'] as $id => $s) {
         $limit = isset($opt['limit']) ? (int) $opt['limit'] : PHP_INT_MAX;
         if (isset($s['list'])) {
             // Paged listing: read pages until one comes back empty.
+            $lastSig = null;
             for ($n = 1; $n <= min($s['max_pages'], $limit); $n++) {
                 if ($n > 1) usleep($s['pause_ms'] * 1000);
                 try {
-                    $found = Shop::parseCards(Http::get($s['list'] . ($n > 1 ? "?page=$n" : ''), $config), $s['site']);
+                    $found = Shop::{$s['parser']}(Http::get($s['list'] . ($n > 1 ? sprintf($s['page'], $n) : ''), $config), $s['site']);
+                    // Some stores answer a page past the end with the last page again.
+                    $sig = md5(implode('|', array_column($found, 'url')));
+                    if ($sig === ($lastSig ?? null)) break;
+                    $lastSig = $sig;
                     $pages++;
                 } catch (Throwable $e) {
                     if (str_contains($e->getMessage(), 'HTTP 404')) break; // past the last page

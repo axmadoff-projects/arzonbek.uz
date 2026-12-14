@@ -17,8 +17,7 @@ function v_card(string $key, array $p, bool $compare = false): string
 {
     [$sid, $o] = W::best($p);
     $href = W::url("telefon/$key/");
-    $ch = W::change($key, 7);
-    $badge = $ch && $ch[2] < 0 ? '<span class="badge">−' . W::num(-$ch[2]) . '</span>' : (!$o['avail'] ? '<span class="badge badge--grey">' . e(W::t('Sotuvda yo‘q', 'Нет в наличии')) . '</span>' : '<span class="badge badge--plain">' . e(W::ram($p['ram'], $p['rom'])) . '</span>');
+    $badge = (!$o['avail'] ? '<span class="badge badge--grey">' . e(W::t('Sotuvda yo‘q', 'Нет в наличии')) . '</span>' : '<span class="badge badge--plain">' . e(W::ram($p['ram'], $p['rom'])) . '</span>');
     $n = count($p['offers']);
     $d = W::spread($p)[2];
     return '<article class="card" data-brand="' . e($p['brand']) . '" data-price="' . $o['price'] . '" data-rom="' . $p['rom'] . '" data-avail="' . ($o['avail'] ? 1 : 0) . '" data-new="' . (int) ($p['first'] ?? 0) . '">'
@@ -44,7 +43,7 @@ function v_dots(array $p): string
 function v_chart(string $key): ?string
 {
     $h = W::$hist[$key] ?? [];
-    if (count($h) < 2) return null;
+    if (count($h) < 5) return null; // a line needs a few days to mean something
     $h = array_slice($h, -90, null, true);
     $dates = array_keys($h); $vals = array_values($h); $n = count($vals);
     $lo = min($vals); $hi = max($vals);
@@ -149,7 +148,7 @@ function v_home(): string
     $count = count($all); $stores = W::storeCount();
     $gaps = W::gaps(200);
     $maxGap = $gaps ? max($gaps) : 0;
-    $h = '<section class="top reveal">'
+    $h = '<section class="top">'
         . '<div class="top__hello">' . v_mascot(84, 108, 'top__m') . '<div><p class="chip"><span class="chip__dot" aria-hidden="true"></span>' . e(W::t('Narxlar ' . W::ago(W::updated()) . ' yangilandi', 'Цены обновлены ' . W::ago(W::updated()))) . '</p>'
         . '<h1>' . W::t('Salom, men <em>Arzonbek</em>! Telefonning eng arzon narxini topaman.', 'Привет, я <em>Arzonbek</em>! Найду телефон дешевле.') . '</h1></div>'
         . '<ul class="facts"><li><b data-count="' . $count . '">' . $count . '</b>' . e(W::t('ta model', W::plural($count, 'модель', 'модели', 'моделей'))) . '</li>'
@@ -162,24 +161,6 @@ function v_home(): string
         $h .= '<section class="wrap reveal">' . v_two(W::t('Farq katta.', 'Большая разница.'), W::t('Do‘konlar orasida narxi eng ko‘p farq qiladiganlar.', 'Где цены в магазинах отличаются сильнее всего.')) . '<div class="grid">';
         foreach (array_slice(array_keys($gaps), 0, 8) as $k) $h .= v_card($k, $all[$k]);
         $h .= '</div><p class="more"><a class="pill" href="' . W::url('telefonlar/') . '">' . e(W::t("Barcha telefonlar ($count)", "Все телефоны ($count)")) . '</a></p></section>';
-    }
-
-    // Editor's picks.
-    $picks = array_values(array_diff(W::picks(12), array_slice(array_keys($gaps), 0, 8)));
-    if ($picks) {
-        $h .= '<section class="wrap reveal">' . v_two(W::t('Arzonbek tanlovi.', 'Выбор Arzonbek.'), W::t('Har brendning yangi modeli.', 'Свежие модели каждого бренда.')) . '<div class="grid">';
-        foreach (array_slice($picks, 0, 4) as $k) $h .= v_card($k, $all[$k]);
-        $h .= '</div>' . (count($gaps) < 4 ? '<p class="more"><a class="pill" href="' . W::url('telefonlar/') . '">' . e(W::t("Barcha telefonlar ($count)", "Все телефоны ($count)")) . '</a></p>' : '') . '</section>';
-    }
-
-    // Price drops (only when history has them).
-    $drops = [];
-    foreach ($all as $k => $p) { $c = W::change($k, 7); if ($c && $c[2] < 0) $drops[$k] = $c[2] / $c[0]; }
-    asort($drops);
-    if ($drops) {
-        $h .= '<section class="wrap reveal">' . v_two(W::t('Arzonlashdi.', 'Подешевели.'), W::t('Oxirgi 7 kunda narxi tushganlar.', 'Цена снизилась за 7 дней.')) . '<div class="grid">';
-        foreach (array_slice(array_keys($drops), 0, 4) as $k) $h .= v_card($k, $all[$k]);
-        $h .= '</div></section>';
     }
 
     // Brands and price bands.
@@ -196,23 +177,7 @@ function v_home(): string
     }
     $h .= '</div></div></section>';
 
-    // Bento: alerts (soon) and stores.
-    $st = '';
-    foreach (array_keys(W::$config['stores']) as $id) $st .= '<span class="store">' . W::av($id) . e(W::store($id)['name']) . '</span>';
-    $h .= '<section class="wrap bento reveal"><div class="bento__a"><div>' . v_two(W::t('Narx tushsa,', 'Подешевеет —'), W::t('Arzonbek xabar beradi.', 'Arzonbek сообщит.'))
-        . '<p>' . e(W::t('Tez kunda: telefonni kuzatuvga qo‘shasiz, narx tushganda Telegram orqali yozaman.', 'Скоро: добавляете телефон в отслеживание, а когда цена снизится, я напишу в Telegram.')) . '</p><span class="badge badge--soon">' . e(W::t('Tez kunda', 'Скоро')) . '</span></div>' . v_mascot(150, 194) . '</div>'
-        . '<div class="bento__b"><span class="big">' . $stores . '</span><b>' . e(W::t('ta do‘kon ulandi, boshqalari yo‘lda', W::plural($stores, 'магазин подключён', 'магазина подключено', 'магазинов подключено') . ', остальные на подходе')) . '</b>'
-        . '<p class="muted">' . e(W::t('Narxlarni do‘konlarning ochiq sahifalaridan olamiz va har 3 soatda yangilaymiz.', 'Цены берём с открытых страниц магазинов и обновляем каждые 3 часа.')) . ' <a href="' . W::url('dokonlar/') . '">' . e(W::t('Batafsil', 'Подробнее')) . '</a></p><div class="stores">' . $st . '</div></div></section>';
-
-    // How it works + FAQ.
-    $h .= '<section class="wrap how reveal">' . v_two(W::t('Bu qanday ishlaydi?', 'Как это работает?'), W::t('Uch qadam.', 'Три шага.')) . '<ol class="steps">';
-    foreach ([[W::t('Telefonni toping', 'Найдите телефон'), W::t('Qidiruvga modelini yozing yoki ro‘yxatdan tanlang.', 'Напишите модель в поиске или выберите из списка.')],
-        [W::t('Narxlarni solishtiring', 'Сравните цены'), W::t('Do‘konlardagi narx, mavjudlik va narx tarixi bir sahifada.', 'Цена, наличие и история цены в магазинах на одной странице.')],
-        [W::t('Do‘konga o‘ting', 'Перейдите в магазин'), W::t('Xaridni do‘kon saytida qilasiz. Arzonbekda hech narsa sotilmaydi.', 'Покупка на сайте магазина. На Arzonbek ничего не продаётся.')]] as $i => [$t, $d]) {
-        $h .= '<li><span class="steps__n">' . ($i + 1) . '</span><b>' . e($t) . '</b><p>' . e($d) . '</p></li>';
-    }
-    $h .= '</ol></section>' . v_faq();
-    return $h;
+    return $h . v_faq();
 }
 
 /** FAQ: answers that follow from how the site works. Also used for FAQPage JSON-LD. */

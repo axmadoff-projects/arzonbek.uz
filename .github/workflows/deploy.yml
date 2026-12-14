@@ -112,11 +112,10 @@ jobs:
             echo "first price load started"
           else
             NEW=$("$PHP" -r '$c = require "app/config.php"; $s = json_decode((string) @file_get_contents("storage/status.json"), true) ?: []; foreach ($c["stores"] as $k => $_) if (empty($s[$k]["ok"])) echo $k, " ";')
-            for S in $NEW; do
-              $RUN nohup "$PHP" cron/update.php --store="$S" >> storage/cron.log 2>&1 < /dev/null &
-              echo "first load of $S started"
-              break
-            done
+            if [ -n "$NEW" ]; then
+              $RUN nohup sh -c "for S in $NEW; do '$PHP' cron/update.php --store=\$S; done" >> storage/cron.log 2>&1 < /dev/null &
+              echo "first load started: $NEW"
+            fi
           fi
           # Prices every 3 hours (server clock is UTC). Idempotent: the line is replaced by its marker.
           LINE="17 */3 * * * $PHP $1/cron/update.php >> $1/storage/cron.log 2>&1 # arzonbek-prices"

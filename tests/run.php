@@ -30,6 +30,10 @@ check(Shop::parseItemList('<html></html>') === [], 'itemlist: empty page');
 $cards = Shop::parseCards(file_get_contents(__DIR__ . '/fixtures/alif-cards.html'), 'https://alifshop.uz');
 check(count($cards) === 3 && $cards[0]['price'] > 1000000 && str_starts_with($cards[0]['url'], 'https://alifshop.uz/ru/moderated-offer/'), 'alif cards: 3 offers, full price, url');
 check(str_starts_with($cards[0]['name'], 'Смартфон') && Shop::phoneKey($cards[0]['name']) !== null, 'alif cards: title gives a phone key');
+$idea = Shop::parseIdea(file_get_contents(__DIR__ . '/fixtures/idea-cards.html'), 'https://idea.uz');
+check(count($idea) === 3 && $idea[0]['price'] > 500000 && str_starts_with($idea[0]['url'], 'https://idea.uz/product/'), 'idea cards: 3 offers, full price (not instalment), url');
+check(str_starts_with((string) $idea[0]['image'], 'https://api.idea.uz/'), 'idea cards: image');
+check(Shop::phoneKey('Смартфон Samsung Galaxy A08 4/128GB Green')['key'] === 'samsung-galaxy-a08-128', 'key: Idea title');
 check(Shop::phoneKey('Смартфон Apple iPhone 17 256 ГБ (nanoSim+eSim), Lavender')['key'] === 'apple-iphone-17-256', 'key: Alif iPhone title');
 check(Shop::phoneKey('Смартфон Samsung Galaxy A57 5G 8/256 ГБ, Navy')['key'] === 'samsung-galaxy-a57-256', 'key: Alif Samsung title');
 $sm = Shop::parseSitemap('<sitemapindex><sitemap><loc>https://a.uz/1.xml</loc></sitemap></sitemapindex>');
@@ -80,7 +84,7 @@ foreach (['uz', 'ru'] as $lang) {
     }
     $pp = v_product('honor-600-pro-512');
     check(str_contains($pp, 'href="/go/texnomart/honor-600-pro-512/"') && !str_contains($pp, 'https://b/1'), "$lang product: store link via /go/");
-    check(str_contains($pp, '10' . "\u{00A0}" . '000' . "\u{00A0}" . '000'), "$lang product: price formatted");
+    check(str_contains($pp, '10' . "\u{00A0}" . '500' . "\u{00A0}" . '000'), "$lang product: price formatted");
 }
 array_map('unlink', glob($config['storage'] . '/*.json'));
 @rmdir($config['storage']);

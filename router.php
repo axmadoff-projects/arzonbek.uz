@@ -4,4 +4,5 @@ if (PHP_SAPI !== 'cli-server') { http_response_code(404); exit; }
 $path = (string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 if (preg_match('~^/(app|storage|tests)/~', $path)) { http_response_code(403); exit; }
 if ($path !== '/' && is_file(__DIR__ . $path) && !str_ends_with($path, '.php')) return false;
+if ($path === '/admin/') { require __DIR__ . '/admin/index.php'; return true; }
 require __DIR__ . '/index.php';

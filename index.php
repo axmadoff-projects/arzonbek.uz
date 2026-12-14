@@ -8,6 +8,7 @@ require_once __DIR__ . '/app/Catalog.php';
 require_once __DIR__ . '/app/Web.php';
 require_once __DIR__ . '/app/views.php';
 require_once __DIR__ . '/app/layout.php';
+require_once __DIR__ . '/app/Auth.php';
 $config = require __DIR__ . '/app/config.php';
 $i18n   = require __DIR__ . '/app/i18n.php';
 
@@ -20,6 +21,44 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 
 $reqPath = (string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 
+// Closed mode: until the admin opens the site, visitors get the placeholder; a signed-in admin sees everything.
+$admin = false;
+if (isset($_COOKIE[Auth::COOKIE])) {
+    $auth = new Auth($config['storage']);
+    $auth->start();
+    $admin = $auth->loggedIn();
+    session_write_close();
+}
+$siteOpen = !empty((new Store($config['storage']))->load('site')['open']);
+if (!$siteOpen && !$admin) {
+    if ($reqPath === '/sitemap.xml') { $closed = true; require __DIR__ . '/sitemap.php'; exit; }
+    if ($reqPath === '/index.php') { header('Location: /', true, 301); exit; }
+    if ($reqPath === '/ru' || $reqPath === '/ru/index.php') { header('Location: /ru/', true, 301); exit; }
+    $lang = str_starts_with($reqPath, '/ru/') ? 'ru' : 'uz';
+    header('Content-Type: text/html; charset=utf-8');
+    header('Cache-Control: no-cache');
+    if ($reqPath === '/' || $reqPath === '/ru/') {
+        require_once __DIR__ . '/app/soon/mascot.php';
+        $T = (require __DIR__ . '/app/soon/i18n.php')[$lang];
+        $config['demo'] = [
+            ['iPhone 16 128 GB', [12890000, 12450000, 13190000, 11990000, 12690000]],
+            ['Samsung Galaxy S25 256 GB', [11290000, 10790000, 11590000, 10990000, 11890000]],
+            ['Xiaomi Redmi Note 14 8/256 GB', [3190000, 2890000, 2990000, 3290000, 2790000]],
+        ];
+        require __DIR__ . '/app/soon/page.php';
+        exit;
+    }
+    http_response_code(404);
+    header('X-Robots-Tag: noindex');
+    $T = $i18n[$lang];
+    require __DIR__ . '/app/404.php';
+    exit;
+}
+if ($admin) {
+    header('Cache-Control: private, no-store');
+    if (!$siteOpen) header('X-Robots-Tag: noindex');
+}
+
 if ($reqPath === '/sitemap.xml') { require __DIR__ . '/sitemap.php'; exit; }
 if ($reqPath === '/index.php') { header('Location: /', true, 301); exit; }
 if ($reqPath === '/ru' || $reqPath === '/ru/index.php') { header('Location: /ru/', true, 301); exit; }
@@ -29,6 +68,7 @@ if (preg_match('~^(/ru)?/preview(/.*)?$~', $reqPath, $m)) { header('Location: ' 
 $lang = str_starts_with($reqPath, '/ru/') ? 'ru' : 'uz';
 $sub = $lang === 'ru' ? substr($reqPath, 4) : substr($reqPath, 1);
 W::boot($config, $lang);
+W::$preview = $admin && !$siteOpen;
 
 // Outbound link to a store: only URLs from our catalog (no open redirect).
 if (preg_match('~^go/([a-z0-9-]{1,32})/([a-z0-9-]{1,90})/$~', $sub, $m)) {
@@ -67,7 +107,7 @@ if ($page === null) {
 }
 
 header('Content-Type: text/html; charset=utf-8');
-header('Cache-Control: no-cache');
+if (!$admin) header('Cache-Control: no-cache');
 $count = count(W::$cat['products']);
 switch ($page) {
     case 'home':

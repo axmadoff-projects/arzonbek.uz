@@ -9,7 +9,8 @@ $cat = (new Store($config['storage']))->load('phones') ?? ['products' => []];
 $upd = date('c', (int) ($cat['updated'] ?? filemtime(__DIR__ . '/app/views.php')));
 $static = date('c', filemtime(__DIR__ . '/app/views.php'));
 $pages = [['', $upd], ['telefonlar/', $upd], ['dokonlar/', $upd], ['haqida/', $static], ['maxfiylik/', $static]];
-foreach (array_keys($cat['products'] ?? []) as $k) if (preg_match('~^[a-z0-9-]{1,90}$~', (string) $k)) $pages[] = ['telefon/' . $k . '/', $upd];
+if (!empty($closed)) $pages = [['', $static]]; // closed site: only the placeholder
+else foreach (array_keys($cat['products'] ?? []) as $k) if (preg_match('~^[a-z0-9-]{1,90}$~', (string) $k)) $pages[] = ['telefon/' . $k . '/', $upd];
 
 if (!headers_sent()) {
     header('Content-Type: application/xml; charset=utf-8');

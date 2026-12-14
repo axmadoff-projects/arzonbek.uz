@@ -83,11 +83,6 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
   <div class="suggest" id="suggest" role="listbox" hidden data-empty="<?= e(W::t('Hech narsa topilmadi', 'Ничего не нашлось')) ?>"></div>
 </form>
 <main id="main"><?= $body ?></main>
-<section class="cta reveal">
-  <img class="cta__m" src="<?= W::asset('img/arzonbek.svg') ?>" width="140" height="181" alt="" loading="lazy">
-  <div><h2><?= e(W::t('Qaysi telefon kerak?', 'Какой телефон нужен?')) ?></h2><p><?= e(W::t('Modelni yozing, do‘konlardagi eng arzon narxni ko‘rsataman.', 'Напишите модель, покажу самую низкую цену в магазинах.')) ?></p></div>
-  <a class="pill pill--blue" href="#q" data-focus="q"><?= e(W::t('Telefon qidirish', 'Найти телефон')) ?></a>
-</section>
 <footer class="foot">
   <div class="foot__brand"><a class="logo" href="<?= W::url() ?>"><img src="<?= W::asset('img/mark.svg') ?>" width="40" height="40" alt=""><span>arzon<b>bek</b></span></a>
   <p><?= e(W::t('Arzonbek O‘zbekiston internet-do‘konlaridagi telefon narxlarini solishtiradi. Saytda hech narsa sotilmaydi: xarid do‘kon saytida bo‘ladi.', 'Arzonbek сравнивает цены на телефоны в интернет-магазинах Узбекистана. На сайте ничего не продаётся: покупка оформляется на сайте магазина.')) ?></p></div>
@@ -97,6 +92,7 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
   <div class="foot__bot"><span>© <?= date('Y') ?> arzonbek.uz</span><span><?= e(W::t('Narxlar har 3 soatda yangilanadi. Do‘kon saytidagi narx asosiy hisoblanadi.', 'Цены обновляются каждые 3 часа. Основной считается цена на сайте магазина.')) ?></span><a href="mailto:hello@arzonbek.uz">hello@arzonbek.uz</a></div>
 </footer>
 <script type="application/json" id="catalog"><?= json_encode($search, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<?php if (W::$preview): ?><a class="adminbar" href="/admin/"><?= e(W::t('Sayt yopiq · faqat siz ko‘ryapsiz', 'Сайт закрыт · видите только вы')) ?></a><?php endif ?>
 <a class="up" href="#main" aria-label="<?= e(W::t('Yuqoriga', 'Наверх')) ?>">↑</a>
 <script src="<?= W::asset('site.js') ?>" defer></script>
 </body>

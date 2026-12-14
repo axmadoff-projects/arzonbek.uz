@@ -31,11 +31,26 @@ return [
             'color' => '#00a35c',
             // Listing pages ?page=N of the phones category (robots.txt allows them); product cards in the HTML.
             'list' => 'https://alifshop.uz/ru/categories/smartfoni-i-telefoni',
+            'page' => '?page=%d',
+            'parser' => 'parseCards',
             // Only real smartphones; used, refurbished and replica listings are skipped.
             'name_match' => '~^смартфон\s~iu',
             'name_skip' => '~б/у|восстановл|реплик|копия|refurb|demo|демо~iu',
             'max_pages' => 140,
             'pause_ms' => 1500,
+        ],
+        'idea' => [
+            'name' => 'Idea',
+            'site' => 'https://idea.uz',
+            'color' => '#e30613',
+            // Smartphones category; pages are paths (/page_2), robots.txt only closes "?" URLs and search.
+            'list' => 'https://idea.uz/category/55-mobil-nye-telefony',
+            'page' => '/page_%d',
+            'parser' => 'parseIdea',
+            'name_match' => '~^смартфон~iu',
+            'name_skip' => '~б/у|восстановл|реплик|копия|refurb~iu',
+            'max_pages' => 30,
+            'pause_ms' => 2000,
         ],
     ],
 ];

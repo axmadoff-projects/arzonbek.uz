@@ -594,3 +594,6 @@ h1,h2,h3,p{margin:0}
 .tr.is-best:hover{background:var(--green-s)}
 .best{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 .gallery img{animation:rise .6s both}
+.adminbar{position:fixed;left:16px;bottom:16px;z-index:45;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff7e6;border:1px solid #f1d28f;color:#8a5a00;font-weight:800;font-size:13px;box-shadow:0 10px 24px rgba(14,26,51,.12)}
+.adminbar::before{content:'';width:8px;height:8px;border-radius:50%;background:#d97706}
+@media (max-width:720px){.adminbar{left:8px;bottom:8px;font-size:11px;padding:8px 12px}.pg-product .adminbar{bottom:84px}}

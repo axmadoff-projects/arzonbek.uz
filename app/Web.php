@@ -12,6 +12,8 @@ final class W
     public static array $hist = [];
     public static array $status = [];
     public static string $today = '';
+    /** True when the site is closed and the admin looks at it (shows a small badge). */
+    public static bool $preview = false;
 
     public static function boot(array $config, string $lang): void
     {
