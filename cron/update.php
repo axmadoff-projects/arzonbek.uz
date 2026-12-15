@@ -28,6 +28,9 @@ if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) { echo date('c') . " another upd
 $store = new Store($dir);
 $cat = $store->load('phones') ?? ['products' => [], 'stores' => []];
 $status = $store->load('status') ?? [];
+// A store removed from the config leaves the catalog at once.
+$cat = Catalog::prune($cat, array_keys($config['stores']));
+$status = array_intersect_key($status, $config['stores']);
 
 foreach ($config['stores'] as $id => $s) {
     if (isset($opt['store']) && $opt['store'] !== $id) continue;

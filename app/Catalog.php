@@ -42,6 +42,16 @@ final class Catalog
     }
 
     /** Puts one store's fresh offers into the catalog, drops stale offers and empty products. */
+    /** Drops offers of stores that are no longer in the config, and products left without offers. */
+    public static function prune(array $cat, array $storeIds): array
+    {
+        foreach ($cat['products'] ?? [] as $key => $p) {
+            $p['offers'] = array_intersect_key($p['offers'], array_flip($storeIds));
+            if ($p['offers']) $cat['products'][$key] = $p; else unset($cat['products'][$key]);
+        }
+        return $cat;
+    }
+
     public static function merge(array $cat, string $store, array $grouped, int $now): array
     {
         $cat['products'] ??= [];

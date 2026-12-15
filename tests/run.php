@@ -42,6 +42,8 @@ $feed = json_encode(['items' => [
     ['id' => '3', 'name' => 'Evil', 'price' => 1, 'url_ru' => 'https://evil.example/x'],
     ['id' => '4', 'name' => 'No price', 'url_ru' => 'https://asaxiy.uz/ru/product/np'],
 ]]);
+$pr = Catalog::prune(['products' => ['a' => ['offers' => ['x' => 1, 'gone' => 2]], 'b' => ['offers' => ['gone' => 3]]]], ['x']);
+check(array_keys($pr['products']) === ['a'] && array_keys($pr['products']['a']['offers']) === ['x'], 'prune: removed store offers and empty products dropped');
 $fd = Shop::parseFeed($feed, 'https://asaxiy.uz');
 check(count($fd) === 2 && $fd[0]['month'] === 721000 && $fd[0]['avail'] && !$fd[1]['avail'], 'feed: own links only, lowest monthly, availability');
 check($k($fd[1]['name']) === 'apple-iphone-16-128' && $fd[1]['image'] === null, 'feed: memory added from storage_gb');

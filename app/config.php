@@ -128,13 +128,5 @@ return [
             'max_pages' => 30,
             'pause_ms' => 2000,
         ],
-        'asaxiy' => [
-            'name' => 'Asaxiy',
-            'site' => 'https://asaxiy.uz',
-            'color' => '#0a63d6',
-            // Asaxiy's own feed. TEST: a sample file from their developer; switch to 'feed' => '<url>' when it is live.
-            'feed_file' => 'app/feeds/asaxiy-test.json',
-            'name_skip' => '~b/u|refurb|чехол|стекло|watch|buds~iu',
-        ],
     ],
 ];

@@ -20,7 +20,7 @@ final class W
         self::$config = $config;
         self::$lang = $lang;
         $store = new Store($config['storage']);
-        self::$cat = $store->load('phones') ?? ['products' => []];
+        self::$cat = Catalog::prune($store->load('phones') ?? ['products' => []], array_keys(self::$config['stores']));
         self::$cat['products'] ??= [];
         foreach (self::$cat['products'] as $k => &$p) $p['key'] = $k;
         unset($p);
