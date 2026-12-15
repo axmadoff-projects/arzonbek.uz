@@ -78,7 +78,7 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
     <div class="suggest" id="suggest" role="listbox" hidden data-empty="<?= e(W::t('Hech narsa topilmadi. Boshqacha yozib ko‘ring.', 'Ничего не нашлось. Попробуйте иначе.')) ?>" data-stores="<?= e(W::t('{n} ta do‘kon', 'магазинов: {n}')) ?>" data-all="<?= e(W::t('Barcha natijalar', 'Все результаты')) ?>"></div>
   </form>
   <div class="nav__act">
-    <a class="iconbtn" href="<?= W::url('solishtirish/') ?>" data-cmp-open aria-label="<?= e(W::t('Solishtirish', 'Сравнение')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16M3 9h8M13 15h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b class="cnt" data-cmp-count hidden>0</b></a>
+    <a class="iconbtn" href="<?= W::url('solishtirish/') ?>" data-cmp-open aria-label="<?= e(W::t('Solishtirish', 'Сравнение')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14M12 4l-1 3M5 7l-3 6.5a3 3 0 0 0 6 0zM19 7l-3 6.5a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b class="cnt" data-count="cmp" hidden>0</b></a>
     <div class="lang"><a href="/<?= e($sub) ?>" hreflang="uz"<?= W::$lang === 'uz' ? ' aria-current="true"' : '' ?>>O‘zb</a><a href="/ru/<?= e($sub) ?>" hreflang="ru"<?= W::$lang === 'ru' ? ' aria-current="true"' : '' ?>>Рус</a></div>
     <button type="button" class="burger" aria-controls="menu" aria-expanded="false" aria-label="<?= e(W::t('Menyu', 'Меню')) ?>"><i></i><i></i><i></i></button>
   </div>
@@ -111,19 +111,23 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
   </div>
   <div class="foot__bot"><span>© <?= date('Y') ?> arzonbek.uz</span><span><?= e(W::t('Narxlar har 3 soatda yangilanadi. Do‘kon saytidagi narx asosiy hisoblanadi.', 'Цены обновляются каждые 3 часа. Основной считается цена на сайте магазина.')) ?></span><span class="foot__made"><?= e(W::t('Toshkentda yaratildi', 'Сделано в Ташкенте')) ?></span></div>
 </footer>
-<div class="cmpfab" data-cmp-fab hidden>
-  <button type="button" class="cmpfab__btn" data-cmp-toggle aria-expanded="false" aria-controls="cmpbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16M3 9h8M13 15h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><?= e(W::t('Solishtirish', 'Сравнение')) ?></span><b data-cmp-count>0</b></button>
-  <div class="cmpbox" id="cmpbox" hidden>
-    <div class="cmpbox__h"><b><?= e(W::t('Solishtirish ro‘yxati', 'Список сравнения')) ?></b><button type="button" class="cmpbox__clear" data-cmp-clear><?= e(W::t('Tozalash', 'Очистить')) ?></button></div>
-    <ul class="cmpbox__list" data-cmp-list data-remove="<?= e(W::t('Olib tashlash', 'Убрать')) ?>"></ul>
-    <p class="cmpbox__hint muted" data-cmp-hint data-one="<?= e(W::t('Yana bitta telefon qo‘shing: kamida 2 ta kerak.', 'Добавьте ещё один телефон: нужно минимум 2.')) ?>" data-full="<?= e(W::t('Ko‘pi bilan 4 ta telefon.', 'Не больше 4 телефонов.')) ?>"></p>
-    <a class="pill pill--blue pill--wide" data-cmp-go href="<?= W::url('solishtirish/') ?>"><?= e(W::t('Solishtirish', 'Сравнить')) ?> →</a>
+<div class="fly" data-fly>
+  <div class="fly__panel" id="flypanel" role="dialog" aria-modal="false" hidden data-remove="<?= e(W::t('Olib tashlash', 'Убрать')) ?>">
+    <div class="fly__h"><b data-fly-title></b><button type="button" class="fly__clear" data-fly-clear><?= e(W::t('Tozalash', 'Очистить')) ?></button><button type="button" class="fly__close" data-fly-close aria-label="<?= e(W::t('Yopish', 'Закрыть')) ?>">×</button></div>
+    <ul class="fly__list" data-fly-list></ul>
+    <p class="fly__empty muted" data-fly-empty></p>
+    <a class="pill pill--blue pill--wide" data-fly-go href="<?= W::url('solishtirish/') ?>"></a>
+  </div>
+  <div class="fly__bar">
+    <button type="button" class="fly__b" data-fly-open="cmp" aria-controls="flypanel" aria-expanded="false" data-title="<?= e(W::t('Solishtirish', 'Сравнение')) ?>" data-empty="<?= e(W::t('Telefon kartochkasidagi «Solishtirish» tugmasini bosing. 2–4 ta telefon tanlang.', 'Нажмите «Сравнить» на карточке телефона. Выберите 2–4 телефона.')) ?>" data-one="<?= e(W::t('Yana bitta telefon qo‘shing: kamida 2 ta kerak.', 'Добавьте ещё один: нужно минимум 2.')) ?>" data-go="<?= e(W::t('Solishtirish', 'Сравнить')) ?> →"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14M12 4l-1 3M5 7l-3 6.5a3 3 0 0 0 6 0zM19 7l-3 6.5a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="fly__n" data-count="cmp" hidden>0</b><span class="fly__tip"><?= e(W::t('Solishtirish', 'Сравнение')) ?></span></button>
+    <button type="button" class="fly__b" data-fly-open="fav" aria-controls="flypanel" aria-expanded="false" data-title="<?= e(W::t('Saqlanganlar', 'Избранное')) ?>" data-empty="<?= e(W::t('Yoqqan telefonni ♡ tugmasi bilan saqlang, u shu yerda turadi.', 'Сохраняйте телефоны кнопкой ♡, они будут здесь.')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="fly__n" data-count="fav" hidden>0</b><span class="fly__tip"><?= e(W::t('Saqlanganlar', 'Избранное')) ?></span></button>
+    <button type="button" class="fly__b" data-fly-open="seen" aria-controls="flypanel" aria-expanded="false" data-title="<?= e(W::t('Yaqinda ko‘rilgan', 'Недавно смотрели')) ?>" data-empty="<?= e(W::t('Hali hech narsa ko‘rmadingiz.', 'Вы ещё ничего не смотрели.')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2 M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fly__tip"><?= e(W::t('Yaqinda ko‘rilgan', 'Недавно смотрели')) ?></span></button>
+    <a class="fly__b fly__up" href="#main" aria-label="<?= e(W::t('Yuqoriga', 'Наверх')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fly__tip"><?= e(W::t('Yuqoriga', 'Наверх')) ?></span></a>
   </div>
 </div>
-<div class="toast" role="status" aria-live="polite" hidden data-added="<?= e(W::t('Solishtirishga qo‘shildi', 'Добавлено в сравнение')) ?>" data-removed="<?= e(W::t('Solishtirishdan olindi', 'Убрано из сравнения')) ?>" data-full="<?= e(W::t('Ko‘pi bilan 4 ta telefonni solishtirish mumkin', 'Сравнить можно не больше 4 телефонов')) ?>"></div>
+<div class="toast" role="status" aria-live="polite" hidden data-added="<?= e(W::t('Solishtirishga qo‘shildi', 'Добавлено в сравнение')) ?>" data-removed="<?= e(W::t('Solishtirishdan olindi', 'Убрано из сравнения')) ?>" data-full="<?= e(W::t('Ko‘pi bilan 4 ta telefonni solishtirish mumkin', 'Сравнить можно не больше 4 телефонов')) ?>" data-fav-added="<?= e(W::t('Saqlanganlarga qo‘shildi', 'Добавлено в избранное')) ?>" data-fav-removed="<?= e(W::t('Saqlanganlardan olindi', 'Убрано из избранного')) ?>"></div>
 <script type="application/json" id="catalog"><?= json_encode($search, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <?php if (W::$preview): ?><a class="adminbar" href="/admin/"><?= e(W::t('Sayt yopiq · faqat siz ko‘ryapsiz', 'Сайт закрыт · видите только вы')) ?></a><?php endif ?>
-<a class="up" href="#main" aria-label="<?= e(W::t('Yuqoriga', 'Наверх')) ?>">↑</a>
 <script src="<?= W::asset('site.js') ?>" defer></script>
 </body>
 </html>

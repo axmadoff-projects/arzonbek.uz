@@ -217,98 +217,134 @@
     if (ev.key === '/' && input && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { ev.preventDefault(); input.focus(); }
   });
 
-  // Compare list: kept in the browser, up to 4 phones; buttons on cards, a floating button with the list.
-  const KEY = 'ab_cmp', MAX = 4;
-  const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.slice(0, MAX) : []; } catch (e) { return []; } };
-  let cmp = load();
-  const fab = $('[data-cmp-fab]'), box2 = $('#cmpbox'), toastEl = $('.toast'), goBtn = $('[data-cmp-go]');
+  // Lists kept in the browser: compare (2–4 phones), saved (♡), recently viewed. Floating buttons on the right.
+  const MAX = { cmp: 4, fav: 50, seen: 12 };
+  const load = (n) => { try { const v = JSON.parse(localStorage.getItem('ab_' + n) || '[]'); return Array.isArray(v) ? v.filter((x) => x && x.k).slice(0, MAX[n]) : []; } catch (e) { return []; } };
+  const L = { cmp: load('cmp'), fav: load('fav'), seen: load('seen') };
+  const panel = $('#flypanel'), toastEl = $('.toast'), goBtn = $('[data-fly-go]');
   const base = goBtn ? goBtn.getAttribute('href') : '';
   const isCmpPage = document.body.classList.contains('pg-compare');
-  let tt = null;
+  let openList = null, tt = null;
   const toast = (msg) => {
-    if (!toastEl) return;
+    if (!toastEl || !msg) return;
     toastEl.textContent = msg; toastEl.hidden = false;
     requestAnimationFrame(() => toastEl.classList.add('is-on'));
     clearTimeout(tt);
-    tt = setTimeout(() => { toastEl.classList.remove('is-on'); setTimeout(() => { toastEl.hidden = true; }, 300); }, 2200);
+    tt = setTimeout(() => { toastEl.classList.remove('is-on'); setTimeout(() => { toastEl.hidden = true; }, 300); }, 2000);
   };
-  const url = () => `${base}?p=${cmp.map((x) => x.k).join(',')}`;
-  const render = () => {
-    const n = cmp.length;
-    $$('[data-cmp-count]').forEach((el) => { el.textContent = n; el.hidden = !n; });
-    $$('[data-cmp]').forEach((b) => b.setAttribute('aria-pressed', String(cmp.some((x) => x.k === b.dataset.cmp))));
-    $$('a[data-cmp-open]').forEach((a) => { a.href = n >= 2 ? url() : base; });
-    if (!fab) return;
-    fab.hidden = !n || isCmpPage;
-    const list = $('[data-cmp-list]');
+  const url = () => `${base}?p=${L.cmp.map((x) => x.k).join(',')}`;
+  const store = (n) => { try { localStorage.setItem('ab_' + n, JSON.stringify(L[n])); } catch (e) { /* private mode */ } };
+  const bump = (n) => { const b = $(`[data-fly-open="${n}"]`); if (b) { b.classList.remove('is-pop'); void b.offsetWidth; b.classList.add('is-pop'); } };
+  const fromBtn = (b) => ({ k: b.dataset.cmp || b.dataset.fav, n: b.dataset.n, p: b.dataset.p, i: b.dataset.i, u: b.dataset.u || location.pathname });
+  const renderPanel = () => {
+    if (!panel || !openList) return;
+    const opener = $(`[data-fly-open="${openList}"]`);
+    const items = L[openList];
+    $('[data-fly-title]', panel).textContent = opener.dataset.title + (items.length ? ` · ${items.length}` : '');
+    $('[data-fly-clear]', panel).hidden = !items.length;
+    const list = $('[data-fly-list]', panel);
     list.textContent = '';
-    cmp.forEach((x) => {
+    items.forEach((x) => {
       const li = document.createElement('li');
       const img = document.createElement('img'); img.src = x.i; img.alt = ''; img.width = 44; img.height = 44;
       const a = document.createElement('a'); a.href = x.u || '#';
       const b = document.createElement('b'); b.textContent = x.n;
       const sm = document.createElement('small'); sm.textContent = x.p;
       a.append(b, sm);
-      const rm = document.createElement('button'); rm.type = 'button'; rm.textContent = '×'; rm.setAttribute('aria-label', list.dataset.remove); rm.dataset.cmpRemove = x.k;
-      li.append(img, a, rm);
+      li.append(img, a);
+      if (openList !== 'seen') {
+        const rm = document.createElement('button'); rm.type = 'button'; rm.textContent = '×';
+        rm.setAttribute('aria-label', panel.dataset.remove); rm.dataset.flyRemove = x.k;
+        li.append(rm);
+      }
       list.append(li);
     });
-    const hint = $('[data-cmp-hint]');
-    hint.textContent = n < 2 ? hint.dataset.one : (n >= MAX ? hint.dataset.full : '');
-    hint.hidden = !hint.textContent;
+    const empty = $('[data-fly-empty]', panel);
+    const one = openList === 'cmp' && items.length === 1;
+    empty.textContent = !items.length ? opener.dataset.empty : (one ? opener.dataset.one : '');
+    empty.hidden = !empty.textContent;
+    goBtn.hidden = openList !== 'cmp' || !items.length;
+    goBtn.textContent = opener.dataset.go || '';
     goBtn.href = url();
-    goBtn.classList.toggle('is-off', n < 2);
-    goBtn.setAttribute('aria-disabled', String(n < 2));
+    goBtn.classList.toggle('is-off', items.length < 2);
   };
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cmp)); } catch (e) { /* private mode */ } render(); };
-  const toggle = (b) => {
-    const k = b.dataset.cmp;
-    const i = cmp.findIndex((x) => x.k === k);
-    if (i >= 0) { cmp.splice(i, 1); save(); toast(toastEl.dataset.removed); return; }
-    if (cmp.length >= MAX) {
+  const render = () => {
+    ['cmp', 'fav'].forEach((n) => $$(`[data-count="${n}"]`).forEach((el) => { el.textContent = L[n].length; el.hidden = !L[n].length; }));
+    $$('[data-cmp]').forEach((b) => b.setAttribute('aria-pressed', String(L.cmp.some((x) => x.k === b.dataset.cmp))));
+    $$('[data-fav]').forEach((b) => b.setAttribute('aria-pressed', String(L.fav.some((x) => x.k === b.dataset.fav))));
+    $$('a[data-cmp-open]').forEach((a) => { a.href = L.cmp.length >= 2 ? url() : base; });
+    renderPanel();
+  };
+  const save = (n) => { store(n); render(); };
+  const show = (n) => {
+    openList = n;
+    panel.hidden = false;
+    $$('[data-fly-open]').forEach((b) => { const on = b.dataset.flyOpen === n; b.setAttribute('aria-expanded', String(on)); b.classList.toggle('is-on', on); });
+    renderPanel();
+  };
+  const hide = () => {
+    if (!panel) return;
+    panel.hidden = true; openList = null;
+    $$('[data-fly-open]').forEach((b) => { b.setAttribute('aria-expanded', 'false'); b.classList.remove('is-on'); });
+  };
+  const toggleItem = (n, b) => {
+    const it = fromBtn(b);
+    const i = L[n].findIndex((x) => x.k === it.k);
+    if (i >= 0) { L[n].splice(i, 1); save(n); toast(n === 'cmp' ? toastEl.dataset.removed : toastEl.dataset.favRemoved); return; }
+    if (L[n].length >= MAX[n]) {
       toast(toastEl.dataset.full);
-      if (fab) { fab.classList.add('is-shake'); setTimeout(() => fab.classList.remove('is-shake'), 500); }
+      const ob = $(`[data-fly-open="${n}"]`);
+      if (ob) { ob.classList.add('is-shake'); setTimeout(() => ob.classList.remove('is-shake'), 500); }
       return;
     }
-    const card = b.closest('.card');
-    const link = card ? $('h3 a', card) : null;
-    cmp.push({ k, n: b.dataset.n, p: b.dataset.p, i: b.dataset.i, u: link ? link.getAttribute('href') : location.pathname });
-    save();
-    toast(toastEl.dataset.added);
-    if (fab) { fab.classList.remove('is-pop'); void fab.offsetWidth; fab.classList.add('is-pop'); }
+    L[n].push(it);
+    save(n);
+    toast(n === 'cmp' ? toastEl.dataset.added : toastEl.dataset.favAdded);
+    bump(n);
   };
-  const closeBox = () => { if (box2) { box2.hidden = true; const t = $('[data-cmp-toggle]'); if (t) t.setAttribute('aria-expanded', 'false'); } };
   document.addEventListener('click', (ev) => {
-    const b = ev.target.closest('[data-cmp]');
-    if (b) { ev.preventDefault(); toggle(b); return; }
-    const rm = ev.target.closest('[data-cmp-remove]');
+    const t = ev.target;
+    const c = t.closest('[data-cmp]');
+    if (c) { ev.preventDefault(); toggleItem('cmp', c); return; }
+    const f = t.closest('[data-fav]');
+    if (f) { ev.preventDefault(); toggleItem('fav', f); return; }
+    const op = t.closest('[data-fly-open]');
+    if (op) { if (openList === op.dataset.flyOpen) hide(); else show(op.dataset.flyOpen); return; }
+    const rmp = t.closest('[data-fly-remove]');
+    if (rmp && openList) { L[openList] = L[openList].filter((x) => x.k !== rmp.dataset.flyRemove); save(openList); return; }
+    if (t.closest('[data-fly-clear]') && openList) { L[openList] = []; save(openList); return; }
+    if (t.closest('[data-fly-close]')) { hide(); return; }
+    const go = t.closest('[data-fly-go]');
+    if (go && L.cmp.length < 2) { ev.preventDefault(); return; }
+    const rm = t.closest('[data-cmp-remove]');
     if (rm) {
       ev.preventDefault();
-      cmp = cmp.filter((x) => x.k !== rm.dataset.cmpRemove);
-      save();
-      // On the compare page, reload with the shorter list.
-      if (isCmpPage && !rm.closest('#cmpbox')) location.href = cmp.length >= 2 ? url() : base;
+      L.cmp = L.cmp.filter((x) => x.k !== rm.dataset.cmpRemove);
+      save('cmp');
+      if (isCmpPage) location.href = L.cmp.length >= 2 ? url() : base;
       return;
     }
-    if (ev.target.closest('[data-cmp-clear]')) { cmp = []; save(); closeBox(); return; }
-    const go = ev.target.closest('[data-cmp-go]');
-    if (go && cmp.length < 2) { ev.preventDefault(); return; }
-    const tg = ev.target.closest('[data-cmp-toggle]');
-    if (tg) { box2.hidden = !box2.hidden; tg.setAttribute('aria-expanded', String(!box2.hidden)); return; }
-    if (box2 && !box2.hidden && !ev.target.closest('.cmpfab')) closeBox();
+    if (t.closest('.fly__up')) { ev.preventDefault(); scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); return; }
+    if (panel && !panel.hidden && !t.closest('.fly')) hide();
   });
-  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeBox(); });
-  addEventListener('storage', (ev) => { if (ev.key === KEY) { cmp = load(); render(); } });
-  if (isCmpPage && !location.search && cmp.length >= 2 && $('[data-cmp-empty]')) location.replace(url());
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') hide(); });
+  addEventListener('storage', (ev) => { const n = (ev.key || '').replace('ab_', ''); if (n in L) { L[n] = load(n); render(); } });
+  // Up button shows after some scrolling.
+  const upb = $('.fly__up');
+  if (upb) { const u = () => upb.classList.toggle('is-hidden', scrollY < 600); addEventListener('scroll', u, { passive: true }); u(); }
+  // Product page: remember it in "recently viewed".
+  const me = $('.pdp [data-fav]');
+  if (me) { const it = fromBtn(me); L.seen = [it, ...L.seen.filter((x) => x.k !== it.k)].slice(0, MAX.seen); store('seen'); }
+  if (isCmpPage && !location.search && L.cmp.length >= 2 && $('[data-cmp-empty]')) location.replace(url());
   // Compare page opened from a link: remember that list.
   if (isCmpPage && location.search) {
     const cards = $$('.compare__card');
     if (cards.length >= 2) {
-      cmp = cards.map((c) => {
+      L.cmp = cards.map((c) => {
         const a = $('.compare__n', c);
         return { k: $('[data-cmp-remove]', c).dataset.cmpRemove, n: a.textContent, p: $('.compare__p', c).textContent, i: $('img', c).getAttribute('src'), u: a.getAttribute('href') };
-      }).slice(0, MAX);
-      save();
+      }).slice(0, MAX.cmp);
+      store('cmp');
     }
   }
   render();
