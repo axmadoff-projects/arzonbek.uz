@@ -66,7 +66,7 @@ final class Http
         return $out;
     }
 
-    public static function get(string $url, array $config, ?string $postBody = null): string
+    public static function get(string $url, array $config, ?string $postBody = null, array $headers = []): string
     {
         $ch = curl_init($url);
         if ($postBody !== null) {
@@ -82,7 +82,7 @@ final class Http
             CURLOPT_CONNECTTIMEOUT => 10,
             CURLOPT_USERAGENT      => $config['user_agent'],
             CURLOPT_ENCODING       => '',
-            CURLOPT_HTTPHEADER     => $postBody !== null ? ['Accept: application/json, */*'] : ['Accept-Language: ru,uz;q=0.9,en;q=0.5'],
+            CURLOPT_HTTPHEADER     => array_merge($postBody !== null ? ['Accept: application/json, */*'] : ['Accept-Language: ru,uz;q=0.9,en;q=0.5'], $headers),
         ]);
         $body = curl_exec($ch);
         $code = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);

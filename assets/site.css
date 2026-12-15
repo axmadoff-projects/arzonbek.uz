@@ -1047,3 +1047,4 @@ form.lead{max-width:none;margin-top:0;font-size:15px}
 .way p{flex:none}.way pre{margin-top:auto}
 .pHero__vis{padding-left:70px}.pHero__m{left:-10px;bottom:-30px}
 @media (max-width:760px){.pHero__vis{padding-left:0}}
+@media (min-width:761px){.fly{right:8px}.fly__bar{padding:6px;gap:6px}.fly__b{width:40px;height:40px}.fly__b svg{width:20px;height:20px}}

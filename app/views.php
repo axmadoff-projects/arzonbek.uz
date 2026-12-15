@@ -545,7 +545,7 @@ function v_partners(?string $state = null, array $old = []): string
     $h .= '<section class="wrap reveal">' . v_two(W::t('Nima olasiz.', 'Что вы получаете.'), W::t('Tayyor xaridor.', 'Готового покупателя.')) . '<div class="tiles">';
     foreach ([
         ['M12 1v22 M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6', W::t('Bepul joylashuv', 'Бесплатно'), W::t('Ro‘yxatdagi o‘rin pulga sotilmaydi: tartib faqat narx bo‘yicha.', 'Место в списке не продаётся: порядок только по цене.')],
-        ['M3 12h4l3 8 4-16 3 8h4', W::t('Issiq trafik', 'Тёплый трафик'), W::t('Xaridor narxlarni solishtirib, aynan sizning taklifingizni tanlab keladi.', 'Покупатель уже сравнил цены и выбрал именно ваше предложение.')],
+        ['M3 12h4l3 8 4-16 3 8h4', W::t('Qaynoq trafik', 'Тёплый трафик'), W::t('Xaridor narxlarni solishtirib, aynan sizning taklifingizni tanlab keladi.', 'Покупатель уже сравнил цены и выбрал именно ваше предложение.')],
         ['M12 7v5l3 2 M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z', W::t('Har 3 soatda', 'Каждые 3 часа'), W::t('Narx va mavjudlik avtomatik yangilanadi, bo‘lib to‘lash narxi ham ko‘rinadi.', 'Цена и наличие обновляются сами, видна и цена в рассрочку.')],
         ['M4 20V10 M10 20V4 M16 20v-7 M22 20H2', W::t('O‘tishlar hisoboti', 'Отчёт по переходам'), W::t('Saytingizga qancha xaridor o‘tganini aytib beramiz.', 'Расскажем, сколько покупателей перешло на ваш сайт.')],
     ] as [$d, $t, $p]) $h .= '<article class="tile">' . $ic($d) . '<h2>' . e($t) . '</h2><p>' . e($p) . '</p></article>';

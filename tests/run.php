@@ -36,6 +36,15 @@ check(count($idea) === 3 && $idea[0]['price'] > 500000 && str_starts_with($idea[
 check(str_starts_with((string) $idea[0]['image'], 'https://api.idea.uz/'), 'idea cards: image');
 $rad = Shop::parseRadius(file_get_contents(__DIR__ . '/fixtures/radius-cards.html'), 'https://radius.uz');
 check(count($rad) === 3 && $rad[0]['price'] === 1599000 && str_starts_with($rad[0]['url'], 'https://radius.uz/ru/product/'), 'radius cards: 3 offers, full price (not instalment), url');
+$feed = json_encode(['items' => [
+    ['id' => '1', 'name' => 'Смартфон Samsung Galaxy A57 8/256 ГБ, Gray', 'price' => 6269000, 'available' => true, 'url_ru' => 'https://asaxiy.uz/ru/product/a57', 'image' => 'https://assets.asaxiy.uz/x.webp', 'installment' => [['months' => 12, 'monthly' => 721000], ['months' => 6, 'monthly' => 1100000]]],
+    ['id' => '2', 'name' => 'Смартфон Apple iPhone 16, Black', 'storage_gb' => 128, 'price' => 11189000, 'available' => false, 'url_ru' => 'https://asaxiy.uz/ru/product/i16'],
+    ['id' => '3', 'name' => 'Evil', 'price' => 1, 'url_ru' => 'https://evil.example/x'],
+    ['id' => '4', 'name' => 'No price', 'url_ru' => 'https://asaxiy.uz/ru/product/np'],
+]]);
+$fd = Shop::parseFeed($feed, 'https://asaxiy.uz');
+check(count($fd) === 2 && $fd[0]['month'] === 721000 && $fd[0]['avail'] && !$fd[1]['avail'], 'feed: own links only, lowest monthly, availability');
+check($k($fd[1]['name']) === 'apple-iphone-16-128' && $fd[1]['image'] === null, 'feed: memory added from storage_gb');
 $os = Shop::parseOpenshop(file_get_contents(__DIR__ . '/fixtures/openshop-cards.html'), 'https://openshop.uz');
 check(count($os) === 3 && $os[0]['price'] > 1000000 && str_starts_with($os[0]['url'], 'https://openshop.uz/shop/product/'), 'openshop cards: 3 offers, price, url');
 check($cards[0]['month'] === 156750 && $idea[0]['month'] === 236000 && $rad[0]['month'] === 180000 && $os[0]['month'] === 167095, 'instalment per month read from cards (Alif, Idea, Radius, OpenShop)');

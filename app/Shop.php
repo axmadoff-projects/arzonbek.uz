@@ -275,6 +275,43 @@ final class Shop
         return $out;
     }
 
+    /**
+     * A store's own JSON feed (format from our spec: shop, generated_at, items[]).
+     * Keeps only items whose links point to the store's own site ($base).
+     */
+    public static function parseFeed(string $json, string $base): array
+    {
+        $d = json_decode($json, true);
+        if (!is_array($d) || !isset($d['items']) || !is_array($d['items'])) throw new RuntimeException('feed: no items');
+        $host = (string) parse_url($base, PHP_URL_HOST);
+        $own = fn($u) => is_string($u) && preg_match('~^https://(?:www\.)?' . preg_quote($host, '~') . '/~', $u);
+        $out = [];
+        foreach ($d['items'] as $it) {
+            if (!is_array($it) || !is_string($it['name'] ?? null) || !is_numeric($it['price'] ?? null)) continue;
+            $url = $it['url_ru'] ?? $it['url'] ?? null;
+            if (!$own($url)) continue;
+            $name = trim(preg_replace('~\s+~u', ' ', $it['name']));
+            // Memory from the feed fields when the name does not say it.
+            if (!preg_match('~\d\s*(gb|гб|tb|тб)~iu', $name) && !empty($it['storage_gb'])) {
+                // Before the colour ("iPhone 16, Black"), where the memory usually stands.
+                $mem = ' ' . (!empty($it['ram_gb']) ? (int) $it['ram_gb'] . '/' : '') . (int) $it['storage_gb'] . 'GB';
+                $name = str_contains($name, ',') ? (string) preg_replace('~,~u', $mem . ',', $name, 1) : $name . $mem;
+            }
+            $month = 0;
+            foreach ((array) ($it['installment'] ?? []) as $plan) {
+                $m = (int) ($plan['monthly'] ?? 0);
+                if ($m > 0 && (!$month || $m < $month)) $month = $m;
+            }
+            $img = $it['image'] ?? null;
+            $out[] = [
+                'name' => mb_substr($name, 0, 300), 'category' => '', 'sku' => (string) ($it['id'] ?? ''), 'url' => $url,
+                'price' => (int) $it['price'], 'avail' => ($it['available'] ?? true) === true,
+                'image' => is_string($img) && str_starts_with($img, 'https://') ? $img : null, 'month' => $month,
+            ];
+        }
+        return $out;
+    }
+
     /** All objects of a JSON-LD document (top level, lists, @graph). */
     private static function nodes(array $d): array
     {

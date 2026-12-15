@@ -1,0 +1,130 @@
+{
+  "shop": "asaxiy",
+  "generated_at": "2026-12-15T15:37:38+05:00",
+  "items": [
+    {
+      "id": "95092",
+      "name": "Смартфон Samsung Galaxy S26 Ultra 5G 12/256 GB, Black",
+      "brand": "Samsung",
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "old_price": 17109000,
+      "price": 13909000,
+      "available": true,
+      "url_ru": "https://asaxiy.uz/ru/product/smartfon-samsung-galaxy-s26-ultra-5g-12256-gb-black",
+      "url_uz": "https://asaxiy.uz/product/smartfon-samsung-galaxy-s26-ultra-5g-12256-gb-black",
+      "image": "https://assets.asaxiy.uz/product/main_image/desktop/699dbe5e8e5c9.jpg.webp",
+      "installment": [
+        {
+          "months": 12,
+          "monthly": 1599600
+        }
+      ]
+    },
+    {
+      "id": "98192",
+      "name": "Смартфон Google Pixel 10a 8/128 ГБ, Obsidian",
+      "brand": "Google",
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "old_price": 8299000,
+      "price": 7879000,
+      "available": true,
+      "url_ru": "https://asaxiy.uz/ru/product/smartfon-google-pixel-10a-8-128-gb-obsidian",
+      "url_uz": "https://asaxiy.uz/product/smartfon-google-pixel-10a-8-128-gb-obsidian",
+      "image": "https://assets.asaxiy.uz/product/main_image/desktop/6a0459522cc3d.jpg.webp",
+      "installment": [
+        {
+          "months": 12,
+          "monthly": 906100
+        }
+      ]
+    },
+    {
+      "id": "96219",
+      "name": "Смартфон Samsung Galaxy A57 8/256 ГБ, Gray",
+      "brand": "Samsung",
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "old_price": 6719000,
+      "price": 6269000,
+      "available": true,
+      "url_ru": "https://asaxiy.uz/ru/product/smartfon-samsung-galaxy-a57-8256-gb-gray",
+      "url_uz": "https://asaxiy.uz/product/smartfon-samsung-galaxy-a57-8256-gb-gray",
+      "image": "https://assets.asaxiy.uz/product/main_image/desktop/69ba5268a852a.png.webp",
+      "installment": [
+        {
+          "months": 12,
+          "monthly": 721000
+        }
+      ]
+    },
+    {
+      "id": "68105",
+      "name": "Смартфон Apple iPhone 16 128GB (1 SIM + 1 eSIm) Black",
+      "brand": "Apple",
+      "storage_gb": 128,
+      "price": 11189000,
+      "available": true,
+      "url_ru": "https://asaxiy.uz/ru/product/smartfon-apple-iphone-16-128gb-black",
+      "url_uz": "https://asaxiy.uz/product/smartfon-apple-iphone-16-128gb-black",
+      "image": "https://assets.asaxiy.uz/product/main_image/desktop/66f6999ee2782.webp",
+      "installment": [
+        {
+          "months": 12,
+          "monthly": 1286800
+        }
+      ]
+    },
+    {
+      "id": "98737",
+      "name": "Смартфон Honor 600 8/256 ГБ, Black",
+      "brand": "Honor",
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "old_price": 6999000,
+      "price": 6579000,
+      "available": true,
+      "url_ru": "https://asaxiy.uz/ru/product/smartfon-honor-600-8-256-gb-black",
+      "url_uz": "https://asaxiy.uz/product/smartfon-honor-600-8-256-gb-black",
+      "image": "https://assets.asaxiy.uz/product/main_image/desktop/6a15a394250d7.webp",
+      "installment": [
+        {
+          "months": 12,
+          "monthly": 756600
+        }
+      ]
+    },
+    {
+      "id": "100355",
+      "name": "Смартфон Samsung Galaxy A18 6/128Гб Black",
+      "brand": "Samsung",
+      "storage_gb": 128,
+      "ram_gb": 6,
+      "old_price": 3479000,
+      "price": 3009000,
+      "available": true,
+      "url_ru": "https://asaxiy.uz/ru/product/smartfon-samsung-galaxy-a18-6-128gb-black",
+      "url_uz": "https://asaxiy.uz/product/smartfon-samsung-galaxy-a18-6-128gb-black",
+      "image": "https://assets.asaxiy.uz/product/main_image/desktop/6aad65397eecb.jpg",
+      "installment": [
+        {
+          "months": 12,
+          "monthly": 346100
+        }
+      ]
+    },
+    {
+      "id": "77131",
+      "name": "Смартфон Samsung Galaxy A56 5G 8/256 Awesome Lightgray",
+      "brand": "Samsung",
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "price": 5559000,
+      "available": false,
+      "url_ru": "https://asaxiy.uz/ru/product/smartfon-samsung-galaxy-a56-5g-8256-awesome-lightgray",
+      "url_uz": "https://asaxiy.uz/product/smartfon-samsung-galaxy-a56-5g-8256-awesome-lightgray",
+      "image": "https://assets.asaxiy.uz/product/main_image/desktop/67d97b331f1da.jpg.webp"
+    }
+  ]
+}

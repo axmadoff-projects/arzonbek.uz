@@ -1,7 +1,7 @@
 <?php
 /**
  * Reads phone prices from the stores in app/config.php and updates storage/phones.json + storage/history.json.
- * Cron (installed by deploy): every 3 hours. Usage: php8.3 cron/update.php [--store=texnomart] [--limit=N]
+ * Cron (installed by deploy): every 3 hours. Usage: php8.3 cron/update.php [--store=texnomart] [--limit=N] [--no-thumbs]
  */
 declare(strict_types=1);
 
@@ -14,7 +14,7 @@ require __DIR__ . '/../app/Catalog.php';
 $config = require __DIR__ . '/../app/config.php';
 date_default_timezone_set('Asia/Tashkent');
 
-$opt = getopt('', ['store::', 'limit::']);
+$opt = getopt('', ['store::', 'limit::', 'no-thumbs']);
 $dir = $config['storage'];
 @mkdir($dir, 0775, true);
 $log = $dir . '/cron.log';
@@ -36,7 +36,17 @@ foreach ($config['stores'] as $id => $s) {
     try {
         $items = []; $pages = 0; $fails = 0;
         $limit = isset($opt['limit']) ? (int) $opt['limit'] : PHP_INT_MAX;
-        if (isset($s['list'])) {
+        if (isset($s['feed']) || isset($s['feed_file'])) {
+            // The store's own feed. The token (if any) lives in storage/feeds.json: {"asaxiy": "..."}.
+            if (isset($s['feed'])) {
+                $tokens = json_decode((string) @file_get_contents($dir . '/feeds.json'), true) ?: [];
+                $json = Http::get($s['feed'], $config, null, !empty($tokens[$id]) ? ['Authorization: Bearer ' . $tokens[$id], 'Accept: application/json'] : ['Accept: application/json']);
+            } else {
+                $json = (string) file_get_contents(__DIR__ . '/../' . $s['feed_file']);
+            }
+            foreach (Shop::parseFeed($json, $s['site']) as $it) if (!preg_match($s['name_skip'], $it['name'])) $items[] = $it;
+            $pages = 1;
+        } elseif (isset($s['list'])) {
             // Paged listing(s): read pages until one comes back empty.
             foreach ((array) $s['list'] as $li => $list) {
             if ($li) usleep($s['pause_ms'] * 1000);
@@ -102,7 +112,7 @@ $media = __DIR__ . '/../media/p';
 @mkdir($media, 0775, true);
 $done = 0;
 foreach ($cat['products'] as $k => &$p) {
-    if ($done >= 40 || !$p['image'] || !preg_match('~^[a-z0-9-]{1,90}$~', $k)) continue;
+    if (isset($opt['no-thumbs']) || $done >= 40 || !$p['image'] || !preg_match('~^[a-z0-9-]{1,90}$~', $k)) continue;
     $file = "$media/$k.webp";
     if (is_file($file) && ($p['thumb_src'] ?? '') === $p['image']) continue;
     try {
