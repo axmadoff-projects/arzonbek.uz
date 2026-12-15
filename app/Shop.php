@@ -144,14 +144,15 @@ final class Shop
     public static function parseIdea(string $html, string $base): array
     {
         $out = [];
-        if (!preg_match_all('~<a[^>]+href="(/product/(\d+)-[a-z0-9-]{3,200})"[^>]*>([^<]{5,300})</a>~u', $html, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) return [];
+        // Same card layout on Idea, Diskont and Katta Chegirma: title link, then the prices.
+        if (!preg_match_all('~<a[^>]+href="(/(?:ru/|uz/)?product/(?:(\d+)-)?[a-z0-9-]{3,200}/?)"[^>]*>\s*([^<]{5,300}?)\s*</a>~u', $html, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) return [];
         foreach ($m as $i => $mm) {
             $from = $mm[0][1] + strlen($mm[0][0]);
             $to = isset($m[$i + 1]) ? $m[$i + 1][0][1] : min(strlen($html), $from + 6000);
             $card = substr($html, $from, max(0, min($to, $from + 6000) - $from));
             $card = (string) preg_replace('~<!--.*?-->~s', '', $card);
             $prices = [];
-            if (preg_match_all('~>\s*([\d][\d\s\x{00A0}]{4,})\s*сум\s*(х|x)?~u', $card, $pm, PREG_SET_ORDER)) {
+            if (preg_match_all('~>\s*(?:от\s*)?([\d][\d\s\x{00A0}]{4,}?)\s*(?:<[^>]+>\s*)*[cс]ум\s*(х|x|/\s*мес)?~u', $card, $pm, PREG_SET_ORDER)) {
                 foreach ($pm as $p) if (empty($p[2])) $prices[] = self::number($p[1]);
             }
             $prices = array_filter($prices, fn($v) => $v > 0);
@@ -159,11 +160,11 @@ final class Shop
             // Image: the product photo sits before the title link, inside the same card.
             $before = substr($html, max(0, $mm[0][1] - 6000), min(6000, $mm[0][1]));
             $img = null;
-            if (preg_match_all('~url=(https%3A%2F%2Fapi\.idea\.uz%2F[^&"]+)~', $before, $im)) $img = rawurldecode(end($im[1]));
+            if (preg_match_all('~url=(https%3A%2F%2Fapi\.[a-z]+\.uz%2F[^&"]+)~', $before, $im)) $img = rawurldecode(end($im[1]));
             $out[] = [
                 'name' => trim(preg_replace('~\s+~u', ' ', html_entity_decode($mm[3][0], ENT_QUOTES | ENT_HTML5))),
                 'category' => '',
-                'sku' => $mm[2][0],
+                'sku' => (string) ($mm[2][0] ?? ''),
                 'url' => rtrim($base, '/') . $mm[1][0],
                 'price' => min($prices),
                 'avail' => !preg_match('~Нет в наличии|Mavjud emas|Sotuvda yo~u', $card),
@@ -203,6 +204,66 @@ final class Shop
                 'price' => min($prices),
                 'avail' => !preg_match('~Нет в наличии|Mavjud emas|Под заказ~u', $tail),
                 'image' => $img,
+            ];
+        }
+        return $out;
+    }
+
+    /**
+     * Listing page with schema.org ItemList (JSON-LD). Like parseItemList, plus lists whose products carry no URL
+     * (iSpace): the URL is found in the page's other ItemList of links by the product name.
+     */
+    public static function parseLd(string $html, string $base): array
+    {
+        $out = self::parseItemList($html);
+        if (!preg_match_all('~<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>~is', $html, $m)) return $out;
+        $links = []; $bare = [];
+        foreach ($m[1] as $json) {
+            $data = json_decode(trim($json), true);
+            if (!is_array($data)) continue;
+            foreach (self::nodes($data) as $n) {
+                if (!in_array('ItemList', (array) ($n['@type'] ?? []), true) || !is_array($n['itemListElement'] ?? null)) continue;
+                foreach ($n['itemListElement'] as $el) {
+                    if (is_string($el['url'] ?? null) && !isset($el['item'])) { $links[] = $el['url']; continue; }
+                    $it = $el['item'] ?? null;
+                    if (is_array($it) && empty($it['url']) && strcasecmp((string) ($it['@type'] ?? ''), 'Product') === 0) $bare[] = $it;
+                }
+            }
+        }
+        foreach ($bare as $it) {
+            $of = $it['offers'] ?? [];
+            if (is_array($of) && array_is_list($of)) $of = $of[0] ?? [];
+            $price = is_numeric($of['price'] ?? null) ? (int) round((float) $of['price']) : 0;
+            $name = trim((string) ($it['name'] ?? ''));
+            if ($price <= 0 || $name === '') continue;
+            $slug = trim(preg_replace('~[^a-z0-9]+~', '-', strtolower(strtr($name, ['ГБ' => 'gb', 'ТБ' => 'tb', 'гб' => 'gb']))), '-');
+            $url = null;
+            foreach ($links as $l) if (str_contains((string) parse_url($l, PHP_URL_PATH), $slug)) { $url = $l; break; }
+            if (!$url || !str_starts_with($url, rtrim($base, '/') . '/')) continue;
+            $out[] = ['name' => $name, 'category' => '', 'sku' => '', 'url' => $url, 'price' => $price,
+                'avail' => !preg_match('~OutOfStock|SoldOut|Discontinued~i', (string) ($of['availability'] ?? '')), 'image' => null];
+        }
+        return $out;
+    }
+
+    /** Product cards of an OpenShop listing page: link, <h3> title, price in so'm, then the monthly "Oyiga" line. */
+    public static function parseOpenshop(string $html, string $base): array
+    {
+        $out = [];
+        if (!preg_match_all('~<a href="(/shop/product/(\d+)-[a-z0-9-]{3,200})(?:\?[^"]*)?"(.*?)</a>~s', $html, $m, PREG_SET_ORDER)) return [];
+        foreach ($m as [, $href, $id, $card]) {
+            if (!preg_match('~<h3[^>]*>([^<]{5,300})</h3>~u', $card, $t)) continue;
+            $card = (string) preg_replace('~<!--.*?-->~s', '', $card);
+            $main = preg_split('~Oyiga|В месяц|в месяц~u', $card)[0];
+            $prices = [];
+            if (preg_match_all('~>\s*([\d][\d\s\x{00A0}]{4,}?)\s*(?:so&#x27;m|so\'m|сум)~u', $main, $pm)) foreach ($pm[1] as $p) $prices[] = self::number($p);
+            $prices = array_filter($prices, fn($v) => $v > 0);
+            if (!$prices) continue;
+            $img = preg_match('~<img[^>]+alt="' . preg_quote(trim($t[1]), '~') . '"[^>]+src="(https://asset\.openshop\.uz/[^"]+)"~u', $card, $im) ? $im[1] : null;
+            $out[] = [
+                'name' => trim(preg_replace('~\s+~u', ' ', html_entity_decode($t[1], ENT_QUOTES | ENT_HTML5))),
+                'category' => '', 'sku' => $id, 'url' => rtrim($base, '/') . $href, 'price' => min($prices),
+                'avail' => !preg_match('~Sotuvda yo|Mavjud emas|Нет в наличии~u', $card), 'image' => $img,
             ];
         }
         return $out;
@@ -270,8 +331,13 @@ final class Shop
         }
         if ($rom < 16 || $rom > 2048 || ($ram !== null && ($ram < 1 || $ram > 24))) return null;
 
-        $name = trim(preg_replace('~\s+~u', ' ', substr($t, 0, $cut)));
+        $name = substr($t, 0, $cut);
+        // "Xiaomi 18 Pro, Galaxy Blue, 12/512 GB": the model is the part before the first comma.
+        if (str_contains($name, ',')) $name = substr($name, 0, (int) strpos($name, ','));
+        $name = trim(preg_replace('~\s+~u', ' ', $name));
         $name = preg_replace('~\b(dual sim|dualsim|2 sim|nfc|lte|4g|5g|global|eac|ru|uz|version|versiya)\b~u', ' ', $name);
+        // Manufacturer part numbers ("GAS-L09", "SM-S948BZKBSOZ", "2609FRA74G") are not part of the model name.
+        $name = preg_replace(['~(^|\s)(?=\S*\d)(?=\S*[a-z])[a-z0-9]+(?:-[a-z0-9]+)+(?=\s|$)~u', '~(^|\s)(?=\S*\d)(?=\S*[a-z])[a-z0-9]{8,}(?=\s|$)~u'], ' ', $name);
         $name = trim(preg_replace('~[\s,/-]+$~u', '', preg_replace('~\s+~u', ' ', $name)));
 
         $brand = null;
