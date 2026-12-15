@@ -237,6 +237,13 @@ final class W
         return array_slice($out, 0, $n, true);
     }
 
+    /** Image URL of a product: our thumbnail, the store's photo, or the placeholder. */
+    public static function src(array $p): string
+    {
+        $local = __DIR__ . '/../media/p/' . ($p['key'] ?? '') . '.webp';
+        if (isset($p['key']) && is_file($local)) return '/media/p/' . $p['key'] . '.webp?v=' . filemtime($local);
+        return ($p['image'] ?? null) ?: self::asset('img/phone.svg');
+    }
     public static function img(array $p, int $w, int $h, string $cls = ''): string
     {
         $src = $p['image'] ?? null;

@@ -177,7 +177,7 @@ switch ($page) {
             "telefon/$key/", v_product($key), $ld);
         break;
     case 'compare':
-        $keys = is_string($_GET['p'] ?? null) ? array_slice(array_filter(explode(',', $_GET['p']), fn($k) => (bool) preg_match('~^[a-z0-9-]{1,90}$~', $k)), 0, 3) : [];
+        $keys = is_string($_GET['p'] ?? null) ? array_slice(array_filter(explode(',', $_GET['p']), fn($k) => (bool) preg_match('~^[a-z0-9-]{1,90}$~', $k)), 0, 4) : [];
         echo v_page('compare', W::t('Telefonlarni solishtirish | Arzonbek', 'Сравнение телефонов | Arzonbek'), W::t('2–3 ta telefonni narx va xotira bo‘yicha yonma-yon solishtiring.', 'Сравните 2–3 телефона по цене и памяти.'), 'solishtirish/', v_compare($keys), [], false);
         break;
     case 'stores':

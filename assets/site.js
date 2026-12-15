@@ -114,10 +114,19 @@
         const a = document.createElement('a');
         a.href = p.u;
         a.setAttribute('role', 'option');
-        a.textContent = p.n;
-        const s = document.createElement('span');
-        s.textContent = p.p;
-        a.append(s);
+        const img = document.createElement('img');
+        img.src = p.i; img.alt = ''; img.width = 40; img.height = 40; img.loading = 'lazy';
+        const t = document.createElement('span');
+        t.className = 'sg__t';
+        const nm = document.createElement('b');
+        nm.textContent = p.n;
+        const sm = document.createElement('small');
+        sm.textContent = box.dataset.stores.replace('{n}', p.s);
+        t.append(nm, sm);
+        const pr = document.createElement('span');
+        pr.className = 'sg__p';
+        pr.textContent = p.p;
+        a.append(img, t, pr);
         box.append(a);
       });
       if (!found.length) {
@@ -201,16 +210,164 @@
     read();
     apply();
 
-    const bar = $('#cmpbar');
-    const base = bar.getAttribute('href');
-    list.addEventListener('change', (ev) => {
-      let picked = $$('.cmp input:checked', list);
-      if (picked.length > 3) { ev.target.checked = false; picked = $$('.cmp input:checked', list); }
-      bar.hidden = picked.length < 2;
-      bar.href = `${base}?p=${picked.map((i) => i.value).join(',')}`;
-      bar.textContent = `${bar.dataset.label} (${picked.length})`;
-    });
   }
+
+  // "/" focuses the search from anywhere.
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === '/' && input && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { ev.preventDefault(); input.focus(); }
+  });
+
+  // Compare list: kept in the browser, up to 4 phones; buttons on cards, a floating button with the list.
+  const KEY = 'ab_cmp', MAX = 4;
+  const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.slice(0, MAX) : []; } catch (e) { return []; } };
+  let cmp = load();
+  const fab = $('[data-cmp-fab]'), box2 = $('#cmpbox'), toastEl = $('.toast'), goBtn = $('[data-cmp-go]');
+  const base = goBtn ? goBtn.getAttribute('href') : '';
+  const isCmpPage = document.body.classList.contains('pg-compare');
+  let tt = null;
+  const toast = (msg) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg; toastEl.hidden = false;
+    requestAnimationFrame(() => toastEl.classList.add('is-on'));
+    clearTimeout(tt);
+    tt = setTimeout(() => { toastEl.classList.remove('is-on'); setTimeout(() => { toastEl.hidden = true; }, 300); }, 2200);
+  };
+  const url = () => `${base}?p=${cmp.map((x) => x.k).join(',')}`;
+  const render = () => {
+    const n = cmp.length;
+    $$('[data-cmp-count]').forEach((el) => { el.textContent = n; el.hidden = !n; });
+    $$('[data-cmp]').forEach((b) => b.setAttribute('aria-pressed', String(cmp.some((x) => x.k === b.dataset.cmp))));
+    $$('a[data-cmp-open]').forEach((a) => { a.href = n >= 2 ? url() : base; });
+    if (!fab) return;
+    fab.hidden = !n || isCmpPage;
+    const list = $('[data-cmp-list]');
+    list.textContent = '';
+    cmp.forEach((x) => {
+      const li = document.createElement('li');
+      const img = document.createElement('img'); img.src = x.i; img.alt = ''; img.width = 44; img.height = 44;
+      const a = document.createElement('a'); a.href = x.u || '#';
+      const b = document.createElement('b'); b.textContent = x.n;
+      const sm = document.createElement('small'); sm.textContent = x.p;
+      a.append(b, sm);
+      const rm = document.createElement('button'); rm.type = 'button'; rm.textContent = '×'; rm.setAttribute('aria-label', list.dataset.remove); rm.dataset.cmpRemove = x.k;
+      li.append(img, a, rm);
+      list.append(li);
+    });
+    const hint = $('[data-cmp-hint]');
+    hint.textContent = n < 2 ? hint.dataset.one : (n >= MAX ? hint.dataset.full : '');
+    hint.hidden = !hint.textContent;
+    goBtn.href = url();
+    goBtn.classList.toggle('is-off', n < 2);
+    goBtn.setAttribute('aria-disabled', String(n < 2));
+  };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cmp)); } catch (e) { /* private mode */ } render(); };
+  const toggle = (b) => {
+    const k = b.dataset.cmp;
+    const i = cmp.findIndex((x) => x.k === k);
+    if (i >= 0) { cmp.splice(i, 1); save(); toast(toastEl.dataset.removed); return; }
+    if (cmp.length >= MAX) {
+      toast(toastEl.dataset.full);
+      if (fab) { fab.classList.add('is-shake'); setTimeout(() => fab.classList.remove('is-shake'), 500); }
+      return;
+    }
+    const card = b.closest('.card');
+    const link = card ? $('h3 a', card) : null;
+    cmp.push({ k, n: b.dataset.n, p: b.dataset.p, i: b.dataset.i, u: link ? link.getAttribute('href') : location.pathname });
+    save();
+    toast(toastEl.dataset.added);
+    if (fab) { fab.classList.remove('is-pop'); void fab.offsetWidth; fab.classList.add('is-pop'); }
+  };
+  const closeBox = () => { if (box2) { box2.hidden = true; const t = $('[data-cmp-toggle]'); if (t) t.setAttribute('aria-expanded', 'false'); } };
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-cmp]');
+    if (b) { ev.preventDefault(); toggle(b); return; }
+    const rm = ev.target.closest('[data-cmp-remove]');
+    if (rm) {
+      ev.preventDefault();
+      cmp = cmp.filter((x) => x.k !== rm.dataset.cmpRemove);
+      save();
+      // On the compare page, reload with the shorter list.
+      if (isCmpPage && !rm.closest('#cmpbox')) location.href = cmp.length >= 2 ? url() : base;
+      return;
+    }
+    if (ev.target.closest('[data-cmp-clear]')) { cmp = []; save(); closeBox(); return; }
+    const go = ev.target.closest('[data-cmp-go]');
+    if (go && cmp.length < 2) { ev.preventDefault(); return; }
+    const tg = ev.target.closest('[data-cmp-toggle]');
+    if (tg) { box2.hidden = !box2.hidden; tg.setAttribute('aria-expanded', String(!box2.hidden)); return; }
+    if (box2 && !box2.hidden && !ev.target.closest('.cmpfab')) closeBox();
+  });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeBox(); });
+  addEventListener('storage', (ev) => { if (ev.key === KEY) { cmp = load(); render(); } });
+  if (isCmpPage && !location.search && cmp.length >= 2 && $('[data-cmp-empty]')) location.replace(url());
+  // Compare page opened from a link: remember that list.
+  if (isCmpPage && location.search) {
+    const cards = $$('.compare__card');
+    if (cards.length >= 2) {
+      cmp = cards.map((c) => {
+        const a = $('.compare__n', c);
+        return { k: $('[data-cmp-remove]', c).dataset.cmpRemove, n: a.textContent, p: $('.compare__p', c).textContent, i: $('img', c).getAttribute('src'), u: a.getAttribute('href') };
+      }).slice(0, MAX);
+      save();
+    }
+  }
+  render();
+
+  // Dropdowns: the native <select> stays (forms, no-JS), a styled list is drawn over it.
+  const closeAll = () => $$('.dd.is-open').forEach((d) => { $('.dd__list', d).hidden = true; d.classList.remove('is-open'); $('.dd__btn', d).setAttribute('aria-expanded', 'false'); });
+  $$('select').forEach((sel) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'dd';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dd__btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    const lbl = sel.closest('label');
+    if (lbl && lbl.firstChild) btn.setAttribute('aria-label', (lbl.firstChild.textContent || '').trim());
+    const ul = document.createElement('ul');
+    ul.className = 'dd__list';
+    ul.setAttribute('role', 'listbox');
+    ul.hidden = true;
+    const sync = () => {
+      const o = sel.options[sel.selectedIndex];
+      btn.textContent = o ? o.text : '';
+      $$('li', ul).forEach((li, i) => li.setAttribute('aria-selected', String(i === sel.selectedIndex)));
+    };
+    const close = () => { ul.hidden = true; wrap.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); };
+    const open = () => {
+      closeAll();
+      ul.hidden = false; wrap.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true');
+      const cur = $$('li', ul)[sel.selectedIndex];
+      if (cur) cur.focus();
+    };
+    [...sel.options].forEach((o, i) => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      li.tabIndex = -1;
+      li.textContent = o.text;
+      li.addEventListener('click', () => { sel.selectedIndex = i; sel.dispatchEvent(new Event('change', { bubbles: true })); close(); btn.focus(); });
+      li.addEventListener('keydown', (ev) => {
+        const lis = $$('li', ul);
+        if (ev.key === 'ArrowDown') { (lis[i + 1] || lis[0]).focus(); ev.preventDefault(); }
+        if (ev.key === 'ArrowUp') { (lis[i - 1] || lis[lis.length - 1]).focus(); ev.preventDefault(); }
+        if (ev.key === 'Enter' || ev.key === ' ') { li.click(); ev.preventDefault(); }
+        if (ev.key === 'Escape') { close(); btn.focus(); }
+        if (ev.key === 'Tab') close();
+      });
+      ul.append(li);
+    });
+    btn.addEventListener('click', () => (ul.hidden ? open() : close()));
+    btn.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { open(); ev.preventDefault(); } });
+    sel.addEventListener('change', sync);
+    sel.classList.add('dd__native');
+    sel.tabIndex = -1;
+    sel.setAttribute('aria-hidden', 'true');
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.append(sel, btn, ul);
+    sync();
+  });
+  document.addEventListener('click', (ev) => { if (!ev.target.closest('.dd')) closeAll(); });
 
   // Compare: only differences.
   const diff = $('#diff');
