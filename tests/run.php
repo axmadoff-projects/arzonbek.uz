@@ -7,6 +7,7 @@ require __DIR__ . '/../app/Catalog.php';
 require __DIR__ . '/../app/Web.php';
 require __DIR__ . '/../app/views.php';
 require __DIR__ . '/../app/layout.php';
+require __DIR__ . '/../app/Inbox.php';
 
 $fail = 0;
 function check(bool $ok, string $msg): void { global $fail; echo ($ok ? "ok   " : "FAIL ") . $msg . "\n"; if (!$ok) $fail++; }
@@ -37,6 +38,9 @@ $rad = Shop::parseRadius(file_get_contents(__DIR__ . '/fixtures/radius-cards.htm
 check(count($rad) === 3 && $rad[0]['price'] === 1599000 && str_starts_with($rad[0]['url'], 'https://radius.uz/ru/product/'), 'radius cards: 3 offers, full price (not instalment), url');
 $os = Shop::parseOpenshop(file_get_contents(__DIR__ . '/fixtures/openshop-cards.html'), 'https://openshop.uz');
 check(count($os) === 3 && $os[0]['price'] > 1000000 && str_starts_with($os[0]['url'], 'https://openshop.uz/shop/product/'), 'openshop cards: 3 offers, price, url');
+check($cards[0]['month'] === 156750 && $idea[0]['month'] === 236000 && $rad[0]['month'] === 180000 && $os[0]['month'] === 167095, 'instalment per month read from cards (Alif, Idea, Radius, OpenShop)');
+check(Catalog::group([['name' => 'Honor X9d 8/256GB', 'price' => 4000000, 'url' => 'u', 'avail' => true, 'month' => 400000]], 1)['honor-x9d-256']['offer']['month'] === 400000, 'group: instalment kept in the offer');
+check(!isset(Catalog::group([['name' => 'Honor X9d 8/256GB', 'price' => 4000000, 'url' => 'u', 'avail' => true, 'month' => 5000000]], 1)['honor-x9d-256']['offer']['month']), 'group: instalment above the price ignored');
 check(Shop::phoneKey('Смартфон Samsung Galaxy S26 Ultra SM-S948BZKBSOZ 12/256 ГБ, черный')['key'] === 'samsung-galaxy-s26-ultra-256', 'key: part number dropped');
 check(Shop::phoneKey('Xiaomi 18 Pro Max, Galaxy Blue, 12/512 GB')['key'] === 'xiaomi-18-pro-max-512', 'key: colour between commas dropped');
 check(Shop::phoneKey('Смартфон POCO С95 Pro 8/256GB Black (Черный)')['key'] === 'poco-c95-pro-256', 'key: Cyrillic С in a model code');
@@ -77,12 +81,17 @@ $config['storage'] = sys_get_temp_dir() . '/arzonbek-test-' . getmypid();
 $st = new Store($config['storage']);
 $cat['products']['honor-600-pro-512']['offers'] = ['texnomart' => $cat['products']['honor-600-pro-512']['offers']['b']];
 $cat['products']['honor-600-pro-512']['offers']['texnomart']['seen'] = time();
+$cat['products']['honor-600-pro-512']['offers']['texnomart']['month'] = 990000;
+foreach (['honor-500-pro-512' => ['Honor 500 Pro', '500 Pro', 9000000], 'honor-400-256' => ['Honor 400', '400', 5000000]] as $kk => [$nm, $md, $pr]) {
+    $cat['products'][$kk] = ['name' => $nm, 'brand' => 'Honor', 'model' => $md, 'rom' => (int) substr($kk, -3), 'ram' => 12, 'image' => null, 'first' => 1,
+        'offers' => ['texnomart' => ['price' => $pr, 'url' => 'https://texnomart.uz/p/' . $kk, 'title' => $nm, 'avail' => true, 'seen' => time(), 'colors' => 1]]];
+}
 $st->save($cat, 'phones');
 $st->save($h, 'history');
 foreach (['uz', 'ru'] as $lang) {
     W::boot($config, $lang);
     $pages = ['home' => ['', v_home()], 'category' => ['telefonlar/', v_category()], 'product' => ['telefon/honor-600-pro-512/', v_product('honor-600-pro-512')],
-        'compare' => ['solishtirish/', v_compare(['honor-600-pro-512'])], 'stores' => ['dokonlar/', v_stores()], 'about' => ['haqida/', v_info('about')], 'privacy' => ['maxfiylik/', v_info('privacy')]];
+        'compare' => ['solishtirish/', v_compare(['honor-600-pro-512'])], 'stores' => ['dokonlar/', v_stores()], 'about' => ['haqida/', v_info('about')], 'privacy' => ['maxfiylik/', v_info('privacy')], 'partners' => ['dokonlarga/', v_partners()]];
     foreach ($pages as $name => [$sub, $body]) {
         $html = v_page($name, 'T', 'D', $sub, $body, [], $name !== 'compare');
         preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
@@ -92,7 +101,19 @@ foreach (['uz', 'ru'] as $lang) {
     $pp = v_product('honor-600-pro-512');
     check(str_contains($pp, 'href="/go/texnomart/honor-600-pro-512/"') && !str_contains($pp, 'https://b/1'), "$lang product: store link via /go/");
     check(str_contains($pp, '10' . "\u{00A0}" . '500' . "\u{00A0}" . '000'), "$lang product: price formatted");
+    check(str_contains($pp, '990' . "\u{00A0}" . '000') && str_contains($pp, 'class="today"') && str_contains($pp, 'class="series"'), "$lang product: instalment, today line, series");
+    check((W::previous(W::product('honor-600-pro-512'))['model'] ?? '') === '500 Pro' && count(v_product_faq('honor-600-pro-512')) === 4, "$lang product: previous model and data FAQ");
+    check(str_contains($pp, 'action="' . W::url('xato/') . '"') , "$lang product: error report form");
+    check(str_contains(v_partners('bad', ['shop' => '<b>']), '&lt;b&gt;') && str_contains(v_category(), 'data-month="1"'), "$lang partners: old input escaped; catalog has instalment flag");
 }
+// Inbox: clean fields, daily limit per IP.
+check(Inbox::clean("a\x00b\n  c", 10) === 'a b c' && Inbox::clean(['x'], 5) === '' && Inbox::clean("x\ny", 9, true) === "x\ny", 'inbox: clean');
+$ib = new Inbox($st, 1765800000);
+$okAll = true;
+for ($i = 0; $i < Inbox::LIMITS['leads']; $i++) $okAll = $okAll && $ib->add('leads', ['shop' => "S$i"], '1.2.3.4');
+check($okAll && !$ib->add('leads', ['shop' => 'X'], '1.2.3.4') && $ib->add('leads', ['shop' => 'Y'], '5.6.7.8'), 'inbox: limit per IP per day');
+check(count($st->load('leads')) === 6 && $st->load('leads')[0]['shop'] === 'Y' && !str_contains((string) json_encode($st->load('inbox_rate')), '1.2.3.4'), 'inbox: newest first, IP not stored');
+check(Inbox::sameSite(['HTTP_HOST' => 'arzonbek.uz', 'HTTP_ORIGIN' => 'https://arzonbek.uz']) && !Inbox::sameSite(['HTTP_HOST' => 'arzonbek.uz', 'HTTP_ORIGIN' => 'https://evil.uz']) && !Inbox::sameSite(['HTTP_HOST' => 'arzonbek.uz']), 'inbox: same-site check');
 array_map('unlink', glob($config['storage'] . '/*.json'));
 @rmdir($config['storage']);
 

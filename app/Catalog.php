@@ -22,6 +22,7 @@ final class Catalog
             $k = Shop::phoneKey($it['name']);
             if ($k === null || $it['price'] < 300000 || $it['price'] > 100000000) continue; // a phone in UZS, not a typo
             $offer = ['price' => $it['price'], 'url' => $it['url'], 'title' => $it['name'], 'avail' => $it['avail'], 'seen' => $now, 'colors' => 1, 'image' => $it['image'] ?? null];
+            if (!empty($it['month']) && $it['month'] < $it['price']) $offer['month'] = (int) $it['month'];
             $prev = $out[$k['key']] ?? null;
             // Colours = distinct titles (a marketplace lists the same colour from many sellers).
             $seen[$k['key']][mb_strtolower(preg_replace('~\s+~u', ' ', $it['name']))] = true;

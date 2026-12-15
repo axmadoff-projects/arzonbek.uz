@@ -147,12 +147,12 @@
   if (list) {
     const cards = $$('.card', list);
     const chips = $$('#brands button');
-    const price = $('#price'), rom = $('#rom'), avail = $('#avail'), sort = $('#sort'), found = $('#found'), empty = $('#empty');
-    const st = { brand: '', price: '', rom: '', all: '', sort: 'price' };
+    const price = $('#price'), rom = $('#rom'), avail = $('#avail'), month = $('#month'), sort = $('#sort'), found = $('#found'), empty = $('#empty');
+    const st = { brand: '', price: '', rom: '', all: '', mo: '', sort: 'price' };
     const read = () => {
       new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in st) st[k] = v; });
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.brand === st.brand)));
-      price.value = st.price; rom.value = st.rom; avail.checked = st.all !== '1'; sort.value = st.sort || 'price';
+      price.value = st.price; rom.value = st.rom; avail.checked = st.all !== '1'; month.checked = st.mo === '1'; sort.value = st.sort || 'price';
     };
     const apply = () => {
       const [lo, hi] = (st.price || '0-0').split('-').map(Number);
@@ -160,7 +160,7 @@
       cards.forEach((c) => {
         const p = +c.dataset.price;
         const ok = (!st.brand || c.dataset.brand === st.brand) && (!st.price || (p >= lo && (!hi || p < hi)))
-          && (!st.rom || c.dataset.rom === st.rom) && (st.all === '1' || c.dataset.avail === '1');
+          && (!st.rom || c.dataset.rom === st.rom) && (st.all === '1' || c.dataset.avail === '1') && (st.mo !== '1' || c.dataset.month === '1');
         c.hidden = !ok;
         if (ok) n++;
       });
@@ -196,6 +196,7 @@
     price.addEventListener('change', () => { st.price = price.value; write(); });
     rom.addEventListener('change', () => { st.rom = rom.value; write(); });
     avail.addEventListener('change', () => { st.all = avail.checked ? '' : '1'; write(); });
+    month.addEventListener('change', () => { st.mo = month.checked ? '1' : ''; write(); });
     sort.addEventListener('change', () => { st.sort = sort.value; write(); });
     read();
     apply();

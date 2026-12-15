@@ -114,6 +114,31 @@ $in = $auth->loggedIn();
 <?php endforeach ?>
     </table>
   </div>
+<?php
+    $leads = $store->load('leads') ?? [];
+    $reports = $store->load('reports') ?? [];
+    $kinds = ['price' => 'Цена другая', 'model' => 'Другая модель/память', 'stock' => 'Нет в наличии', 'other' => 'Другое'];
+?>
+  <div class="adm__box">
+    <h2>Заявки магазинов (<?= count($leads) ?>)</h2>
+<?php if (!$leads): ?><p class="muted">Пока нет. Форма: <a href="/dokonlarga/">/dokonlarga/</a></p><?php else: ?>
+    <table><tr><th>Когда</th><th>Магазин</th><th>Сайт</th><th>Контакт</th><th>Комментарий</th></tr>
+<?php foreach (array_slice($leads, 0, 50) as $l): ?>
+      <tr><td><?= date('d.m H:i', (int) $l['at']) ?></td><td><b><?= $e($l['shop'] ?? '') ?></b></td><td><?= $e($l['site'] ?? '') ?></td><td><?= $e(($l['contact'] ?? '') . (!empty($l['name']) ? ', ' . $l['name'] : '')) ?></td><td><?= nl2br($e($l['text'] ?? '')) ?></td></tr>
+<?php endforeach ?>
+    </table>
+<?php endif ?>
+  </div>
+  <div class="adm__box">
+    <h2>Сообщения об ошибках (<?= count($reports) ?>)</h2>
+<?php if (!$reports): ?><p class="muted">Пока нет.</p><?php else: ?>
+    <table><tr><th>Когда</th><th>Модель</th><th>Магазин</th><th>Что не так</th><th>Цена у нас</th><th>Комментарий</th></tr>
+<?php foreach (array_slice($reports, 0, 100) as $r): ?>
+      <tr><td><?= date('d.m H:i', (int) $r['at']) ?></td><td><a href="/ru/telefon/<?= $e($r['key']) ?>/"><?= $e($r['key']) ?></a></td><td><?= $e($config['stores'][$r['store']]['name'] ?? $r['store']) ?></td><td><?= $e($kinds[$r['kind']] ?? $r['kind']) ?></td><td><?= number_format((int) $r['price'], 0, '', ' ') ?></td><td><?= $e($r['note'] ?? '') ?></td></tr>
+<?php endforeach ?>
+    </table>
+<?php endif ?>
+  </div>
 <?php endif ?>
 </main>
 </body>

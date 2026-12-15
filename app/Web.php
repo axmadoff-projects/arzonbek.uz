@@ -133,6 +133,50 @@ final class W
         return $out;
     }
 
+    /** Lowest monthly instalment among offers that show one: [sum, store id] or null. */
+    public static function month(array $p): ?array
+    {
+        $best = null;
+        foreach ($p['offers'] as $s => $o) {
+            $m = (int) ($o['month'] ?? 0);
+            if ($m > 0 && ($o['avail'] ?? true) && ($best === null || $m < $best[0])) $best = [$m, $s];
+        }
+        return $best;
+    }
+    public static function perMonth(int $n): string { return self::t('oyiga ' . self::price($n) . 'dan', 'от ' . self::price($n) . '/мес'); }
+
+    /** Series of a model: brand + the letters before the model number ("Galaxy A57" -> "galaxy a"). */
+    public static function series(array $p): array
+    {
+        preg_match('~^(.*?)(\d+)(.*)$~u', (string) $p['model'], $m);
+        return [mb_strtolower($p['brand'] . '|' . trim($m[1] ?? $p['model'])), (int) ($m[2] ?? 0), mb_strtolower(trim($m[3] ?? ''))];
+    }
+    /** Other models of the same series: the cheapest memory of each, by model number. */
+    public static function seriesModels(array $p): array
+    {
+        [$ser] = self::series($p);
+        $out = [];
+        foreach (self::$cat['products'] as $k => $q) {
+            if ($q['model'] === $p['model'] || self::series($q)[0] !== $ser || !self::best($q)[1]['avail']) continue;
+            if (!isset($out[$q['model']]) || self::low($q) < self::low($out[$q['model']])) $out[$q['model']] = $q;
+        }
+        uasort($out, fn($a, $b) => [self::series($a)[1], self::low($a)] <=> [self::series($b)[1], self::low($b)]);
+        return $out;
+    }
+    /** The previous model of the series ("Galaxy A57" -> "Galaxy A56", "Honor 600 Pro" -> "Honor 500 Pro"), same memory when there is one. */
+    public static function previous(array $p): ?array
+    {
+        [$ser, $num, $suf] = self::series($p);
+        $pick = null; $pn = 0;
+        foreach (self::$cat['products'] as $q) {
+            [$s2, $n2, $f2] = self::series($q);
+            if ($s2 !== $ser || $f2 !== $suf || $n2 >= $num || $n2 < 1 || !self::best($q)[1]['avail']) continue;
+            $better = $pick === null || $n2 > $pn || ($n2 === $pn && (($q['rom'] === $p['rom'] && $pick['rom'] !== $p['rom']) || ($q['rom'] === $pick['rom'] && self::low($q) < self::low($pick))));
+            if ($better) { $pick = $q; $pn = $n2; }
+        }
+        return $pick;
+    }
+
     /** In-stock offers cheapest first; all offers when none is in stock. */
     public static function live(array $p): array
     {

@@ -122,6 +122,7 @@ final class Shop
             if (!preg_match('~line-clamp-2[^>]*>([^<]{5,300})<~', $b, $t)) continue;
             if (!preg_match('~text-light-basic-500 whitespace-nowrap">\s*([\d\s\x{00A0}]{5,})~u', $b, $p)) continue;
             $img = preg_match('~<img[^>]+src="(https://[^"]+)"~', $b, $i) ? html_entity_decode($i[1]) : null;
+            $month = preg_match('~>\s*([\d][\d\s\x{00A0}]{2,}?)\s*сум/мес~u', $b, $mo) ? self::number($mo[1]) : 0;
             $out[] = [
                 'name' => trim(preg_replace('~\s+~u', ' ', html_entity_decode($t[1], ENT_QUOTES | ENT_HTML5))),
                 'category' => '',
@@ -130,6 +131,7 @@ final class Shop
                 'price' => self::number($p[1]),
                 'avail' => true, // the listing shows only offers that can be ordered
                 'image' => $img,
+                'month' => $month,
             ];
         }
         return $out;
@@ -151,9 +153,9 @@ final class Shop
             $to = isset($m[$i + 1]) ? $m[$i + 1][0][1] : min(strlen($html), $from + 6000);
             $card = substr($html, $from, max(0, min($to, $from + 6000) - $from));
             $card = (string) preg_replace('~<!--.*?-->~s', '', $card);
-            $prices = [];
+            $prices = []; $months = [];
             if (preg_match_all('~>\s*(?:от\s*)?([\d][\d\s\x{00A0}]{4,}?)\s*(?:<[^>]+>\s*)*[cс]ум\s*(х|x|/\s*мес)?~u', $card, $pm, PREG_SET_ORDER)) {
-                foreach ($pm as $p) if (empty($p[2])) $prices[] = self::number($p[1]);
+                foreach ($pm as $p) if (empty($p[2])) $prices[] = self::number($p[1]); else $months[] = self::number($p[1]);
             }
             $prices = array_filter($prices, fn($v) => $v > 0);
             if (!$prices) continue;
@@ -169,6 +171,7 @@ final class Shop
                 'price' => min($prices),
                 'avail' => !preg_match('~Нет в наличии|Mavjud emas|Sotuvda yo~u', $card),
                 'image' => $img,
+                'month' => $months ? min($months) : 0,
             ];
         }
         return $out;
@@ -187,9 +190,9 @@ final class Shop
             $from = $mm[0][1] + strlen($mm[0][0]);
             $to = min(isset($m[$i + 1]) ? $m[$i + 1][0][1] : strlen($html), $from + 5000);
             $card = (string) preg_replace('~<!--.*?-->~s', '', substr($html, $from, max(0, $to - $from)));
-            $prices = [];
+            $prices = []; $months = [];
             if (preg_match_all('~>\s*([\d][\d\s\x{00A0}]{4,})\s*(?:</span>\s*<span[^>]*>\s*)?[cс]ум(/мес)?~u', $card, $pm, PREG_SET_ORDER)) {
-                foreach ($pm as $p) if (empty($p[2])) $prices[] = self::number($p[1]);
+                foreach ($pm as $p) if (empty($p[2])) $prices[] = self::number($p[1]); else $months[] = self::number($p[1]);
             }
             $prices = array_filter($prices, fn($v) => $v > 0);
             if (!$prices) continue;
@@ -204,6 +207,7 @@ final class Shop
                 'price' => min($prices),
                 'avail' => !preg_match('~Нет в наличии|Mavjud emas|Под заказ~u', $tail),
                 'image' => $img,
+                'month' => $months ? min($months) : 0,
             ];
         }
         return $out;
@@ -254,7 +258,9 @@ final class Shop
         foreach ($m as [, $href, $id, $card]) {
             if (!preg_match('~<h3[^>]*>([^<]{5,300})</h3>~u', $card, $t)) continue;
             $card = (string) preg_replace('~<!--.*?-->~s', '', $card);
-            $main = preg_split('~Oyiga|В месяц|в месяц~u', $card)[0];
+            $parts = preg_split('~Oyiga|В месяц|в месяц~u', $card, 2);
+            $main = $parts[0];
+            $month = isset($parts[1]) && preg_match('~>\s*([\d][\d\s\x{00A0}]{2,}?)\s*<~u', $parts[1], $mo) ? self::number($mo[1]) : 0;
             $prices = [];
             if (preg_match_all('~>\s*([\d][\d\s\x{00A0}]{4,}?)\s*(?:so&#x27;m|so\'m|сум)~u', $main, $pm)) foreach ($pm[1] as $p) $prices[] = self::number($p);
             $prices = array_filter($prices, fn($v) => $v > 0);
@@ -263,7 +269,7 @@ final class Shop
             $out[] = [
                 'name' => trim(preg_replace('~\s+~u', ' ', html_entity_decode($t[1], ENT_QUOTES | ENT_HTML5))),
                 'category' => '', 'sku' => $id, 'url' => rtrim($base, '/') . $href, 'price' => min($prices),
-                'avail' => !preg_match('~Sotuvda yo|Mavjud emas|Нет в наличии~u', $card), 'image' => $img,
+                'avail' => !preg_match('~Sotuvda yo|Mavjud emas|Нет в наличии~u', $card), 'image' => $img, 'month' => $month,
             ];
         }
         return $out;

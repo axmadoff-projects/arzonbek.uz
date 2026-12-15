@@ -9,6 +9,7 @@ require_once __DIR__ . '/app/Web.php';
 require_once __DIR__ . '/app/views.php';
 require_once __DIR__ . '/app/layout.php';
 require_once __DIR__ . '/app/Auth.php';
+require_once __DIR__ . '/app/Inbox.php';
 $config = require __DIR__ . '/app/config.php';
 $i18n   = require __DIR__ . '/app/i18n.php';
 
@@ -84,6 +85,37 @@ if (preg_match('~^go/([a-z0-9-]{1,32})/([a-z0-9-]{1,90})/$~', $sub, $m)) {
     http_response_code(404);
 }
 
+// Price error report from a model page (form without JS): back to the page with a note.
+if ($sub === 'xato/' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    $k = Inbox::clean($_POST['key'] ?? '', 90);
+    $p = preg_match('~^[a-z0-9-]{1,90}$~', $k) ? W::product($k) : null;
+    if (!$p) { header('Location: ' . W::url('telefonlar/'), true, 303); exit; }
+    $state = 'ok';
+    $sid = Inbox::clean($_POST['store'] ?? '', 32);
+    $kind = Inbox::clean($_POST['kind'] ?? '', 10);
+    if (Inbox::sameSite($_SERVER) && ($_POST['website'] ?? '') === '' && isset($p['offers'][$sid]) && in_array($kind, ['price', 'model', 'stock', 'other'], true)) {
+        $ok = (new Inbox(new Store($config['storage'])))->add('reports', ['key' => $k, 'store' => $sid, 'kind' => $kind,
+            'note' => Inbox::clean($_POST['note'] ?? '', 300), 'price' => (int) $p['offers'][$sid]['price'], 'lang' => $lang], (string) ($_SERVER['REMOTE_ADDR'] ?? ''));
+        if (!$ok) $state = 'limit';
+    }
+    header('Location: ' . W::url("telefon/$k/") . '?xato=' . $state . '#narxlar', true, 303);
+    exit;
+}
+$leadState = null; $leadOld = [];
+if ($sub === 'dokonlarga/' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    $leadOld = ['shop' => Inbox::clean($_POST['shop'] ?? '', 100), 'site' => Inbox::clean($_POST['site'] ?? '', 200), 'contact' => Inbox::clean($_POST['contact'] ?? '', 100),
+        'name' => Inbox::clean($_POST['name'] ?? '', 100), 'text' => Inbox::clean($_POST['text'] ?? '', 1000, true)];
+    if (($_POST['website'] ?? '') !== '' || !Inbox::sameSite($_SERVER)) { header('Location: ' . W::url('dokonlarga/') . '?ok=1', true, 303); exit; }
+    if ($leadOld['shop'] === '' || mb_strlen(preg_replace('~\D~', '', $leadOld['contact'])) < 7 && !preg_match('~@?[a-z0-9_]{5,}~i', $leadOld['contact'])) {
+        $leadState = 'bad';
+    } elseif ((new Inbox(new Store($config['storage'])))->add('leads', $leadOld + ['lang' => $lang], (string) ($_SERVER['REMOTE_ADDR'] ?? ''))) {
+        header('Location: ' . W::url('dokonlarga/') . '?ok=1', true, 303); exit;
+    } else {
+        $leadState = 'limit';
+    }
+}
+if ($sub === 'dokonlarga/' && isset($_GET['ok'])) $leadState = 'ok';
+
 $page = null; $key = null;
 if ($sub === '') $page = 'home';
 elseif ($sub === 'telefonlar/') $page = 'category';
@@ -91,8 +123,9 @@ elseif ($sub === 'solishtirish/') $page = 'compare';
 elseif ($sub === 'dokonlar/') $page = 'stores';
 elseif ($sub === 'haqida/') $page = 'about';
 elseif ($sub === 'maxfiylik/') $page = 'privacy';
+elseif ($sub === 'dokonlarga/') $page = 'partners';
 elseif (preg_match('~^telefon/([a-z0-9-]{1,90})/$~', $sub, $m) && W::product($m[1])) { $page = 'product'; $key = $m[1]; }
-elseif (preg_match('~^(telefonlar|solishtirish|dokonlar|haqida|maxfiylik|telefon/[a-z0-9-]{1,90})$~', $sub) && !str_starts_with($sub, 'go/')) {
+elseif (preg_match('~^(telefonlar|solishtirish|dokonlar|dokonlarga|haqida|maxfiylik|telefon/[a-z0-9-]{1,90})$~', $sub) && !str_starts_with($sub, 'go/')) {
     header('Location: ' . $reqPath . '/', true, 301); exit; // canonical URLs end with a slash
 }
 
@@ -132,6 +165,7 @@ switch ($page) {
                 'offers' => ['@type' => 'AggregateOffer', 'priceCurrency' => 'UZS', 'lowPrice' => $low, 'highPrice' => $high, 'offerCount' => count($offers),
                     'offers' => array_values(array_map(fn($s, $o) => ['@type' => 'Offer', 'price' => $o['price'], 'priceCurrency' => 'UZS', 'url' => $o['url'],
                         'availability' => 'https://schema.org/' . ($o['avail'] ? 'InStock' : 'OutOfStock'), 'seller' => ['@type' => 'Organization', 'name' => W::store($s)['name']]], array_keys($offers), $offers))]],
+            ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], v_product_faq($key))],
             ['@type' => 'BreadcrumbList', 'itemListElement' => [
                 ['@type' => 'ListItem', 'position' => 1, 'name' => W::t('Telefonlar', 'Телефоны'), 'item' => W::abs('telefonlar/')],
                 ['@type' => 'ListItem', 'position' => 2, 'name' => $p['name'] . ' ' . $mem, 'item' => W::abs("telefon/$key/")]]],
@@ -151,6 +185,10 @@ switch ($page) {
         break;
     case 'about':
         echo v_page('about', W::t('Arzonbek haqida: narx solishtiruvchi | Arzonbek', 'Об Arzonbek: сервис сравнения цен'), W::t('Arzonbek — do‘ppi kiygan AI yordamchi: O‘zbekiston do‘konlarida telefon narxlarini solishtiradi.', 'Arzonbek — ИИ-помощник в тюбетейке: сравнивает цены на телефоны в магазинах Узбекистана.'), 'haqida/', v_info('about'));
+        break;
+    case 'partners':
+        if ($leadState === 'bad' || $leadState === 'limit') http_response_code(422);
+        echo v_page('partners', W::t('Do‘konlarga: Arzonbekka ulanish | Arzonbek', 'Магазинам: подключение к Arzonbek'), W::t('Narxlaringizni Arzonbekda bepul ko‘rsating: fid yoki API orqali ulanish, so‘rov formasi.', 'Покажите свои цены на Arzonbek бесплатно: подключение по фиду или API, форма заявки.'), 'dokonlarga/', v_partners($leadState, $leadOld));
         break;
     case 'privacy':
         echo v_page('privacy', W::t('Maxfiylik siyosati | Arzonbek', 'Политика конфиденциальности | Arzonbek'), W::t('Arzonbek qanday ma’lumotlarni saqlaydi: ro‘yxatdan o‘tish va cookie yo‘q.', 'Какие данные хранит Arzonbek: без регистрации и cookie.'), 'maxfiylik/', v_info('privacy'));
