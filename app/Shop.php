@@ -173,6 +173,41 @@ final class Shop
         return $out;
     }
 
+    /**
+     * Product cards of a Radius.uz listing page (Next.js HTML): photo, stock line, title link, then the
+     * instalment ("180 000 сум/мес") and the full price ("1 599 000 сум", sometimes with an old price too).
+     * @return list<array{name:string, category:string, sku:string, url:string, price:int, avail:bool, image:?string}>
+     */
+    public static function parseRadius(string $html, string $base): array
+    {
+        $out = [];
+        if (!preg_match_all('~<a[^>]+href="(/(?:ru/)?product/(\d+)-[a-z0-9-]{3,200})"[^>]*><p[^>]*>([^<]{5,300})</p></a>~u', $html, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) return [];
+        foreach ($m as $i => $mm) {
+            $from = $mm[0][1] + strlen($mm[0][0]);
+            $to = min(isset($m[$i + 1]) ? $m[$i + 1][0][1] : strlen($html), $from + 5000);
+            $card = (string) preg_replace('~<!--.*?-->~s', '', substr($html, $from, max(0, $to - $from)));
+            $prices = [];
+            if (preg_match_all('~>\s*([\d][\d\s\x{00A0}]{4,})\s*(?:</span>\s*<span[^>]*>\s*)?[cс]ум(/мес)?~u', $card, $pm, PREG_SET_ORDER)) {
+                foreach ($pm as $p) if (empty($p[2])) $prices[] = self::number($p[1]);
+            }
+            $prices = array_filter($prices, fn($v) => $v > 0);
+            if (!$prices) continue;
+            $before = substr($html, max(0, $mm[0][1] - 5000), min(5000, $mm[0][1]));
+            $img = preg_match_all('~url=(https%3A%2F%2Fnew\.api\.radius\.uz%2F[^&"]+)~', $before, $im) ? rawurldecode(end($im[1])) : null;
+            $tail = substr($before, -1500);
+            $out[] = [
+                'name' => trim(preg_replace('~\s+~u', ' ', html_entity_decode($mm[3][0], ENT_QUOTES | ENT_HTML5))),
+                'category' => '',
+                'sku' => $mm[2][0],
+                'url' => rtrim($base, '/') . $mm[1][0],
+                'price' => min($prices),
+                'avail' => !preg_match('~Нет в наличии|Mavjud emas|Под заказ~u', $tail),
+                'image' => $img,
+            ];
+        }
+        return $out;
+    }
+
     /** All objects of a JSON-LD document (top level, lists, @graph). */
     private static function nodes(array $d): array
     {
@@ -215,6 +250,8 @@ final class Shop
     {
         $t = mb_strtolower(html_entity_decode($title, ENT_QUOTES | ENT_HTML5));
         $t = strtr($t, ['гб' => 'gb', 'тб' => 'tb', 'гбайт' => 'gb', '”' => '"', '″' => '"']);
+        // Cyrillic look-alike letters inside model codes ("POCO С95" typed with a Cyrillic С).
+        $t = (string) preg_replace_callback('~[a-zа-я]*\d[a-zа-я\d]*~u', fn($w) => strtr($w[0], ['а' => 'a', 'с' => 'c', 'е' => 'e', 'о' => 'o', 'р' => 'p', 'х' => 'x', 'к' => 'k', 'м' => 'm', 'т' => 't', 'в' => 'b', 'н' => 'h']), $t);
         $t = preg_replace(['~\+(?=\s|$)~u', '~\+~u'], [' plus', ' '], $t); // "Pro+" is its own model: Pro Plus
         $t = preg_replace('~\([^)]*\)|\[[^\]]*\]~u', ' ', $t);
         // Accessories and other things that only mention a phone.

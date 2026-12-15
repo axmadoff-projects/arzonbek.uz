@@ -37,15 +37,17 @@ foreach ($config['stores'] as $id => $s) {
         $items = []; $pages = 0; $fails = 0;
         $limit = isset($opt['limit']) ? (int) $opt['limit'] : PHP_INT_MAX;
         if (isset($s['list'])) {
-            // Paged listing: read pages until one comes back empty.
-            $lastSig = null;
+            // Paged listing(s): read pages until one comes back empty.
+            foreach ((array) $s['list'] as $li => $list) {
+            if ($li) usleep($s['pause_ms'] * 1000);
+            $lastSig = null; $fails = 0;
             for ($n = 1; $n <= min($s['max_pages'], $limit); $n++) {
                 if ($n > 1) usleep($s['pause_ms'] * 1000);
                 try {
-                    $found = Shop::{$s['parser']}(Http::get($s['list'] . ($n > 1 ? sprintf($s['page'], $n) : ''), $config), $s['site']);
+                    $found = Shop::{$s['parser']}(Http::get($list . ($n > 1 ? sprintf($s['page'], $n) : ''), $config), $s['site']);
                     // Some stores answer a page past the end with the last page again.
                     $sig = md5(implode('|', array_column($found, 'url')));
-                    if ($sig === ($lastSig ?? null)) break;
+                    if ($sig === $lastSig) break;
                     $lastSig = $sig;
                     $pages++;
                 } catch (Throwable $e) {
@@ -57,6 +59,7 @@ foreach ($config['stores'] as $id => $s) {
                 }
                 if (!$found) break;
                 foreach ($found as $it) if (preg_match($s['name_match'], $it['name']) && !preg_match($s['name_skip'], $it['name'])) $items[] = $it;
+            }
             }
             if (!$pages) throw new RuntimeException('store does not answer');
         } else {

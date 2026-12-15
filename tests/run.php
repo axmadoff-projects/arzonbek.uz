@@ -33,6 +33,9 @@ check(str_starts_with($cards[0]['name'], 'Смартфон') && Shop::phoneKey($
 $idea = Shop::parseIdea(file_get_contents(__DIR__ . '/fixtures/idea-cards.html'), 'https://idea.uz');
 check(count($idea) === 3 && $idea[0]['price'] > 500000 && str_starts_with($idea[0]['url'], 'https://idea.uz/product/'), 'idea cards: 3 offers, full price (not instalment), url');
 check(str_starts_with((string) $idea[0]['image'], 'https://api.idea.uz/'), 'idea cards: image');
+$rad = Shop::parseRadius(file_get_contents(__DIR__ . '/fixtures/radius-cards.html'), 'https://radius.uz');
+check(count($rad) === 3 && $rad[0]['price'] === 1599000 && str_starts_with($rad[0]['url'], 'https://radius.uz/ru/product/'), 'radius cards: 3 offers, full price (not instalment), url');
+check(Shop::phoneKey('Смартфон POCO С95 Pro 8/256GB Black (Черный)')['key'] === 'poco-c95-pro-256', 'key: Cyrillic С in a model code');
 check(Shop::phoneKey('Смартфон Samsung Galaxy A08 4/128GB Green')['key'] === 'samsung-galaxy-a08-128', 'key: Idea title');
 check(Shop::phoneKey('Смартфон Apple iPhone 17 256 ГБ (nanoSim+eSim), Lavender')['key'] === 'apple-iphone-17-256', 'key: Alif iPhone title');
 check(Shop::phoneKey('Смартфон Samsung Galaxy A57 5G 8/256 ГБ, Navy')['key'] === 'samsung-galaxy-a57-256', 'key: Alif Samsung title');

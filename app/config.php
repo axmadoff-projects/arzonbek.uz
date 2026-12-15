@@ -52,5 +52,18 @@ return [
             'max_pages' => 30,
             'pause_ms' => 2000,
         ],
+        'radius' => [
+            'name' => 'Radius',
+            'site' => 'https://radius.uz',
+            'color' => '#ff6b00',
+            // Smartphones plus the iPhone categories (iPhones are not in the main one); ?page=N is allowed by robots.txt.
+            'list' => ['https://radius.uz/ru/category/2314-smartfony', 'https://radius.uz/ru/category/2334-iphone-17-17-pro-17-pro-max-air', 'https://radius.uz/ru/category/2478-iphone-18-18-pro-18-pro-max'],
+            'page' => '?page=%d',
+            'parser' => 'parseRadius',
+            'name_match' => '~смартфон|iphone|zte|honor|samsung|xiaomi|redmi|poco|tecno|vivo|realme|huawei~iu',
+            'name_skip' => '~б/у|восстановл|реплик|копия|refurb|чехол|стекло|часы|наушник|планшет~iu',
+            'max_pages' => 20,
+            'pause_ms' => 2000,
+        ],
     ],
 ];
