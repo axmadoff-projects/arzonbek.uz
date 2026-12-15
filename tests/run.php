@@ -113,7 +113,7 @@ $okAll = true;
 for ($i = 0; $i < Inbox::LIMITS['leads']; $i++) $okAll = $okAll && $ib->add('leads', ['shop' => "S$i"], '1.2.3.4');
 check($okAll && !$ib->add('leads', ['shop' => 'X'], '1.2.3.4') && $ib->add('leads', ['shop' => 'Y'], '5.6.7.8'), 'inbox: limit per IP per day');
 check(count($st->load('leads')) === 6 && $st->load('leads')[0]['shop'] === 'Y' && !str_contains((string) json_encode($st->load('inbox_rate')), '1.2.3.4'), 'inbox: newest first, IP not stored');
-check(Inbox::sameSite(['HTTP_HOST' => 'arzonbek.uz', 'HTTP_ORIGIN' => 'https://arzonbek.uz']) && !Inbox::sameSite(['HTTP_HOST' => 'arzonbek.uz', 'HTTP_ORIGIN' => 'https://evil.uz']) && !Inbox::sameSite(['HTTP_HOST' => 'arzonbek.uz']), 'inbox: same-site check');
+check(Inbox::sameSite(['HTTP_HOST' => 'arzonbek.uz', 'HTTP_ORIGIN' => 'https://arzonbek.uz']) && Inbox::sameSite(['HTTP_HOST' => 'localhost:8099', 'HTTP_REFERER' => 'http://localhost:8099/x']) && !Inbox::sameSite(['HTTP_HOST' => 'arzonbek.uz', 'HTTP_ORIGIN' => 'https://evil.uz']) && !Inbox::sameSite(['HTTP_HOST' => 'arzonbek.uz']), 'inbox: same-site check');
 array_map('unlink', glob($config['storage'] . '/*.json'));
 @rmdir($config['storage']);
 

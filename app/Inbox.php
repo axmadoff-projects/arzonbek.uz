@@ -43,7 +43,7 @@ final class Inbox
     /** True for a POST that comes from our own pages (Origin or Referer on the same host). */
     public static function sameSite(array $server): bool
     {
-        $host = strtolower((string) ($server['HTTP_HOST'] ?? ''));
+        $host = strtolower((string) preg_replace('~:\d+$~', '', (string) ($server['HTTP_HOST'] ?? '')));
         $src = (string) ($server['HTTP_ORIGIN'] ?? $server['HTTP_REFERER'] ?? '');
         return $host !== '' && strtolower((string) parse_url($src, PHP_URL_HOST)) === $host;
     }
