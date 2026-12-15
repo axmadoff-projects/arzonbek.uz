@@ -4,7 +4,6 @@ declare(strict_types=1);
 require __DIR__ . '/../app/Store.php';
 require __DIR__ . '/../app/Shop.php';
 require __DIR__ . '/../app/Catalog.php';
-require __DIR__ . '/../app/Manual.php';
 require __DIR__ . '/../app/Web.php';
 require __DIR__ . '/../app/views.php';
 require __DIR__ . '/../app/layout.php';
@@ -64,16 +63,6 @@ $cat2 = $cat; $cat2['products']['honor-600-pro-512']['offers']['b']['price'] = 1
 $h = Catalog::addHistory($h, $cat2, '2026-12-08');
 check($h['honor-600-pro-512'] === ['2026-12-01' => 10500000, '2026-12-08' => 10000000], 'history: lowest price per day');
 check(Catalog::change($h, 'honor-600-pro-512', '2026-12-08', 7) === [10500000, 10000000, -500000], 'history: weekly change');
-
-// Manual prices: checked input, applied as offers, old ones ignored.
-$mcfg = ['manual' => ['mediapark' => ['name' => 'Mediapark', 'host' => 'mediapark.uz']]];
-$mp = ['honor-600-pro-512' => []];
-check(is_string(Manual::clean(['store' => 'mediapark', 'key' => 'honor-600-pro-512', 'price' => '9 900 000', 'url' => 'https://evil.uz/x'], $mcfg, $mp, $now)), 'manual: link must be on the store host');
-$me = Manual::clean(['store' => 'mediapark', 'key' => 'honor-600-pro-512', 'price' => '9 900 000', 'url' => 'https://mediapark.uz/products/view/1', 'avail' => '1'], $mcfg, $mp, $now);
-check(is_array($me) && $me['price'] === 9900000, 'manual: price parsed');
-$mc = Manual::apply($cat, [$me], $now);
-check(($mc['products']['honor-600-pro-512']['offers']['mediapark']['price'] ?? 0) === 9900000 && Catalog::best($mc['products']['honor-600-pro-512'])[0] === 'mediapark', 'manual: applied and can be the best');
-check(!isset(Manual::apply($cat, [$me], $now + Manual::MAX_AGE + 1)['products']['honor-600-pro-512']['offers']['mediapark']), 'manual: old price ignored');
 
 // Pages render from a catalog; outbound links go through /go/; JSON-LD parses.
 $config = require __DIR__ . '/../app/config.php';

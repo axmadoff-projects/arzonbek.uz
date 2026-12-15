@@ -5,7 +5,6 @@ declare(strict_types=1);
 require_once __DIR__ . '/app/Store.php';
 require_once __DIR__ . '/app/Shop.php';
 require_once __DIR__ . '/app/Catalog.php';
-require_once __DIR__ . '/app/Manual.php';
 require_once __DIR__ . '/app/Web.php';
 require_once __DIR__ . '/app/views.php';
 require_once __DIR__ . '/app/layout.php';

@@ -9,7 +9,6 @@ declare(strict_types=1);
 date_default_timezone_set('Asia/Tashkent');
 require __DIR__ . '/../app/Store.php';
 require __DIR__ . '/../app/Auth.php';
-require __DIR__ . '/../app/Manual.php';
 $config = require __DIR__ . '/../app/config.php';
 
 header('X-Robots-Tag: noindex, nofollow');
@@ -22,7 +21,7 @@ header('Referrer-Policy: same-origin');
 $store = new Store($config['storage']);
 $auth = new Auth($config['storage']);
 $auth->start();
-$msg = null; $err = null; $keep = [];
+$msg = null; $err = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $act = (string) ($_POST['act'] ?? '');
@@ -32,23 +31,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $err = $r;
     } elseif ($auth->loggedIn() && $auth->checkCsrf($_POST['csrf'] ?? null)) {
         if ($act === 'logout') { $auth->logout(); header('Location: /admin/', true, 303); exit; }
-        if ($act === 'price') {
-            $cat = $store->load('phones') ?? ['products' => []];
-            $r = Manual::clean($_POST, $config, $cat['products'], time());
-            if (is_string($r)) { $err = $r; $keep = $_POST; }
-            else {
-                $all = $store->load('manual') ?? [];
-                $all[Manual::id($r['store'], $r['key'])] = $r;
-                $store->save($all, 'manual');
-                header('Location: /admin/?ok=price&s=' . rawurlencode($r['store']) . '#prices', true, 303); exit;
-            }
-        }
-        if ($act === 'unprice') {
-            $all = $store->load('manual') ?? [];
-            unset($all[(string) ($_POST['id'] ?? '')]);
-            $store->save($all, 'manual');
-            header('Location: /admin/?ok=unprice#prices', true, 303); exit;
-        }
         if ($act === 'open' || $act === 'close') {
             $site = $store->load('site') ?? [];
             $site['open'] = $act === 'open';
@@ -60,8 +42,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $err = 'Сессия устарела, войдите снова.';
     }
 }
-if (($_GET['ok'] ?? '') === 'price') $msg = 'Цена сохранена и уже видна на сайте.';
-if (($_GET['ok'] ?? '') === 'unprice') $msg = 'Цена удалена.';
 if (($_GET['ok'] ?? '') === 'open') $msg = 'Сайт открыт для всех.';
 if (($_GET['ok'] ?? '') === 'close') $msg = 'Сайт закрыт: посетители видят заглушку.';
 
@@ -93,10 +73,6 @@ $in = $auth->loggedIn();
 .adm td,.adm th{text-align:left;padding:10px 8px;border-top:1px solid var(--line)}
 .adm th{color:var(--sub);font-weight:700;font-size:12px}
 .pill--red{border-color:#e5b4b4;color:#a11}
-.adm__price{display:grid!important;grid-template-columns:1fr 2fr;gap:12px!important;align-items:end!important}
-.adm__price label:not(.cmp){display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13px;color:var(--sub)}
-.adm__price input:not([type=checkbox]),.adm__price select{min-height:46px;border:1px solid #cfd6e4;border-radius:12px;padding:0 12px;font-size:15px;color:var(--ink);background:#fff}
-@media (max-width:640px){.adm__price{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -129,28 +105,6 @@ $in = $auth->loggedIn();
       <?php if ($open): ?><button class="pill pill--red" name="act" value="close">Закрыть заглушкой</button><?php else: ?><button class="pill" name="act" value="open">Открыть для всех</button><?php endif ?>
     </form>
   </div>
-  <div class="adm__box" id="prices">
-    <h2>Ручные цены</h2>
-    <p class="muted" style="margin-bottom:12px">Для магазинов, которые закрыты от роботов. Откройте товар на сайте магазина, вставьте ссылку и цену. Цена показывается на сайте 7 дней с пометкой даты проверки, потом её нужно обновить.</p>
-<?php $manual = $store->load('manual') ?? []; $names = []; foreach ($cat['products'] as $k => $p) $names[$k] = $p['name'] . ' ' . ($p['rom'] >= 1024 ? ($p['rom'] / 1024) . ' TB' : $p['rom'] . ' GB'); asort($names, SORT_NATURAL | SORT_FLAG_CASE); $selStore = (string) ($keep['store'] ?? ($_GET['s'] ?? '')); ?>
-    <form method="post" class="adm__price"><input type="hidden" name="csrf" value="<?= $e($auth->csrf()) ?>"><input type="hidden" name="act" value="price">
-      <label>Магазин<select name="store" required><option value="">—</option><?php foreach ($config['manual'] as $id => $m): ?><option value="<?= $e($id) ?>"<?= $selStore === $id ? ' selected' : '' ?>><?= $e($m['name']) ?></option><?php endforeach ?></select></label>
-      <label class="wide">Телефон<input name="key_name" list="phones" required placeholder="Начните вводить: iPhone 17 256" value="<?= $e(isset($keep['key']) ? ($names[$keep['key']] ?? '') : '') ?>" autocomplete="off"><input type="hidden" name="key" value="<?= $e((string) ($keep['key'] ?? '')) ?>"></label>
-      <datalist id="phones"><?php foreach ($names as $k => $n): ?><option value="<?= $e($n) ?>" data-k="<?= $e($k) ?>"></option><?php endforeach ?></datalist>
-      <label>Цена, сум<input name="price" inputmode="numeric" required placeholder="12 990 000" value="<?= $e((string) ($keep['price'] ?? '')) ?>"></label>
-      <label class="wide">Ссылка на товар<input name="url" type="url" required placeholder="https://mediapark.uz/products/view/…" value="<?= $e((string) ($keep['url'] ?? '')) ?>"></label>
-      <label class="cmp"><input type="checkbox" name="avail" value="1" checked> В наличии</label>
-      <button class="pill pill--blue">Сохранить цену</button>
-    </form>
-<?php if ($manual): uasort($manual, fn($a, $b) => $b['at'] <=> $a['at']); ?>
-    <table style="margin-top:16px"><tr><th>Магазин</th><th>Телефон</th><th>Цена</th><th>Внесена</th><th></th></tr>
-<?php foreach ($manual as $id => $m): $old = time() - $m['at'] > Manual::MAX_AGE; ?>
-      <tr<?= $old ? ' style="opacity:.5"' : '' ?>><td><?= $e($config['manual'][$m['store']]['name'] ?? $m['store']) ?></td><td><a href="<?= $e($m['url']) ?>" target="_blank" rel="noopener"><?= $e($names[$m['key']] ?? $m['key']) ?></a><?= $m['avail'] ? '' : ' <small class="muted">нет в наличии</small>' ?></td><td><?= number_format((int) $m['price'], 0, '', ' ') ?></td><td><?= date('d.m H:i', (int) $m['at']) ?><?= $old ? ' <small>устарела</small>' : '' ?></td>
-        <td><form method="post"><input type="hidden" name="csrf" value="<?= $e($auth->csrf()) ?>"><input type="hidden" name="id" value="<?= $e($id) ?>"><button class="pill pill--sm" name="act" value="unprice">Удалить</button></form></td></tr>
-<?php endforeach ?>
-    </table>
-<?php endif ?>
-  </div>
   <div class="adm__box">
     <h2>Магазины</h2>
     <p class="muted" style="margin-bottom:10px">Моделей в каталоге: <b><?= count($cat['products']) ?></b>, в 2 и более магазинах: <b><?= $both ?></b>. Обновление каждые 3 часа.</p>
@@ -162,17 +116,5 @@ $in = $auth->loggedIn();
   </div>
 <?php endif ?>
 </main>
-<script>
-// Phone picker: the visible field shows the name, the hidden one gets the catalog key.
-(() => {
-  const f = document.querySelector('[name=key_name]');
-  if (!f) return;
-  const map = new Map([...document.querySelectorAll('#phones option')].map((o) => [o.value, o.dataset.k]));
-  const hid = document.querySelector('[name=key]');
-  const sync = () => { hid.value = map.get(f.value) || ''; f.setCustomValidity(hid.value ? '' : 'Выберите телефон из списка'); };
-  f.addEventListener('input', sync);
-  sync();
-})();
-</script>
 </body>
 </html>
