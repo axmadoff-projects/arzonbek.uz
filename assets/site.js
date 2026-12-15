@@ -14,7 +14,8 @@
   const hdr = $('.hdr'), up = $('.up');
   const onScroll = () => {
     const y = scrollY;
-    if (hdr) hdr.classList.toggle('is-stuck', y > 8);
+    // Hysteresis: the header gets shorter when stuck, which moves the page a little; a single threshold made it flicker.
+    if (hdr) { const st = hdr.classList.contains('is-stuck'); if (!st && y > 40) hdr.classList.add('is-stuck'); else if (st && y < 4) hdr.classList.remove('is-stuck'); }
     if (up) up.classList.toggle('is-on', y > 900);
   };
   addEventListener('scroll', onScroll, { passive: true });

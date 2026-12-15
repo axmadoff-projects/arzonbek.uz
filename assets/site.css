@@ -1054,3 +1054,9 @@ form.lead{max-width:none;margin-top:0;font-size:15px}
 .plogos>div span{justify-content:flex-start;padding:8px 14px 8px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:1000px){.plogos>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.plogos>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* v9: stuck header keeps the menu row on a solid bar (no content showing through) */
+@media (min-width:721px){
+  .hdr.is-stuck{background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 10px 30px rgba(14,26,51,.08);padding-bottom:4px}
+  .hdr.is-stuck .subnav{display:block}
+  .hdr.is-stuck .nav{box-shadow:none}
+}
