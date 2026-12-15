@@ -602,7 +602,8 @@ h1,h2,h3,p{margin:0}
 .today{color:var(--sub);font-size:15px;margin:-4px 0 4px}
 .today b{color:var(--ink)}
 .best__mo{font-weight:700;font-size:14px;color:var(--ink)}
-.series{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.series{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+@media (max-width:720px){.series{grid-template-columns:1fr 1fr}.series__i{padding:10px 12px}.series__i b{font-size:13px}}
 .series__i{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;transition:border-color .2s,transform .2s}
 .series__i:hover{border-color:var(--blue);transform:translateY(-2px)}
 .series__i span{color:var(--green-d);font-weight:800;white-space:nowrap}

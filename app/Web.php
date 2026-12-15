@@ -158,7 +158,9 @@ final class W
         $out = [];
         foreach (self::$cat['products'] as $k => $q) {
             if ($q['model'] === $p['model'] || self::series($q)[0] !== $ser || !self::best($q)[1]['avail']) continue;
-            if (!isset($out[$q['model']]) || self::low($q) < self::low($out[$q['model']])) $out[$q['model']] = $q;
+            $mk = mb_strtolower((string) preg_replace('~\s+~u', '', $q['model'])); // "A 27" and "A27" are one model
+            if ($mk === mb_strtolower((string) preg_replace('~\s+~u', '', $p['model']))) continue;
+            if (!isset($out[$mk]) || self::low($q) < self::low($out[$mk])) $out[$mk] = $q;
         }
         uasort($out, fn($a, $b) => [self::series($a)[1], self::low($a)] <=> [self::series($b)[1], self::low($b)]);
         return $out;
