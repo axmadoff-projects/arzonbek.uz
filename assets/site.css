@@ -1048,3 +1048,9 @@ form.lead{max-width:none;margin-top:0;font-size:15px}
 .pHero__vis{padding-left:70px}.pHero__m{left:-10px;bottom:-30px}
 @media (max-width:760px){.pHero__vis{padding-left:0}}
 @media (min-width:761px){.fly{right:8px}.fly__bar{padding:6px;gap:6px}.fly__b{width:40px;height:40px}.fly__b svg{width:20px;height:20px}}
+.plogos{display:block;text-align:center;padding:24px}
+.plogos p{margin-bottom:14px}
+.plogos>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.plogos>div span{justify-content:flex-start;padding:8px 14px 8px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1000px){.plogos>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.plogos>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
