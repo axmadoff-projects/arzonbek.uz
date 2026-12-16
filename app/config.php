@@ -21,8 +21,8 @@ return [
         'kichik' => ['uz' => 'Kichik texnika', 'ru' => 'Мелкая техника'],
     ],
     'kinds' => [
-        'phones' => ['file' => 'phones', 'hist' => 'history', 'status' => 'status', 'list' => 'telefonlar/', 'item' => 'telefon/', 'ph' => 'img/phone.svg', 'group' => 'gadjetlar', 'uz' => 'Telefonlar', 'ru' => 'Телефоны'],
-        'tv' => ['file' => 'tv', 'hist' => 'tv_history', 'status' => 'status_tv', 'list' => 'televizorlar/', 'item' => 'televizor/', 'ph' => 'img/tv.svg', 'group' => 'tv-audio', 'uz' => 'Televizorlar', 'ru' => 'Телевизоры'],
+        'phones' => ['file' => 'phones', 'hist' => 'history', 'status' => 'status', 'list' => 'telefonlar/', 'item' => 'telefon/', 'ph' => 'img/phone.svg', 'group' => 'gadjetlar', 'uz' => 'Telefonlar', 'ru' => 'Телефоны', 'uz_of' => 'telefonlari'],
+        'tv' => ['file' => 'tv', 'hist' => 'tv_history', 'status' => 'status_tv', 'list' => 'televizorlar/', 'item' => 'televizor/', 'ph' => 'img/tv.svg', 'group' => 'tv-audio', 'uz' => 'Televizorlar', 'ru' => 'Телевизоры', 'uz_of' => 'televizorlari'],
     ],
     // Stores we read. Only public pages allowed by the store's robots.txt, plain User-Agent, a pause between requests.
     'stores' => [

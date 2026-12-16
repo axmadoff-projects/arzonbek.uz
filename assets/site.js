@@ -231,66 +231,39 @@
     if (img.tagName === 'IMG' && img.dataset.ph && img.src.indexOf(img.dataset.ph) < 0) img.src = img.dataset.ph;
   }, true);
 
-  // Catalog: brand, price, memory, stock, sort. State lives in the URL hash so links can be shared.
-  const list = $('#list');
-  if (list) {
-    const cards = $$('.card', list);
-    const chips = $$('#brands button');
-    const price = $('#price'), rom = $('#rom'), avail = $('#avail'), month = $('#month'), sort = $('#sort'), found = $('#found'), empty = $('#empty');
-    const st = { brand: '', price: '', rom: '', all: '', mo: '', sort: 'price' };
-    const read = () => {
-      new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in st) st[k] = v; });
-      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.brand === st.brand)));
-      price.value = st.price; rom.value = st.rom; avail.checked = st.all !== '1'; month.checked = st.mo === '1'; sort.value = st.sort || 'price';
-    };
-    const apply = () => {
-      const [lo, hi] = (st.price || '0-0').split('-').map(Number);
-      let n = 0;
-      cards.forEach((c) => {
-        const p = +c.dataset.price;
-        const ok = (!st.brand || c.dataset.brand === st.brand) && (!st.price || (p >= lo && (!hi || p < hi)))
-          && (!st.rom || c.dataset.rom === st.rom) && (st.all === '1' || c.dataset.avail === '1') && (st.mo !== '1' || c.dataset.month === '1');
-        c.hidden = !ok;
-        if (ok) n++;
-      });
-      shown = step();
-      const by = st.sort || 'price';
-      const sorted = [...cards].sort((a, b) => (by === 'new' ? b.dataset.new - a.dataset.new : by === '-price' ? b.dataset.price - a.dataset.price : a.dataset.price - b.dataset.price));
-      list.append(...sorted);
-      found.textContent = found.dataset.t.replace('{n}', n);
-      empty.hidden = n > 0;
-      page();
-    };
-    // Show the list in portions: 24 on wide screens, 10 on phones.
-    const step = () => (matchMedia('(max-width:720px)').matches ? 10 : 24);
-    let shown = step();
-    const more = $('#more');
-    const page = () => {
-      let i = 0;
-      $$('.card', list).forEach((c) => { if (!c.hidden) { c.classList.toggle('is-more', i >= shown); i++; } else c.classList.remove('is-more'); });
-      more.hidden = i <= shown;
-    };
-    more.addEventListener('click', () => { shown += step() * 2; page(); });
-    const write = () => {
+  // Catalog: filters live in the URL and are applied on the server. Old links with #brand=… become ?brand=….
+  const ff = $('#filters');
+  if (ff) {
+    if (/^#(brand|price|rom|all|mo|sort)=/.test(location.hash) && !location.search) location.replace(location.pathname + '?' + location.hash.slice(1));
+    const submit = () => {
+      // Empty fields stay out of the address.
       const q = new URLSearchParams();
-      Object.entries(st).forEach(([k, v]) => { if (v && !(k === 'sort' && v === 'price')) q.set(k, v); });
-      history.replaceState(null, '', q.toString() ? `#${q}` : location.pathname);
-      apply();
+      new FormData(ff).forEach((v, k) => { if (v !== '' && !(k === 'sort' && v === 'price')) q.set(k, v); });
+      location.href = ff.getAttribute('action') + (q.toString() ? '?' + q : '');
     };
-    chips.forEach((c) => c.addEventListener('click', () => {
-      st.brand = c.dataset.brand;
-      chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
-      write();
-    }));
-    price.addEventListener('change', () => { st.price = price.value; write(); });
-    rom.addEventListener('change', () => { st.rom = rom.value; write(); });
-    avail.addEventListener('change', () => { st.all = avail.checked ? '' : '1'; write(); });
-    month.addEventListener('change', () => { st.mo = month.checked ? '1' : ''; write(); });
-    sort.addEventListener('change', () => { st.sort = sort.value; write(); });
-    read();
-    apply();
-
+    ff.addEventListener('change', submit);
+    ff.addEventListener('submit', (ev) => { ev.preventDefault(); submit(); });
+    ff.classList.add('is-auto');
+    const fb = $('[data-fsheet]');
+    if (fb) fb.addEventListener('click', () => { const open = ff.classList.toggle('is-open'); fb.setAttribute('aria-expanded', String(open)); });
   }
+  const acb = $('.chips--nav [aria-current=true]');
+  if (acb && acb.previousElementSibling) acb.parentNode.scrollLeft = acb.offsetLeft - acb.parentNode.offsetLeft - 16;
+  const more = $('#more');
+  if (more) more.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    if (more.classList.contains('is-busy')) return;
+    more.classList.add('is-busy');
+    const u = new URL(more.href, location.href);
+    u.searchParams.set('part', '1');
+    fetch(u, { headers: { Accept: 'application/json' } }).then((r) => r.json()).then((d) => {
+      $('#list').insertAdjacentHTML('beforeend', d.html);
+      render();
+      history.replaceState(null, '', more.getAttribute('href'));
+      if (d.next) { more.href = d.next; $('span', more).textContent = `${Math.min(24, d.left)} / ${d.left}`; more.classList.remove('is-busy'); } else more.parentNode.remove();
+      const pg = $('.pager'); if (pg) pg.hidden = true;
+    }).catch(() => { location.href = more.href; });
+  });
 
   // "/" focuses the search from anywhere.
   document.addEventListener('keydown', (ev) => {

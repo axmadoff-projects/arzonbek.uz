@@ -1,5 +1,9 @@
 <?php
-/** Sitemap: uz and ru pages with hreflang, one entry per model of every catalog kind. Served at /sitemap.xml by index.php. */
+/**
+ * Sitemaps: /sitemap.xml is an index of /sitemap-pages.xml (site pages, sections, brand pages) and one file per section
+ * (/sitemap-phones.xml, /sitemap-tv.xml…) with uz and ru addresses and hreflang. Thin product pages (one store, no photo)
+ * are left out: they are noindex until they get a second store or a photo.
+ */
 declare(strict_types=1);
 
 require_once __DIR__ . '/app/Store.php';
@@ -10,19 +14,46 @@ $cats = [];
 foreach ($config['kinds'] as $kind => $kc) $cats[$kind] = $store->load($kc['file']) ?? ['products' => []];
 $upd = date('c', (int) ($cats['phones']['updated'] ?? filemtime(__DIR__ . '/app/views.php')));
 $static = date('c', filemtime(__DIR__ . '/app/views.php'));
-$pages = [['', $upd], ['dokonlar/', $upd], ['dokonlarga/', $static], ['haqida/', $static], ['maxfiylik/', $static]];
-foreach ($config['kinds'] as $kind => $kc) if (!empty($cats[$kind]['products'])) $pages[] = [$kc['list'], date('c', (int) ($cats[$kind]['updated'] ?? time()))];
-if (!empty($closed)) $pages = [['', $static]]; // closed site: only the placeholder
-else foreach ($config['kinds'] as $kind => $kc) {
-    $mod = date('c', (int) ($cats[$kind]['updated'] ?? time()));
-    foreach (array_keys($cats[$kind]['products'] ?? []) as $k) if (preg_match('~^[a-z0-9-]{1,90}$~', (string) $k)) $pages[] = [$kc['item'] . $k . '/', $mod];
-}
+$part ??= '';
+$slug = fn(string $s): string => trim((string) preg_replace('~[^a-z0-9]+~', '-', strtolower($s)), '-');
 
 if (!headers_sent()) {
     header('Content-Type: application/xml; charset=utf-8');
     header('Cache-Control: no-cache');
 }
 echo '<?xml version="1.0" encoding="UTF-8"?>', "\n";
+
+if ($part === '' && empty($closed)) {
+    echo '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', "\n";
+    echo '  <sitemap><loc>', $site, '/sitemap-pages.xml</loc><lastmod>', $upd, '</lastmod></sitemap>', "\n";
+    foreach ($config['kinds'] as $kind => $kc) {
+        if (empty($cats[$kind]['products'])) continue;
+        echo '  <sitemap><loc>', $site, '/sitemap-', $kind, '.xml</loc><lastmod>', date('c', (int) ($cats[$kind]['updated'] ?? time())), '</lastmod></sitemap>', "\n";
+    }
+    echo "</sitemapindex>\n";
+    return;
+}
+
+$pages = [];
+if (!empty($closed)) {
+    $pages = [['', $static]]; // closed site: only the placeholder
+} elseif ($part === 'pages') {
+    $pages = [['', $upd], ['dokonlar/', $upd], ['dokonlarga/', $static], ['haqida/', $static], ['maxfiylik/', $static]];
+    foreach ($config['kinds'] as $kind => $kc) {
+        if (empty($cats[$kind]['products'])) continue;
+        $mod = date('c', (int) ($cats[$kind]['updated'] ?? time()));
+        $pages[] = [$kc['list'], $mod];
+        foreach (array_count_values(array_column($cats[$kind]['products'], 'brand')) as $b => $n) if ($n >= 5) $pages[] = [$kc['list'] . $slug((string) $b) . '/', $mod];
+    }
+} elseif (isset($config['kinds'][$part])) {
+    $kc = $config['kinds'][$part];
+    $mod = date('c', (int) ($cats[$part]['updated'] ?? time()));
+    foreach ($cats[$part]['products'] ?? [] as $k => $p) {
+        if (!preg_match('~^[a-z0-9-]{1,90}$~', (string) $k) || (count($p['offers']) < 2 && empty($p['image']))) continue;
+        $pages[] = [$kc['item'] . $k . '/', $mod];
+    }
+}
+
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">', "\n";
 foreach (['/', '/ru/'] as $pre) {
     foreach ($pages as [$path, $mod]) {

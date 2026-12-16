@@ -145,6 +145,12 @@ foreach (['uz', 'ru'] as $lang) {
     check((W::previous(W::product('honor-600-pro-512'))['model'] ?? '') === '500 Pro' && count(v_product_faq('honor-600-pro-512')) === 4, "$lang product: previous model and data FAQ");
     check(str_contains($pp, 'action="' . W::url('xato/') . '"') , "$lang product: error report form");
     check(str_contains(v_partners('bad', ['shop' => '<b>']), '&lt;b&gt;') && str_contains(v_category(), 'data-month="1"'), "$lang partners: old input escaped; catalog has instalment flag");
+    $fq = W::filterFromQuery(['sort' => 'evil', 'page' => '-3', 'brand' => '<x>', 'price' => '1-2', 'all' => 'yes']);
+    check($fq['sort'] === 'price' && $fq['page'] === 1 && $fq['brand'] === '' && $fq['price'] === '1-2' && $fq['all'] === '', "$lang filters: query cleaned");
+    $fb = array_key_first(array_count_values(array_column(W::$cat['products'], 'brand')));
+    $fl = W::filtered(['brand' => $fb] + W::filterFromQuery(['all' => '1']));
+    check($fl && count(array_filter($fl, fn($p) => $p['brand'] !== $fb)) === 0 && str_contains(W::listUrl(W::filterFromQuery([]), ['price' => '0-2000000', 'page' => 2]), '?price=0-2000000&page=2'), "$lang filters: brand filter and URL");
+    check(str_contains(v_category(W::filterFromQuery(['sort' => '-price'])), 'id="filters"') && str_contains(v_category(W::filterFromQuery(['brand' => 'Nope'])), 'class="empty"'), "$lang filters: form and empty state");
 }
 // Inbox: clean fields, daily limit per IP.
 check(Inbox::clean("a\x00b\n  c", 10) === 'a b c' && Inbox::clean(['x'], 5) === '' && Inbox::clean("x\ny", 9, true) === "x\ny", 'inbox: clean');

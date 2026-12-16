@@ -175,7 +175,7 @@ function v_sections(bool $menu = false): string
         foreach ($kinds as $kind) {
             $s = $secs[$kind];
             $brands = '';
-            if ($menu) foreach (array_slice(array_keys($s['brands']), 0, 6) as $b) $brands .= '<a href="' . $s['url'] . '#brand=' . rawurlencode($b) . '">' . e($b) . '</a>';
+            if ($menu) foreach (array_slice(array_keys($s['brands']), 0, 6) as $b) $brands .= '<a href="' . e(W::brandUrl($kind, (string) $b)) . '">' . e($b) . '</a>';
             $h .= '<div class="sec"><a class="sec__a" href="' . $s['url'] . '"><span class="sec__img"><img src="' . $s['ph'] . '" alt="" width="96" height="80" loading="lazy"></span>'
                 . '<span class="sec__t"><b>' . e($s['name']) . '</b><small>' . e(W::t($s['count'] . ' ta model · ' . $s['stores'] . ' ta do‘kon', $s['count'] . ' ' . W::plural($s['count'], 'модель', 'модели', 'моделей') . ' · ' . $s['stores'] . ' ' . W::plural($s['stores'], 'магазин', 'магазина', 'магазинов'))) . '</small>'
                 . ($s['from'] ? '<em>' . e(W::from($s['from'])) . '</em>' : '') . '</span></a>'
@@ -252,10 +252,10 @@ function v_home(): string
 
     // Brands across sections: each goes to the section where it has the most models.
     $bk = [];
-    foreach ($secs as $kind => $s) foreach ($s['brands'] as $b => $n) { $bk[$b]['n'] = ($bk[$b]['n'] ?? 0) + $n; if ($n > ($bk[$b]['top'] ?? 0)) { $bk[$b]['top'] = $n; $bk[$b]['url'] = $s['url']; } }
+    foreach ($secs as $kind => $s) foreach ($s['brands'] as $b => $n) { $bk[$b]['n'] = ($bk[$b]['n'] ?? 0) + $n; if ($n > ($bk[$b]['top'] ?? 0)) { $bk[$b]['top'] = $n; $bk[$b]['url'] = W::brandUrl($kind, (string) $b); } }
     uasort($bk, fn($a, $b) => $b['n'] <=> $a['n']);
     $h .= '<section class="wrap reveal">' . v_two(W::t('Brendlar.', 'Бренды.'), W::t('Eng ko‘p modeli borlar.', 'У кого больше всего моделей.')) . '<div class="chips chips--links">';
-    foreach (array_slice($bk, 0, 18, true) as $b => $x) $h .= '<a href="' . $x['url'] . '#brand=' . rawurlencode((string) $b) . '">' . e((string) $b) . ' <span>' . $x['n'] . '</span></a>';
+    foreach (array_slice($bk, 0, 18, true) as $b => $x) $h .= '<a href="' . e($x['url']) . '">' . e((string) $b) . ' <span>' . $x['n'] . '</span></a>';
     $h .= '</div></section>';
 
     // Stores and how the site works.
@@ -293,32 +293,108 @@ function v_faq(): string
     return $h . '</section>';
 }
 
-function v_category(): string
+/** Cards of one page of the list (also returned alone for "show more"). */
+function v_cards(array $list, int $page, int $per = 24): string
 {
-    $list = W::sorted();
+    $h = '';
+    foreach (array_slice($list, ($page - 1) * $per, $per, true) as $k => $p) $h .= v_card((string) $k, $p, true);
+    return $h;
+}
+
+/** Section list: filters, counts and pages are worked out on the server; the URL keeps the state. */
+function v_category(array $f = [], bool $brandPage = false): string
+{
+    $f += W::filterFromQuery([]);
+    $per = 24;
+    $list = W::filtered($f);
     $count = count($list);
-    $brands = array_count_values(array_column($list, 'brand'));
-    arsort($brands);
-    $roms = array_unique(array_column($list, 'rom'));
-    sort($roms);
-    $h = '<section class="wrap cathead"><nav class="crumbs"><a href="' . W::url() . '">' . e(W::t('Bosh sahifa', 'Главная')) . '</a> / ' . e(W::k('Telefonlar', 'Телефоны', 'Televizorlar', 'Телевизоры')) . '</nav>'
-        . '<h1 class="two">' . e(W::k('Telefonlar.', 'Телефоны.', 'Televizorlar.', 'Телевизоры.')) . ' <span id="found" data-t="' . e(W::t('{n} ta model', '{n} моделей')) . '">' . e(W::t("$count ta model", "$count моделей")) . '</span></h1>'
-        . (W::isTv() ? '' : '</section><section class="top top--cat">' . v_showcase() . '</section><section class="wrap cathead cathead--f">')
-        . '<div class="chips" id="brands"><button type="button" data-brand="" aria-pressed="true">' . e(W::t('Hammasi', 'Все')) . '</button>';
-    foreach ($brands as $b => $n) $h .= '<button type="button" data-brand="' . e($b) . '" aria-pressed="false">' . e($b) . '</button>';
-    $h .= '</div><div class="filters">'
-        . '<label>' . e(W::t('Narx', 'Цена')) . ' <select id="price"><option value="">' . e(W::t('Istalgan', 'Любая')) . '</option>';
-    foreach (W::isTv() ? [[0, 3000000], [3000000, 6000000], [6000000, 10000000], [10000000, 20000000], [20000000, 0]] : [[0, 2000000], [2000000, 4000000], [4000000, 8000000], [8000000, 15000000], [15000000, 0]] as [$a, $b]) {
-        $h .= '<option value="' . $a . '-' . $b . '">' . e($b === 0 ? W::t(W::mln($a) . ' dan qimmat', 'дороже ' . W::mln($a)) : ($a === 0 ? W::t(W::mln($b) . ' gacha', 'до ' . W::mln($b)) : W::mln($a) . ' – ' . W::mln($b))) . '</option>';
+    $pages = max(1, (int) ceil($count / $per));
+    $f['page'] = min($f['page'], $pages);
+    $total = count(W::$cat['products']);
+    $secName = W::kindName(W::$kind);
+    $clean = $f['brand'] === '' && $f['price'] === '' && $f['rom'] === '' && $f['all'] === '' && $f['mo'] === '' && $f['sort'] === 'price' && $f['page'] === 1;
+
+    // Facet counts: each filter counts with the other filters applied; empty values are hidden.
+    $brandN = array_count_values(array_column(W::matching($f, 'brand'), 'brand'));
+    arsort($brandN);
+    $romN = array_count_values(array_map(fn($p) => (string) $p['rom'], W::matching($f, 'rom')));
+    ksort($romN, SORT_NUMERIC);
+    $priceSet = W::matching($f, 'price');
+
+    $title = $brandPage ? W::t($f['brand'] . ' ' . (W::$config['kinds'][W::$kind]['uz_of'] ?? mb_strtolower($secName)), $secName . ' ' . $f['brand']) : $secName;
+    $h = '<section class="wrap cathead"><nav class="crumbs" aria-label="' . e(W::t('Yo‘l', 'Навигация')) . '"><a href="' . W::url() . '">' . e(W::t('Bosh sahifa', 'Главная')) . '</a> / '
+        . ($brandPage ? '<a href="' . W::list() . '">' . e($secName) . '</a> / ' . e($f['brand']) : e($secName)) . '</nav>'
+        . '<h1 class="two">' . e($title . '.') . ' <span id="found">' . e(W::t("$count ta model", $count . ' ' . W::plural($count, 'модель', 'модели', 'моделей'))) . '</span></h1>';
+    if (!W::isTv() && $clean && !$brandPage) $h .= '</section><section class="top top--cat">' . v_showcase() . '</section><section class="wrap cathead cathead--f">';
+
+    // Brands: links (brand pages for big brands), with counts.
+    $h .= '<nav class="chips chips--nav" id="brands" aria-label="' . e(W::t('Brendlar', 'Бренды')) . '"><a href="' . e(W::listUrl($f, ['brand' => '', 'page' => 1])) . '"' . ($f['brand'] === '' ? ' aria-current="true"' : '') . '>' . e(W::t('Hammasi', 'Все')) . '</a>';
+    foreach ($brandN as $b => $n) $h .= '<a href="' . e(W::listUrl($f, ['brand' => (string) $b, 'page' => 1])) . '"' . ($f['brand'] === (string) $b ? ' aria-current="true"' : '') . '>' . e((string) $b) . ' <span>' . $n . '</span></a>';
+    if ($f['brand'] !== '' && !isset($brandN[$f['brand']])) $h .= '<a href="' . e(W::listUrl($f, ['page' => 1])) . '" aria-current="true">' . e($f['brand']) . ' <span>0</span></a>';
+    $h .= '</nav>';
+
+    // Filters: a plain GET form (works without JS); site.js submits it on change. On phones it opens as a sheet.
+    $active = ($f['price'] !== '') + ($f['rom'] !== '') + ($f['mo'] === '1') + ($f['all'] === '1');
+    $h .= '<button type="button" class="fbtn" data-fsheet aria-expanded="false" aria-controls="filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' . e(W::t('Filtrlar', 'Фильтры')) . ($active ? ' <b>' . $active . '</b>' : '') . '</button>'
+        . '<form class="filters" id="filters" method="get" action="' . ($brandPage ? W::list() . W::slug($f['brand']) . '/' : W::list()) . '">';
+    if ($f['brand'] !== '' && !$brandPage) $h .= '<input type="hidden" name="brand" value="' . e($f['brand']) . '">';
+    $h .= '<label>' . e(W::t('Narx', 'Цена')) . ' <select name="price"><option value="">' . e(W::t('Istalgan', 'Любая')) . '</option>';
+    foreach (W::bands() as [$a, $b]) {
+        $n = count(array_filter($priceSet, fn($p) => W::low($p) >= $a && ($b === 0 || W::low($p) < $b)));
+        $v = "$a-$b";
+        if (!$n && $f['price'] !== $v) continue;
+        $h .= '<option value="' . $v . '"' . ($f['price'] === $v ? ' selected' : '') . '>' . e(W::bandLabel($a, $b)) . ' (' . $n . ')</option>';
     }
-    $h .= '</select></label><label>' . e(W::k('Xotira', 'Память', 'Diagonal', 'Диагональ')) . ' <select id="rom"><option value="">' . e(W::t('Istalgan', 'Любая')) . '</option>';
-    foreach ($roms as $r) $h .= '<option value="' . $r . '">' . e(W::isTv() ? $r . '″' : W::mem((int) $r)) . '</option>';
-    $h .= '</select></label><label class="cmp"><input type="checkbox" id="avail" checked>' . e(W::t('Faqat sotuvdagilar', 'Только в наличии')) . '</label><label class="cmp"><input type="checkbox" id="month">' . e(W::t('Bo‘lib to‘lash bor', 'Есть рассрочка')) . '</label>'
-        . '<label>' . e(W::t('Saralash', 'Сортировка')) . ' <select id="sort"><option value="price">' . e(W::t('Avval arzoni', 'Сначала дешёвые')) . '</option><option value="-price">' . e(W::t('Avval qimmati', 'Сначала дорогие')) . '</option><option value="new">' . e(W::t('Yangi qo‘shilganlar', 'Новые на сайте')) . '</option></select></label></div></section>';
-    $h .= '<section class="wrap"><div class="grid" id="list">';
-    foreach ($list as $k => $p) $h .= v_card($k, $p, true);
-    $h .= '</div><p class="more"><button type="button" class="pill" id="more" hidden>' . e(W::t('Yana ko‘rsatish', 'Показать ещё')) . '</button></p><div class="empty" id="empty" hidden>' . v_mascot(120, 155) . '<p>' . e(W::k('Bunday telefon topilmadi. Filtrlarni o‘zgartirib ko‘ring.', 'Таких телефонов не нашлось. Попробуйте изменить фильтры.', 'Bunday televizor topilmadi. Filtrlarni o‘zgartirib ko‘ring.', 'Таких телевизоров не нашлось. Попробуйте изменить фильтры.')) . '</p></div></section>'
-        ;
+    $h .= '</select></label><label>' . e(W::k('Xotira', 'Память', 'Diagonal', 'Диагональ')) . ' <select name="rom"><option value="">' . e(W::t('Istalgan', 'Любая')) . '</option>';
+    foreach ($romN as $r => $n) $h .= '<option value="' . e((string) $r) . '"' . ($f['rom'] === (string) $r ? ' selected' : '') . '>' . e(W::isTv() ? $r . '″' : W::mem((int) $r)) . ' (' . $n . ')</option>';
+    $h .= '</select></label>'
+        . '<label class="cmp"><input type="checkbox" name="all" value="1"' . ($f['all'] === '1' ? ' checked' : '') . '>' . e(W::t('Sotuvda yo‘qlari ham', 'И нет в наличии')) . '</label>'
+        . '<label class="cmp"><input type="checkbox" name="mo" value="1"' . ($f['mo'] === '1' ? ' checked' : '') . '>' . e(W::t('Bo‘lib to‘lash bor', 'Есть рассрочка')) . '</label>'
+        . '<label>' . e(W::t('Saralash', 'Сортировка')) . ' <select name="sort">';
+    foreach (['price' => W::t('Avval arzoni', 'Сначала дешёвые'), '-price' => W::t('Avval qimmati', 'Сначала дорогие'), 'gap' => W::t('Farqi katta', 'Большая разница'), 'new' => W::t('Yangi qo‘shilganlar', 'Новые на сайте')] as $v => $l) {
+        $h .= '<option value="' . $v . '"' . ($f['sort'] === $v ? ' selected' : '') . '>' . e($l) . '</option>';
+    }
+    $h .= '</select></label><button class="pill pill--sm pill--blue fapply">' . e(W::t('Ko‘rsatish', 'Показать')) . '</button></form>';
+
+    // Chosen filters as chips, each removable.
+    $sel = [];
+    if ($f['brand'] !== '' && !$brandPage) $sel[] = [$f['brand'], ['brand' => '']];
+    if ($f['price'] !== '') { [$a, $b] = array_map('intval', explode('-', $f['price'])); $sel[] = [W::bandLabel($a, $b), ['price' => '']]; }
+    if ($f['rom'] !== '') $sel[] = [W::isTv() ? $f['rom'] . '″' : W::mem((int) $f['rom']), ['rom' => '']];
+    if ($f['mo'] === '1') $sel[] = [W::t('Bo‘lib to‘lash', 'Рассрочка'), ['mo' => '']];
+    if ($f['all'] === '1') $sel[] = [W::t('Sotuvda yo‘qlari ham', 'И нет в наличии'), ['all' => '']];
+    if ($sel) {
+        $h .= '<div class="fsel">';
+        foreach ($sel as [$l, $ch]) $h .= '<a href="' . e(W::listUrl($f, $ch + ['page' => 1])) . '" aria-label="' . e(W::t('Olib tashlash: ', 'Убрать: ') . $l) . '">' . e($l) . ' <i aria-hidden="true">×</i></a>';
+        $h .= '<a class="fsel__all" href="' . ($brandPage ? W::list() . W::slug($f['brand']) . '/' : W::list()) . '">' . e(W::t('Tozalash', 'Сбросить')) . '</a></div>';
+    }
+    $h .= '</section>';
+
+    $h .= '<section class="wrap"><div class="grid" id="list">' . v_cards($list, $f['page'], $per) . '</div>';
+    if ($count === 0) {
+        $h .= '<div class="empty">' . v_mascot(120, 155) . '<p>' . e(W::t('Bunday model topilmadi. Filtrlarni o‘zgartirib ko‘ring.', 'Таких моделей не нашлось. Попробуйте изменить фильтры.')) . '</p><a class="pill" href="' . W::list() . '">' . e(W::t('Filtrlarni tozalash', 'Сбросить фильтры')) . '</a></div>';
+    }
+    if ($f['page'] < $pages) {
+        $left = $count - $f['page'] * $per;
+        $h .= '<p class="more"><a class="pill" id="more" href="' . e(W::listUrl($f, ['page' => $f['page'] + 1])) . '" data-left="' . $left . '">' . e(W::t('Yana ko‘rsatish', 'Показать ещё')) . ' <span>' . min($per, $left) . ' / ' . $left . '</span></a></p>';
+    }
+    if ($pages > 1) {
+        $h .= '<nav class="pager" aria-label="' . e(W::t('Sahifalar', 'Страницы')) . '">';
+        for ($i = 1; $i <= $pages; $i++) {
+            if ($pages > 9 && $i > 2 && $i < $pages - 1 && abs($i - $f['page']) > 2) { if (!str_ends_with($h, '…</span>')) $h .= '<span>…</span>'; continue; }
+            $h .= $i === $f['page'] ? '<b aria-current="page">' . $i . '</b>' : '<a href="' . e(W::listUrl($f, ['page' => $i])) . '">' . $i . '</a>';
+        }
+        $h .= '</nav>';
+    }
+    $h .= '</section>';
+
+    // Brand pages of this section (internal links for people and search engines).
+    $bp = W::brandPages();
+    if (!$brandPage && count($bp) > 1) {
+        $h .= '<section class="wrap reveal"><h2 class="tile__t">' . e(W::t($secName . ' brendlar bo‘yicha', $secName . ' по брендам')) . '</h2><div class="chips chips--links">';
+        foreach ($bp as $b => $n) $h .= '<a href="' . W::list() . W::slug((string) $b) . '/">' . e((string) $b) . ' <span>' . $n . '</span></a>';
+        $h .= '</div></section>';
+    }
     return $h;
 }
 
@@ -329,7 +405,7 @@ function v_product(string $key): string
     $offers = Catalog::offers($p);
     $sibs = W::siblings($p);
     $h = '<section class="wrap pdp"><div class="gallery">' . W::img($p, 440, 440, 'gallery__img') . '</div><div class="buy">'
-        . '<nav class="crumbs"><a href="' . W::list() . '">' . e(W::k('Telefonlar', 'Телефоны', 'Televizorlar', 'Телевизоры')) . '</a> / <a href="' . W::list() . '#brand=' . rawurlencode($p['brand']) . '">' . e($p['brand']) . '</a></nav>'
+        . '<nav class="crumbs"><a href="' . W::list() . '">' . e(W::k('Telefonlar', 'Телефоны', 'Televizorlar', 'Телевизоры')) . '</a> / <a href="' . e(W::brandUrl($p['kind'] ?? W::$kind, $p['brand'])) . '">' . e($p['brand']) . '</a></nav>'
         . '<div class="pdp__h"><h1>' . e($p['name']) . ' <span>' . e(W::size($p)) . '</span></h1>' . '<span class="pdp__acts">' . v_favbtn($key, $p, true) . v_cmpbtn($key, $p, true) . '</span></div>';
     if (count($sibs) > 1) {
         $h .= '<div class="mems" aria-label="' . e(W::k('Xotira', 'Память', 'Diagonal', 'Диагональ')) . '">';

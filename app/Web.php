@@ -328,6 +328,94 @@ final class W
         }
     }
 
+    /** Price bands of the current section for the filter. */
+    public static function bands(): array
+    {
+        return self::isTv() ? [[0, 3000000], [3000000, 6000000], [6000000, 10000000], [10000000, 20000000], [20000000, 0]]
+            : [[0, 2000000], [2000000, 4000000], [4000000, 8000000], [8000000, 15000000], [15000000, 0]];
+    }
+    public static function bandLabel(int $a, int $b): string
+    {
+        return $b === 0 ? self::t(self::mln($a) . ' dan qimmat', 'дороже ' . self::mln($a)) : ($a === 0 ? self::t(self::mln($b) . ' gacha', 'до ' . self::mln($b)) : self::mln($a) . ' – ' . self::mln($b));
+    }
+    public static function slug(string $s): string { return trim((string) preg_replace('~[^a-z0-9]+~', '-', strtolower($s)), '-'); }
+    /** Brand by its URL slug in the current section, or null. */
+    public static function brandBySlug(string $slug): ?string
+    {
+        foreach (self::$cat['products'] as $p) if (self::slug($p['brand']) === $slug) return $p['brand'];
+        return null;
+    }
+    /** Brands that get their own page in the current section: 5+ models. brand => count */
+    public static function brandPages(): array
+    {
+        $c = array_count_values(array_column(self::$cat['products'], 'brand'));
+        arsort($c);
+        return array_filter($c, fn($n) => $n >= 5);
+    }
+
+    /** Link to a brand inside a section: its own page with 5+ models, otherwise the filtered list. */
+    public static function brandUrl(string $kind, string $brand): string
+    {
+        $n = count(array_filter(self::$cats[$kind]['products'] ?? [], fn($p) => $p['brand'] === $brand));
+        $list = self::url(self::$config['kinds'][$kind]['list']);
+        return $n >= 5 ? $list . self::slug($brand) . '/' : $list . '?brand=' . rawurlencode($brand);
+    }
+
+    /** Catalog filters from the query string, cleaned. */
+    public static function filterFromQuery(array $q): array
+    {
+        $str = fn($k, $re) => is_string($q[$k] ?? null) && preg_match($re, $q[$k]) ? $q[$k] : '';
+        return ['brand' => mb_substr($str('brand', '~^[\p{L}\p{N} .&+-]{1,40}$~u'), 0, 40), 'price' => $str('price', '~^\d{1,9}-\d{1,9}$~'), 'rom' => $str('rom', '~^\d{1,5}$~'),
+            'all' => ($q['all'] ?? '') === '1' ? '1' : '', 'mo' => ($q['mo'] ?? '') === '1' ? '1' : '', 'sort' => in_array($q['sort'] ?? '', ['-price', 'new', 'gap'], true) ? $q['sort'] : 'price',
+            'page' => max(1, min(500, (int) ($q['page'] ?? 1)))];
+    }
+
+    /** Products of the current section that pass the filters, except the one named in $skip (for facet counts). */
+    public static function matching(array $f, string $skip = ''): array
+    {
+        [$lo, $hi] = $f['price'] !== '' ? array_map('intval', explode('-', $f['price'])) : [0, 0];
+        $out = [];
+        foreach (self::$cat['products'] as $k => $p) {
+            $b = self::best($p);
+            if ($skip !== 'brand' && $f['brand'] !== '' && $p['brand'] !== $f['brand']) continue;
+            if ($skip !== 'rom' && $f['rom'] !== '' && (string) $p['rom'] !== $f['rom']) continue;
+            if ($skip !== 'price' && $f['price'] !== '' && ($b[1]['price'] < $lo || ($hi && $b[1]['price'] >= $hi))) continue;
+            if ($f['all'] !== '1' && !$b[1]['avail']) continue;
+            if ($f['mo'] === '1' && !self::month($p)) continue;
+            $out[$k] = $p;
+        }
+        return $out;
+    }
+
+    /** Filtered and sorted list. */
+    public static function filtered(array $f): array
+    {
+        $list = self::matching($f);
+        $key = match ($f['sort']) {
+            '-price' => fn($p) => [-self::low($p)],
+            'new' => fn($p) => [-(int) ($p['first'] ?? 0), self::low($p)],
+            'gap' => fn($p) => [-self::spread($p)[2], self::low($p)],
+            default => fn($p) => [!self::best($p)[1]['avail'], self::low($p)],
+        };
+        uasort($list, fn($a, $b) => $key($a) <=> $key($b));
+        return $list;
+    }
+
+    /** URL of the current section list with filters (only non-default values). A brand with its own page gets that page. */
+    public static function listUrl(array $f, array $change = []): string
+    {
+        $f = array_merge($f, $change);
+        $own = ($f['brand'] ?? '') !== '' && isset(self::brandPages()[$f['brand']]);
+        $base = self::list() . ($own ? self::slug($f['brand']) . '/' : '');
+        $q = [];
+        foreach (['brand', 'price', 'rom', 'all', 'mo', 'sort', 'page'] as $k) {
+            $v = (string) ($f[$k] ?? '');
+            if ($v === '' || ($k === 'sort' && $v === 'price') || ($k === 'page' && $v === '1') || ($k === 'brand' && $own)) continue;
+            $q[$k] = $v;
+        }
+        return $base . ($q ? '?' . http_build_query($q) : '');
+    }
+
     /** Biggest differences between stores (absolute): key => difference. */
     public static function gaps(int $n = 12): array
     {

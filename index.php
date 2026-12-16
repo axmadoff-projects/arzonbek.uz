@@ -62,6 +62,7 @@ if ($admin) {
 }
 
 if ($reqPath === '/sitemap.xml') { require __DIR__ . '/sitemap.php'; exit; }
+if (preg_match('~^/sitemap-([a-z]{2,20})\.xml$~', $reqPath, $sm) && ($sm[1] === 'pages' || isset($config['kinds'][$sm[1]]))) { $part = $sm[1]; require __DIR__ . '/sitemap.php'; exit; }
 if ($reqPath === '/index.php') { header('Location: /', true, 301); exit; }
 if ($reqPath === '/ru' || $reqPath === '/ru/index.php') { header('Location: /ru/', true, 301); exit; }
 // The design preview is now the real site.
@@ -137,9 +138,25 @@ if ($sub === 'dokonlarga/' && isset($_GET['ok'])) $leadState = 'ok';
 
 $page = null; $key = null;
 if ($sub === '') $page = 'home';
-elseif ($sub === 'telefonlar/') $page = 'category';
-elseif ($sub === 'televizorlar/') { $page = 'category'; W::useKind('tv'); }
-elseif ($sub === 'solishtirish/') $page = 'compare';
+$brandPage = null;
+foreach ($config['kinds'] as $kind => $kc) {
+    if ($sub === $kc['list']) { $page = 'category'; W::useKind($kind); break; }
+    // Brand page inside a section (/televizorlar/samsung/): only brands with 5+ models; smaller ones live as a filter.
+    if (str_starts_with($sub, $kc['list']) && preg_match('~^([a-z0-9-]{1,40})/$~', substr($sub, strlen($kc['list'])), $bm)) {
+        W::useKind($kind);
+        $bn = W::brandBySlug($bm[1]);
+        if ($bn !== null && isset(W::brandPages()[$bn])) { $page = 'category'; $brandPage = $bn; }
+        elseif ($bn !== null) { header('Location: ' . W::brandUrl($kind, $bn), true, 301); exit; }
+        break;
+    }
+}
+if ($page === 'category' && $brandPage === null && is_string($_GET['brand'] ?? null) && isset(W::brandPages()[$_GET['brand']])) {
+    // ?brand=Samsung for a brand with its own page: one address per page.
+    $f0 = W::filterFromQuery($_GET);
+    header('Location: ' . W::listUrl($f0), true, 301); exit;
+}
+if ($page === null) {
+if ($sub === 'solishtirish/') $page = 'compare';
 elseif ($sub === 'dokonlar/') $page = 'stores';
 elseif ($sub === 'haqida/') $page = 'about';
 elseif ($sub === 'maxfiylik/') $page = 'privacy';
@@ -147,6 +164,7 @@ elseif ($sub === 'dokonlarga/') $page = 'partners';
 elseif (preg_match('~^(telefon|televizor)/([a-z0-9-]{1,90})/$~', $sub, $m) && ($pp = W::product($m[2])) && $pp['kind'] === ($m[1] === 'televizor' ? 'tv' : 'phones')) { $page = 'product'; $key = $m[2]; W::useKind($pp['kind']); }
 elseif (preg_match('~^(telefonlar|televizorlar|solishtirish|dokonlar|dokonlarga|haqida|maxfiylik|telefon/[a-z0-9-]{1,90}|televizor/[a-z0-9-]{1,90})$~', $sub) && !str_starts_with($sub, 'go/')) {
     header('Location: ' . $reqPath . '/', true, 301); exit; // canonical URLs end with a slash
+}
 }
 
 if ($page === null) {
@@ -169,13 +187,34 @@ switch ($page) {
             '', v_home(), $ld);
         break;
     case 'category':
-        $lp = W::$config['kinds'][W::$kind]['list'];
-        echo v_page('category', W::k('Telefonlar narxi: eng arzonini toping | Arzonbek', 'Цены на телефоны: найдите дешевле | Arzonbek', 'Televizorlar narxi: eng arzonini toping | Arzonbek', 'Цены на телевизоры: найдите дешевле | Arzonbek'),
-            W::k("$count ta telefon modeli: Samsung, iPhone, Redmi, Honor va boshqalar. Brend, narx va xotira bo‘yicha filtr, eng arzon narx va do‘konga havola.", "$count моделей телефонов: Samsung, iPhone, Redmi, Honor и другие. Фильтр по бренду, цене и памяти, самая низкая цена и ссылка на магазин.",
-                "$count ta televizor modeli: Samsung, LG, Artel, Premier, TCL va boshqalar. Brend, narx va diagonal bo‘yicha filtr, eng arzon narx va do‘konga havola.", "$count моделей телевизоров: Samsung, LG, Artel, Premier, TCL и другие. Фильтр по бренду, цене и диагонали, самая низкая цена и ссылка на магазин."),
-            $lp, v_category(), [['@type' => 'BreadcrumbList', 'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => W::t('Bosh sahifa', 'Главная'), 'item' => W::abs()],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => W::k('Telefonlar', 'Телефоны', 'Televizorlar', 'Телевизоры'), 'item' => W::abs($lp)]]]]);
+        $f = W::filterFromQuery($_GET);
+        if ($brandPage !== null) $f['brand'] = $brandPage;
+        $lp = W::$config['kinds'][W::$kind]['list'] . ($brandPage !== null ? W::slug($brandPage) . '/' : '');
+        // "Show more": the next page of cards only.
+        if (isset($_GET['part'])) {
+            $list = W::filtered($f);
+            $left = max(0, count($list) - $f['page'] * 24);
+            header('Content-Type: application/json; charset=utf-8');
+            header('X-Robots-Tag: noindex');
+            echo json_encode(['html' => v_cards($list, $f['page']), 'left' => $left, 'next' => $left ? W::listUrl($f, ['page' => $f['page'] + 1]) : null], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            exit;
+        }
+        // Any filter, sort or page 2+ is noindex; the clean section and brand pages are the indexable ones.
+        $filtered = $f['price'] !== '' || $f['rom'] !== '' || $f['all'] !== '' || $f['mo'] !== '' || $f['sort'] !== 'price' || $f['page'] > 1 || ($brandPage === null && $f['brand'] !== '');
+        $sec = W::kindName(W::$kind); $secL = mb_strtolower($sec);
+        $count = count(W::filtered(['page' => 1] + $f));
+        if ($brandPage !== null) {
+            $title = W::t("$brandPage " . (W::$config['kinds'][W::$kind]['uz_of'] ?? $secL) . ' narxi | Arzonbek', "$sec $brandPage: цены в магазинах | Arzonbek");
+            $desc = W::t("$count ta $brandPage modeli: do‘konlardagi narxlar, eng arzon narx va do‘konga havola.", "$count " . W::plural($count, 'модель', 'модели', 'моделей') . " $brandPage: цены в магазинах, самая низкая цена и ссылка на магазин.");
+        } else {
+            $title = W::t("$sec narxi: eng arzonini toping | Arzonbek", "Цены: $secL, найдите дешевле | Arzonbek");
+            $top = implode(', ', array_slice(array_keys(W::brandPages()), 0, 4));
+            $desc = W::t("$count ta model: $top va boshqalar. Brend, narx bo‘yicha filtr, eng arzon narx va do‘konga havola.", "$count " . W::plural($count, 'модель', 'модели', 'моделей') . ": $top и другие. Фильтр по бренду и цене, самая низкая цена и ссылка на магазин.");
+        }
+        $crumbs = [['@type' => 'ListItem', 'position' => 1, 'name' => W::t('Bosh sahifa', 'Главная'), 'item' => W::abs()],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => $sec, 'item' => W::abs(W::$config['kinds'][W::$kind]['list'])]];
+        if ($brandPage !== null) $crumbs[] = ['@type' => 'ListItem', 'position' => 3, 'name' => $brandPage, 'item' => W::abs($lp)];
+        echo v_page('category', $title, $desc, $lp, v_category($f, $brandPage !== null), [['@type' => 'BreadcrumbList', 'itemListElement' => $crumbs]], !$filtered);
         break;
     case 'product':
         $p = W::product($key);
@@ -199,7 +238,7 @@ switch ($page) {
         $title = mb_strlen($title . ' | Arzonbek') <= 60 ? $title . ' | Arzonbek' : $title;
         echo v_page('product', $title,
             W::t("{$p['name']} $mem: eng arzon narx " . W::price($low) . ', ' . W::inStores(count($offers)) . '. Narx tarixi va do‘konga havola, Arzonbek.', "{$p['name']} $mem: самая низкая цена " . W::price($low) . ', ' . W::inStores(count($offers)) . '. История цены и ссылка на магазин, Arzonbek.'),
-            $ip, v_product($key), $ld);
+            $ip, v_product($key), $ld, count($p['offers']) > 1 || !empty($p['image']));
         break;
     case 'compare':
         $keys = is_string($_GET['p'] ?? null) ? array_slice(array_filter(explode(',', $_GET['p']), fn($k) => (bool) preg_match('~^[a-z0-9-]{1,90}$~', $k)), 0, 4) : [];
