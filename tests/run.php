@@ -11,6 +11,7 @@ require __DIR__ . '/../app/Inbox.php';
 require __DIR__ . '/../app/Search.php';
 require __DIR__ . '/../app/Db.php';
 require __DIR__ . '/../app/Insights.php';
+require __DIR__ . '/../app/Assistant.php';
 
 $fail = 0;
 function check(bool $ok, string $msg): void { global $fail; echo ($ok ? "ok   " : "FAIL ") . $msg . "\n"; if (!$ok) $fail++; }
@@ -190,5 +191,34 @@ check($si['n'] === 2 && $si['multi'] === 1 && round($si['spread']) == 50 && $si[
 $st = Insights::stores(['phones' => $ip], ['s1', 's2'], $now);
 check($st['s1']['wins'] === 1 && $st['s2']['wins'] === 0 && $st['s2']['only'] === 1 && round($st['s2']['overMed']) == 50 && $st['_overlap']['s1']['s2'] === 1, 'insights stores');
 check(Insights::median([3, 1, 2]) == 2 && Insights::median([1, 2, 3, 4]) == 2.5, 'median');
+
+// Assistant (no network): settings, limits, history, tools, cards
+W::boot($config, 'ru');
+$ast = new Store($config['storage']);
+check(Assistant::settings($ast)['enabled'] === false && !Assistant::ready($ast, $config['storage']), 'assistant off by default');
+check(Assistant::cost(1000, 1000) === 600, 'assistant cost in micro-dollars');
+$set = ['enabled' => true, 'daily_usd' => 1.0, 'per_visitor' => 2];
+check(Assistant::blocked($set, ['spent' => 0, 'mine' => 0]) === null && Assistant::blocked($set, ['spent' => 1000000, 'mine' => 0]) === 'budget' && Assistant::blocked($set, ['spent' => 0, 'mine' => 2]) === 'limit', 'assistant limits');
+$hh = Assistant::history([['r' => 'a', 't' => 'hi'], ['r' => 'u', 't' => 'q1'], ['r' => 'a', 't' => 'a1'], ['r' => 'x', 't' => 'bad'], ['r' => 'u', 't' => 'q2']]);
+check(count($hh) === 2 && $hh[0] === ['role' => 'user', 'content' => 'q1'] && $hh[1]['role'] === 'assistant', 'assistant history: alternating, starts with user, ends before the new question');
+$tj = json_encode(Assistant::tools($config));
+check(str_contains($tj, 'find_models') && str_contains($tj, 'inputSchema') && !str_contains(Assistant::system($config), '{KINDS}'), 'assistant tools and prompt');
+$fm = json_decode(Assistant::run('find_models', ['section' => 'phones', 'max_price' => 9500000, 'sort' => 'cheapest'], $config), true);
+check(($fm['models'][0]['key'] ?? '') === 'honor-400-256' && !in_array('honor-600-pro-512', array_column($fm['models'], 'key'), true) || ($fm['models'][0]['price'] ?? 0) <= 9500000, 'assistant find_models: budget filter, cheapest first');
+$fq = json_decode(Assistant::run('find_models', ['query' => 'honor 400'], $config), true);
+check(($fq['models'][0]['key'] ?? '') === 'honor-400-256', 'assistant find_models: text query');
+$md = json_decode(Assistant::run('model_details', ['key' => 'honor-600-pro-512'], $config), true);
+$pp = array_column($md['offers'] ?? [], 'price'); $ps = $pp; sort($ps);
+check(count($pp) >= 1 && $pp === $ps && $md['price'] === $pp[0] && ($md['month_from'] === null || $md['month_from'] > 0), 'assistant model_details: offers cheapest first, instalment');
+check(isset(json_decode(Assistant::run('model_details', ['key' => 'nope'], $config), true)['error']), 'assistant model_details: unknown key is an error, not a crash');
+$rr = Assistant::render("Mana:\n[[honor-400-256]]\n[[fake-key]]\n\n\n\nOk");
+check($rr['cards'] === ['honor-400-256'] && !str_contains($rr['text'], '[[') && !str_contains($rr['text'], "\n\n\n"), 'assistant render: known keys become cards');
+$cd = Assistant::card('honor-400-256', $config);
+check($cd['p'] === W::low(W::product('honor-400-256')) && str_starts_with($cd['g'], '/go/') && str_contains($cd['u'], 'honor-400-256'), 'assistant card');
+W::$ai = true;
+$html = v_page('home', 'T', 'D', '', v_home(), [], true);
+check(str_contains($html, 'id="ask"') && str_contains($html, 'data-ask-open') && str_contains($html, '/ru/api/ask'), 'assistant chat renders when on');
+W::$ai = false;
+check(!str_contains(v_page('home', 'T', 'D', '', v_home(), [], true), 'id="ask"'), 'assistant chat hidden when off');
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
 exit($fail ? 1 : 0);

@@ -2,3 +2,4 @@
 !/storage/.htaccess
 .DS_Store
 /media/
+/app/vendor/

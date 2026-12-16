@@ -96,7 +96,11 @@ final class Db
         $pdo->exec("CREATE TABLE IF NOT EXISTS runs (
             id $id, ts INT NOT NULL, kind VARCHAR(16) NOT NULL, store VARCHAR(32) NOT NULL, ok INT NOT NULL,
             pages INT NOT NULL DEFAULT 0, items INT NOT NULL DEFAULT 0, models INT NOT NULL DEFAULT 0, sec INT NOT NULL DEFAULT 0)$tail");
-        foreach (['products_low' => 'products (kind, low)', 'products_brand' => 'products (kind, brand)', 'events_day' => 'events (day, type)', 'runs_ts' => 'runs (ts)'] as $ix => $on) {
+        $pdo->exec("CREATE TABLE IF NOT EXISTS ai_log (
+            id $id, day CHAR(10) NOT NULL, ts INT NOT NULL, vh CHAR(16) NOT NULL DEFAULT '', lang CHAR(2) NOT NULL DEFAULT 'uz', adm INT NOT NULL DEFAULT 0,
+            q VARCHAR(500) NOT NULL DEFAULT '', answer $text NOT NULL, cards VARCHAR(500) NOT NULL DEFAULT '', tools VARCHAR(300) NOT NULL DEFAULT '',
+            tin INT NOT NULL DEFAULT 0, tout INT NOT NULL DEFAULT 0, cost INT NOT NULL DEFAULT 0, ok INT NOT NULL DEFAULT 1, ms INT NOT NULL DEFAULT 0)$tail");
+        foreach (['ai_day' => 'ai_log (day, vh)', 'products_low' => 'products (kind, low)', 'products_brand' => 'products (kind, brand)', 'events_day' => 'events (day, type)', 'runs_ts' => 'runs (ts)'] as $ix => $on) {
             try { $pdo->exec(($my ? 'CREATE INDEX ' : 'CREATE INDEX IF NOT EXISTS ') . "$ix ON $on"); } catch (PDOException) { /* already there (MySQL has no IF NOT EXISTS here) */ }
         }
     }
@@ -141,13 +145,18 @@ final class Db
             $pdo = self::get($config);
             if (!$pdo) return;
             $day = (new DateTimeImmutable('now', new DateTimeZone('Asia/Tashkent')))->format('Y-m-d');
-            // A daily visitor hash: counts unique visitors per day, cannot be traced back to an IP.
-            $vh = substr(hash('sha256', $day . '|' . ($server['REMOTE_ADDR'] ?? '') . '|' . $ua . '|' . ($config['site_url'] ?? '')), 0, 16);
+            $vh = self::visitor($config, $server, $day);
             $pdo->prepare('INSERT INTO events (day, ts, type, kind, pkey, store, q, lang, dev, adm, vh) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
                 ->execute([$day, time(), $type, $f['kind'] ?? '', mb_substr($f['key'] ?? '', 0, 100), $f['store'] ?? '', mb_substr($f['q'] ?? '', 0, 80),
                     $f['lang'] ?? 'uz', preg_match('~Mobi|Android|iPhone~', $ua) ? 'm' : 'd', $admin ? 1 : 0, $vh]);
         } catch (Throwable) {
         }
+    }
+
+    /** A daily visitor hash: counts unique visitors per day, cannot be traced back to an IP. */
+    public static function visitor(array $config, array $server, string $day): string
+    {
+        return substr(hash('sha256', $day . '|' . ($server['REMOTE_ADDR'] ?? '') . '|' . ($server['HTTP_USER_AGENT'] ?? '') . '|' . ($config['site_url'] ?? '')), 0, 16);
     }
 
     /** One store update, for the admin's update log. */

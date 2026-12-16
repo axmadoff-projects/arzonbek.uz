@@ -116,6 +116,30 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
   </div>
   <div class="foot__bot"><span>© <?= date('Y') ?> arzonbek.uz</span><span><?= e(W::t('Narxlar har 3 soatda yangilanadi. Do‘kon saytidagi narx asosiy hisoblanadi.', 'Цены обновляются каждые 3 часа. Основной считается цена на сайте магазина.')) ?></span><span class="foot__made"><?= e(W::t('Toshkentda yaratildi', 'Сделано в Ташкенте')) ?></span></div>
 </footer>
+<?php if (W::$ai): ?>
+<button type="button" class="askfab" data-ask-open aria-controls="ask" aria-expanded="false"><img src="<?= W::asset('img/mark.svg') ?>" width="34" height="34" alt=""><span><?= e(W::t('Arzonbekdan so‘rang', 'Спросить Arzonbek')) ?></span></button>
+<section class="ask" id="ask" role="dialog" aria-modal="false" aria-labelledby="ask-t" hidden
+  data-api="<?= W::url('api/ask') ?>"
+  data-err-fail="<?= e(W::t('Hozir javob bera olmadim. Birozdan keyin yana urinib ko‘ring.', 'Сейчас не получилось ответить. Попробуйте чуть позже.')) ?>"
+  data-err-busy="<?= e(W::t('Hozir savollar juda ko‘p. Bir daqiqadan keyin yozing.', 'Сейчас много вопросов. Напишите через минуту.')) ?>"
+  data-err-limit="<?= e(W::t('Bugungi savollar limiti tugadi. Ertaga yana yozing, qidiruv esa doim ishlaydi.', 'Лимит вопросов на сегодня закончился. Пишите завтра, а поиск работает всегда.')) ?>"
+  data-err-budget="<?= e(W::t('Arzonbek bugun dam olyapti. Ertaga qaytadi, qidiruv esa doim ishlaydi.', 'Arzonbek сегодня отдыхает. Вернётся завтра, а поиск работает всегда.')) ?>"
+  data-err-off="<?= e(W::t('Yordamchi hozir o‘chirilgan.', 'Помощник сейчас выключен.')) ?>"
+  data-err-refusal="<?= e(W::t('Bu savolga javob bera olmayman. Texnika va narxlar haqida so‘rang.', 'На этот вопрос не отвечу. Спросите про технику и цены.')) ?>"
+  data-stores="<?= e(W::t('{n} ta do‘kon', 'магазинов: {n}')) ?>" data-buy="<?= e(W::t('Do‘konga', 'В магазин')) ?>" data-in="<?= e(W::t('da', ' — в ')) ?>" data-sum="<?= e(W::t('so‘m', 'сум')) ?>">
+  <header class="ask__h"><img src="<?= W::asset('img/mark.svg') ?>" width="40" height="40" alt=""><div><b id="ask-t">Arzonbek</b><small><?= e(W::t('Narxlarni do‘konlardan solishtirib beraman', 'Сравниваю цены по магазинам')) ?></small></div><button type="button" class="ask__x" data-ask-new title="<?= e(W::t('Yangi suhbat', 'Новый разговор')) ?>" aria-label="<?= e(W::t('Yangi suhbat', 'Новый разговор')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg></button><button type="button" class="ask__x" data-ask-close aria-label="<?= e(W::t('Yopish', 'Закрыть')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="ask__log" data-ask-log aria-live="polite">
+    <div class="ask__m ask__m--a"><?= e(W::t('Salom! Men Arzonbek. Qanday telefon yoki televizor qidiryapsiz? Byudjet va nima muhimligini yozing: eng arzon do‘konni topib beraman.', 'Привет! Я Arzonbek. Какой телефон или телевизор ищете? Напишите бюджет и что важно: найду, где дешевле всего.')) ?></div>
+    <div class="ask__chips" data-ask-chips>
+      <button type="button" data-ask-q="<?= e(W::t('3 mln gacha eng yaxshi telefon qaysi?', 'Какой лучший телефон до 3 млн?')) ?>"><?= e(W::t('3 mln gacha telefon', 'Телефон до 3 млн')) ?></button>
+      <button type="button" data-ask-q="<?= e(W::t('iPhone 16 qayerda arzon?', 'Где дешевле iPhone 16?')) ?>"><?= e(W::t('iPhone 16 qayerda arzon?', 'Где дешевле iPhone 16?')) ?></button>
+      <button type="button" data-ask-q="<?= e(W::t('55 dyuymli televizor, 6 mln gacha', 'Телевизор 55 дюймов до 6 млн')) ?>"><?= e(W::t('55″ televizor 6 mln gacha', 'Телевизор 55″ до 6 млн')) ?></button>
+    </div>
+  </div>
+  <form class="ask__f" data-ask-form><label class="sr" for="ask-q"><?= e(W::t('Savolingiz', 'Ваш вопрос')) ?></label><textarea id="ask-q" name="q" rows="1" maxlength="400" placeholder="<?= e(W::t('Savolingizni yozing…', 'Напишите вопрос…')) ?>" required></textarea><button type="submit" aria-label="<?= e(W::t('Yuborish', 'Отправить')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
+  <p class="ask__note"><?= e(W::t('Arzonbek sun’iy intellekt, xato qilishi mumkin. Narxni do‘konda tekshiring.', 'Arzonbek — ИИ и может ошибаться. Цену проверяйте в магазине.')) ?></p>
+</section>
+<?php endif; ?>
 <div class="fly" data-fly>
   <div class="fly__panel" id="flypanel" role="dialog" aria-modal="false" hidden data-remove="<?= e(W::t('Olib tashlash', 'Убрать')) ?>">
     <div class="fly__h"><b data-fly-title></b><button type="button" class="fly__clear" data-fly-clear><?= e(W::t('Tozalash', 'Очистить')) ?></button><button type="button" class="fly__close" data-fly-close aria-label="<?= e(W::t('Yopish', 'Закрыть')) ?>">×</button></div>

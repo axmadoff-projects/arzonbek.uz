@@ -17,6 +17,8 @@ final class W
     public static array $hists = [];
     public static array $statuses = [];
     public static string $today = '';
+    /** The assistant chat is on (enabled in the admin and a key is saved). */
+    public static bool $ai = false;
     /** Admin corrections (storage/overrides.json) and section settings (storage/sections.json). */
     public static array $overrides = [];
     public static array $sectionCfg = [];

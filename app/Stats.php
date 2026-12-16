@@ -96,4 +96,37 @@ final class Stats
         }
         return $out;
     }
+
+    /** Assistant per day: [day => [n (questions), ok, cost (micro-dollars), users]], oldest first, gaps filled. */
+    public function aiDaily(int $days = 30): array
+    {
+        $out = [];
+        for ($i = $days - 1; $i >= 0; $i--) $out[self::day($i)] = ['n' => 0, 'ok' => 0, 'cost' => 0, 'users' => 0];
+        foreach ($this->rows('SELECT day, COUNT(*) n, SUM(ok) ok, SUM(cost) cost, COUNT(DISTINCT vh) users FROM ai_log WHERE day >= ?' . $this->adm() . ' GROUP BY day', [self::day($days - 1)]) as $r) {
+            if (isset($out[$r['day']])) $out[$r['day']] = ['n' => (int) $r['n'], 'ok' => (int) $r['ok'], 'cost' => (int) $r['cost'], 'users' => (int) $r['users']];
+        }
+        return $out;
+    }
+
+    /** Spend in micro-dollars from a day on, admin's own questions included (they cost money too). */
+    public function aiCost(string $from): int
+    {
+        return (int) ($this->rows('SELECT COALESCE(SUM(cost),0) c FROM ai_log WHERE day >= ?', [$from])[0]['c'] ?? 0);
+    }
+
+    /** Latest questions; $filter: '' all, 'nocards' answered without a model card, 'errors' failed. */
+    public function aiRecent(int $limit = 60, string $filter = ''): array
+    {
+        $w = ['' => '', 'nocards' => " AND ok = 1 AND cards = ''", 'errors' => ' AND ok = 0'][$filter] ?? '';
+        return $this->rows('SELECT * FROM ai_log WHERE 1 = 1' . $w . ' ORDER BY id DESC LIMIT ' . (int) $limit);
+    }
+
+    /** Models the assistant recommended most: key => times. */
+    public function aiCards(int $days = 30, int $limit = 10): array
+    {
+        $n = [];
+        foreach ($this->rows("SELECT cards FROM ai_log WHERE day >= ? AND cards <> ''" . $this->adm(), [self::day($days - 1)]) as $r) foreach (explode(',', $r['cards']) as $k) $n[$k] = ($n[$k] ?? 0) + 1;
+        arsort($n);
+        return array_slice($n, 0, $limit, true);
+    }
 }

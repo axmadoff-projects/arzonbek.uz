@@ -152,3 +152,11 @@ tr:hover td{background:#fafbfd}
 .heat td{min-width:64px;font-weight:700}
 @media (max-width:1280px){.minis{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:760px){.minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cols--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.form{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.form label:not(.chk){display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13px}
+.form input[type=password]{height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.form .num{width:140px}
+td.ans{max-width:420px;color:var(--sub)}
+.row a[aria-current]{font-weight:800;color:var(--ink)}
+@media (max-width:1000px){.cols--2{grid-template-columns:1fr}}

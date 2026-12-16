@@ -1,0 +1,17 @@
+{
+    "name": "axmadoff-projects/arzonbek",
+    "description": "Arzonbek price comparison site",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.3",
+        "anthropic-ai/sdk": "^1.22",
+        "guzzlehttp/guzzle": "^7"
+    },
+    "config": {
+        "vendor-dir": "app/vendor",
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "platform": {"php": "8.3.6"}
+    }
+}

@@ -14,6 +14,7 @@ require __DIR__ . '/../app/Search.php';
 require __DIR__ . '/../app/Db.php';
 require __DIR__ . '/../app/Stats.php';
 require __DIR__ . '/../app/Insights.php';
+require __DIR__ . '/../app/Assistant.php';
 require __DIR__ . '/../app/Web.php';
 require __DIR__ . '/ui.php';
 $config = require __DIR__ . '/../app/config.php';
@@ -85,6 +86,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $store->save($ov, 'overrides');
             header('Location: ' . $back('products', $act, ['k' => $key]), true, 303); exit;
         }
+        if ($act === 'ai') {
+            $cur = Assistant::settings($store);
+            $new = ['enabled' => !empty($_POST['enabled']), 'daily_usd' => max(0, min(100, round((float) str_replace(',', '.', (string) ($_POST['daily_usd'] ?? '1')), 2))), 'per_visitor' => max(1, min(500, (int) ($_POST['per_visitor'] ?? 20)))];
+            $store->save($new, 'assistant');
+            $log('Помощник: ' . ($new['enabled'] ? 'включён' : 'выключен') . ", лимит \${$new['daily_usd']}/день, {$new['per_visitor']} вопросов на посетителя");
+            header('Location: ' . $back('assistant', 'saved'), true, 303); exit;
+        }
+        if ($act === 'ai-key') {
+            $k = trim((string) ($_POST['api_key'] ?? ''));
+            $file = $config['storage'] . '/anthropic.json';
+            if ($k === '' || !preg_match('~^sk-ant-[A-Za-z0-9_\-]{20,300}$~', $k)) { header('Location: ' . $back('assistant', 'key-bad'), true, 303); exit; }
+            file_put_contents($file, json_encode(['key' => $k, 'at' => time()]), LOCK_EX);
+            @chmod($file, 0600);
+            $log('Помощник: сохранён новый API-ключ');
+            header('Location: ' . $back('assistant', 'key-saved'), true, 303); exit;
+        }
+        if ($act === 'ai-key-del') {
+            @unlink($config['storage'] . '/anthropic.json');
+            $log('Помощник: API-ключ удалён');
+            header('Location: ' . $back('assistant', 'key-deleted'), true, 303); exit;
+        }
+        if ($act === 'ai-check') {
+            require_once __DIR__ . '/../app/AskClaude.php';
+            $why = AskClaude::check($config['storage']);
+            header('Location: ' . $back('assistant', $why === '' ? 'key-ok' : 'key-fail', $why === '' ? [] : ['why' => $why]), true, 303); exit;
+        }
         if ($act === 'inbox') {
             $id = preg_match('~^[a-f0-9]{12}$~', (string) ($_POST['id'] ?? '')) ? $_POST['id'] : '';
             $st = in_array($_POST['state'] ?? '', ['new', 'work', 'done'], true) ? $_POST['state'] : 'new';
@@ -108,14 +135,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $okText = ['open' => 'Сайт открыт для всех.', 'close' => 'Сайт закрыт: посетители видят заглушку.', 'saved' => 'Сохранено.', 'hide' => 'Товар скрыт с сайта.', 'unhide' => 'Товар снова на сайте.',
     'merged' => 'Модели склеены. Старый адрес ведёт на эту модель.', 'unmerge' => 'Склейка снята.', 'merge-bad' => 'Не получилось: нужна существующая модель того же раздела.',
-    'started' => 'Обновление запущено в фоне, через пару минут оно появится в журнале.', 'run-bad' => 'Сервер не разрешает запуск из админки. Команда: php8.3 cron/update.php --kind=… --store=…'];
+    'started' => 'Обновление запущено в фоне, через пару минут оно появится в журнале.', 'run-bad' => 'Сервер не разрешает запуск из админки. Команда: php8.3 cron/update.php --kind=… --store=…',
+    'key-saved' => 'Ключ сохранён. Нажмите «Проверить ключ».', 'key-bad' => 'Это не похоже на ключ Anthropic: он начинается с sk-ant-.', 'key-deleted' => 'Ключ удалён, помощник не отвечает.',
+    'key-ok' => 'Ключ работает: Claude ответил.', 'key-fail' => 'Ключ не работает: '];
+if (($_GET['ok'] ?? '') === 'key-fail') $okText['key-fail'] .= mb_substr((string) ($_GET['why'] ?? ''), 0, 160);
 if (isset($okText[$_GET['ok'] ?? ''])) $msg = $okText[$_GET['ok']];
-if (in_array($_GET['ok'] ?? '', ['merge-bad', 'run-bad'], true)) { $err = $msg; $msg = null; }
+if (in_array($_GET['ok'] ?? '', ['merge-bad', 'run-bad', 'key-bad', 'key-fail'], true)) { $err = $msg; $msg = null; }
 
 $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 $v = fn(string $f): string => '/assets/' . $f . '?v=' . filemtime(__DIR__ . '/../assets/' . $f);
 $in = $auth->loggedIn();
-$nav = ['dashboard' => 'Дашборд', 'analytics' => 'Аналитика', 'sections' => 'Разделы', 'stores' => 'Магазины', 'products' => 'Товары', 'runs' => 'Обновления', 'inbox' => 'Входящие', 'settings' => 'Настройки'];
+$nav = ['dashboard' => 'Дашборд', 'analytics' => 'Аналитика', 'sections' => 'Разделы', 'stores' => 'Магазины', 'products' => 'Товары', 'runs' => 'Обновления', 'inbox' => 'Входящие', 'assistant' => 'Помощник', 'settings' => 'Настройки'];
 $icons = [
     'dashboard' => '<rect x="4" y="4" width="7" height="9" rx="2"/><rect x="13" y="4" width="7" height="5" rx="2"/><rect x="13" y="11" width="7" height="9" rx="2"/><rect x="4" y="15" width="7" height="5" rx="2"/>',
     'analytics' => '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
@@ -124,6 +154,7 @@ $icons = [
     'products' => '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
     'runs' => '<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',
     'inbox' => '<path d="M4 13l2.5-8h11L20 13v6H4zM4 13h5l1 2h4l1-2h5"/>',
+    'assistant' => '<path d="M5 18l-1.5 3.5L8 20a9 9 0 1 0-3-2z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>',
     'settings' => '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
 ];
 if (!isset($nav[$page])) $page = 'dashboard';
@@ -411,6 +442,63 @@ if ($in) {
             foreach (array_slice($reports, 0, 150) as $r) $body .= '<tr><td>' . $sel($r) . '</td><td>' . date('d.m H:i', (int) $r['at']) . '</td><td><a href="' . $plink($r['key']) . '">' . $e($name($r['key'])) . '</a></td><td>' . $e($storeName($r['store'])) . '</td><td>' . $e($kinds[$r['kind']] ?? $r['kind']) . '</td><td class="r">' . a_n((int) $r['price']) . '</td><td>' . $e($r['note'] ?? '') . '</td></tr>';
             $body .= '</table></div>'; }
         $body .= '</section>';
+    }
+
+    if ($page === 'assistant') {
+        $set = Assistant::settings($store);
+        $hasKey = Assistant::hasKey($config['storage']);
+        $ad = $stats->aiDaily(30);
+        $usd = fn(int $micro) => '$' . number_format($micro / 1e6, $micro < 1e5 ? 3 : 2, ',', ' ');
+        $today = $ad[Stats::day(0)] ?? ['n' => 0, 'ok' => 0, 'cost' => 0, 'users' => 0];
+        $n30 = array_sum(array_column($ad, 'n')); $ok30 = array_sum(array_column($ad, 'ok'));
+        $costToday = $stats->aiCost(Stats::day(0)); $cost30 = $stats->aiCost(Stats::day(29));
+        $state = !$hasKey ? a_status('warn', 'нет ключа') : ($set['enabled'] ? a_status('good', 'включён') : a_status('warn', 'выключен'));
+        $body .= $note . '<div class="tiles">'
+            . a_tile('Состояние', $set['enabled'] && $hasKey ? 'Включён' : 'Не отвечает', null, $hasKey ? 'ключ сохранён' : 'нужен API-ключ')
+            . a_tile('Вопросов сегодня', a_n($today['n']), null, 'людей: ' . a_n($today['users']))
+            . a_tile('Расход сегодня', $usd($costToday), null, 'лимит ' . $usd((int) ($set['daily_usd'] * 1e6)) . ' в день')
+            . a_tile('Расход за 30 дней', $usd($cost30), null, $n30 ? 'в среднем ' . $usd((int) round($cost30 / max(1, $n30))) . ' за вопрос' : 'пока нет вопросов')
+            . a_tile('Вопросов за 30 дней', a_n($n30), null, 'с ответом: ' . ($n30 ? round($ok30 / $n30 * 100) : 0) . '%')
+            . a_tile('Модель', 'Haiku 5.5', null, '$0,10 / $0,50 за 1 млн токенов')
+            . '</div>';
+        $body .= '<div class="cols cols--2"><section class="card"><h2>Настройки ' . $state . '</h2>'
+            . '<form method="post" class="form"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="act" value="ai">'
+            . '<label class="chk"><input type="checkbox" name="enabled" value="1"' . ($set['enabled'] ? ' checked' : '') . '> Показывать помощника на сайте</label>'
+            . '<label>Дневной лимит расходов, $<input class="num" type="number" name="daily_usd" min="0" max="100" step="0.1" value="' . $e((string) $set['daily_usd']) . '"></label>'
+            . '<label>Вопросов от одного посетителя в день<input class="num" type="number" name="per_visitor" min="1" max="500" value="' . (int) $set['per_visitor'] . '"></label>'
+            . '<p class="muted small">Когда лимит расходов на день исчерпан, чат вежливо отвечает «вернусь завтра». Пока сайт закрыт, помощника видите только вы.</p>'
+            . '<p><button class="btn btn--blue">Сохранить</button></p></form></section>'
+            . '<section class="card"><h2>API-ключ Anthropic</h2>'
+            . '<p>' . ($hasKey ? a_status('good', 'ключ сохранён на сервере') : a_status('warn', 'ключа нет')) . '</p>'
+            . '<p class="muted small">Ключ создаётся на console.anthropic.com → API Keys, там же пополняется баланс. Ключ хранится в storage на сервере и обратно не показывается.</p>'
+            . '<form method="post" class="form"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="act" value="ai-key">'
+            . '<label>' . ($hasKey ? 'Заменить ключ' : 'Ключ') . '<input type="password" name="api_key" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>'
+            . '<p><button class="btn btn--blue">Сохранить ключ</button></p></form>'
+            . ($hasKey ? '<div class="row"><form method="post"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="act" value="ai-check"><button class="btn">Проверить ключ</button></form>'
+                . '<form method="post"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="act" value="ai-key-del"><button class="btn btn--red">Удалить ключ</button></form></div>' : '')
+            . '</section></div>';
+        $body .= '<div class="cols"><section class="card card--wide"><h2>Вопросы по дням <small>30 дней</small></h2>'
+            . '<div class="scrollx">' . a_columns(array_combine(array_keys($ad), array_column($ad, 'n')), 'Вопросы') . '</div>'
+            . a_table(['День', 'Вопросов', 'С ответом', 'Людей', 'Расход'], array_map(fn($d, $r) => [a_day($d), $r['n'], $r['ok'], $r['users'], $usd($r['cost'])], array_keys($ad), $ad), 'Таблица по дням') . '</section></div>';
+        $top = $stats->aiCards(30);
+        $tl = []; $links = [];
+        foreach ($top as $k => $n) { $tl[$name($k)] = $n; $links[$name($k)] = $plink($k); }
+        $body .= '<section class="card"><h2>Что советует чаще всего <small>30 дней</small></h2>' . a_hbars($tl, $links) . '</section>';
+        $flt = in_array($_GET['f'] ?? '', ['nocards', 'errors'], true) ? $_GET['f'] : '';
+        $body .= '<section class="card"><h2>Последние вопросы</h2><div class="row small"><a href="/admin/?p=assistant"' . ($flt === '' ? ' aria-current="page"' : '') . '>Все</a> · <a href="/admin/?p=assistant&amp;f=nocards"' . ($flt === 'nocards' ? ' aria-current="page"' : '') . '>Без модели в ответе</a> · <a href="/admin/?p=assistant&amp;f=errors"' . ($flt === 'errors' ? ' aria-current="page"' : '') . '>Ошибки</a></div>';
+        $rows = $stats->aiRecent(60, $flt);
+        $aiErr = ['auth' => 'ошибка: ключ не принят', 'nokey' => 'ошибка: нет ключа', 'network' => 'ошибка: нет связи с Anthropic', 'busy' => 'ошибка: лимит запросов Anthropic', 'refusal' => 'отказ модели (тема не по делу)', 'empty' => 'пустой ответ', 'rounds' => 'не уложился в 4 шага поиска', 'fail' => 'ошибка сервера'];
+        if (!$rows) $body .= '<p class="empty">Пока вопросов нет.</p>';
+        else {
+            $body .= '<div class="tbl"><table><tr><th>Когда</th><th>Вопрос</th><th>Ответ</th><th>Карточки</th><th class="r">Токены</th><th class="r">Цена</th><th class="r">Время</th></tr>';
+            foreach ($rows as $r) {
+                $cards = array_filter(explode(',', (string) $r['cards']));
+                $body .= '<tr><td>' . date('d.m H:i', (int) $r['ts']) . ($r['adm'] ? ' <small class="muted">вы</small>' : '') . '</td><td>' . $e($r['q']) . '</td><td class="ans">' . ($r['ok'] ? $e(mb_strimwidth(preg_replace('~\[\[[^\]]+\]\]~', '', (string) $r['answer']), 0, 220, '…')) : '<span class="bad">' . $e($aiErr[substr((string) $r['answer'], 6)] ?? (string) $r['answer']) . '</span>') . '</td>'
+                    . '<td>' . implode('<br>', array_map(fn($k) => '<a href="' . $plink($k) . '">' . $e($name($k)) . '</a>', $cards)) . '</td><td class="r">' . a_n((int) $r['tin'] + (int) $r['tout']) . '</td><td class="r">' . $usd((int) $r['cost']) . '</td><td class="r">' . round((int) $r['ms'] / 1000, 1) . ' с</td></tr>';
+            }
+            $body .= '</table></div>';
+        }
+        $body .= '<p class="muted small">Вопросы хранятся без IP-адреса, как и вся статистика.</p></section>';
     }
 
     if ($page === 'settings') {

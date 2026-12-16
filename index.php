@@ -12,6 +12,7 @@ require_once __DIR__ . '/app/views.php';
 require_once __DIR__ . '/app/layout.php';
 require_once __DIR__ . '/app/Auth.php';
 require_once __DIR__ . '/app/Inbox.php';
+require_once __DIR__ . '/app/Assistant.php';
 $config = require __DIR__ . '/app/config.php';
 $i18n   = require __DIR__ . '/app/i18n.php';
 
@@ -71,6 +72,7 @@ if (preg_match('~^(/ru)?/preview(/.*)?$~', $reqPath, $m)) { header('Location: ' 
 $lang = str_starts_with($reqPath, '/ru/') ? 'ru' : 'uz';
 $sub = $lang === 'ru' ? substr($reqPath, 4) : substr($reqPath, 1);
 W::boot($config, $lang);
+W::$ai = Assistant::ready(new Store($config['storage']), $config['storage']);
 W::$preview = $admin && !$siteOpen;
 
 // Header search: up to 8 models as JSON. From the database; from the JSON catalogs while it is unavailable.
@@ -87,6 +89,35 @@ if ($sub === 'api/search') {
     if (!$items && mb_strlen($q) >= 3 && !empty($_GET['f'])) Db::event($config, 'miss', ['q' => mb_strtolower($q), 'lang' => $lang], $_SERVER, $admin);
     echo json_encode(['q' => $q, 'items' => $items], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;
+}
+
+// The Arzonbek assistant: POST {q, h: [{r: u|a, t}]} -> {text, cards} or {error}.
+if ($sub === 'api/ask') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('X-Robots-Tag: noindex');
+    header('Cache-Control: private, no-store');
+    $reply = function (array $r, int $code = 200) { http_response_code($code); echo json_encode($r, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; };
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !Inbox::sameSite($_SERVER)) $reply(['error' => 'bad'], 400);
+    $in = json_decode((string) file_get_contents('php://input', false, null, 0, 40000), true);
+    $q = is_array($in) && is_string($in['q'] ?? null) ? trim(mb_substr($in['q'], 0, Assistant::MAX_Q)) : '';
+    if ($q === '') $reply(['error' => 'empty'], 400);
+    $store = new Store($config['storage']);
+    $set = Assistant::settings($store);
+    if (!Assistant::hasKey($config['storage'])) $set['enabled'] = false;
+    $pdo = Db::get($config);
+    $day = (new DateTimeImmutable('now', new DateTimeZone('Asia/Tashkent')))->format('Y-m-d');
+    $vh = Db::visitor($config, $_SERVER, $day);
+    if ($why = Assistant::blocked($set, Assistant::usage($pdo, $day, $vh))) $reply(['error' => $why]);
+    require_once __DIR__ . '/app/AskClaude.php';
+    $t0 = microtime(true);
+    $msgs = Assistant::history($in['h'] ?? []);
+    $msgs[] = ['role' => 'user', 'content' => $q];
+    $a = AskClaude::answer($config, $pdo, $msgs);
+    $r = $a['ok'] ? Assistant::render($a['answer']) : ['text' => '', 'cards' => []];
+    Assistant::log($pdo, ['day' => $day, 'vh' => $vh, 'lang' => $lang, 'adm' => $admin, 'q' => $q, 'answer' => $a['ok'] ? $a['answer'] : 'ERROR ' . $a['error'],
+        'cards' => $r['cards'], 'tools' => $a['tools'], 'tin' => $a['tin'], 'tout' => $a['tout'], 'cost' => $a['cost'], 'ok' => $a['ok'], 'ms' => (int) ((microtime(true) - $t0) * 1000)]);
+    if (!$a['ok']) $reply(['error' => in_array($a['error'], ['refusal', 'busy'], true) ? $a['error'] : 'fail']);
+    $reply(['text' => $r['text'], 'cards' => array_values(array_filter(array_map(fn($k) => Assistant::card($k, $config), $r['cards'])))]);
 }
 
 // Outbound link to a store: only URLs from our catalog (no open redirect).

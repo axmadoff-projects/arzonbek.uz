@@ -475,4 +475,87 @@
   // Compare: only differences.
   const diff = $('#diff');
   if (diff) diff.addEventListener('change', () => $('.compare').classList.toggle('only-diff', diff.checked));
+
+  // Arzonbek assistant chat. The conversation lives in this tab only (sessionStorage) and is forgotten when it closes.
+  const ask = $('#ask');
+  if (ask) {
+    const log = $('[data-ask-log]', ask), form = $('[data-ask-form]', ask), ta = $('textarea', form), send = $('button', form);
+    const fabs = $$('.askfab');
+    const KEY = 'ab_ask';
+    let hist = [], busy = false;
+    try { hist = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) { hist = []; }
+    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(hist.slice(-20))); } catch (e) {} };
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmt = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+    const num = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+    const bottom = () => { log.scrollTop = log.scrollHeight; };
+    const bubble = (who, html) => { const d = document.createElement('div'); d.className = 'ask__m ask__m--' + who; d.innerHTML = html; log.append(d); bottom(); return d; };
+    const drop = (n) => { if (n && n.parentNode) n.parentNode.removeChild(n); };
+    const cards = (list) => {
+      if (!list || !list.length) return;
+      const w = document.createElement('div'); w.className = 'ask__cards';
+      list.forEach((c) => {
+        const a = document.createElement('a'); a.className = 'ask__card'; a.href = c.u;
+        a.innerHTML = '<img src="' + esc(c.i) + '" alt="" loading="lazy" width="56" height="56"><b>' + esc(c.n) + '</b><strong>' + num(c.p) + ' ' + esc(ask.dataset.sum) + '</strong>'
+          + '<span>' + esc(c.s) + ' · ' + esc(ask.dataset.stores.replace('{n}', c.c)) + '</span>';
+        const img = a.querySelector('img'); img.addEventListener('error', () => { if (img.src.indexOf(c.ph) < 0) img.src = c.ph; });
+        const go = document.createElement('a'); go.className = 'pill pill--blue'; go.href = c.g; go.rel = 'nofollow sponsored'; go.target = '_blank'; go.textContent = ask.dataset.buy + ' →';
+        a.append(go); w.append(a);
+      });
+      log.append(w); bottom();
+    };
+    hist.forEach((m) => { if (m.r === 'u') bubble('u', esc(m.t)); else { bubble('a', fmt(m.t)); cards(m.c); } });
+    const chips = $('[data-ask-chips]', ask);
+    if (hist.length && chips) chips.hidden = true;
+    const open = (q) => {
+      ask.hidden = false; fabs.forEach((f) => f.setAttribute('aria-expanded', 'true')); document.documentElement.classList.add('ask-open');
+      if (q) ta.value = q;
+      setTimeout(() => { ta.focus(); bottom(); }, 30);
+    };
+    const close = () => { ask.hidden = true; fabs.forEach((f) => f.setAttribute('aria-expanded', 'false')); document.documentElement.classList.remove('ask-open'); };
+    document.addEventListener('click', (ev) => {
+      const o = ev.target.closest('[data-ask-open]');
+      if (o) { ev.preventDefault(); open(o.dataset.askQ || ''); return; }
+      const q = ev.target.closest('[data-ask-q]');
+      if (q && ask.contains(q)) { ev.preventDefault(); ta.value = q.dataset.askQ; form.requestSubmit(); }
+    });
+    $('[data-ask-close]', ask).addEventListener('click', close);
+    $('[data-ask-new]', ask).addEventListener('click', () => {
+      hist = []; save();
+      $$('.ask__m, .ask__cards', log).slice(1).forEach(drop);
+      if (chips) { chips.hidden = false; log.append(chips); }
+      ta.focus();
+    });
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !ask.hidden) close(); });
+    const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; };
+    ta.addEventListener('input', grow);
+    ta.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); form.requestSubmit(); } });
+    const errText = (code) => ask.dataset['err' + code.charAt(0).toUpperCase() + code.slice(1)] || ask.dataset.errFail;
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const q = ta.value.trim();
+      if (!q || busy) return;
+      busy = true; send.disabled = true;
+      if (chips) chips.hidden = true;
+      bubble('u', esc(q)); ta.value = ''; grow();
+      const wait = bubble('a', '<span class="ask__dots" aria-label="…"><i></i><i></i><i></i></span>');
+      const prev = hist.map((m) => ({ r: m.r, t: m.t }));
+      hist.push({ r: 'u', t: q }); save();
+      try {
+        const res = await fetch(ask.dataset.api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, h: prev }), credentials: 'same-origin' });
+        const j = await res.json().catch(() => ({ error: 'fail' }));
+        drop(wait);
+        if (j.error || !res.ok) {
+          bubble('err', esc(errText(j.error || 'fail')));
+          hist.pop(); save();
+        } else {
+          bubble('a', fmt(j.text || '')); cards(j.cards);
+          hist.push({ r: 'a', t: j.text || '', c: j.cards || [] }); save();
+        }
+      } catch (e) {
+        drop(wait); bubble('err', esc(ask.dataset.errFail)); hist.pop(); save();
+      }
+      busy = false; send.disabled = false; ta.focus();
+    });
+  }
 })();
