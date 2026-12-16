@@ -261,6 +261,73 @@ final class W
         return array_slice($out ?: self::picks($n), 0, $n);
     }
 
+    /** Section name in the current language. */
+    public static function kindName(string $kind): string { $kc = self::$config['kinds'][$kind]; return self::t($kc['uz'], $kc['ru']); }
+
+    /**
+     * Sections that have products, with what the menu and the home page show about them.
+     * @return array<string, array{name:string,url:string,ph:string,count:int,shared:int,from:int,stores:int,brands:array<string,int>}>
+     */
+    public static function sections(): array
+    {
+        static $memo = [];
+        if (isset($memo[self::$lang])) return $memo[self::$lang];
+        $out = [];
+        foreach (self::$config['kinds'] as $kind => $kc) {
+            $prods = self::$cats[$kind]['products'] ?? [];
+            if (!$prods) continue;
+            $brands = array_count_values(array_column($prods, 'brand'));
+            arsort($brands);
+            $stores = []; $shared = 0; $from = 0;
+            foreach ($prods as $p) {
+                foreach ($p['offers'] as $sid => $_) $stores[$sid] = true;
+                if (count($p['offers']) > 1) $shared++;
+                $b = Catalog::best($p);
+                if ($b && $b[1]['avail'] && ($from === 0 || $b[1]['price'] < $from)) $from = $b[1]['price'];
+            }
+            $out[$kind] = ['name' => self::kindName($kind), 'url' => self::url($kc['list']), 'ph' => self::asset($kc['ph']), 'group' => $kc['group'],
+                'count' => count($prods), 'shared' => $shared, 'from' => $from, 'stores' => count($stores), 'brands' => $brands];
+        }
+        return $memo[self::$lang] = $out;
+    }
+
+    /** Groups with at least one live section: group id => [name, [kind, ...]]. */
+    public static function groups(): array
+    {
+        $out = [];
+        foreach (self::sections() as $kind => $s) {
+            $g = $s['group'];
+            $out[$g] ??= [self::t(self::$config['groups'][$g]['uz'], self::$config['groups'][$g]['ru']), []];
+            $out[$g][1][] = $kind;
+        }
+        return $out;
+    }
+
+    /** All products of every section with their own kind set, for cross-section blocks. */
+    public static function everything(): array
+    {
+        $all = [];
+        foreach (self::$cats as $c) foreach ($c['products'] as $k => $p) $all[$k] = $p;
+        return $all;
+    }
+
+    /** Models with the most store visits over the last days (database), key => clicks. Empty when there is no data yet. */
+    public static function popular(int $n = 8, int $days = 7): array
+    {
+        $pdo = Db::get(self::$config);
+        if (!$pdo) return [];
+        try {
+            $since = (new DateTimeImmutable(self::$today ?: 'now'))->modify("-$days days")->format('Y-m-d');
+            $st = $pdo->prepare("SELECT pkey, COUNT(DISTINCT vh) n FROM events WHERE type = 'go' AND adm = 0 AND day > ? GROUP BY pkey ORDER BY n DESC LIMIT " . (int) ($n * 2));
+            $st->execute([$since]);
+            $out = [];
+            foreach ($st->fetchAll(PDO::FETCH_KEY_PAIR) as $k => $c) if (self::product((string) $k)) $out[(string) $k] = (int) $c;
+            return array_slice($out, 0, $n, true);
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
     /** Biggest differences between stores (absolute): key => difference. */
     public static function gaps(int $n = 12): array
     {

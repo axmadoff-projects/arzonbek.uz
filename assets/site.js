@@ -94,52 +94,53 @@
     } else start();
   }
 
-  // Search suggestions from /api/search (the server knows every section; pages stay light).
-  const input = $('#q');
-  const box = $('#suggest');
-  let sel = -1, ctl = null, timer = 0, missTimer = 0, lastEmpty = false;
-  const mark = () => $$('a', box).forEach((a, i) => a.setAttribute('aria-selected', String(i === sel)));
-  const fetchItems = (q, final) => {
-    if (ctl) ctl.abort();
-    ctl = new AbortController();
-    return fetch(`${box.dataset.api}?q=${encodeURIComponent(q)}${final ? '&f=1' : ''}`, { signal: ctl.signal, headers: { Accept: 'application/json' } })
-      .then((r) => (r.ok ? r.json() : { items: [] })).then((d) => d.items || []);
-  };
-  const renderSg = (found) => {
-    box.textContent = '';
-    sel = -1;
-    found.forEach((p) => {
-      const a = document.createElement('a');
-      a.href = p.u;
-      a.setAttribute('role', 'option');
-      const img = document.createElement('img');
-      img.src = p.i; img.alt = ''; img.width = 40; img.height = 40; img.loading = 'lazy';
-      const t = document.createElement('span');
-      t.className = 'sg__t';
-      const nm = document.createElement('b');
-      nm.textContent = p.n;
-      const sm = document.createElement('small');
-      sm.textContent = box.dataset.stores.replace('{n}', p.s);
-      t.append(nm, sm);
-      const pr = document.createElement('span');
-      pr.className = 'sg__p';
-      pr.textContent = p.p;
-      a.append(img, t, pr);
-      box.append(a);
-    });
-    if (!found.length) {
-      const n = document.createElement('p');
-      n.textContent = box.dataset.empty;
-      box.append(n);
-    }
-    box.hidden = !input.value.trim();
-  };
-  const lookup = (final) => {
-    const q = input.value.trim();
-    if (!q) { box.hidden = true; box.textContent = ''; return Promise.resolve([]); }
-    return fetchItems(q, final).then((found) => { if (input.value.trim() === q) { renderSg(found); lastEmpty = !found.length; } return found; }).catch(() => []);
-  };
-  if (input && box) {
+  // Search suggestions from /api/search (the server knows every section; pages stay light). Every form.search works the same.
+  const setupSearch = (form) => {
+    const input = $('.search__q', form);
+    const box = $('.suggest', form);
+    if (!input || !box) return null;
+    let sel = -1, ctl = null, timer = 0, missTimer = 0, lastEmpty = false;
+    const mark = () => $$('a', box).forEach((a, i) => a.setAttribute('aria-selected', String(i === sel)));
+    const fetchItems = (q, final) => {
+      if (ctl) ctl.abort();
+      ctl = new AbortController();
+      return fetch(`${box.dataset.api}?q=${encodeURIComponent(q)}${final ? '&f=1' : ''}`, { signal: ctl.signal, headers: { Accept: 'application/json' } })
+        .then((r) => (r.ok ? r.json() : { items: [] })).then((d) => d.items || []);
+    };
+    const renderSg = (found) => {
+      box.textContent = '';
+      sel = -1;
+      found.forEach((p) => {
+        const a = document.createElement('a');
+        a.href = p.u;
+        a.setAttribute('role', 'option');
+        const img = document.createElement('img');
+        img.src = p.i; img.alt = ''; img.width = 40; img.height = 40; img.loading = 'lazy'; if (p.h) img.dataset.ph = p.h;
+        const t = document.createElement('span');
+        t.className = 'sg__t';
+        const nm = document.createElement('b');
+        nm.textContent = p.n;
+        const sm = document.createElement('small');
+        sm.textContent = box.dataset.stores.replace('{n}', p.s);
+        t.append(nm, sm);
+        const pr = document.createElement('span');
+        pr.className = 'sg__p';
+        pr.textContent = p.p;
+        a.append(img, t, pr);
+        box.append(a);
+      });
+      if (!found.length) {
+        const n = document.createElement('p');
+        n.textContent = box.dataset.empty;
+        box.append(n);
+      }
+      box.hidden = !input.value.trim();
+    };
+    const lookup = (final) => {
+      const q = input.value.trim();
+      if (!q) { box.hidden = true; box.textContent = ''; return Promise.resolve([]); }
+      return fetchItems(q, final).then((found) => { if (input.value.trim() === q) { renderSg(found); lastEmpty = !found.length; } return found; }).catch(() => []);
+    };
     input.addEventListener('input', () => {
       clearTimeout(timer); clearTimeout(missTimer);
       timer = setTimeout(() => lookup(false), 140);
@@ -152,7 +153,7 @@
       if (ev.key === 'ArrowDown') { sel = (sel + 1) % links.length; mark(); ev.preventDefault(); }
       if (ev.key === 'ArrowUp') { sel = (sel - 1 + links.length) % links.length; mark(); ev.preventDefault(); }
     });
-    $('form.search').addEventListener('submit', (ev) => {
+    form.addEventListener('submit', (ev) => {
       ev.preventDefault();
       const go = () => {
         const links = $$('a', box);
@@ -162,8 +163,67 @@
       if (box.hidden || !$$('a', box).length) lookup(true).then(go); else go();
     });
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') box.hidden = true; });
-    document.addEventListener('click', (ev) => { if (!ev.target.closest('.search')) box.hidden = true; });
+    document.addEventListener('click', (ev) => { if (!form.contains(ev.target)) box.hidden = true; });
+    return { input, lookup };
+  };
+  const searches = $$('form.search').map(setupSearch).filter(Boolean);
+  const input = searches.length ? searches[0].input : null;
+  // Quick queries under the big search: fill it and show the matches.
+  $$('[data-q]').forEach((b) => b.addEventListener('click', () => {
+    const s = searches.find((x) => x.input.closest('.hero') && x.input.offsetParent) || searches[0];
+    if (!s) return;
+    s.input.value = b.dataset.q;
+    s.input.focus();
+    s.lookup(false);
+  }));
+
+  // "Katalog": groups and sections. A panel under the header on wide screens, a full-screen sheet on phones.
+  const kat = $('#katalog');
+  const katBtns = $$('[data-kat]');
+  if (kat) {
+    const setKat = (open) => {
+      kat.hidden = !open;
+      katBtns.forEach((b) => b.setAttribute('aria-expanded', String(open)));
+      document.documentElement.classList.toggle('kat-open', open);
+      if (open) { const f = $('.kat__g[aria-selected=true]', kat) || $('a', kat); if (f) f.focus({ preventScroll: true }); }
+    };
+    katBtns.forEach((b) => b.addEventListener('click', (ev) => { ev.preventDefault(); setKat(kat.hidden); }));
+    $$('[data-kat-close]', kat).forEach((b) => b.addEventListener('click', () => setKat(false)));
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !kat.hidden) { setKat(false); katBtns[0] && katBtns[0].focus(); } });
+    document.addEventListener('click', (ev) => { if (!kat.hidden && !kat.contains(ev.target) && !ev.target.closest('[data-kat]')) setKat(false); });
+    const gs = $$('.kat__g', kat);
+    const pick = (g) => {
+      gs.forEach((x) => x.setAttribute('aria-selected', String(x === g)));
+      $$('.kat__pane', kat).forEach((p) => { p.hidden = p.dataset.g !== g.dataset.g; });
+    };
+    gs.forEach((g) => { g.addEventListener('click', () => pick(g)); g.addEventListener('mouseenter', () => { if (matchMedia('(min-width:761px)').matches) pick(g); }); });
   }
+  // Bottom bar on phones: search jumps to the header search.
+  $$('[data-tab-search]').forEach((b) => b.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    if (kat && !kat.hidden) $('[data-kat]').click();
+    scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    if (input) setTimeout(() => input.focus(), still ? 0 : 250);
+  }));
+
+  // Simple tabs (home: "where stores differ" by section).
+  $$('.gtabs').forEach((tl) => {
+    const btns = $$('[role=tab]', tl);
+    const sel = (i, focus) => btns.forEach((b, j) => {
+      const on = j === i;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+      if (on && focus) b.focus();
+    });
+    btns.forEach((b, i) => b.addEventListener('click', () => sel(i)));
+    tl.addEventListener('keydown', (ev) => {
+      const i = btns.indexOf(document.activeElement);
+      if (i < 0) return;
+      if (ev.key === 'ArrowRight') { sel((i + 1) % btns.length, true); ev.preventDefault(); }
+      if (ev.key === 'ArrowLeft') { sel((i - 1 + btns.length) % btns.length, true); ev.preventDefault(); }
+    });
+  });
 
   // A store photo that does not load is replaced by our own picture for the section.
   document.addEventListener('error', (ev) => {
@@ -355,6 +415,20 @@
   // Product page: remember it in "recently viewed".
   const me = $('.pdp [data-fav]');
   if (me) { const it = fromBtn(me); L.seen = [it, ...L.seen.filter((x) => x.k !== it.k)].slice(0, MAX.seen); store('seen'); }
+  // Home: "you viewed" row from the same list.
+  const seenHome = $('[data-seen-home]');
+  if (seenHome && L.seen.length) {
+    const box = $('[data-seen-list]', seenHome);
+    L.seen.slice(0, 8).forEach((x) => {
+      const a = document.createElement('a'); a.href = x.u || '#'; a.className = 'seenrow__i';
+      const img = document.createElement('img'); img.src = x.i; img.alt = ''; img.width = 64; img.height = 64; img.loading = 'lazy';
+      const t = document.createElement('span');
+      const b = document.createElement('b'); b.textContent = x.n;
+      const sm = document.createElement('small'); sm.textContent = x.p;
+      t.append(b, sm); a.append(img, t); box.append(a);
+    });
+    seenHome.hidden = false;
+  }
   if (isCmpPage && !location.search && L.cmp.length >= 2 && $('[data-cmp-empty]')) location.replace(url());
   // Compare page opened from a link: remember that list.
   if (isCmpPage && location.search) {

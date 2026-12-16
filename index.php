@@ -81,7 +81,7 @@ if ($sub === 'api/search') {
     $items = [];
     foreach (Search::find(Db::get($config), W::$cats, $q) as $r) {
         $p = ['key' => $r['key'], 'kind' => $r['kind'], 'image' => $r['image'], 'rom' => $r['size'], 'name' => $r['name']];
-        $items[] = ['n' => $r['name'] . ' ' . W::size($p), 'u' => W::url($config['kinds'][$r['kind']]['item'] . $r['key'] . '/'), 'p' => W::price($r['low']), 'i' => W::src($p), 's' => $r['stores']];
+        $items[] = ['n' => $r['name'] . ' ' . W::size($p), 'u' => W::url($config['kinds'][$r['kind']]['item'] . $r['key'] . '/'), 'p' => W::price($r['low']), 'i' => W::src($p), 'h' => W::ph($p), 's' => $r['stores']];
     }
     if (!$items && mb_strlen($q) >= 3 && !empty($_GET['f'])) Db::event($config, 'miss', ['q' => mb_strtolower($q), 'lang' => $lang], $_SERVER, $admin);
     echo json_encode(['q' => $q, 'items' => $items], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

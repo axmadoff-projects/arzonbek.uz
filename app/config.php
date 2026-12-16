@@ -11,9 +11,18 @@ return [
     // Search engine verification codes (Sherzod gives them): meta name => content.
     'verify' => ['google-site-verification' => '', 'yandex-verification' => '', 'msvalidate.01' => ''],
     // Catalog kinds: storage files and URL paths. Phones read the store's own fields below, TVs its 'tv' sub-array.
+    // Catalog groups (menu "Katalog", home, footer). A group shows only when one of its sections has products.
+    'groups' => [
+        'gadjetlar' => ['uz' => 'Smartfon va gadjetlar', 'ru' => 'Смартфоны и гаджеты'],
+        'tv-audio' => ['uz' => 'TV va audio', 'ru' => 'ТВ и аудио'],
+        'kompyuter' => ['uz' => 'Kompyuterlar', 'ru' => 'Компьютеры'],
+        'maishiy' => ['uz' => 'Maishiy texnika', 'ru' => 'Бытовая техника'],
+        'iqlim' => ['uz' => 'Iqlim texnikasi', 'ru' => 'Климатическая техника'],
+        'kichik' => ['uz' => 'Kichik texnika', 'ru' => 'Мелкая техника'],
+    ],
     'kinds' => [
-        'phones' => ['file' => 'phones', 'hist' => 'history', 'status' => 'status', 'list' => 'telefonlar/', 'item' => 'telefon/', 'ph' => 'img/phone.svg'],
-        'tv' => ['file' => 'tv', 'hist' => 'tv_history', 'status' => 'status_tv', 'list' => 'televizorlar/', 'item' => 'televizor/', 'ph' => 'img/tv.svg'],
+        'phones' => ['file' => 'phones', 'hist' => 'history', 'status' => 'status', 'list' => 'telefonlar/', 'item' => 'telefon/', 'ph' => 'img/phone.svg', 'group' => 'gadjetlar', 'uz' => 'Telefonlar', 'ru' => 'Телефоны'],
+        'tv' => ['file' => 'tv', 'hist' => 'tv_history', 'status' => 'status_tv', 'list' => 'televizorlar/', 'item' => 'televizor/', 'ph' => 'img/tv.svg', 'group' => 'tv-audio', 'uz' => 'Televizorlar', 'ru' => 'Телевизоры'],
     ],
     // Stores we read. Only public pages allowed by the store's robots.txt, plain User-Agent, a pause between requests.
     'stores' => [
