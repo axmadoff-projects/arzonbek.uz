@@ -85,4 +85,15 @@ final class Stats
         foreach ($this->rows('SELECT day, low FROM price_daily WHERE kind = ? AND pkey = ? AND day >= ? ORDER BY day', [$kind, $key, self::day($days - 1)]) as $r) $out[$r['day']] = (int) $r['low'];
         return $out;
     }
+
+    /** Update runs per store over the last $days days: store => [runs, fails, sec (average), items (average), last (ts of last good run)]. */
+    public function runStats(int $days = 7): array
+    {
+        $out = [];
+        $from = time() - $days * 86400;
+        foreach ($this->rows('SELECT store, COUNT(*) runs, SUM(CASE WHEN ok = 0 THEN 1 ELSE 0 END) fails, AVG(sec) sec, AVG(CASE WHEN ok = 1 THEN items END) items, MAX(CASE WHEN ok = 1 THEN ts END) last FROM runs WHERE ts >= ? GROUP BY store', [$from]) as $r) {
+            $out[$r['store']] = ['runs' => (int) $r['runs'], 'fails' => (int) $r['fails'], 'sec' => (float) $r['sec'], 'items' => (float) $r['items'], 'last' => (int) $r['last']];
+        }
+        return $out;
+    }
 }

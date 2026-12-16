@@ -10,6 +10,7 @@ require __DIR__ . '/../app/layout.php';
 require __DIR__ . '/../app/Inbox.php';
 require __DIR__ . '/../app/Search.php';
 require __DIR__ . '/../app/Db.php';
+require __DIR__ . '/../app/Insights.php';
 
 $fail = 0;
 function check(bool $ok, string $msg): void { global $fail; echo ($ok ? "ok   " : "FAIL ") . $msg . "\n"; if (!$ok) $fail++; }
@@ -179,5 +180,15 @@ ob_start(); require __DIR__ . '/../sitemap.php'; $xml = (string) ob_get_clean();
 check(simplexml_load_string($xml) !== false, 'sitemap is XML');
 check(json_decode((string) file_get_contents(__DIR__ . '/../site.webmanifest')) !== null, 'webmanifest is JSON');
 
+
+// Insights for the admin
+$now = 1800000000;
+$ip = ['a' => ['brand' => 'X', 'image' => 'i', 'first' => $now, 'offers' => ['s1' => ['price' => 100, 'avail' => true, 'seen' => $now], 's2' => ['price' => 150, 'avail' => true, 'seen' => $now, 'month' => 20]]],
+    'b' => ['brand' => 'Y', 'first' => 0, 'offers' => ['s2' => ['price' => 300, 'avail' => false, 'seen' => 0]]]];
+$si = Insights::section($ip, ['a' => ['2027-01-08' => 90, '2027-01-01' => 100]], $now, '2027-01-08', '2027-01-01');
+check($si['n'] === 2 && $si['multi'] === 1 && round($si['spread']) == 50 && $si['saving'] === 50 && $si['thin'] === 1 && $si['down'] === 1 && $si['pPhoto'] == 50, 'insights section');
+$st = Insights::stores(['phones' => $ip], ['s1', 's2'], $now);
+check($st['s1']['wins'] === 1 && $st['s2']['wins'] === 0 && $st['s2']['only'] === 1 && round($st['s2']['overMed']) == 50 && $st['_overlap']['s1']['s2'] === 1, 'insights stores');
+check(Insights::median([3, 1, 2]) == 2 && Insights::median([1, 2, 3, 4]) == 2.5, 'median');
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
 exit($fail ? 1 : 0);

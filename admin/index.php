@@ -13,6 +13,7 @@ require __DIR__ . '/../app/Catalog.php';
 require __DIR__ . '/../app/Search.php';
 require __DIR__ . '/../app/Db.php';
 require __DIR__ . '/../app/Stats.php';
+require __DIR__ . '/../app/Insights.php';
 require __DIR__ . '/../app/Web.php';
 require __DIR__ . '/ui.php';
 $config = require __DIR__ . '/../app/config.php';
@@ -216,35 +217,115 @@ if ($in) {
     if ($page === 'sections') {
         $cfg = $store->load('sections') ?? [];
         $go = $stats->by('kind', 'go', 7, 50);
+        $views = $stats->by('kind', 'view', 7, 50);
+        $pc = fn(float $v) => round($v) . '%';
+        $mln = fn(float $v) => $v >= 1e6 ? str_replace('.', ',', (string) round($v / 1e6, 1)) . ' млн' : a_n($v);
+        $ov = W::$overrides;
+        $today = Stats::day(0); $weekAgo = Stats::day(7);
+        $facts = [];
+        foreach ($config['kinds'] as $kind => $kc) $facts[$kind] = Insights::section(W::$cats[$kind]['products'] ?? [], W::$hists[$kind] ?? [], time(), $today, $weekAgo);
+
         $body .= '<section class="card"><h2>Разделы</h2><p class="muted">Скрытый раздел пропадает из меню, главной и подвала. Его страницы продолжают открываться по прямой ссылке. Чем меньше число «Порядок», тем выше раздел.</p>'
-            . '<form method="post"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="act" value="sections"><div class="tbl"><table><tr><th>Раздел</th><th class="r">Моделей</th><th class="r">В 2+ магазинах</th><th class="r">С фото</th><th class="r">Переходы, 7 дн.</th><th>Порядок</th><th>Скрыть</th></tr>';
+            . '<form method="post"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="act" value="sections"><div class="tbl"><table><tr><th>Раздел</th><th class="r">Моделей</th><th class="r">Новых, 7 дн.</th><th class="r">В 2+ магазинах</th><th class="r">С фото</th><th class="r">В наличии</th><th class="r">Рассрочка</th><th class="r">Медиана цены</th><th class="r">Разброс цен</th><th class="r">Просмотры, 7 дн.</th><th class="r">Переходы, 7 дн.</th><th class="r">Конверсия</th><th>Порядок</th><th>Скрыть</th></tr>';
         foreach ($config['kinds'] as $kind => $kc) {
-            $prods = W::$cats[$kind]['products'] ?? [];
-            $n = count($prods); $sh = count(array_filter($prods, fn($p) => count($p['offers']) > 1)); $ph = count(array_filter($prods, fn($p) => !empty($p['image'])));
-            $body .= '<tr><td><a href="' . W::url($kc['list']) . '">' . $e(W::kindName($kind)) . '</a></td><td class="r">' . a_n($n) . '</td><td class="r">' . a_n($sh) . ' <small class="muted">' . ($n ? round($sh / $n * 100) : 0) . '%</small></td><td class="r">' . ($n ? round($ph / $n * 100) : 0) . '%</td><td class="r">' . a_n($go[$kind] ?? 0) . '</td>'
+            $f = $facts[$kind]; $vw = $views[$kind] ?? 0; $g = $go[$kind] ?? 0;
+            $body .= '<tr><td><a href="#sec-' . $e($kind) . '">' . $e(W::kindName($kind)) . '</a></td><td class="r">' . a_n($f['n']) . '</td><td class="r">' . a_n($f['new7']) . '</td><td class="r">' . a_n($f['multi']) . ' <small class="muted">' . $pc($f['pMulti']) . '</small></td><td class="r">' . $pc($f['pPhoto']) . '</td><td class="r">' . $pc($f['pAvail']) . '</td><td class="r">' . $pc($f['pMonth']) . '</td><td class="r">' . $mln($f['med']) . '</td><td class="r">' . $pc($f['spread']) . '</td><td class="r">' . a_n($vw) . '</td><td class="r">' . a_n($g) . '</td><td class="r">' . ($vw ? $pc($g / $vw * 100) : '—') . '</td>'
                 . '<td><input class="num" type="number" min="0" max="99" name="order[' . $e($kind) . ']" value="' . (int) ($cfg[$kind]['order'] ?? 50) . '" aria-label="Порядок: ' . $e(W::kindName($kind)) . '"></td>'
                 . '<td><label class="chk"><input type="checkbox" name="hidden[' . $e($kind) . ']" value="1"' . (!empty($cfg[$kind]['hidden']) ? ' checked' : '') . '> скрыт</label></td></tr>';
         }
         $body .= '</table></div><p><button class="btn btn--blue">Сохранить</button></p></form></section>';
+
+        foreach ($config['kinds'] as $kind => $kc) {
+            $f = $facts[$kind];
+            W::useKind($kind);
+            $wk = $f['changes'] ? ($f['week'] > 0 ? '+' : '') . str_replace('.', ',', (string) round($f['week'], 1)) . '%' : '—';
+            $body .= '<section class="card" id="sec-' . $e($kind) . '"><h2>' . $e(W::kindName($kind)) . ' <small>паспорт раздела</small> <a class="h2link" href="' . W::url($kc['list']) . '" target="_blank" rel="noopener">открыть на сайте ↗</a></h2><div class="minis">'
+                . a_tile('Моделей', a_n($f['n']), null, 'новых за 7 дней: ' . a_n($f['new7']))
+                . a_tile('Предложений', a_n($f['offers']), null, str_replace('.', ',', (string) round($f['perModel'], 1)) . ' магазина на модель')
+                . a_tile('В 2+ магазинах', $pc($f['pMulti']), null, '3+ магазина: ' . $pc($f['pMulti3']))
+                . a_tile('С фото', $pc($f['pPhoto']), null, 'без фото: ' . a_n($f['n'] - $f['photo']))
+                . a_tile('В наличии', $pc($f['pAvail']), null, 'хотя бы в одном магазине')
+                . a_tile('С рассрочкой', $pc($f['pMonth']), null, 'есть цена в месяц')
+                . a_tile('Свежие цены', $pc($f['pFresh']), null, 'проверены за 26 часов')
+                . a_tile('Цены', $mln($f['min']) . ' – ' . $mln($f['max']), null, 'медиана ' . $mln($f['med']))
+                . a_tile('Разброс между магазинами', $pc($f['spread']), null, 'медиана, максимум ' . $pc($f['spreadMax']))
+                . a_tile('Экономия на выборе', $mln($f['saving']), null, 'сумма «дорогой − дешёвый» по всем моделям')
+                . a_tile('Цены за неделю', $wk, null, 'вниз: ' . a_n($f['down']) . ', вверх: ' . a_n($f['up']) . ' моделей')
+                . a_tile('Слабые страницы', a_n($f['thin']), null, '1 магазин и нет фото: скрыты от поиска')
+                . '</div><div class="cols cols--3 cols--flat">'
+                . '<div><h3>Цены по диапазонам</h3>' . a_hbars(Insights::bands($f['lows'], W::bands(), fn($a, $b) => W::bandLabel($a, $b))) . '</div>'
+                . '<div><h3>Бренды <small class="muted">' . a_n(count($f['brands'])) . ' всего</small></h3>' . a_hbars(array_slice($f['brands'], 0, 8, true)) . '</div>'
+                . '<div><h3>Магазины в разделе</h3>' . a_hbars(array_combine(array_map($storeName, array_keys($f['stores'])), array_values($f['stores']))) . '</div></div>';
+            if ($f['top']) {
+                $body .= '<h3>Самый большой разброс цен</h3><div class="tbl"><table><tr><th>Модель</th><th class="r">Дешевле всего</th><th class="r">Дороже всего</th><th class="r">Разница</th></tr>';
+                foreach ($f['top'] as $k => $sp) {
+                    $pr = array_map(fn($o) => (int) $o['price'], W::$cats[$kind]['products'][$k]['offers']);
+                    $body .= '<tr><td><a href="' . $plink($k) . '">' . $e($name($k)) . '</a></td><td class="r">' . a_n(min($pr)) . '</td><td class="r">' . a_n(max($pr)) . '</td><td class="r"><b>' . $pc($sp) . '</b></td></tr>';
+                }
+                $body .= '</table></div><p class="muted small">Очень большая разница часто значит, что магазины продают разные версии, а мы склеили их в одну модель. Такую модель стоит проверить на странице «Товары».</p>';
+            }
+            $body .= '</section>';
+        }
+        W::useKind('phones');
     }
 
     if ($page === 'stores') {
         $go30 = $stats->by('store', 'go', 30, 50); $sum = array_sum($go30) ?: 1;
+        $go7 = $stats->by('store', 'go', 7, 50);
+        $rs = $stats->runStats(7);
+        $cats = []; foreach ($config['kinds'] as $kind => $kc) $cats[$kind] = W::$cats[$kind]['products'] ?? [];
+        $ins = Insights::stores($cats, array_keys($config['stores']), time());
+        $overlap = $ins['_overlap']; unset($ins['_overlap']);
+        $total = array_sum(array_map('count', $cats)) ?: 1;
+        $pc = fn(float $v) => round($v) . '%';
+        $sn = fn(string $s) => $config['stores'][$s]['name'] ?? $s;
+
+        $wins = []; $cover = []; $over = [];
+        foreach ($ins as $sid => $x) { if (!$x['n']) continue; $wins[$sn($sid)] = (int) round($x['pWins']); $cover[$sn($sid)] = $x['n']; if ($x['shared']) $over[$sn($sid)] = (int) round($x['overMed']); }
+        arsort($wins); arsort($cover); asort($over);
+        $body .= '<div class="cols cols--3"><section class="card"><h2>Где дешевле всех <small>% общих моделей</small></h2>' . a_hbars($wins, [], '%') . '<p class="muted small">Из моделей, которые есть ещё хотя бы в одном магазине: в скольких этот магазин самый дешёвый.</p></section>'
+            . '<section class="card"><h2>Переплата к лучшей цене <small>медиана</small></h2>' . a_hbars($over, [], '%') . '<p class="muted small">На сколько процентов цена магазина обычно выше самой низкой. Меньше значит лучше.</p></section>'
+            . '<section class="card"><h2>Охват каталога <small>моделей</small></h2>' . a_hbars($cover) . '<p class="muted small">Всего моделей на сайте: ' . a_n($total) . '.</p></section></div>';
+
+        $body .= '<section class="card"><h2>Сводка по магазинам</h2><div class="tbl"><table><tr><th>Магазин</th><th class="r">Моделей</th><th class="r">Доля каталога</th><th class="r">Только у него</th><th class="r">Дешевле всех</th><th class="r">Переплата</th><th class="r">В наличии</th><th class="r">Рассрочка</th><th class="r">Свежие цены</th><th class="r">Прогонов, 7 дн.</th><th class="r">Ошибок</th><th class="r">Время прогона</th><th class="r">Переходы 7 / 30 дн.</th><th class="r">Доля переходов</th></tr>';
+        foreach ($ins as $sid => $x) {
+            $r = $rs[$sid] ?? null;
+            $body .= '<tr><td><b>' . $e($sn($sid)) . '</b></td><td class="r">' . a_n($x['n']) . '</td><td class="r">' . $pc($x['n'] / $total * 100) . '</td><td class="r">' . a_n($x['only']) . '</td><td class="r">' . a_n($x['wins']) . ' <small class="muted">' . $pc($x['pWins']) . '</small></td><td class="r">' . ($x['shared'] ? '+' . $pc($x['overMed']) : '—') . '</td><td class="r">' . $pc($x['pAvail']) . '</td><td class="r">' . $pc($x['pMonth']) . '</td><td class="r">' . ($x['stale'] ? a_status($x['pFresh'] >= 90 ? 'good' : 'warn', $pc($x['pFresh'])) : a_status('good', '100%')) . '</td>'
+                . '<td class="r">' . ($r ? a_n($r['runs']) : '—') . '</td><td class="r">' . ($r ? ($r['fails'] ? '<span class="bad">' . a_n($r['fails']) . '</span>' : '0') : '—') . '</td><td class="r">' . ($r ? a_n($r['sec']) . ' с' : '—') . '</td><td class="r">' . a_n($go7[$sid] ?? 0) . ' / ' . a_n($go30[$sid] ?? 0) . '</td><td class="r">' . $pc(($go30[$sid] ?? 0) / $sum * 100) . '</td></tr>';
+        }
+        $body .= '</table></div><p class="muted small">«Свежие цены»: доля предложений, которые магазин подтвердил за последние 26 часов. Прогоны и ошибки берутся из журнала обновлений, он пишется с 16.12.</p></section>';
+
         $body .= '<section class="card"><h2>Магазины × разделы</h2><p class="muted">Зелёный: данные свежие (до 26 часов). Жёлтый: давно не обновлялись. Красный: последний прогон с ошибкой или данных не было. Цифра: моделей в разделе.</p><div class="tbl"><table class="matrix"><tr><th>Магазин</th>';
         foreach ($config['kinds'] as $kind => $kc) $body .= '<th>' . $e(W::kindName($kind)) . '</th>';
-        $body .= '<th class="r">Переходы, 30 дн.</th><th class="r">Доля</th></tr>';
+        $body .= '</tr>';
         foreach ($config['stores'] as $sid => $s) {
             $body .= '<tr><td><b>' . $e($s['name']) . '</b><br><a class="muted" href="' . $e($s['site']) . '" rel="noopener" target="_blank">' . $e(preg_replace('~^https?://~', '', $s['site'])) . '</a></td>';
             foreach ($config['kinds'] as $kind => $kc) {
                 if ($kind !== 'phones' && !isset($s[$kind])) { $body .= '<td class="muted">не продаёт / не подключено</td>'; continue; }
                 $st = W::$statuses[$kind][$sid] ?? [];
                 $ok = (int) ($st['ok'] ?? 0); $er = (int) ($st['err'] ?? 0);
-                $n = count(array_filter(W::$cats[$kind]['products'] ?? [], fn($p) => isset($p['offers'][$sid])));
+                $n = (int) ($ins[$sid]['kinds'][$kind] ?? 0);
                 $state = !$ok || $er > $ok ? 'bad' : (time() - $ok > 26 * 3600 ? 'warn' : 'good');
                 $txt = ['good' => 'в порядке', 'warn' => 'устарело', 'bad' => $ok ? 'ошибка' : 'нет данных'][$state];
                 $body .= '<td>' . a_status($state, $txt) . '<div class="cell"><b>' . a_n($n) . '</b> моделей · ' . ($ok ? date('d.m H:i', $ok) : '—') . ($er > $ok ? '<br><span class="bad">ошибка ' . date('d.m H:i', $er) . '</span>' : '') . ' · ' . (int) ($st['pages'] ?? 0) . ' стр. · ' . (int) ($st['sec'] ?? 0) . ' с</div></td>';
             }
-            $body .= '<td class="r">' . a_n($go30[$sid] ?? 0) . '</td><td class="r">' . round(($go30[$sid] ?? 0) / $sum * 100) . '%</td></tr>';
+            $body .= '</tr>';
+        }
+        $body .= '</table></div></section>';
+
+        $ids = array_keys($config['stores']);
+        $mx = 1; foreach ($overlap as $row) $mx = max($mx, ...array_values($row));
+        $body .= '<section class="card"><h2>Пересечение ассортимента <small>общих моделей</small></h2><p class="muted">Сколько одинаковых моделей у двух магазинов. Чем темнее клетка, тем больше пересечение и тем полезнее сравнение.</p><div class="tbl"><table class="heat"><tr><th></th>';
+        foreach ($ids as $t) $body .= '<th class="r">' . $e($sn($t)) . '</th>';
+        $body .= '</tr>';
+        foreach ($ids as $s) {
+            $body .= '<tr><th>' . $e($sn($s)) . '</th>';
+            foreach ($ids as $t) {
+                if ($s === $t) { $body .= '<td class="r muted">—</td>'; continue; }
+                $cnt = (int) ($overlap[$s][$t] ?? 0); $a = $cnt ? 0.08 + 0.72 * $cnt / $mx : 0;
+                $body .= '<td class="r" style="background:rgba(22,82,240,' . round($a, 2) . ');color:' . ($a > 0.45 ? '#fff' : 'inherit') . '" data-tip="' . $e($sn($s) . ' и ' . $sn($t) . ': ' . $cnt . ' общих моделей') . '">' . ($cnt ?: '') . '</td>';
+            }
+            $body .= '</tr>';
         }
         $body .= '</table></div></section>';
     }

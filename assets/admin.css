@@ -140,3 +140,15 @@ tr:hover td{background:#fafbfd}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:760px){.scrollx .chart{min-width:640px}}
+.minis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:12px}
+.minis .tile{border-radius:12px;padding:10px 12px;background:var(--soft);border-color:transparent}
+.minis .tile__v{font-size:20px}
+.cols--flat{margin-top:8px}
+.cols--flat>div{min-width:0}
+.h2link{margin-left:auto;font-size:13px;font-weight:700}
+.card h2{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.small{font-size:12px;margin-top:8px}
+.heat td,.heat th{white-space:nowrap}
+.heat td{min-width:64px;font-weight:700}
+@media (max-width:1280px){.minis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){.minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
