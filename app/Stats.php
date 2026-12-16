@@ -1,0 +1,88 @@
+<?php
+/** Numbers for the admin: visitor events and update runs from the database. Every method returns empty data when there is no database. */
+declare(strict_types=1);
+
+final class Stats
+{
+    /** @param bool $withAdmin count the admin's own visits too (useful while the site is closed) */
+    public function __construct(private ?PDO $pdo, private bool $withAdmin = false)
+    {
+    }
+
+    private function adm(): string { return $this->withAdmin ? '' : ' AND adm = 0'; }
+
+    private function rows(string $sql, array $args = []): array
+    {
+        if (!$this->pdo) return [];
+        try {
+            $st = $this->pdo->prepare($sql);
+            $st->execute($args);
+            return $st->fetchAll(PDO::FETCH_ASSOC);
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    public static function day(int $ago = 0): string
+    {
+        return (new DateTimeImmutable('now', new DateTimeZone('Asia/Tashkent')))->modify("-$ago days")->format('Y-m-d');
+    }
+
+    /** Per day for the last $days days: [day => [view, go, uv]] (uv = unique visitors with any event), oldest first, gaps filled with 0. */
+    public function daily(int $days = 30): array
+    {
+        $out = [];
+        for ($i = $days - 1; $i >= 0; $i--) $out[self::day($i)] = ['view' => 0, 'go' => 0, 'uv' => 0];
+        $from = self::day($days - 1);
+        foreach ($this->rows("SELECT day, type, COUNT(*) n FROM events WHERE day >= ?" . $this->adm() . " AND type IN ('view','go') GROUP BY day, type", [$from]) as $r) {
+            if (isset($out[$r['day']])) $out[$r['day']][$r['type']] = (int) $r['n'];
+        }
+        foreach ($this->rows("SELECT day, COUNT(DISTINCT vh) n FROM events WHERE day >= ?" . $this->adm() . " GROUP BY day", [$from]) as $r) {
+            if (isset($out[$r['day']])) $out[$r['day']]['uv'] = (int) $r['n'];
+        }
+        return $out;
+    }
+
+    /** Totals of a type between two days (inclusive). */
+    public function total(string $type, string $from, string $to): int
+    {
+        return (int) ($this->rows("SELECT COUNT(*) n FROM events WHERE type = ? AND day >= ? AND day <= ?" . $this->adm(), [$type, $from, $to])[0]['n'] ?? 0);
+    }
+
+    public function visitors(string $from, string $to): int
+    {
+        return (int) ($this->rows("SELECT COUNT(DISTINCT vh) n FROM events WHERE day >= ? AND day <= ?" . $this->adm(), [$from, $to])[0]['n'] ?? 0);
+    }
+
+    /** Count of events grouped by a column over the last $days days: value => n, biggest first. */
+    public function by(string $col, string $type, int $days = 7, int $limit = 10): array
+    {
+        if (!in_array($col, ['pkey', 'store', 'kind', 'lang', 'dev'], true)) return [];
+        $out = [];
+        foreach ($this->rows("SELECT $col v, COUNT(*) n FROM events WHERE type = ? AND day >= ?" . $this->adm() . " GROUP BY $col ORDER BY n DESC LIMIT " . (int) $limit, [$type, self::day($days - 1)]) as $r) $out[(string) $r['v']] = (int) $r['n'];
+        return $out;
+    }
+
+    /** Searches that found nothing, by distinct visitors. */
+    public function misses(int $days = 30, int $limit = 30): array
+    {
+        $out = [];
+        foreach ($this->rows("SELECT q, COUNT(DISTINCT vh) n, MAX(ts) t FROM events WHERE type = 'miss' AND day >= ?" . $this->adm() . " GROUP BY q ORDER BY n DESC, t DESC LIMIT " . (int) $limit, [self::day($days - 1)]) as $r) $out[] = $r;
+        return $out;
+    }
+
+    /** Latest update runs. */
+    public function runs(int $limit = 150, string $store = ''): array
+    {
+        return $store === '' ? $this->rows('SELECT * FROM runs ORDER BY id DESC LIMIT ' . (int) $limit)
+            : $this->rows('SELECT * FROM runs WHERE store = ? ORDER BY id DESC LIMIT ' . (int) $limit, [$store]);
+    }
+
+    /** Lowest price per day of one model. */
+    public function prices(string $kind, string $key, int $days = 90): array
+    {
+        $out = [];
+        foreach ($this->rows('SELECT day, low FROM price_daily WHERE kind = ? AND pkey = ? AND day >= ? ORDER BY day', [$kind, $key, self::day($days - 1)]) as $r) $out[$r['day']] = (int) $r['low'];
+        return $out;
+    }
+}

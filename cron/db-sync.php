@@ -19,5 +19,6 @@ $store = new Store($config['storage']);
 foreach ($config['kinds'] as $kind => $kc) {
     $cat = $store->load($kc['file']);
     if (!$cat) { echo "$kind: no catalog yet\n"; continue; }
+    $cat = Catalog::overrides($cat, $store->load('overrides') ?? []);
     echo "$kind: " . Db::syncKind($pdo, $kind, $cat, $store->load($kc['hist']) ?? []) . ' models (' . Db::driver() . ")\n";
 }

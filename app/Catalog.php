@@ -75,6 +75,26 @@ final class Catalog
         return $cat;
     }
 
+    /**
+     * Admin corrections applied when the catalog is read: merge one model into another (offers move, the cheaper
+     * offer wins per store) and hide models. Kept apart from the crawled data, so undoing is instant.
+     * @param array{merge?:array<string,string>,hide?:array<string,bool>} $ov
+     */
+    public static function overrides(array $cat, array $ov): array
+    {
+        foreach ($ov['merge'] ?? [] as $from => $to) {
+            if ($from === $to || !isset($cat['products'][$from], $cat['products'][$to])) continue;
+            foreach ($cat['products'][$from]['offers'] as $s => $o) {
+                $cur = $cat['products'][$to]['offers'][$s] ?? null;
+                if (!$cur || ($o['avail'] && !$cur['avail']) || ($o['avail'] === $cur['avail'] && $o['price'] < $cur['price'])) $cat['products'][$to]['offers'][$s] = $o;
+            }
+            if (empty($cat['products'][$to]['image'])) $cat['products'][$to]['image'] = $cat['products'][$from]['image'] ?? null;
+            unset($cat['products'][$from]);
+        }
+        foreach ($ov['hide'] ?? [] as $k => $on) if ($on) unset($cat['products'][$k]);
+        return $cat;
+    }
+
     /** Cheapest in-stock offer (or cheapest at all if none in stock). @return array{0:string,1:array}|null store id, offer */
     public static function best(array $p): ?array
     {

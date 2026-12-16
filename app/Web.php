@@ -17,6 +17,9 @@ final class W
     public static array $hists = [];
     public static array $statuses = [];
     public static string $today = '';
+    /** Admin corrections (storage/overrides.json) and section settings (storage/sections.json). */
+    public static array $overrides = [];
+    public static array $sectionCfg = [];
     /** True when the site is closed and the admin looks at it (shows a small badge). */
     public static bool $preview = false;
 
@@ -25,9 +28,11 @@ final class W
         self::$config = $config;
         self::$lang = $lang;
         $store = new Store($config['storage']);
+        self::$overrides = $store->load('overrides') ?? [];
+        self::$sectionCfg = $store->load('sections') ?? [];
         foreach ($config['kinds'] as $kind => $kc) {
             $ids = array_keys(array_filter($config['stores'], fn($s) => $kind === 'phones' || isset($s[$kind])));
-            $cat = Catalog::prune($store->load($kc['file']) ?? ['products' => []], $ids);
+            $cat = Catalog::overrides(Catalog::prune($store->load($kc['file']) ?? ['products' => []], $ids), self::$overrides);
             $cat['products'] ??= [];
             foreach ($cat['products'] as $k => &$p) { $p['key'] = $k; $p['kind'] = $kind; }
             unset($p);
@@ -275,7 +280,7 @@ final class W
         $out = [];
         foreach (self::$config['kinds'] as $kind => $kc) {
             $prods = self::$cats[$kind]['products'] ?? [];
-            if (!$prods) continue;
+            if (!$prods || !empty(self::$sectionCfg[$kind]['hidden'])) continue;
             $brands = array_count_values(array_column($prods, 'brand'));
             arsort($brands);
             $stores = []; $shared = 0; $from = 0;
@@ -288,6 +293,7 @@ final class W
             $out[$kind] = ['name' => self::kindName($kind), 'url' => self::url($kc['list']), 'ph' => self::asset($kc['ph']), 'group' => $kc['group'],
                 'count' => count($prods), 'shared' => $shared, 'from' => $from, 'stores' => count($stores), 'brands' => $brands];
         }
+        uksort($out, fn($a, $b) => [(int) (self::$sectionCfg[$a]['order'] ?? 50), $a] <=> [(int) (self::$sectionCfg[$b]['order'] ?? 50), $b]);
         return $memo[self::$lang] = $out;
     }
 

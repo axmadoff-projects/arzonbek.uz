@@ -167,6 +167,10 @@ elseif (preg_match('~^(telefonlar|televizorlar|solishtirish|dokonlar|dokonlarga|
 }
 }
 
+// A model merged in the admin: its old address leads to the model it joined.
+if ($page === null && preg_match('~^(telefon|televizor)/([a-z0-9-]{1,90})/$~', $sub, $m) && ($to = W::$overrides['merge'][$m[2]] ?? null) && W::product($to)) {
+    header('Location: ' . W::item($to), true, 301); exit;
+}
 if ($page === null) {
     http_response_code(404);
     header('Content-Type: text/html; charset=utf-8');

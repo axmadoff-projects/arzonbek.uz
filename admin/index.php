@@ -1,7 +1,7 @@
 <?php
 /**
- * Arzonbek admin: /admin/
- * Sign-in (password set on the server: php8.3 cron/admin-password.php), store status, open/close the site.
+ * Arzonbek admin: /admin/?p=dashboard|sections|stores|products|analytics|runs|inbox|settings
+ * Sign-in (password set on the server: php8.3 cron/admin-password.php). Numbers come from our own database only.
  * While the site is closed, everybody sees the placeholder and a signed-in admin sees the real site.
  */
 declare(strict_types=1);
@@ -12,6 +12,9 @@ require __DIR__ . '/../app/Auth.php';
 require __DIR__ . '/../app/Catalog.php';
 require __DIR__ . '/../app/Search.php';
 require __DIR__ . '/../app/Db.php';
+require __DIR__ . '/../app/Stats.php';
+require __DIR__ . '/../app/Web.php';
+require __DIR__ . '/ui.php';
 $config = require __DIR__ . '/../app/config.php';
 
 header('X-Robots-Tag: noindex, nofollow');
@@ -25,6 +28,15 @@ $store = new Store($config['storage']);
 $auth = new Auth($config['storage']);
 $auth->start();
 $msg = null; $err = null;
+$page = preg_match('~^[a-z]{3,12}$~', (string) ($_GET['p'] ?? '')) ? $_GET['p'] : 'dashboard';
+$back = fn(string $p, string $ok, array $q = []) => '/admin/?' . http_build_query(['p' => $p] + $q + ['ok' => $ok]);
+
+/** Admin actions journal (who did what is always the admin; we keep what and when). */
+$log = function (string $what) use ($store): void {
+    $l = $store->load('admin_log') ?? [];
+    array_unshift($l, ['at' => time(), 'what' => mb_substr($what, 0, 300)]);
+    $store->save(array_slice($l, 0, 500), 'admin_log');
+};
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $act = (string) ($_POST['act'] ?? '');
@@ -39,136 +51,344 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $site['open'] = $act === 'open';
             $site['changed'] = time();
             $store->save($site, 'site');
-            header('Location: /admin/?ok=' . $act, true, 303); exit;
+            $log($act === 'open' ? 'Сайт открыт для всех' : 'Сайт закрыт заглушкой');
+            header('Location: ' . $back('settings', $act), true, 303); exit;
+        }
+        if ($act === 'sections') {
+            $cfg = [];
+            foreach ($config['kinds'] as $kind => $_) $cfg[$kind] = ['hidden' => !empty($_POST['hidden'][$kind]), 'order' => max(0, min(99, (int) ($_POST['order'][$kind] ?? 50)))];
+            $store->save($cfg, 'sections');
+            $log('Настройки разделов: ' . json_encode($cfg, JSON_UNESCAPED_UNICODE));
+            header('Location: ' . $back('sections', 'saved'), true, 303); exit;
+        }
+        $key = preg_match('~^[a-z0-9-]{1,90}$~', (string) ($_POST['key'] ?? '')) ? $_POST['key'] : '';
+        if ($key !== '' && in_array($act, ['hide', 'unhide', 'merge', 'unmerge'], true)) {
+            $ov = $store->load('overrides') ?? ['merge' => [], 'hide' => []];
+            $ov += ['merge' => [], 'hide' => []];
+            if ($act === 'hide') { $ov['hide'][$key] = true; $log("Скрыт товар $key"); }
+            if ($act === 'unhide') { unset($ov['hide'][$key]); $log("Показан товар $key"); }
+            if ($act === 'unmerge') { unset($ov['merge'][$key]); $log("Расклеен товар $key"); }
+            if ($act === 'merge') {
+                $to = preg_match('~^[a-z0-9-]{1,90}$~', (string) ($_POST['to'] ?? '')) ? $_POST['to'] : '';
+                W::boot($config, 'ru');
+                $a = W::product($key); $b = $to !== '' ? W::product($to) : null;
+                if (!$a || !$b || $to === $key || $a['kind'] !== $b['kind'] || isset($ov['merge'][$to])) {
+                    header('Location: ' . $back('products', 'merge-bad', ['k' => $key]), true, 303); exit;
+                }
+                $ov['merge'][$key] = $to;
+                foreach ($ov['merge'] as $f => $t) if ($t === $key) $ov['merge'][$f] = $to; // keep chains one step long
+                $log("Склеен $key → $to");
+                $store->save($ov, 'overrides');
+                header('Location: ' . $back('products', 'merged', ['k' => $to]), true, 303); exit;
+            }
+            $store->save($ov, 'overrides');
+            header('Location: ' . $back('products', $act, ['k' => $key]), true, 303); exit;
+        }
+        if ($act === 'inbox') {
+            $id = preg_match('~^[a-f0-9]{12}$~', (string) ($_POST['id'] ?? '')) ? $_POST['id'] : '';
+            $st = in_array($_POST['state'] ?? '', ['new', 'work', 'done'], true) ? $_POST['state'] : 'new';
+            if ($id !== '') { $s = $store->load('inbox_state') ?? []; $s[$id] = $st; $store->save($s, 'inbox_state'); }
+            header('Location: ' . $back('inbox', 'saved'), true, 303); exit;
+        }
+        if ($act === 'run') {
+            $sid = (string) ($_POST['store'] ?? ''); $kind = (string) ($_POST['kind'] ?? '');
+            if (isset($config['stores'][$sid], $config['kinds'][$kind]) && function_exists('exec')) {
+                $php = PHP_BINARY && !str_contains(PHP_BINARY, 'fpm') ? PHP_BINARY : (is_executable('/usr/bin/php8.3') ? '/usr/bin/php8.3' : 'php');
+                @exec(escapeshellarg($php) . ' ' . escapeshellarg(__DIR__ . '/../cron/update.php') . ' --kind=' . escapeshellarg($kind) . ' --store=' . escapeshellarg($sid)
+                    . ' >> ' . escapeshellarg($config['storage'] . '/cron.log') . ' 2>&1 &');
+                $log("Запущено обновление: $sid / $kind");
+                header('Location: ' . $back('runs', 'started'), true, 303); exit;
+            }
+            header('Location: ' . $back('runs', 'run-bad'), true, 303); exit;
         }
     } else {
         $err = 'Сессия устарела, войдите снова.';
     }
 }
-if (($_GET['ok'] ?? '') === 'open') $msg = 'Сайт открыт для всех.';
-if (($_GET['ok'] ?? '') === 'close') $msg = 'Сайт закрыт: посетители видят заглушку.';
+$okText = ['open' => 'Сайт открыт для всех.', 'close' => 'Сайт закрыт: посетители видят заглушку.', 'saved' => 'Сохранено.', 'hide' => 'Товар скрыт с сайта.', 'unhide' => 'Товар снова на сайте.',
+    'merged' => 'Модели склеены. Старый адрес ведёт на эту модель.', 'unmerge' => 'Склейка снята.', 'merge-bad' => 'Не получилось: нужна существующая модель того же раздела.',
+    'started' => 'Обновление запущено в фоне, через пару минут оно появится в журнале.', 'run-bad' => 'Сервер не разрешает запуск из админки. Команда: php8.3 cron/update.php --kind=… --store=…'];
+if (isset($okText[$_GET['ok'] ?? ''])) $msg = $okText[$_GET['ok']];
+if (in_array($_GET['ok'] ?? '', ['merge-bad', 'run-bad'], true)) { $err = $msg; $msg = null; }
 
 $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
-$css = '/assets/site.css?v=' . filemtime(__DIR__ . '/../assets/site.css');
+$v = fn(string $f): string => '/assets/' . $f . '?v=' . filemtime(__DIR__ . '/../assets/' . $f);
 $in = $auth->loggedIn();
+$nav = ['dashboard' => 'Дашборд', 'analytics' => 'Аналитика', 'sections' => 'Разделы', 'stores' => 'Магазины', 'products' => 'Товары', 'runs' => 'Обновления', 'inbox' => 'Входящие', 'settings' => 'Настройки'];
+$icons = [
+    'dashboard' => '<rect x="4" y="4" width="7" height="9" rx="2"/><rect x="13" y="4" width="7" height="5" rx="2"/><rect x="13" y="11" width="7" height="9" rx="2"/><rect x="4" y="15" width="7" height="5" rx="2"/>',
+    'analytics' => '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    'sections' => '<path d="M4 6h16M4 12h16M4 18h10"/>',
+    'stores' => '<path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6"/>',
+    'products' => '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    'runs' => '<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',
+    'inbox' => '<path d="M4 13l2.5-8h11L20 13v6H4zM4 13h5l1 2h4l1-2h5"/>',
+    'settings' => '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+];
+if (!isset($nav[$page])) $page = 'dashboard';
+
+$body = '';
+if ($in) {
+    W::boot($config, 'ru');
+    $site = $store->load('site') ?? [];
+    $open = !empty($site['open']);
+    $pdo = Db::get($config);
+    // While the site is closed only the admin visits it, so the admin's own visits are counted too.
+    $stats = new Stats($pdo, !$open);
+    $leads = $store->load('leads') ?? [];
+    $reports = $store->load('reports') ?? [];
+    $istate = $store->load('inbox_state') ?? [];
+    $iid = fn(array $r) => substr(md5(($r['at'] ?? '') . json_encode($r)), 0, 12);
+    $newIn = count(array_filter(array_merge($leads, $reports), fn($r) => ($istate[$iid($r)] ?? 'new') === 'new'));
+    $all = W::everything();
+    $name = fn(string $k) => isset($all[$k]) ? $all[$k]['name'] . ' ' . W::size($all[$k]) : $k;
+    $plink = fn(string $k) => '/admin/?p=products&k=' . rawurlencode($k);
+    $storeName = fn(string $s) => $config['stores'][$s]['name'] ?? $s;
+    $note = $open ? '' : '<p class="note">Сайт закрыт, поэтому в цифрах учтены и ваши собственные визиты. После открытия будут считаться только посетители.</p>';
+    if (!$pdo) $note .= '<p class="note note--bad">База данных недоступна (' . $e(Db::$error) . '). Каталог работает на JSON, а аналитика не пишется.</p>';
+
+    if ($page === 'dashboard') {
+        $t0 = Stats::day(0); $w0 = Stats::day(6); $w1a = Stats::day(13); $w1b = Stats::day(7);
+        $go7 = $stats->total('go', $w0, $t0); $go7p = $stats->total('go', $w1a, $w1b);
+        $vw7 = $stats->total('view', $w0, $t0); $vw7p = $stats->total('view', $w1a, $w1b);
+        $uv7 = $stats->visitors($w0, $t0); $uv7p = $stats->visitors($w1a, $w1b);
+        $models = count($all); $shared = count(array_filter($all, fn($p) => count($p['offers']) > 1));
+        $body .= '<div class="tiles">'
+            . a_tile('Моделей в каталоге', a_n($models), null, a_n($shared) . ' в 2+ магазинах (' . ($models ? round($shared / $models * 100) : 0) . '%)')
+            . a_tile('Переходы в магазины, 7 дней', a_n($go7), a_delta($go7, $go7p), 'сегодня: ' . a_n($stats->total('go', $t0, $t0)))
+            . a_tile('Просмотры товаров, 7 дней', a_n($vw7), a_delta($vw7, $vw7p))
+            . a_tile('Посетители, 7 дней', a_n($uv7), a_delta($uv7, $uv7p), 'уникальные за каждый день')
+            . a_tile('Конверсия в переход', $vw7 ? round($go7 / $vw7 * 100, 1) . '%' : '—', null, 'переходы / просмотры товаров')
+            . a_tile('Входящие без ответа', a_n($newIn), null, count($leads) . ' заявок, ' . count($reports) . ' жалоб')
+            . '</div>' . $note;
+        $daily = $stats->daily(30);
+        $body .= '<div class="cols"><section class="card card--wide"><h2>Просмотры и переходы по дням <small>30 дней</small></h2>'
+            . a_legend(['Просмотры товаров' => 'var(--c1)', 'Переходы в магазины' => 'var(--c2)'])
+            . '<div class="scrollx">' . a_lines(['Просмотры' => ['var(--c1)', array_combine(array_keys($daily), array_column($daily, 'view'))], 'Переходы' => ['var(--c2)', array_combine(array_keys($daily), array_column($daily, 'go'))]]) . '</div>'
+            . a_table(['День', 'Просмотры', 'Переходы', 'Посетители'], array_map(fn($d, $r) => [a_day($d), $r['view'], $r['go'], $r['uv']], array_keys($daily), $daily), 'Таблица по дням') . '</section></div>';
+        $top = $stats->by('pkey', 'go', 7, 10);
+        $tl = []; $links = [];
+        foreach ($top as $k => $n) { $tl[$name($k)] = $n; $links[$name($k)] = $plink($k); }
+        $bySec = [];
+        foreach ($stats->by('kind', 'go', 7, 50) as $k => $n) $bySec[isset($config['kinds'][$k]) ? W::kindName($k) : ($k ?: '—')] = $n;
+        $bySt = [];
+        foreach ($stats->by('store', 'go', 7, 20) as $k => $n) $bySt[$storeName($k)] = $n;
+        $body .= '<div class="cols cols--3"><section class="card"><h2>Топ моделей по переходам <small>7 дней</small></h2>' . a_hbars($tl, $links) . '</section>'
+            . '<section class="card"><h2>Разделы по переходам <small>7 дней</small></h2>' . a_hbars($bySec) . '</section>'
+            . '<section class="card"><h2>Магазины по переходам <small>7 дней</small></h2>' . a_hbars($bySt) . '</section></div>';
+        // Update health in one line per section.
+        $body .= '<section class="card"><h2>Обновление цен</h2><div class="health">';
+        foreach ($config['kinds'] as $kind => $kc) {
+            $sts = W::$statuses[$kind] ?? [];
+            $good = 0; $bad = [];
+            foreach ($sts as $sid => $st) { if (!empty($st['ok']) && time() - (int) $st['ok'] < 26 * 3600 && !(($st['err'] ?? 0) > ($st['ok'] ?? 0))) $good++; else $bad[] = $storeName($sid); }
+            $body .= '<div><b>' . $e(W::kindName($kind)) . '</b> ' . a_status($bad ? 'warn' : 'good', $good . ' из ' . count($sts) . ' источников в порядке') . ($bad ? ' <span class="muted">проблемы: ' . $e(implode(', ', $bad)) . '</span>' : '') . '</div>';
+        }
+        $body .= '</div><p><a href="/admin/?p=stores">Подробно по магазинам →</a></p></section>';
+    }
+
+    if ($page === 'analytics') {
+        $daily = $stats->daily(30);
+        $body .= $note . '<div class="cols"><section class="card card--wide"><h2>Посетители по дням <small>30 дней, уникальные за день</small></h2>'
+            . '<div class="scrollx">' . a_columns(array_combine(array_keys($daily), array_column($daily, 'uv')), 'Посетители') . '</div>'
+            . a_table(['День', 'Посетители', 'Просмотры', 'Переходы'], array_map(fn($d, $r) => [a_day($d), $r['uv'], $r['view'], $r['go']], array_keys($daily), $daily), 'Таблица по дням') . '</section></div>';
+        $lang = []; foreach ($stats->by('lang', 'go', 30) as $k => $n) $lang[$k === 'ru' ? 'Русский' : 'O‘zbekcha'] = $n;
+        $dev = []; foreach ($stats->by('dev', 'go', 30) as $k => $n) $dev[$k === 'm' ? 'Телефон' : 'Компьютер'] = $n;
+        $bySt = []; foreach ($stats->by('store', 'go', 30, 20) as $k => $n) $bySt[$storeName($k)] = $n;
+        $body .= '<div class="cols cols--3"><section class="card"><h2>Переходы по магазинам <small>30 дней</small></h2>' . a_hbars($bySt) . '</section>'
+            . '<section class="card"><h2>Язык <small>переходы, 30 дней</small></h2>' . a_hbars($lang) . '</section>'
+            . '<section class="card"><h2>Устройство <small>переходы, 30 дней</small></h2>' . a_hbars($dev) . '</section></div>';
+        // Funnel per section: views -> clicks.
+        $vw = $stats->by('kind', 'view', 30, 50); $go = $stats->by('kind', 'go', 30, 50);
+        $body .= '<section class="card"><h2>Воронка по разделам <small>30 дней</small></h2><div class="tbl"><table><tr><th>Раздел</th><th class="r">Просмотры товаров</th><th class="r">Переходы в магазин</th><th class="r">Конверсия</th></tr>';
+        foreach ($config['kinds'] as $kind => $kc) {
+            $a = $vw[$kind] ?? 0; $b = $go[$kind] ?? 0;
+            $body .= '<tr><td>' . $e(W::kindName($kind)) . '</td><td class="r">' . a_n($a) . '</td><td class="r">' . a_n($b) . '</td><td class="r">' . ($a ? round($b / $a * 100, 1) . '%' : '—') . '</td></tr>';
+        }
+        $body .= '</table></div></section>';
+        $miss = $stats->misses(30);
+        $body .= '<section class="card"><h2>Искали и не нашли <small>30 дней</small></h2><p class="muted">Подсказка, какие разделы и модели добавлять дальше.</p>';
+        if (!$miss) $body .= '<p class="empty">Пока нет: все запросы что-то находили.</p>';
+        else { $body .= '<div class="tbl"><table><tr><th>Запрос</th><th class="r">Человек</th><th>Последний раз</th></tr>'; foreach ($miss as $m) $body .= '<tr><td>' . $e($m['q']) . '</td><td class="r">' . (int) $m['n'] . '</td><td>' . date('d.m H:i', (int) $m['t']) . '</td></tr>'; $body .= '</table></div>'; }
+        $body .= '</section>';
+    }
+
+    if ($page === 'sections') {
+        $cfg = $store->load('sections') ?? [];
+        $go = $stats->by('kind', 'go', 7, 50);
+        $body .= '<section class="card"><h2>Разделы</h2><p class="muted">Скрытый раздел пропадает из меню, главной и подвала. Его страницы продолжают открываться по прямой ссылке. Чем меньше число «Порядок», тем выше раздел.</p>'
+            . '<form method="post"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="act" value="sections"><div class="tbl"><table><tr><th>Раздел</th><th class="r">Моделей</th><th class="r">В 2+ магазинах</th><th class="r">С фото</th><th class="r">Переходы, 7 дн.</th><th>Порядок</th><th>Скрыть</th></tr>';
+        foreach ($config['kinds'] as $kind => $kc) {
+            $prods = W::$cats[$kind]['products'] ?? [];
+            $n = count($prods); $sh = count(array_filter($prods, fn($p) => count($p['offers']) > 1)); $ph = count(array_filter($prods, fn($p) => !empty($p['image'])));
+            $body .= '<tr><td><a href="' . W::url($kc['list']) . '">' . $e(W::kindName($kind)) . '</a></td><td class="r">' . a_n($n) . '</td><td class="r">' . a_n($sh) . ' <small class="muted">' . ($n ? round($sh / $n * 100) : 0) . '%</small></td><td class="r">' . ($n ? round($ph / $n * 100) : 0) . '%</td><td class="r">' . a_n($go[$kind] ?? 0) . '</td>'
+                . '<td><input class="num" type="number" min="0" max="99" name="order[' . $e($kind) . ']" value="' . (int) ($cfg[$kind]['order'] ?? 50) . '" aria-label="Порядок: ' . $e(W::kindName($kind)) . '"></td>'
+                . '<td><label class="chk"><input type="checkbox" name="hidden[' . $e($kind) . ']" value="1"' . (!empty($cfg[$kind]['hidden']) ? ' checked' : '') . '> скрыт</label></td></tr>';
+        }
+        $body .= '</table></div><p><button class="btn btn--blue">Сохранить</button></p></form></section>';
+    }
+
+    if ($page === 'stores') {
+        $go30 = $stats->by('store', 'go', 30, 50); $sum = array_sum($go30) ?: 1;
+        $body .= '<section class="card"><h2>Магазины × разделы</h2><p class="muted">Зелёный: данные свежие (до 26 часов). Жёлтый: давно не обновлялись. Красный: последний прогон с ошибкой или данных не было. Цифра: моделей в разделе.</p><div class="tbl"><table class="matrix"><tr><th>Магазин</th>';
+        foreach ($config['kinds'] as $kind => $kc) $body .= '<th>' . $e(W::kindName($kind)) . '</th>';
+        $body .= '<th class="r">Переходы, 30 дн.</th><th class="r">Доля</th></tr>';
+        foreach ($config['stores'] as $sid => $s) {
+            $body .= '<tr><td><b>' . $e($s['name']) . '</b><br><a class="muted" href="' . $e($s['site']) . '" rel="noopener" target="_blank">' . $e(preg_replace('~^https?://~', '', $s['site'])) . '</a></td>';
+            foreach ($config['kinds'] as $kind => $kc) {
+                if ($kind !== 'phones' && !isset($s[$kind])) { $body .= '<td class="muted">не продаёт / не подключено</td>'; continue; }
+                $st = W::$statuses[$kind][$sid] ?? [];
+                $ok = (int) ($st['ok'] ?? 0); $er = (int) ($st['err'] ?? 0);
+                $n = count(array_filter(W::$cats[$kind]['products'] ?? [], fn($p) => isset($p['offers'][$sid])));
+                $state = !$ok || $er > $ok ? 'bad' : (time() - $ok > 26 * 3600 ? 'warn' : 'good');
+                $txt = ['good' => 'в порядке', 'warn' => 'устарело', 'bad' => $ok ? 'ошибка' : 'нет данных'][$state];
+                $body .= '<td>' . a_status($state, $txt) . '<div class="cell"><b>' . a_n($n) . '</b> моделей · ' . ($ok ? date('d.m H:i', $ok) : '—') . ($er > $ok ? '<br><span class="bad">ошибка ' . date('d.m H:i', $er) . '</span>' : '') . ' · ' . (int) ($st['pages'] ?? 0) . ' стр. · ' . (int) ($st['sec'] ?? 0) . ' с</div></td>';
+            }
+            $body .= '<td class="r">' . a_n($go30[$sid] ?? 0) . '</td><td class="r">' . round(($go30[$sid] ?? 0) / $sum * 100) . '%</td></tr>';
+        }
+        $body .= '</table></div></section>';
+    }
+
+    if ($page === 'products') {
+        $q = is_string($_GET['q'] ?? null) ? mb_substr(trim($_GET['q']), 0, 80) : '';
+        $k = preg_match('~^[a-z0-9-]{1,90}$~', (string) ($_GET['k'] ?? '')) ? $_GET['k'] : '';
+        $ov = ($store->load('overrides') ?? []) + ['merge' => [], 'hide' => []];
+        $body .= '<section class="card"><h2>Поиск товара</h2><form class="row" method="get"><input type="hidden" name="p" value="products"><label class="sr" for="aq">Название или ключ</label><input id="aq" class="inp" type="search" name="q" value="' . $e($q) . '" placeholder="Например: galaxy a56, ue55du7100" autofocus><button class="btn btn--blue">Найти</button></form>';
+        if ($q !== '') {
+            $found = Search::find($pdo, W::$cats, $q, 30);
+            if (!$found) $body .= '<p class="empty">Ничего не нашлось.</p>';
+            else { $body .= '<div class="tbl"><table><tr><th>Модель</th><th>Раздел</th><th class="r">Мин. цена</th><th class="r">Магазинов</th><th>Ключ</th></tr>'; foreach ($found as $r) $body .= '<tr><td><a href="' . $plink($r['key']) . '">' . $e($name($r['key'])) . '</a></td><td>' . $e(W::kindName($r['kind'])) . '</td><td class="r">' . a_n($r['low']) . '</td><td class="r">' . $r['stores'] . '</td><td><code>' . $e($r['key']) . '</code></td></tr>'; $body .= '</table></div>'; }
+        }
+        $body .= '</section>';
+        if ($k !== '') {
+            $p = $all[$k] ?? null;
+            $csrf = '<input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="key" value="' . $e($k) . '">';
+            if (!$p) {
+                $body .= '<section class="card"><h2>' . $e($k) . '</h2>';
+                if (!empty($ov['hide'][$k])) $body .= '<p>Товар скрыт с сайта.</p><form method="post">' . $csrf . '<button class="btn" name="act" value="unhide">Показать снова</button></form>';
+                elseif (isset($ov['merge'][$k])) $body .= '<p>Склеен с <a href="' . $plink($ov['merge'][$k]) . '">' . $e($ov['merge'][$k]) . '</a>.</p><form method="post">' . $csrf . '<button class="btn" name="act" value="unmerge">Расклеить</button></form>';
+                else $body .= '<p class="empty">Такой модели сейчас нет в каталоге.</p>';
+                $body .= '</section>';
+            } else {
+                $body .= '<section class="card"><div class="phead"><img src="' . $e(W::src($p) ?: W::ph($p)) . '" alt="" width="96" height="96" onerror="this.onerror=null;this.src=\'' . $e(W::ph($p)) . '\'"><div><h2>' . $e($name($k)) . '</h2><p class="muted">' . $e(W::kindName($p['kind'])) . ' · <code>' . $e($k) . '</code> · на сайте с ' . date('d.m.Y', (int) ($p['first'] ?? 0)) . ' · <a href="' . W::url($config['kinds'][$p['kind']]['item'] . $k . '/') . '" target="_blank" rel="noopener">открыть на сайте ↗</a></p></div></div>'
+                    . '<div class="tbl"><table><tr><th>Магазин</th><th class="r">Цена</th><th class="r">Рассрочка/мес</th><th>Наличие</th><th>Проверено</th><th>Название в магазине</th></tr>';
+                foreach (Catalog::offers($p) as $sid => $o) $body .= '<tr><td><a href="' . $e($o['url']) . '" target="_blank" rel="noopener">' . $e($storeName($sid)) . '</a></td><td class="r">' . a_n($o['price']) . '</td><td class="r">' . (!empty($o['month']) ? a_n((int) $o['month']) : '—') . '</td><td>' . ($o['avail'] ? a_status('good', 'есть') : a_status('warn', 'нет')) . '</td><td>' . date('d.m H:i', (int) $o['seen']) . '</td><td>' . $e((string) ($o['title'] ?? '')) . '</td></tr>';
+                $body .= '</table></div>';
+                $hist = $stats->prices($p['kind'], $k) ?: (W::$hists[$p['kind']][$k] ?? []);
+                $body .= '<h3>Минимальная цена по дням</h3>' . a_spark($hist);
+                $merged = array_keys(array_filter($ov['merge'], fn($t) => $t === $k));
+                if ($merged) { $body .= '<h3>Склеено с этой моделью</h3><ul class="plain">'; foreach ($merged as $f) $body .= '<li><code>' . $e($f) . '</code> <form class="inline" method="post"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="key" value="' . $e($f) . '"><button class="btn btn--sm" name="act" value="unmerge">Расклеить</button></form></li>'; $body .= '</ul>'; }
+                $body .= '<div class="acts"><form method="post" class="row">' . $csrf . '<label for="mto">Склеить с моделью (ключ):</label><input id="mto" class="inp" name="to" placeholder="например samsung-ue55du7100" pattern="[a-z0-9-]{1,90}" required><button class="btn" name="act" value="merge">Склеить</button></form>'
+                    . '<form method="post">' . $csrf . '<button class="btn btn--red" name="act" value="hide">Скрыть с сайта</button></form></div>'
+                    . '<p class="muted">Склейка: предложения этой модели переходят к выбранной, её адрес ведёт туда же. Всё снимается одной кнопкой, данные магазинов не меняются.</p></section>';
+            }
+        }
+        if ($ov['merge'] || $ov['hide']) {
+            $body .= '<section class="card"><h2>Ручные правки</h2><div class="tbl"><table><tr><th>Что</th><th>Модель</th><th></th></tr>';
+            foreach ($ov['merge'] as $f => $t) $body .= '<tr><td>Склейка</td><td><code>' . $e($f) . '</code> → <a href="' . $plink($t) . '">' . $e($t) . '</a></td><td><form method="post"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="key" value="' . $e($f) . '"><button class="btn btn--sm" name="act" value="unmerge">Расклеить</button></form></td></tr>';
+            foreach ($ov['hide'] as $f => $_) $body .= '<tr><td>Скрыт</td><td><code>' . $e($f) . '</code></td><td><form method="post"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="key" value="' . $e($f) . '"><button class="btn btn--sm" name="act" value="unhide">Показать</button></form></td></tr>';
+            $body .= '</table></div></section>';
+        }
+    }
+
+    if ($page === 'runs') {
+        $sf = isset($config['stores'][$_GET['s'] ?? '']) ? $_GET['s'] : '';
+        $runs = $stats->runs(150, $sf);
+        $body .= '<section class="card"><h2>Запустить обновление сейчас</h2><form method="post" class="row"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="act" value="run">'
+            . '<label for="rs">Магазин</label><select id="rs" name="store" class="inp">';
+        foreach ($config['stores'] as $sid => $s) $body .= '<option value="' . $e($sid) . '">' . $e($s['name']) . '</option>';
+        $body .= '</select><label for="rk">Раздел</label><select id="rk" name="kind" class="inp">';
+        foreach ($config['kinds'] as $kind => $kc) $body .= '<option value="' . $e($kind) . '">' . $e(W::kindName($kind)) . '</option>';
+        $body .= '</select><button class="btn btn--blue">Обновить</button></form><p class="muted">Обычное обновление идёт само каждые 3 часа.</p></section>';
+        $body .= '<section class="card"><h2>Журнал обновлений</h2><form class="row" method="get"><input type="hidden" name="p" value="runs"><label for="fs">Магазин</label><select id="fs" class="inp" name="s" onchange="this.form.submit()"><option value="">Все</option>';
+        foreach ($config['stores'] as $sid => $s) $body .= '<option value="' . $e($sid) . '"' . ($sf === $sid ? ' selected' : '') . '>' . $e($s['name']) . '</option>';
+        $body .= '</select><noscript><button class="btn">Показать</button></noscript></form>';
+        if (!$runs) $body .= '<p class="empty">Журнал начнёт заполняться со следующего обновления цен.</p>';
+        else { $body .= '<div class="tbl"><table><tr><th>Время</th><th>Раздел</th><th>Магазин</th><th>Итог</th><th class="r">Страниц</th><th class="r">Товаров</th><th class="r">Моделей</th><th class="r">Секунд</th></tr>';
+            foreach ($runs as $r) $body .= '<tr><td>' . date('d.m H:i', (int) $r['ts']) . '</td><td>' . $e(isset($config['kinds'][$r['kind']]) ? W::kindName($r['kind']) : $r['kind']) . '</td><td>' . $e($storeName($r['store'])) . '</td><td>' . ((int) $r['ok'] ? a_status('good', 'успешно') : a_status('bad', 'ошибка')) . '</td><td class="r">' . (int) $r['pages'] . '</td><td class="r">' . a_n((int) $r['items']) . '</td><td class="r">' . a_n((int) $r['models']) . '</td><td class="r">' . (int) $r['sec'] . '</td></tr>';
+            $body .= '</table></div>'; }
+        $body .= '</section>';
+    }
+
+    if ($page === 'inbox') {
+        $kinds = ['price' => 'Цена другая', 'model' => 'Другая модель/память', 'stock' => 'Нет в наличии', 'other' => 'Другое'];
+        $states = ['new' => 'Новая', 'work' => 'В работе', 'done' => 'Закрыта'];
+        $sel = function (array $r) use ($iid, $istate, $states, $e, $auth): string {
+            $id = $iid($r); $cur = $istate[$id] ?? 'new';
+            $h = '<form method="post" class="inline"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="act" value="inbox"><input type="hidden" name="id" value="' . $id . '"><select class="inp inp--sm st-' . $cur . '" name="state" onchange="this.form.submit()" aria-label="Статус">';
+            foreach ($states as $k => $l) $h .= '<option value="' . $k . '"' . ($k === $cur ? ' selected' : '') . '>' . $l . '</option>';
+            return $h . '</select><noscript><button class="btn btn--sm">OK</button></noscript></form>';
+        };
+        $body .= '<section class="card"><h2>Заявки магазинов <small>' . count($leads) . '</small></h2>';
+        if (!$leads) $body .= '<p class="empty">Пока нет. Форма: <a href="/dokonlarga/">/dokonlarga/</a></p>';
+        else { $body .= '<div class="tbl"><table><tr><th>Статус</th><th>Когда</th><th>Магазин</th><th>Сайт</th><th>Контакт</th><th>Комментарий</th></tr>';
+            foreach (array_slice($leads, 0, 100) as $l) $body .= '<tr><td>' . $sel($l) . '</td><td>' . date('d.m H:i', (int) $l['at']) . '</td><td><b>' . $e($l['shop'] ?? '') . '</b></td><td>' . $e($l['site'] ?? '') . '</td><td>' . $e(($l['contact'] ?? '') . (!empty($l['name']) ? ', ' . $l['name'] : '')) . '</td><td>' . nl2br($e($l['text'] ?? '')) . '</td></tr>';
+            $body .= '</table></div>'; }
+        $body .= '</section><section class="card"><h2>Сообщения об ошибках в ценах <small>' . count($reports) . '</small></h2>';
+        if (!$reports) $body .= '<p class="empty">Пока нет.</p>';
+        else { $body .= '<div class="tbl"><table><tr><th>Статус</th><th>Когда</th><th>Модель</th><th>Магазин</th><th>Что не так</th><th class="r">Цена у нас</th><th>Комментарий</th></tr>';
+            foreach (array_slice($reports, 0, 150) as $r) $body .= '<tr><td>' . $sel($r) . '</td><td>' . date('d.m H:i', (int) $r['at']) . '</td><td><a href="' . $plink($r['key']) . '">' . $e($name($r['key'])) . '</a></td><td>' . $e($storeName($r['store'])) . '</td><td>' . $e($kinds[$r['kind']] ?? $r['kind']) . '</td><td class="r">' . a_n((int) $r['price']) . '</td><td>' . $e($r['note'] ?? '') . '</td></tr>';
+            $body .= '</table></div>'; }
+        $body .= '</section>';
+    }
+
+    if ($page === 'settings') {
+        $body .= '<section class="card"><h2>Доступ к сайту</h2><p class="state' . ($open ? ' is-open' : '') . '"><i></i>' . ($open ? 'Открыт для всех' : 'Закрыт: посетители видят заглушку') . '</p>'
+            . '<p class="muted">Пока вы вошли, вы видите настоящий сайт в этом браузере, даже когда он закрыт.</p>'
+            . '<form method="post" class="row"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><a class="btn" href="/" target="_blank" rel="noopener">Открыть сайт ↗</a>'
+            . ($open ? '<button class="btn btn--red" name="act" value="close">Закрыть заглушкой</button>' : '<button class="btn btn--blue" name="act" value="open">Открыть для всех</button>') . '</form></section>';
+        $body .= '<section class="card"><h2>База данных</h2>' . ($pdo ? '<p>' . a_status('good', Db::driver() === 'mysql' ? 'MySQL подключена' : 'SQLite (локальная)') . '</p><p class="muted">Товаров в базе: ' . a_n((int) $pdo->query('SELECT COUNT(*) FROM products')->fetchColumn()) . ', событий всего: ' . a_n((int) $pdo->query('SELECT COUNT(*) FROM events')->fetchColumn()) . '.</p>' : '<p>' . a_status('bad', 'Нет подключения (' . Db::$error . ')') . '</p>') . '</section>';
+        $alog = $store->load('admin_log') ?? [];
+        $body .= '<section class="card"><h2>Журнал действий в админке</h2>' . ($alog ? '<div class="tbl"><table><tr><th>Когда</th><th>Что</th></tr>' . implode('', array_map(fn($r) => '<tr><td>' . date('d.m H:i', (int) $r['at']) . '</td><td>' . $e($r['what']) . '</td></tr>', array_slice($alog, 0, 50))) . '</table></div>' : '<p class="empty">Пока пусто.</p>') . '</section>';
+    }
+}
 ?><!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Админка · Arzonbek</title>
+<title><?= $in ? $e($nav[$page]) . ' · ' : '' ?>Админка · Arzonbek</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="<?= $css ?>">
-<style>
-.adm{width:min(880px,100% - 32px);margin:40px auto}
-.adm__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
-.adm__box{border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:16px}
-.adm__box h2{font-size:18px;margin-bottom:12px}
-.adm form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.adm input[type=password]{flex:1;min-width:220px;min-height:48px;border:1px solid #cfd6e4;border-radius:14px;padding:0 16px;font-size:16px}
-.adm__msg{padding:12px 16px;border-radius:14px;background:var(--green-s);color:var(--green-d);font-weight:700;margin-bottom:12px}
-.adm__err{background:#fdecec;color:#a11}
-.adm__state{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px}
-.adm__state i{width:12px;height:12px;border-radius:50%;background:#d97706}
-.adm__state.is-open i{background:var(--green)}
-.adm table{width:100%;border-collapse:collapse;font-size:14px}
-.adm td,.adm th{text-align:left;padding:10px 8px;border-top:1px solid var(--line)}
-.adm th{color:var(--sub);font-weight:700;font-size:12px}
-.pill--red{border-color:#e5b4b4;color:#a11}
-</style>
+<link rel="stylesheet" href="<?= $v('admin.css') ?>">
 </head>
 <body>
-<main class="adm">
-  <div class="adm__head"><a class="logo" href="/"><img src="/assets/img/mark.svg" width="40" height="40" alt=""><span>arzon<b>bek</b></span></a><?php if ($in): ?><form method="post"><input type="hidden" name="csrf" value="<?= $e($auth->csrf()) ?>"><button class="pill pill--sm" name="act" value="logout">Выйти</button></form><?php endif ?></div>
-<?php if ($msg): ?><p class="adm__msg"><?= $e($msg) ?></p><?php endif ?>
-<?php if ($err): ?><p class="adm__msg adm__err"><?= $e($err) ?></p><?php endif ?>
 <?php if (!$in): ?>
-  <div class="adm__box">
-    <h1 class="two">Вход в админку</h1>
+<main class="login">
+  <a class="brand" href="/"><img src="/assets/img/mark.svg" width="40" height="40" alt=""><span>arzon<b>bek</b></span></a>
+  <section class="card">
+    <h1>Вход в админку</h1>
+<?php if ($err): ?><p class="msg msg--bad"><?= $e($err) ?></p><?php endif ?>
 <?php if (!$auth->hasPassword()): ?>
     <p>Пароль ещё не задан. На сервере, в папке сайта, выполните: <code>php8.3 cron/admin-password.php</code></p>
 <?php else: ?>
-    <form method="post"><input type="hidden" name="act" value="login"><label class="sr" for="pw">Пароль</label><input id="pw" type="password" name="password" autocomplete="current-password" required autofocus><button class="pill pill--blue">Войти</button></form>
+    <form method="post" class="row"><input type="hidden" name="act" value="login"><label class="sr" for="pw">Пароль</label><input id="pw" class="inp" type="password" name="password" autocomplete="current-password" required autofocus placeholder="Пароль"><button class="btn btn--blue">Войти</button></form>
 <?php endif ?>
-  </div>
-<?php else:
-    $site = $store->load('site') ?? [];
-    $open = !empty($site['open']);
-?>
-  <div class="adm__box">
-    <h2>Доступ к сайту</h2>
-    <p class="adm__state<?= $open ? ' is-open' : '' ?>"><i></i><?= $open ? 'Открыт для всех' : 'Закрыт: посетители видят заглушку' ?></p>
-    <p class="muted" style="margin:6px 0 14px">Пока вы вошли, вы видите настоящий сайт в этом браузере, даже когда он закрыт.</p>
-    <form method="post"><input type="hidden" name="csrf" value="<?= $e($auth->csrf()) ?>">
-      <a class="pill pill--blue" href="/">Открыть сайт</a>
-      <?php if ($open): ?><button class="pill pill--red" name="act" value="close">Закрыть заглушкой</button><?php else: ?><button class="pill" name="act" value="open">Открыть для всех</button><?php endif ?>
-    </form>
-  </div>
-<?php
-    $pdo = Db::get($config);
-    $dbs = null;
-    if ($pdo) {
-        $day = date('Y-m-d');
-        $dbs = ['products' => (int) $pdo->query('SELECT COUNT(*) FROM products')->fetchColumn()];
-        foreach (['view', 'go', 'miss'] as $t) {
-            $st = $pdo->prepare('SELECT COUNT(*) FROM events WHERE day = ? AND type = ? AND adm = 0');
-            $st->execute([$day, $t]);
-            $dbs[$t] = (int) $st->fetchColumn();
-        }
-    }
-?>
-  <div class="adm__box">
-    <h2>База данных</h2>
-<?php if ($dbs): ?>
-    <p class="adm__state is-open"><i></i><?= $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? 'MySQL подключена' : 'SQLite (локальная)' ?></p>
-    <p class="muted" style="margin-top:6px">Товаров в базе: <b><?= $dbs['products'] ?></b>. Сегодня от посетителей: просмотров товаров <b><?= $dbs['view'] ?></b>, переходов в магазины <b><?= $dbs['go'] ?></b>, поисков без результата <b><?= $dbs['miss'] ?></b>. Подробная аналитика появится в новой админке.</p>
-<?php else: ?>
-    <p class="adm__state"><i></i>Нет подключения (<?= $e(Db::$error) ?>). Сайт работает на JSON-файлах.</p>
-<?php endif ?>
-  </div>
-<?php foreach ($config['kinds'] as $kind => $kc):
-    $cat = $store->load($kc['file']) ?? ['products' => []];
-    $status = $store->load($kc['status']) ?? [];
-    $both = count(array_filter($cat['products'] ?? [], fn($p) => count($p['offers']) > 1));
-?>
-  <div class="adm__box">
-    <h2><?= $kind === 'tv' ? 'Телевизоры' : 'Телефоны' ?>: магазины</h2>
-    <p class="muted" style="margin-bottom:10px">Моделей в каталоге: <b><?= count($cat['products'] ?? []) ?></b>, в 2 и более магазинах: <b><?= $both ?></b>. Обновление каждые 3 часа.</p>
-    <table><tr><th>Магазин</th><th>Моделей</th><th>Обновлено</th><th>Страниц</th><th>Ошибка</th></tr>
-<?php foreach ($config['stores'] as $id => $s): if ($kind !== 'phones' && !isset($s[$kind])) continue; $st = $status[$id] ?? []; $n = count(array_filter($cat['products'] ?? [], fn($p) => isset($p['offers'][$id]))); ?>
-      <tr><td><b><?= $e($s['name']) ?></b></td><td><?= $n ?></td><td><?= !empty($st['ok']) ? date('d.m H:i', (int) $st['ok']) : '—' ?></td><td><?= (int) ($st['pages'] ?? 0) ?></td><td><?= !empty($st['err']) && ($st['err'] > ($st['ok'] ?? 0)) ? date('d.m H:i', (int) $st['err']) : '—' ?></td></tr>
-<?php endforeach ?>
-    </table>
-  </div>
-<?php endforeach ?>
-<?php
-    $leads = $store->load('leads') ?? [];
-    $reports = $store->load('reports') ?? [];
-    $tvKeys = ($store->load('tv') ?? [])['products'] ?? [];
-    $kinds = ['price' => 'Цена другая', 'model' => 'Другая модель/память', 'stock' => 'Нет в наличии', 'other' => 'Другое'];
-?>
-  <div class="adm__box">
-    <h2>Заявки магазинов (<?= count($leads) ?>)</h2>
-<?php if (!$leads): ?><p class="muted">Пока нет. Форма: <a href="/dokonlarga/">/dokonlarga/</a></p><?php else: ?>
-    <table><tr><th>Когда</th><th>Магазин</th><th>Сайт</th><th>Контакт</th><th>Комментарий</th></tr>
-<?php foreach (array_slice($leads, 0, 50) as $l): ?>
-      <tr><td><?= date('d.m H:i', (int) $l['at']) ?></td><td><b><?= $e($l['shop'] ?? '') ?></b></td><td><?= $e($l['site'] ?? '') ?></td><td><?= $e(($l['contact'] ?? '') . (!empty($l['name']) ? ', ' . $l['name'] : '')) ?></td><td><?= nl2br($e($l['text'] ?? '')) ?></td></tr>
-<?php endforeach ?>
-    </table>
-<?php endif ?>
-  </div>
-  <div class="adm__box">
-    <h2>Сообщения об ошибках (<?= count($reports) ?>)</h2>
-<?php if (!$reports): ?><p class="muted">Пока нет.</p><?php else: ?>
-    <table><tr><th>Когда</th><th>Модель</th><th>Магазин</th><th>Что не так</th><th>Цена у нас</th><th>Комментарий</th></tr>
-<?php foreach (array_slice($reports, 0, 100) as $r): ?>
-      <tr><td><?= date('d.m H:i', (int) $r['at']) ?></td><td><a href="/ru/<?= isset($tvKeys[$r['key']]) ? 'televizor' : 'telefon' ?>/<?= $e($r['key']) ?>/"><?= $e($r['key']) ?></a></td><td><?= $e($config['stores'][$r['store']]['name'] ?? $r['store']) ?></td><td><?= $e($kinds[$r['kind']] ?? $r['kind']) ?></td><td><?= number_format((int) $r['price'], 0, '', ' ') ?></td><td><?= $e($r['note'] ?? '') ?></td></tr>
-<?php endforeach ?>
-    </table>
-<?php endif ?>
-  </div>
-<?php endif ?>
+  </section>
 </main>
+<?php else: ?>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="/admin/"><img src="/assets/img/mark.svg" width="36" height="36" alt=""><span>arzon<b>bek</b></span></a>
+    <nav aria-label="Разделы админки">
+<?php foreach ($nav as $k => $l): ?>
+      <a href="/admin/?p=<?= $k ?>"<?= $k === $page ? ' aria-current="page"' : '' ?>><svg viewBox="0 0 24 24" aria-hidden="true"><?= $icons[$k] ?></svg><span><?= $e($l) ?></span><?php if ($k === 'inbox' && $newIn): ?><b class="badge"><?= $newIn ?></b><?php endif ?></a>
+<?php endforeach ?>
+    </nav>
+    <div class="side__foot">
+      <p class="state<?= $open ? ' is-open' : '' ?>"><i></i><?= $open ? 'Сайт открыт' : 'Сайт закрыт' ?></p>
+      <form method="post"><input type="hidden" name="csrf" value="<?= $e($auth->csrf()) ?>"><button class="btn btn--sm btn--ghost" name="act" value="logout">Выйти</button></form>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="top"><h1><?= $e($nav[$page]) ?></h1><span class="muted"><?= date('d.m.Y H:i') ?> · Ташкент</span></header>
+<?php if ($msg): ?><p class="msg"><?= $e($msg) ?></p><?php endif ?>
+<?php if ($err): ?><p class="msg msg--bad"><?= $e($err) ?></p><?php endif ?>
+    <?= $body ?>
+  </main>
+</div>
+<div class="tip" role="tooltip" hidden></div>
+<script src="<?= $v('admin.js') ?>" defer></script>
+<?php endif ?>
 </body>
 </html>

@@ -150,7 +150,7 @@ if ($cat['products']) {
     // The database gets the same catalog; the site falls back to JSON while it is unavailable.
     try {
         $pdo = Db::get($config);
-        if ($pdo) echo date('c') . " $kind: database " . Db::syncKind($pdo, $kind, $cat, array_map(fn($h) => array_slice($h, -3, null, true), $hist)) . " models\n";
+        if ($pdo) echo date('c') . " $kind: database " . Db::syncKind($pdo, $kind, Catalog::overrides($cat, $store->load('overrides') ?? []), array_map(fn($h) => array_slice($h, -3, null, true), $hist)) . " models\n";
         else echo date('c') . " $kind: database unavailable (" . Db::$error . ")\n";
     } catch (Throwable $e) {
         echo date('c') . " $kind: database sync failed: " . get_class($e) . "\n";
