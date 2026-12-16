@@ -94,7 +94,7 @@ jobs:
         run: |
           rsync -rlptz --no-owner --no-group --delete \
             --exclude='.git/' --exclude='.github/' --exclude='tests/' \
-            --exclude='/storage/' --exclude='/media/' --exclude='README.md' --exclude='.gitignore' --exclude='/router.php' \
+            --exclude='/storage/' --exclude='/media/' --exclude='README.md' --exclude='.gitignore' --exclude='/router.php' --exclude='/composer.json' --exclude='/composer.lock' \
             -e "ssh -o BatchMode=yes -o ConnectTimeout=20 -i ~/.ssh/id_deploy -p $SSH_PORT" \
             ./ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
 
