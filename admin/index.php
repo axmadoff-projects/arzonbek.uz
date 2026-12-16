@@ -9,6 +9,9 @@ declare(strict_types=1);
 date_default_timezone_set('Asia/Tashkent');
 require __DIR__ . '/../app/Store.php';
 require __DIR__ . '/../app/Auth.php';
+require __DIR__ . '/../app/Catalog.php';
+require __DIR__ . '/../app/Search.php';
+require __DIR__ . '/../app/Db.php';
 $config = require __DIR__ . '/../app/config.php';
 
 header('X-Robots-Tag: noindex, nofollow');
@@ -101,6 +104,28 @@ $in = $auth->loggedIn();
       <a class="pill pill--blue" href="/">Открыть сайт</a>
       <?php if ($open): ?><button class="pill pill--red" name="act" value="close">Закрыть заглушкой</button><?php else: ?><button class="pill" name="act" value="open">Открыть для всех</button><?php endif ?>
     </form>
+  </div>
+<?php
+    $pdo = Db::get($config);
+    $dbs = null;
+    if ($pdo) {
+        $day = date('Y-m-d');
+        $dbs = ['products' => (int) $pdo->query('SELECT COUNT(*) FROM products')->fetchColumn()];
+        foreach (['view', 'go', 'miss'] as $t) {
+            $st = $pdo->prepare('SELECT COUNT(*) FROM events WHERE day = ? AND type = ? AND adm = 0');
+            $st->execute([$day, $t]);
+            $dbs[$t] = (int) $st->fetchColumn();
+        }
+    }
+?>
+  <div class="adm__box">
+    <h2>База данных</h2>
+<?php if ($dbs): ?>
+    <p class="adm__state is-open"><i></i><?= $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? 'MySQL подключена' : 'SQLite (локальная)' ?></p>
+    <p class="muted" style="margin-top:6px">Товаров в базе: <b><?= $dbs['products'] ?></b>. Сегодня от посетителей: просмотров товаров <b><?= $dbs['view'] ?></b>, переходов в магазины <b><?= $dbs['go'] ?></b>, поисков без результата <b><?= $dbs['miss'] ?></b>. Подробная аналитика появится в новой админке.</p>
+<?php else: ?>
+    <p class="adm__state"><i></i>Нет подключения (<?= $e(Db::$error) ?>). Сайт работает на JSON-файлах.</p>
+<?php endif ?>
   </div>
 <?php foreach ($config['kinds'] as $kind => $kc):
     $cat = $store->load($kc['file']) ?? ['products' => []];

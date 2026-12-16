@@ -5,6 +5,8 @@ declare(strict_types=1);
 require_once __DIR__ . '/app/Store.php';
 require_once __DIR__ . '/app/Shop.php';
 require_once __DIR__ . '/app/Catalog.php';
+require_once __DIR__ . '/app/Search.php';
+require_once __DIR__ . '/app/Db.php';
 require_once __DIR__ . '/app/Web.php';
 require_once __DIR__ . '/app/views.php';
 require_once __DIR__ . '/app/layout.php';
@@ -70,6 +72,22 @@ $sub = $lang === 'ru' ? substr($reqPath, 4) : substr($reqPath, 1);
 W::boot($config, $lang);
 W::$preview = $admin && !$siteOpen;
 
+// Header search: up to 8 models as JSON. From the database; from the JSON catalogs while it is unavailable.
+if ($sub === 'api/search') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('X-Robots-Tag: noindex');
+    header('Cache-Control: ' . ($admin ? 'private, no-store' : 'public, max-age=300'));
+    $q = is_string($_GET['q'] ?? null) ? mb_substr(trim($_GET['q']), 0, 80) : '';
+    $items = [];
+    foreach (Search::find(Db::get($config), W::$cats, $q) as $r) {
+        $p = ['key' => $r['key'], 'kind' => $r['kind'], 'image' => $r['image'], 'rom' => $r['size'], 'name' => $r['name']];
+        $items[] = ['n' => $r['name'] . ' ' . W::size($p), 'u' => W::url($config['kinds'][$r['kind']]['item'] . $r['key'] . '/'), 'p' => W::price($r['low']), 'i' => W::src($p), 's' => $r['stores']];
+    }
+    if (!$items && mb_strlen($q) >= 3 && !empty($_GET['f'])) Db::event($config, 'miss', ['q' => mb_strtolower($q), 'lang' => $lang], $_SERVER, $admin);
+    echo json_encode(['q' => $q, 'items' => $items], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+
 // Outbound link to a store: only URLs from our catalog (no open redirect).
 if (preg_match('~^go/([a-z0-9-]{1,32})/([a-z0-9-]{1,90})/$~', $sub, $m)) {
     $o = W::product($m[2])['offers'][$m[1]] ?? null;
@@ -79,6 +97,7 @@ if (preg_match('~^go/([a-z0-9-]{1,32})/([a-z0-9-]{1,90})/$~', $sub, $m)) {
         $url = $o['url'];
         // Uzbek visitors land on the store's Uzbek page when the store has one.
         if ($lang === 'uz') $url = preg_replace('~^(https://(?:texnomart|alifshop|radius)\.uz)/ru/~', '$1/', $url);
+        Db::event($config, 'go', ['kind' => W::product($m[2])['kind'] ?? '', 'key' => $m[2], 'store' => $m[1], 'lang' => $lang], $_SERVER, $admin);
         header('Location: ' . $url, true, 302);
         exit;
     }
@@ -160,6 +179,7 @@ switch ($page) {
         break;
     case 'product':
         $p = W::product($key);
+        Db::event($config, 'view', ['kind' => $p['kind'], 'key' => $key, 'lang' => $lang], $_SERVER, $admin);
         $offers = Catalog::offers($p);
         $low = W::low($p); $high = max(array_column($offers, 'price'));
         $mem = W::size($p);

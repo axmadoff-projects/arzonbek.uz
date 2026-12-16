@@ -94,47 +94,57 @@
     } else start();
   }
 
-  // Search suggestions (all models are in the page, no request needed).
-  const catalog = JSON.parse(($('#catalog') || {}).textContent || '[]');
+  // Search suggestions from /api/search (the server knows every section; pages stay light).
   const input = $('#q');
   const box = $('#suggest');
-  let sel = -1;
-  const norm = (s) => s.toLowerCase().replace(/ё/g, 'е').replace(/[‘’ʻ']/g, '');
-  const find = () => {
-    const words = norm(input.value.trim()).split(/\s+/).filter(Boolean);
-    return words.length ? catalog.filter((p) => words.every((w) => norm(p.n).includes(w))).slice(0, 8) : [];
-  };
+  let sel = -1, ctl = null, timer = 0, missTimer = 0, lastEmpty = false;
   const mark = () => $$('a', box).forEach((a, i) => a.setAttribute('aria-selected', String(i === sel)));
-  if (input) {
+  const fetchItems = (q, final) => {
+    if (ctl) ctl.abort();
+    ctl = new AbortController();
+    return fetch(`${box.dataset.api}?q=${encodeURIComponent(q)}${final ? '&f=1' : ''}`, { signal: ctl.signal, headers: { Accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : { items: [] })).then((d) => d.items || []);
+  };
+  const renderSg = (found) => {
+    box.textContent = '';
+    sel = -1;
+    found.forEach((p) => {
+      const a = document.createElement('a');
+      a.href = p.u;
+      a.setAttribute('role', 'option');
+      const img = document.createElement('img');
+      img.src = p.i; img.alt = ''; img.width = 40; img.height = 40; img.loading = 'lazy';
+      const t = document.createElement('span');
+      t.className = 'sg__t';
+      const nm = document.createElement('b');
+      nm.textContent = p.n;
+      const sm = document.createElement('small');
+      sm.textContent = box.dataset.stores.replace('{n}', p.s);
+      t.append(nm, sm);
+      const pr = document.createElement('span');
+      pr.className = 'sg__p';
+      pr.textContent = p.p;
+      a.append(img, t, pr);
+      box.append(a);
+    });
+    if (!found.length) {
+      const n = document.createElement('p');
+      n.textContent = box.dataset.empty;
+      box.append(n);
+    }
+    box.hidden = !input.value.trim();
+  };
+  const lookup = (final) => {
+    const q = input.value.trim();
+    if (!q) { box.hidden = true; box.textContent = ''; return Promise.resolve([]); }
+    return fetchItems(q, final).then((found) => { if (input.value.trim() === q) { renderSg(found); lastEmpty = !found.length; } return found; }).catch(() => []);
+  };
+  if (input && box) {
     input.addEventListener('input', () => {
-      box.textContent = '';
-      sel = -1;
-      box.hidden = !input.value.trim();
-      const found = find();
-      found.forEach((p) => {
-        const a = document.createElement('a');
-        a.href = p.u;
-        a.setAttribute('role', 'option');
-        const img = document.createElement('img');
-        img.src = p.i; img.alt = ''; img.width = 40; img.height = 40; img.loading = 'lazy';
-        const t = document.createElement('span');
-        t.className = 'sg__t';
-        const nm = document.createElement('b');
-        nm.textContent = p.n;
-        const sm = document.createElement('small');
-        sm.textContent = box.dataset.stores.replace('{n}', p.s);
-        t.append(nm, sm);
-        const pr = document.createElement('span');
-        pr.className = 'sg__p';
-        pr.textContent = p.p;
-        a.append(img, t, pr);
-        box.append(a);
-      });
-      if (!found.length) {
-        const n = document.createElement('p');
-        n.textContent = box.dataset.empty;
-        box.append(n);
-      }
+      clearTimeout(timer); clearTimeout(missTimer);
+      timer = setTimeout(() => lookup(false), 140);
+      // A query that still finds nothing after a pause is counted once, so we learn which sections people miss.
+      missTimer = setTimeout(() => { if (lastEmpty && input.value.trim().length >= 3) lookup(true); }, 1800);
     });
     input.addEventListener('keydown', (ev) => {
       const links = $$('a', box);
@@ -144,13 +154,22 @@
     });
     $('form.search').addEventListener('submit', (ev) => {
       ev.preventDefault();
-      const links = $$('a', box);
-      const pick = links[sel] || links[0];
-      if (pick) location.href = pick.href; else input.focus();
+      const go = () => {
+        const links = $$('a', box);
+        const pick = links[sel] || links[0];
+        if (pick) location.href = pick.href; else input.focus();
+      };
+      if (box.hidden || !$$('a', box).length) lookup(true).then(go); else go();
     });
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') box.hidden = true; });
     document.addEventListener('click', (ev) => { if (!ev.target.closest('.search')) box.hidden = true; });
   }
+
+  // A store photo that does not load is replaced by our own picture for the section.
+  document.addEventListener('error', (ev) => {
+    const img = ev.target;
+    if (img.tagName === 'IMG' && img.dataset.ph && img.src.indexOf(img.dataset.ph) < 0) img.src = img.dataset.ph;
+  }, true);
 
   // Catalog: brand, price, memory, stock, sort. State lives in the URL hash so links can be shared.
   const list = $('#list');

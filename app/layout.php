@@ -16,9 +16,6 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
         ['@type' => 'WebSite', '@id' => $site . '/#site', 'name' => 'Arzonbek', 'url' => $site . '/', 'inLanguage' => ['uz', 'ru'], 'publisher' => ['@id' => $site . '/#org']],
         ['@type' => 'WebPage', '@id' => $self . '#page', 'url' => $self, 'name' => $title, 'description' => $desc, 'inLanguage' => W::$lang, 'isPartOf' => ['@id' => $site . '/#site']],
     ], $ld);
-    $search = [];
-    foreach (W::$cats as $c) foreach ($c['products'] as $k => $p) $search[] = ['k' => $k, 'n' => $p['name'] . ' ' . W::size($p), 'b' => $p['brand'], 'u' => W::item($k), 'p' => W::price(W::low($p)), 'i' => W::src($p), 's' => count($p['offers'])];
-    usort($search, fn($a, $b) => strnatcasecmp($a['n'], $b['n']));
     $nav = [['telefonlar/', W::t('Telefonlar', 'Телефоны'), 'category:phones'], ['televizorlar/', W::t('Televizorlar', 'Телевизоры'), 'category:tv'], ['solishtirish/', W::t('Solishtirish', 'Сравнение'), 'compare'], ['dokonlar/', W::t('Do‘konlar', 'Магазины'), 'stores'], ['dokonlarga/', W::t('Do‘konlarga', 'Магазинам'), 'partners'], ['haqida/', W::t('Biz haqimizda', 'Об Arzonbek'), 'about']];
     $nModels = count(W::$cat['products']); $nStores = W::storeCount();
     $brands = array_count_values(array_column(W::$cat['products'], 'brand'));
@@ -76,7 +73,7 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
     <input id="q" type="search" placeholder="<?= e(W::t('Qidiruv: iPhone 17, Galaxy A57…', 'Поиск: iPhone 17, Galaxy A57…')) ?>" aria-autocomplete="list" aria-controls="suggest">
     <kbd class="search__kbd" aria-hidden="true">/</kbd>
     <button class="search__go" aria-label="<?= e(W::t('Qidirish', 'Найти')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="suggest" id="suggest" role="listbox" hidden data-empty="<?= e(W::t('Hech narsa topilmadi. Boshqacha yozib ko‘ring.', 'Ничего не нашлось. Попробуйте иначе.')) ?>" data-stores="<?= e(W::t('{n} ta do‘kon', 'магазинов: {n}')) ?>" data-all="<?= e(W::t('Barcha natijalar', 'Все результаты')) ?>"></div>
+    <div class="suggest" id="suggest" role="listbox" hidden data-api="<?= W::url('api/search') ?>" data-empty="<?= e(W::t('Hech narsa topilmadi. Boshqacha yozib ko‘ring.', 'Ничего не нашлось. Попробуйте иначе.')) ?>" data-stores="<?= e(W::t('{n} ta do‘kon', 'магазинов: {n}')) ?>" data-all="<?= e(W::t('Barcha natijalar', 'Все результаты')) ?>"></div>
   </form>
   <div class="nav__act">
     <a class="iconbtn" href="<?= W::url('solishtirish/') ?>" data-cmp-open aria-label="<?= e(W::t('Solishtirish', 'Сравнение')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14M12 4l-1 3M5 7l-3 6.5a3 3 0 0 0 6 0zM19 7l-3 6.5a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b class="cnt" data-count="cmp" hidden>0</b></a>
@@ -127,7 +124,6 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
   </div>
 </div>
 <div class="toast" role="status" aria-live="polite" hidden data-added="<?= e(W::t('Solishtirishga qo‘shildi', 'Добавлено в сравнение')) ?>" data-removed="<?= e(W::t('Solishtirishdan olindi', 'Убрано из сравнения')) ?>" data-full="<?= e(W::t('Ko‘pi bilan 4 ta telefonni solishtirish mumkin', 'Сравнить можно не больше 4 телефонов')) ?>" data-fav-added="<?= e(W::t('Saqlanganlarga qo‘shildi', 'Добавлено в избранное')) ?>" data-fav-removed="<?= e(W::t('Saqlanganlardan olindi', 'Убрано из избранного')) ?>"></div>
-<script type="application/json" id="catalog"><?= json_encode($search, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <?php if (W::$preview): ?><a class="adminbar" href="/admin/"><?= e(W::t('Sayt yopiq · faqat siz ko‘ryapsiz', 'Сайт закрыт · видите только вы')) ?></a><?php endif ?>
 <script src="<?= W::asset('site.js') ?>" defer></script>
 </body>

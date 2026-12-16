@@ -8,6 +8,8 @@ require __DIR__ . '/../app/Web.php';
 require __DIR__ . '/../app/views.php';
 require __DIR__ . '/../app/layout.php';
 require __DIR__ . '/../app/Inbox.php';
+require __DIR__ . '/../app/Search.php';
+require __DIR__ . '/../app/Db.php';
 
 $fail = 0;
 function check(bool $ok, string $msg): void { global $fail; echo ($ok ? "ok   " : "FAIL ") . $msg . "\n"; if (!$ok) $fail++; }
@@ -47,6 +49,28 @@ check($tk('Телевизор Samsung UE55DU7100UXUZ') === 'samsung-ue55du7100' 
 check($tk('Телевизор Artel 50PUCH010 Smart TV 50", Чёрный') === $tk('Телевизор Artel A50PUCH010 Черный') && $tk('Телевизор KÖNNEN 43KN100FHS') === $tk('Телевизор Konnen 43KN100FHS 43", Чёрный'), 'tv key: Artel prefix and Können spelling');
 check(Shop::tvKey('Телевизор LG OLED55B4RLA Smart')['rom'] === 55 && $tk('Телевизор 85 TV webOS') === null && $tk('Кронштейн для телевизора Samsung 55') === null && $tk('Телевизор Sonor 43SNR/100SV') === 'sonor-43snr100sv', 'tv key: size from code, no code = skip, accessories skipped');
 check(Shop::tvKey('Телевизор Samsung UE65DU7100UXUZ')['model'] === Shop::tvKey('Телевизор Samsung UE55DU7100UXUZ')['model'], 'tv key: one series for all sizes');
+
+// Search: spellings in Cyrillic and Latin find the same words; database and JSON give the same order.
+check(Search::norm('Смартфон Айфон 17 Про 256ГБ') === 'telefon iphone 17 pro 256 gb' && Search::norm('ksiomi redmi') === 'xiaomi redmi' && Search::norm('самсунг галакси с25') === 'samsung galaxy s 25', 'search: norm and aliases');
+$sc = ['phones' => ['products' => [
+    'apple-iphone-17-256' => ['name' => 'Apple iPhone 17', 'brand' => 'Apple', 'model' => 'iPhone 17', 'rom' => 256, 'ram' => 8, 'image' => '', 'first' => 1, 'offers' => ['a' => ['price' => 12000000, 'avail' => true, 'url' => 'https://a/1'], 'b' => ['price' => 11500000, 'avail' => true, 'url' => 'https://b/1']]],
+    'apple-iphone-17-pro-max-256' => ['name' => 'Apple iPhone 17 Pro Max', 'brand' => 'Apple', 'model' => 'iPhone 17 Pro Max', 'rom' => 256, 'ram' => 12, 'image' => '', 'first' => 1, 'offers' => ['a' => ['price' => 20000000, 'avail' => true, 'url' => 'https://a/2']]],
+]], 'tv' => ['products' => [
+    'samsung-ue55du7100' => ['name' => 'Samsung UE55DU7100', 'brand' => 'Samsung', 'model' => 'UEDU7100', 'rom' => 55, 'ram' => null, 'image' => 'https://x/tv.jpg', 'first' => 1, 'offers' => ['a' => ['price' => 7000000, 'avail' => true, 'url' => 'https://a/3', 'month' => 600000]]],
+]]];
+$pdo = new PDO('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+Db::use($pdo);
+check(Db::syncKind($pdo, 'phones', $sc['phones'], ['apple-iphone-17-256' => ['2026-12-15' => 11600000, '2026-12-16' => 11500000]]) === 2 && Db::syncKind($pdo, 'tv', $sc['tv']) === 1, 'db: sync per kind');
+check(Db::syncKind($pdo, 'phones', $sc['phones']) === 2 && (int) $pdo->query('SELECT COUNT(*) FROM price_daily')->fetchColumn() === 2, 'db: re-sync replaces products, keeps history');
+check((int) $pdo->query("SELECT low FROM products WHERE pkey = 'apple-iphone-17-256'")->fetchColumn() === 11500000 && (int) $pdo->query("SELECT month FROM products WHERE pkey = 'samsung-ue55du7100'")->fetchColumn() === 600000, 'db: lowest price and instalment');
+$fd = Search::find($pdo, [], 'айфон 17'); $fj = Search::find(null, $sc, 'айфон 17');
+check(count($fd) === 2 && $fd[0]['key'] === 'apple-iphone-17-256' && array_column($fd, 'key') === array_column($fj, 'key'), 'search: whole-word match first, db = json');
+check(array_column(Search::find($pdo, [], 'телевизор самсунг 55'), 'key') === ['samsung-ue55du7100'] && Search::find($pdo, [], 'xyzzy') === [] && Search::find($pdo, [], '  ') === [], 'search: section words, no match, empty');
+Db::event(['site_url' => 'https://arzonbek.uz'], 'go', ['kind' => 'tv', 'key' => 'samsung-ue55du7100', 'store' => 'a'], ['HTTP_USER_AGENT' => 'Mozilla/5.0 (iPhone)', 'REMOTE_ADDR' => '1.2.3.4']);
+Db::event(['site_url' => 'https://arzonbek.uz'], 'go', ['key' => 'x'], ['HTTP_USER_AGENT' => 'Googlebot/2.1', 'REMOTE_ADDR' => '1.2.3.4']);
+$ev = $pdo->query('SELECT * FROM events')->fetchAll();
+check(count($ev) === 1 && $ev[0]['dev'] === 'm' && strlen($ev[0]['vh']) === 16 && !str_contains(json_encode($ev), '1.2.3.4'), 'db: events skip bots, no IP stored');
+Db::use(null);
 $pr = Catalog::prune(['products' => ['a' => ['offers' => ['x' => 1, 'gone' => 2]], 'b' => ['offers' => ['gone' => 3]]]], ['x']);
 check(array_keys($pr['products']) === ['a'] && array_keys($pr['products']['a']['offers']) === ['x'], 'prune: removed store offers and empty products dropped');
 $fd = Shop::parseFeed($feed, 'https://asaxiy.uz');

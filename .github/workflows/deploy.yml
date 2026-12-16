@@ -105,6 +105,8 @@ jobs:
           if [ "$(id -u)" = "0" ]; then chown -R "$2:$2" "$1"; fi
           PHP=$(command -v php8.3 || command -v php)
           if [ "$(id -u)" = "0" ]; then RUN="sudo -u $2"; CT="crontab -u $2"; else RUN=""; CT="crontab"; fi
+          # Database: tables are created on first use, then filled from the JSON catalogs (safe to repeat).
+          $RUN "$PHP" cron/db-sync.php || echo "db sync failed: the site keeps working on JSON"
           # First price load in the background (takes a few minutes): when there is no data yet,
           # or only for stores that were added to app/config.php and have never loaded.
           if [ ! -s storage/phones.json ]; then

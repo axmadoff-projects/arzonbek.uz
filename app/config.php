@@ -12,8 +12,8 @@ return [
     'verify' => ['google-site-verification' => '', 'yandex-verification' => '', 'msvalidate.01' => ''],
     // Catalog kinds: storage files and URL paths. Phones read the store's own fields below, TVs its 'tv' sub-array.
     'kinds' => [
-        'phones' => ['file' => 'phones', 'hist' => 'history', 'status' => 'status', 'list' => 'telefonlar/', 'item' => 'telefon/'],
-        'tv' => ['file' => 'tv', 'hist' => 'tv_history', 'status' => 'status_tv', 'list' => 'televizorlar/', 'item' => 'televizor/'],
+        'phones' => ['file' => 'phones', 'hist' => 'history', 'status' => 'status', 'list' => 'telefonlar/', 'item' => 'telefon/', 'ph' => 'img/phone.svg'],
+        'tv' => ['file' => 'tv', 'hist' => 'tv_history', 'status' => 'status_tv', 'list' => 'televizorlar/', 'item' => 'televizor/', 'ph' => 'img/tv.svg'],
     ],
     // Stores we read. Only public pages allowed by the store's robots.txt, plain User-Agent, a pause between requests.
     'stores' => [

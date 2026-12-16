@@ -278,15 +278,18 @@ final class W
     {
         $local = __DIR__ . '/../media/p/' . ($p['key'] ?? '') . '.webp';
         if (isset($p['key']) && is_file($local)) return '/media/p/' . $p['key'] . '.webp?v=' . filemtime($local);
-        return ($p['image'] ?? null) ?: self::asset('img/phone.svg');
+        return ($p['image'] ?? null) ?: self::ph($p);
     }
+    /** Our own picture for a product without a photo: one per section, in the site's style. */
+    public static function ph(array $p): string { return self::asset(self::$config['kinds'][$p['kind'] ?? 'phones']['ph'] ?? 'img/phone.svg'); }
     public static function img(array $p, int $w, int $h, string $cls = ''): string
     {
         $src = $p['image'] ?? null;
         $local = __DIR__ . '/../media/p/' . ($p['key'] ?? '') . '.webp';
         if (isset($p['key']) && is_file($local)) $src = '/media/p/' . $p['key'] . '.webp?v=' . filemtime($local);
         $alt = e($p['name'] . ' ' . self::size($p));
-        if (!$src) return '<img' . ($cls ? " class=\"$cls\"" : '') . ' src="' . self::asset('img/phone.svg') . '" width="' . $w . '" height="' . $h . '" alt="' . $alt . '">';
-        return '<img' . ($cls ? " class=\"$cls\"" : '') . ' src="' . e($src) . '" width="' . $w . '" height="' . $h . '" alt="' . $alt . '" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
+        if (!$src) return '<img' . ($cls ? " class=\"$cls\"" : '') . ' src="' . self::ph($p) . '" width="' . $w . '" height="' . $h . '" alt="' . $alt . '">';
+        // data-ph: our own picture when the store's photo fails to load (site.js).
+        return '<img' . ($cls ? " class=\"$cls\"" : '') . ' src="' . e($src) . '" data-ph="' . self::ph($p) . '" width="' . $w . '" height="' . $h . '" alt="' . $alt . '" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
     }
 }

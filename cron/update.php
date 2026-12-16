@@ -11,6 +11,8 @@ require __DIR__ . '/../app/Http.php';
 require __DIR__ . '/../app/Store.php';
 require __DIR__ . '/../app/Shop.php';
 require __DIR__ . '/../app/Catalog.php';
+require __DIR__ . '/../app/Search.php';
+require __DIR__ . '/../app/Db.php';
 $config = require __DIR__ . '/../app/config.php';
 date_default_timezone_set('Asia/Tashkent');
 
@@ -117,6 +119,7 @@ foreach ($sources as $id => $s) {
         $status[$id] = ['ok' => $status[$id]['ok'] ?? null, 'err' => $now, 'pages' => 0, 'fails' => 0, 'items' => 0, 'models' => 0, 'sec' => (int) (microtime(true) - $t0)];
         echo date('c') . " $kind $id FAILED: " . mb_substr($e->getMessage(), 0, 200) . "\n";
     }
+    Db::run($config, $kind, $id, $status[$id]);
 }
 
 // Local thumbnails: faster pages and no load on the store's image server for every visitor. A few per run.
@@ -142,7 +145,16 @@ unset($p);
 
 if ($cat['products']) {
     $store->save($cat, $kc['file']);
-    $store->save(Catalog::addHistory($store->load($kc['hist']) ?? [], $cat, date('Y-m-d')), $kc['hist']);
+    $hist = Catalog::addHistory($store->load($kc['hist']) ?? [], $cat, date('Y-m-d'));
+    $store->save($hist, $kc['hist']);
+    // The database gets the same catalog; the site falls back to JSON while it is unavailable.
+    try {
+        $pdo = Db::get($config);
+        if ($pdo) echo date('c') . " $kind: database " . Db::syncKind($pdo, $kind, $cat, array_map(fn($h) => array_slice($h, -3, null, true), $hist)) . " models\n";
+        else echo date('c') . " $kind: database unavailable (" . Db::$error . ")\n";
+    } catch (Throwable $e) {
+        echo date('c') . " $kind: database sync failed: " . get_class($e) . "\n";
+    }
 }
 $store->save($status, $kc['status']);
 }
