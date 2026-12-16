@@ -17,15 +17,16 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
         ['@type' => 'WebPage', '@id' => $self . '#page', 'url' => $self, 'name' => $title, 'description' => $desc, 'inLanguage' => W::$lang, 'isPartOf' => ['@id' => $site . '/#site']],
     ], $ld);
     $search = [];
-    foreach (W::$cat['products'] as $k => $p) $search[] = ['k' => $k, 'n' => $p['name'] . ' ' . W::mem($p['rom']), 'b' => $p['brand'], 'u' => W::url("telefon/$k/"), 'p' => W::price(W::low($p)), 'i' => W::src($p), 's' => count($p['offers'])];
+    foreach (W::$cats as $c) foreach ($c['products'] as $k => $p) $search[] = ['k' => $k, 'n' => $p['name'] . ' ' . W::size($p), 'b' => $p['brand'], 'u' => W::item($k), 'p' => W::price(W::low($p)), 'i' => W::src($p), 's' => count($p['offers'])];
     usort($search, fn($a, $b) => strnatcasecmp($a['n'], $b['n']));
-    $nav = [['telefonlar/', W::t('Telefonlar', 'Телефоны'), 'category'], ['solishtirish/', W::t('Solishtirish', 'Сравнение'), 'compare'], ['dokonlar/', W::t('Do‘konlar', 'Магазины'), 'stores'], ['dokonlarga/', W::t('Do‘konlarga', 'Магазинам'), 'partners'], ['haqida/', W::t('Biz haqimizda', 'Об Arzonbek'), 'about']];
+    $nav = [['telefonlar/', W::t('Telefonlar', 'Телефоны'), 'category:phones'], ['televizorlar/', W::t('Televizorlar', 'Телевизоры'), 'category:tv'], ['solishtirish/', W::t('Solishtirish', 'Сравнение'), 'compare'], ['dokonlar/', W::t('Do‘konlar', 'Магазины'), 'stores'], ['dokonlarga/', W::t('Do‘konlarga', 'Магазинам'), 'partners'], ['haqida/', W::t('Biz haqimizda', 'Об Arzonbek'), 'about']];
     $nModels = count(W::$cat['products']); $nStores = W::storeCount();
     $brands = array_count_values(array_column(W::$cat['products'], 'brand'));
     arsort($brands);
     $topBrands = array_slice(array_keys($brands), 0, 6);
+    $cur = in_array($page, ['category', 'product'], true) ? 'category:' . W::$kind : $page;
     $navHtml = '';
-    foreach ($nav as [$u, $l, $pg]) $navHtml .= '<a href="' . W::url($u) . '"' . ($page === $pg ? ' aria-current="page"' : '') . '>' . e($l) . '</a>';
+    foreach ($nav as [$u, $l, $pg]) $navHtml .= '<a href="' . W::url($u) . '"' . ($cur === $pg ? ' aria-current="page"' : '') . '>' . e($l) . '</a>';
     ob_start(); ?><!DOCTYPE html>
 <html lang="<?= W::$lang ?>">
 <head>
@@ -69,7 +70,7 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
 <div class="hdr">
 <header class="nav">
   <a class="logo" href="<?= W::url() ?>" aria-label="Arzonbek"><img src="<?= W::asset('img/mark.svg') ?>" width="44" height="44" alt=""><span>arzon<b>bek</b></span></a>
-  <form class="search" role="search" autocomplete="off" action="<?= W::url('telefonlar/') ?>">
+  <form class="search" role="search" autocomplete="off" action="<?= W::list() ?>">
     <label class="sr" for="q"><?= e(W::t('Telefon qidirish', 'Поиск телефона')) ?></label>
     <svg class="search__ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     <input id="q" type="search" placeholder="<?= e(W::t('Qidiruv: iPhone 17, Galaxy A57…', 'Поиск: iPhone 17, Galaxy A57…')) ?>" aria-autocomplete="list" aria-controls="suggest">
@@ -84,7 +85,7 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
   </div>
 </header>
 <nav class="subnav" id="menu" aria-label="<?= e(W::t('Menyu', 'Меню')) ?>">
-  <div class="subnav__in"><?= $navHtml ?><span class="subnav__sep" aria-hidden="true"></span><?php foreach (array_slice($topBrands, 0, 5) as $b): ?><a class="subnav__b" href="<?= W::url('telefonlar/') ?>#brand=<?= rawurlencode($b) ?>"><?= e($b) ?></a><?php endforeach ?>
+  <div class="subnav__in"><?= $navHtml ?><span class="subnav__sep" aria-hidden="true"></span><?php foreach (array_slice($topBrands, 0, 5) as $b): ?><a class="subnav__b" href="<?= W::list() ?>#brand=<?= rawurlencode($b) ?>"><?= e($b) ?></a><?php endforeach ?>
   <div class="lang lang--m"><a href="/<?= e($sub) ?>" hreflang="uz"<?= W::$lang === 'uz' ? ' aria-current="true"' : '' ?>>O‘zbekcha</a><a href="/ru/<?= e($sub) ?>" hreflang="ru"<?= W::$lang === 'ru' ? ' aria-current="true"' : '' ?>>Русский</a></div>
   <span class="live" title="<?= e(W::t('Narxlar har 3 soatda yangilanadi', 'Цены обновляются каждые 3 часа')) ?>"><i aria-hidden="true"></i><?= e(W::t($nModels . ' model · ' . $nStores . ' do‘kon', $nModels . ' ' . W::plural($nModels, 'модель', 'модели', 'моделей') . ' · ' . $nStores . ' ' . W::plural($nStores, 'магазин', 'магазина', 'магазинов'))) ?></span></div>
 </nav>
@@ -99,14 +100,14 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
       <div><b data-count="<?= $nStores ?>"><?= $nStores ?></b><small><?= e(W::t('do‘kon', W::plural($nStores, 'магазин', 'магазина', 'магазинов'))) ?></small></div>
       <div><b>8</b><small><?= e(W::t('tekshiruv kuniga', 'проверок в день')) ?></small></div>
     </div>
-    <a class="pill pill--blue foot__go" href="<?= W::url('telefonlar/') ?>"><?= e(W::t('Telefonlarni ko‘rish', 'Смотреть телефоны')) ?> →</a>
+    <a class="pill pill--blue foot__go" href="<?= W::list() ?>"><?= e(W::t('Telefonlarni ko‘rish', 'Смотреть телефоны')) ?> →</a>
   </div>
   <div class="foot__grid">
     <div class="foot__brand"><a class="logo" href="<?= W::url() ?>"><img src="<?= W::asset('img/mark.svg') ?>" width="40" height="40" alt=""><span>arzon<b>bek</b></span></a>
     <p><?= e(W::t('Arzonbek O‘zbekiston internet-do‘konlaridagi telefon narxlarini solishtiradi. Saytda hech narsa sotilmaydi: xarid do‘kon saytida bo‘ladi.', 'Arzonbek сравнивает цены на телефоны в интернет-магазинах Узбекистана. На сайте ничего не продаётся: покупка оформляется на сайте магазина.')) ?></p>
     <a class="foot__mail" href="mailto:hello@arzonbek.uz">hello@arzonbek.uz</a></div>
-    <div class="foot__col"><h2><?= e(W::t('Telefonlar', 'Телефоны')) ?></h2><?php foreach ($topBrands as $b): ?><a href="<?= W::url('telefonlar/') ?>#brand=<?= rawurlencode($b) ?>"><?= e($b) ?></a><?php endforeach ?></div>
-    <div class="foot__col"><h2><?= e(W::t('Sayt', 'Сайт')) ?></h2><a href="<?= W::url('telefonlar/') ?>"><?= e(W::t('Barcha telefonlar', 'Все телефоны')) ?></a><a href="<?= W::url('solishtirish/') ?>"><?= e(W::t('Solishtirish', 'Сравнение')) ?></a><a href="<?= W::url('dokonlar/') ?>"><?= e(W::t('Do‘konlar', 'Магазины')) ?></a><a href="<?= W::url('dokonlarga/') ?>"><?= e(W::t('Do‘konlarga', 'Магазинам')) ?></a><a href="<?= W::url('haqida/') ?>"><?= e(W::t('Biz haqimizda', 'Об Arzonbek')) ?></a><a href="<?= W::url('maxfiylik/') ?>"><?= e(W::t('Maxfiylik', 'Конфиденциальность')) ?></a></div>
+    <div class="foot__col"><h2><?= e(W::t('Telefonlar', 'Телефоны')) ?></h2><?php foreach ($topBrands as $b): ?><a href="<?= W::list() ?>#brand=<?= rawurlencode($b) ?>"><?= e($b) ?></a><?php endforeach ?></div>
+    <div class="foot__col"><h2><?= e(W::t('Sayt', 'Сайт')) ?></h2><a href="<?= W::list('phones') ?>"><?= e(W::t('Barcha telefonlar', 'Все телефоны')) ?></a><a href="<?= W::list('tv') ?>"><?= e(W::t('Televizorlar', 'Телевизоры')) ?></a><a href="<?= W::url('solishtirish/') ?>"><?= e(W::t('Solishtirish', 'Сравнение')) ?></a><a href="<?= W::url('dokonlar/') ?>"><?= e(W::t('Do‘konlar', 'Магазины')) ?></a><a href="<?= W::url('dokonlarga/') ?>"><?= e(W::t('Do‘konlarga', 'Магазинам')) ?></a><a href="<?= W::url('haqida/') ?>"><?= e(W::t('Biz haqimizda', 'Об Arzonbek')) ?></a><a href="<?= W::url('maxfiylik/') ?>"><?= e(W::t('Maxfiylik', 'Конфиденциальность')) ?></a></div>
     <div class="foot__col foot__col--stores"><h2><?= e(W::t('Do‘konlar', 'Магазины')) ?></h2><div class="foot__storegrid"><?php foreach (W::$config['stores'] as $sid => $st): $ok = W::$status[$sid]['ok'] ?? null; ?><a href="<?= W::url('dokonlar/') ?>#<?= e($sid) ?>" class="foot__store"><?= W::av($sid) ?><span><?= e($st['name']) ?><small class="<?= $ok ? 'is-ok' : '' ?>"><?= e($ok ? W::ago((int) $ok) : W::t('ulanmoqda', 'подключается')) ?></small></span></a><?php endforeach ?></div></div>
   </div>
   <div class="foot__bot"><span>© <?= date('Y') ?> arzonbek.uz</span><span><?= e(W::t('Narxlar har 3 soatda yangilanadi. Do‘kon saytidagi narx asosiy hisoblanadi.', 'Цены обновляются каждые 3 часа. Основной считается цена на сайте магазина.')) ?></span><span class="foot__made"><?= e(W::t('Toshkentda yaratildi', 'Сделано в Ташкенте')) ?></span></div>

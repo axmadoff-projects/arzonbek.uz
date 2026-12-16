@@ -10,6 +10,11 @@ return [
     'http_timeout' => 30,
     // Search engine verification codes (Sherzod gives them): meta name => content.
     'verify' => ['google-site-verification' => '', 'yandex-verification' => '', 'msvalidate.01' => ''],
+    // Catalog kinds: storage files and URL paths. Phones read the store's own fields below, TVs its 'tv' sub-array.
+    'kinds' => [
+        'phones' => ['file' => 'phones', 'hist' => 'history', 'status' => 'status', 'list' => 'telefonlar/', 'item' => 'telefon/'],
+        'tv' => ['file' => 'tv', 'hist' => 'tv_history', 'status' => 'status_tv', 'list' => 'televizorlar/', 'item' => 'televizor/'],
+    ],
     // Stores we read. Only public pages allowed by the store's robots.txt, plain User-Agent, a pause between requests.
     'stores' => [
         'texnomart' => [
@@ -24,6 +29,13 @@ return [
             'item_skip' => '~чехл|аксессуар|наушник|кнопоч|стекл|заряд|держател|планшет|часы|кабел|колонк~iu',
             'max_pages' => 150,
             'pause_ms' => 1500,
+            'tv' => [
+                'sitemap' => 'https://texnomart.uz/sitemap-ru-categories.xml',
+                'cat_match' => '~^https://texnomart\.uz/ru/katalog/[^/]*televiz~i',
+                'cat_skip' => '~aksessuar|tyuner|telekart|kronsht|pult|pristavk~i',
+                'item_skip' => '~кронштейн|пульт|приставк|антенн|тюнер|аксессуар~iu',
+                'max_pages' => 40,
+            ],
         ],
         'alifshop' => [
             'name' => 'Alif Shop',
@@ -38,6 +50,8 @@ return [
             'name_skip' => '~б/у|восстановл|реплик|копия|refurb|demo|демо~iu',
             'max_pages' => 140,
             'pause_ms' => 1500,
+            'tv' => ['list' => 'https://alifshop.uz/ru/categories/televizori', 'page' => '?page=%d', 'parser' => 'parseCards',
+                'name_match' => '~^телевизор~iu', 'name_skip' => '~б/у|восстановл|уценк~iu', 'max_pages' => 40],
         ],
         'idea' => [
             'name' => 'Idea',
@@ -51,6 +65,8 @@ return [
             'name_skip' => '~б/у|восстановл|реплик|копия|refurb~iu',
             'max_pages' => 30,
             'pause_ms' => 2000,
+            'tv' => ['list' => 'https://idea.uz/category/9-televizor', 'page' => '/page_%d', 'parser' => 'parseIdea',
+                'name_match' => '~^телевизор~iu', 'name_skip' => '~б/у|восстановл|уценк~iu', 'max_pages' => 15],
         ],
         'radius' => [
             'name' => 'Radius',
@@ -64,6 +80,8 @@ return [
             'name_skip' => '~б/у|восстановл|реплик|копия|refurb|чехол|стекло|часы|наушник|планшет~iu',
             'max_pages' => 20,
             'pause_ms' => 2000,
+            'tv' => ['list' => ['https://radius.uz/ru/category/1862-televizory', 'https://radius.uz/ru/category/1861-televizory-samsung', 'https://radius.uz/ru/category/1860-televizory-lg', 'https://radius.uz/ru/category/1863-televizory-premier', 'https://radius.uz/ru/category/2004-televizory-artel'],
+                'page' => '?page=%d', 'parser' => 'parseRadius', 'name_match' => '~телевизор~iu', 'name_skip' => '~б/у|восстановл|кронштейн|пульт~iu', 'max_pages' => 10],
         ],
         'beemarket' => [
             'name' => 'Beeline Market',
@@ -102,6 +120,8 @@ return [
             'name_skip' => '~б/у|восстановл|refurb|чехол|стекло~iu',
             'max_pages' => 20,
             'pause_ms' => 2000,
+            'tv' => ['list' => 'https://kattachegirma.uz/category/televizor', 'page' => '?page=%d', 'parser' => 'parseIdea',
+                'name_match' => '~телевизор|televizor~iu', 'name_skip' => '~б/у|восстановл|кронштейн|пульт~iu', 'max_pages' => 10],
         ],
         'diskont' => [
             'name' => 'Diskont',
@@ -115,6 +135,8 @@ return [
             'name_skip' => '~б/у|восстановл|refurb|чехол|стекло~iu',
             'max_pages' => 1,
             'pause_ms' => 2000,
+            'tv' => ['list' => 'https://diskont.uz/categories/94-televizory/', 'page' => '', 'parser' => 'parseIdea',
+                'name_match' => '~телевизор~iu', 'name_skip' => '~б/у|кронштейн|пульт~iu', 'max_pages' => 1],
         ],
         'openshop' => [
             'name' => 'OpenShop',

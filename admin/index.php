@@ -92,9 +92,6 @@ $in = $auth->loggedIn();
 <?php else:
     $site = $store->load('site') ?? [];
     $open = !empty($site['open']);
-    $cat = $store->load('phones') ?? ['products' => []];
-    $status = $store->load('status') ?? [];
-    $both = count(array_filter($cat['products'], fn($p) => count($p['offers']) > 1));
 ?>
   <div class="adm__box">
     <h2>Доступ к сайту</h2>
@@ -105,18 +102,25 @@ $in = $auth->loggedIn();
       <?php if ($open): ?><button class="pill pill--red" name="act" value="close">Закрыть заглушкой</button><?php else: ?><button class="pill" name="act" value="open">Открыть для всех</button><?php endif ?>
     </form>
   </div>
+<?php foreach ($config['kinds'] as $kind => $kc):
+    $cat = $store->load($kc['file']) ?? ['products' => []];
+    $status = $store->load($kc['status']) ?? [];
+    $both = count(array_filter($cat['products'] ?? [], fn($p) => count($p['offers']) > 1));
+?>
   <div class="adm__box">
-    <h2>Магазины</h2>
-    <p class="muted" style="margin-bottom:10px">Моделей в каталоге: <b><?= count($cat['products']) ?></b>, в 2 и более магазинах: <b><?= $both ?></b>. Обновление каждые 3 часа.</p>
+    <h2><?= $kind === 'tv' ? 'Телевизоры' : 'Телефоны' ?>: магазины</h2>
+    <p class="muted" style="margin-bottom:10px">Моделей в каталоге: <b><?= count($cat['products'] ?? []) ?></b>, в 2 и более магазинах: <b><?= $both ?></b>. Обновление каждые 3 часа.</p>
     <table><tr><th>Магазин</th><th>Моделей</th><th>Обновлено</th><th>Страниц</th><th>Ошибка</th></tr>
-<?php foreach ($config['stores'] as $id => $s): $st = $status[$id] ?? []; $n = count(array_filter($cat['products'], fn($p) => isset($p['offers'][$id]))); ?>
+<?php foreach ($config['stores'] as $id => $s): if ($kind !== 'phones' && !isset($s[$kind])) continue; $st = $status[$id] ?? []; $n = count(array_filter($cat['products'] ?? [], fn($p) => isset($p['offers'][$id]))); ?>
       <tr><td><b><?= $e($s['name']) ?></b></td><td><?= $n ?></td><td><?= !empty($st['ok']) ? date('d.m H:i', (int) $st['ok']) : '—' ?></td><td><?= (int) ($st['pages'] ?? 0) ?></td><td><?= !empty($st['err']) && ($st['err'] > ($st['ok'] ?? 0)) ? date('d.m H:i', (int) $st['err']) : '—' ?></td></tr>
 <?php endforeach ?>
     </table>
   </div>
+<?php endforeach ?>
 <?php
     $leads = $store->load('leads') ?? [];
     $reports = $store->load('reports') ?? [];
+    $tvKeys = ($store->load('tv') ?? [])['products'] ?? [];
     $kinds = ['price' => 'Цена другая', 'model' => 'Другая модель/память', 'stock' => 'Нет в наличии', 'other' => 'Другое'];
 ?>
   <div class="adm__box">
@@ -134,7 +138,7 @@ $in = $auth->loggedIn();
 <?php if (!$reports): ?><p class="muted">Пока нет.</p><?php else: ?>
     <table><tr><th>Когда</th><th>Модель</th><th>Магазин</th><th>Что не так</th><th>Цена у нас</th><th>Комментарий</th></tr>
 <?php foreach (array_slice($reports, 0, 100) as $r): ?>
-      <tr><td><?= date('d.m H:i', (int) $r['at']) ?></td><td><a href="/ru/telefon/<?= $e($r['key']) ?>/"><?= $e($r['key']) ?></a></td><td><?= $e($config['stores'][$r['store']]['name'] ?? $r['store']) ?></td><td><?= $e($kinds[$r['kind']] ?? $r['kind']) ?></td><td><?= number_format((int) $r['price'], 0, '', ' ') ?></td><td><?= $e($r['note'] ?? '') ?></td></tr>
+      <tr><td><?= date('d.m H:i', (int) $r['at']) ?></td><td><a href="/ru/<?= isset($tvKeys[$r['key']]) ? 'televizor' : 'telefon' ?>/<?= $e($r['key']) ?>/"><?= $e($r['key']) ?></a></td><td><?= $e($config['stores'][$r['store']]['name'] ?? $r['store']) ?></td><td><?= $e($kinds[$r['kind']] ?? $r['kind']) ?></td><td><?= number_format((int) $r['price'], 0, '', ' ') ?></td><td><?= $e($r['note'] ?? '') ?></td></tr>
 <?php endforeach ?>
     </table>
 <?php endif ?>

@@ -42,6 +42,11 @@ $feed = json_encode(['items' => [
     ['id' => '3', 'name' => 'Evil', 'price' => 1, 'url_ru' => 'https://evil.example/x'],
     ['id' => '4', 'name' => 'No price', 'url_ru' => 'https://asaxiy.uz/ru/product/np'],
 ]]);
+$tk = fn($t) => Shop::tvKey($t)['key'] ?? null;
+check($tk('Телевизор Samsung UE55DU7100UXUZ') === 'samsung-ue55du7100' && $tk('Телевизор Samsung UE55DU7100UXUZ Smart') === 'samsung-ue55du7100', 'tv key: Samsung regional suffix dropped');
+check($tk('Телевизор Artel 50PUCH010 Smart TV 50", Чёрный') === $tk('Телевизор Artel A50PUCH010 Черный') && $tk('Телевизор KÖNNEN 43KN100FHS') === $tk('Телевизор Konnen 43KN100FHS 43", Чёрный'), 'tv key: Artel prefix and Können spelling');
+check(Shop::tvKey('Телевизор LG OLED55B4RLA Smart')['rom'] === 55 && $tk('Телевизор 85 TV webOS') === null && $tk('Кронштейн для телевизора Samsung 55') === null && $tk('Телевизор Sonor 43SNR/100SV') === 'sonor-43snr100sv', 'tv key: size from code, no code = skip, accessories skipped');
+check(Shop::tvKey('Телевизор Samsung UE65DU7100UXUZ')['model'] === Shop::tvKey('Телевизор Samsung UE55DU7100UXUZ')['model'], 'tv key: one series for all sizes');
 $pr = Catalog::prune(['products' => ['a' => ['offers' => ['x' => 1, 'gone' => 2]], 'b' => ['offers' => ['gone' => 3]]]], ['x']);
 check(array_keys($pr['products']) === ['a'] && array_keys($pr['products']['a']['offers']) === ['x'], 'prune: removed store offers and empty products dropped');
 $fd = Shop::parseFeed($feed, 'https://asaxiy.uz');

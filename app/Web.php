@@ -11,6 +11,11 @@ final class W
     public static array $cat = ['products' => []];
     public static array $hist = [];
     public static array $status = [];
+    /** Current catalog kind (phones, tv) and every kind's catalog, history and store status. */
+    public static string $kind = 'phones';
+    public static array $cats = [];
+    public static array $hists = [];
+    public static array $statuses = [];
     public static string $today = '';
     /** True when the site is closed and the admin looks at it (shows a small badge). */
     public static bool $preview = false;
@@ -20,14 +25,40 @@ final class W
         self::$config = $config;
         self::$lang = $lang;
         $store = new Store($config['storage']);
-        self::$cat = Catalog::prune($store->load('phones') ?? ['products' => []], array_keys(self::$config['stores']));
-        self::$cat['products'] ??= [];
-        foreach (self::$cat['products'] as $k => &$p) $p['key'] = $k;
-        unset($p);
-        self::$hist = $store->load('history') ?? [];
-        self::$status = $store->load('status') ?? [];
+        foreach ($config['kinds'] as $kind => $kc) {
+            $ids = array_keys(array_filter($config['stores'], fn($s) => $kind === 'phones' || isset($s[$kind])));
+            $cat = Catalog::prune($store->load($kc['file']) ?? ['products' => []], $ids);
+            $cat['products'] ??= [];
+            foreach ($cat['products'] as $k => &$p) { $p['key'] = $k; $p['kind'] = $kind; }
+            unset($p);
+            self::$cats[$kind] = $cat;
+            self::$hists[$kind] = $store->load($kc['hist']) ?? [];
+            self::$statuses[$kind] = $store->load($kc['status']) ?? [];
+        }
+        self::useKind('phones');
         self::$today = (new DateTimeImmutable('now', new DateTimeZone('Asia/Tashkent')))->format('Y-m-d');
     }
+
+    public static function useKind(string $kind): void
+    {
+        self::$kind = isset(self::$cats[$kind]) ? $kind : 'phones';
+        self::$cat = self::$cats[self::$kind] ?? ['products' => []];
+        self::$hist = self::$hists[self::$kind] ?? [];
+        self::$status = self::$statuses['phones'] ?? [];
+    }
+    public static function isTv(): bool { return self::$kind === 'tv'; }
+    /** Text for the current kind: phones (uz, ru) or TVs (uz, ru). */
+    public static function k(string $uz, string $ru, string $tvUz, string $tvRu): string { return self::isTv() ? self::t($tvUz, $tvRu) : self::t($uz, $ru); }
+    public static function list(?string $kind = null): string { return self::url(self::$config['kinds'][$kind ?? self::$kind]['list']); }
+    /** URL of a product page, by the product's own kind. */
+    public static function item(string $key): string
+    {
+        $kind = self::product($key)['kind'] ?? self::$kind;
+        return self::url(self::$config['kinds'][$kind]['item'] . $key . '/');
+    }
+    /** Size label: memory for phones, screen size for TVs. */
+    public static function size(array $p): string { return ($p['kind'] ?? 'phones') === 'tv' ? $p['rom'] . '″' : self::mem((int) $p['rom']); }
+    public static function spec(array $p): string { return ($p['kind'] ?? 'phones') === 'tv' ? self::size($p) : self::ram($p['ram'] ?? null, (int) $p['rom']); }
 
     public static function t(string $uz, string $ru): string { return self::$lang === 'ru' ? $ru : $uz; }
     public static function url(string $sub = ''): string { return (self::$lang === 'ru' ? '/ru/' : '/') . $sub; }
@@ -85,7 +116,12 @@ final class W
     /** Outbound link: through /go/ so only catalog URLs are ever opened. */
     public static function go(string $store, string $key): string { return '/go/' . rawurlencode($store) . '/' . rawurlencode($key) . '/'; }
 
-    public static function product(string $key): ?array { return self::$cat['products'][$key] ?? null; }
+    public static function product(string $key): ?array
+    {
+        if (isset(self::$cat['products'][$key])) return self::$cat['products'][$key];
+        foreach (self::$cats as $c) if (isset($c['products'][$key])) return $c['products'][$key];
+        return null;
+    }
     public static function best(array $p): array { return Catalog::best($p) ?? ['', ['price' => 0, 'avail' => false, 'seen' => 0, 'url' => '']]; }
     public static function low(array $p): int { return self::best($p)[1]['price']; }
     public static function storeCount(): int
@@ -249,7 +285,7 @@ final class W
         $src = $p['image'] ?? null;
         $local = __DIR__ . '/../media/p/' . ($p['key'] ?? '') . '.webp';
         if (isset($p['key']) && is_file($local)) $src = '/media/p/' . $p['key'] . '.webp?v=' . filemtime($local);
-        $alt = e($p['name'] . ' ' . self::mem($p['rom']));
+        $alt = e($p['name'] . ' ' . self::size($p));
         if (!$src) return '<img' . ($cls ? " class=\"$cls\"" : '') . ' src="' . self::asset('img/phone.svg') . '" width="' . $w . '" height="' . $h . '" alt="' . $alt . '">';
         return '<img' . ($cls ? " class=\"$cls\"" : '') . ' src="' . e($src) . '" width="' . $w . '" height="' . $h . '" alt="' . $alt . '" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
     }

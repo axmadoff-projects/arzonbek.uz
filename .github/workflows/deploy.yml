@@ -112,9 +112,11 @@ jobs:
             echo "first price load started"
           else
             NEW=$("$PHP" -r '$c = require "app/config.php"; $s = json_decode((string) @file_get_contents("storage/status.json"), true) ?: []; foreach ($c["stores"] as $k => $_) if (empty($s[$k]["ok"])) echo $k, " ";')
-            if [ -n "$NEW" ]; then
-              $RUN nohup sh -c "for S in $NEW; do '$PHP' cron/update.php --store=\$S; done" >> storage/cron.log 2>&1 < /dev/null &
-              echo "first load started: $NEW"
+            # A catalog kind that has never loaded (e.g. TVs) gets its first load too, after the stores (one update at a time).
+            KINDS=$("$PHP" -r '$c = require "app/config.php"; foreach ($c["kinds"] as $k => $kc) if ($k !== "phones" && !is_file("storage/" . $kc["file"] . ".json")) echo $k, " ";')
+            if [ -n "$NEW$KINDS" ]; then
+              $RUN nohup sh -c "for S in $NEW; do '$PHP' cron/update.php --kind=phones --store=\$S; done; for K in $KINDS; do '$PHP' cron/update.php --kind=\$K; done" >> storage/cron.log 2>&1 < /dev/null &
+              echo "first load started: $NEW $KINDS"
             fi
           fi
           # Prices every 3 hours (server clock is UTC). Idempotent: the line is replaced by its marker.

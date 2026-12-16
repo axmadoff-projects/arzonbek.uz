@@ -1,16 +1,22 @@
 <?php
-/** Sitemap: uz and ru pages with hreflang, one entry per phone model. Served at /sitemap.xml by index.php. */
+/** Sitemap: uz and ru pages with hreflang, one entry per model of every catalog kind. Served at /sitemap.xml by index.php. */
 declare(strict_types=1);
 
 require_once __DIR__ . '/app/Store.php';
 $config = require __DIR__ . '/app/config.php';
 $site = rtrim($config['site_url'], '/');
-$cat = (new Store($config['storage']))->load('phones') ?? ['products' => []];
-$upd = date('c', (int) ($cat['updated'] ?? filemtime(__DIR__ . '/app/views.php')));
+$store = new Store($config['storage']);
+$cats = [];
+foreach ($config['kinds'] as $kind => $kc) $cats[$kind] = $store->load($kc['file']) ?? ['products' => []];
+$upd = date('c', (int) ($cats['phones']['updated'] ?? filemtime(__DIR__ . '/app/views.php')));
 $static = date('c', filemtime(__DIR__ . '/app/views.php'));
-$pages = [['', $upd], ['telefonlar/', $upd], ['dokonlar/', $upd], ['dokonlarga/', $static], ['haqida/', $static], ['maxfiylik/', $static]];
+$pages = [['', $upd], ['dokonlar/', $upd], ['dokonlarga/', $static], ['haqida/', $static], ['maxfiylik/', $static]];
+foreach ($config['kinds'] as $kind => $kc) if (!empty($cats[$kind]['products'])) $pages[] = [$kc['list'], date('c', (int) ($cats[$kind]['updated'] ?? time()))];
 if (!empty($closed)) $pages = [['', $static]]; // closed site: only the placeholder
-else foreach (array_keys($cat['products'] ?? []) as $k) if (preg_match('~^[a-z0-9-]{1,90}$~', (string) $k)) $pages[] = ['telefon/' . $k . '/', $upd];
+else foreach ($config['kinds'] as $kind => $kc) {
+    $mod = date('c', (int) ($cats[$kind]['updated'] ?? time()));
+    foreach (array_keys($cats[$kind]['products'] ?? []) as $k) if (preg_match('~^[a-z0-9-]{1,90}$~', (string) $k)) $pages[] = [$kc['item'] . $k . '/', $mod];
+}
 
 if (!headers_sent()) {
     header('Content-Type: application/xml; charset=utf-8');

@@ -1,7 +1,7 @@
 <?php
 /**
- * Reads phone prices from the stores in app/config.php and updates storage/phones.json + storage/history.json.
- * Cron (installed by deploy): every 3 hours. Usage: php8.3 cron/update.php [--store=texnomart] [--limit=N] [--no-thumbs]
+ * Reads prices of every catalog kind (phones, TVs) from the stores in app/config.php and updates storage/<kind file>.json + its history.
+ * Cron (installed by deploy): every 3 hours. Usage: php8.3 cron/update.php [--kind=phones|tv] [--store=texnomart] [--limit=N] [--no-thumbs]
  */
 declare(strict_types=1);
 
@@ -14,7 +14,7 @@ require __DIR__ . '/../app/Catalog.php';
 $config = require __DIR__ . '/../app/config.php';
 date_default_timezone_set('Asia/Tashkent');
 
-$opt = getopt('', ['store::', 'limit::', 'no-thumbs']);
+$opt = getopt('', ['store::', 'kind::', 'limit::', 'no-thumbs']);
 $dir = $config['storage'];
 @mkdir($dir, 0775, true);
 $log = $dir . '/cron.log';
@@ -26,13 +26,21 @@ $lock = fopen($dir . '/update.lock', 'c');
 if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) { echo date('c') . " another update is running\n"; exit(0); }
 
 $store = new Store($dir);
-$cat = $store->load('phones') ?? ['products' => [], 'stores' => []];
-$status = $store->load('status') ?? [];
+foreach ($config['kinds'] as $kind => $kc) {
+if (isset($opt['kind']) && $opt['kind'] !== $kind) continue;
+// Stores that sell this kind: phones use the store's own fields, other kinds a sub-array ('tv' => [...]).
+$sources = [];
+foreach ($config['stores'] as $id => $s0) {
+    if ($kind === 'phones') $sources[$id] = $s0;
+    elseif (isset($s0[$kind])) $sources[$id] = $s0[$kind] + ['site' => $s0['site'], 'pause_ms' => $s0['pause_ms']];
+}
+$cat = $store->load($kc['file']) ?? ['products' => []];
+$status = $store->load($kc['status']) ?? [];
 // A store removed from the config leaves the catalog at once.
-$cat = Catalog::prune($cat, array_keys($config['stores']));
-$status = array_intersect_key($status, $config['stores']);
+$cat = Catalog::prune($cat, array_keys($sources));
+$status = array_intersect_key($status, $sources);
 
-foreach ($config['stores'] as $id => $s) {
+foreach ($sources as $id => $s) {
     if (isset($opt['store']) && $opt['store'] !== $id) continue;
     $t0 = microtime(true);
     $now = time();
@@ -77,13 +85,14 @@ foreach ($config['stores'] as $id => $s) {
             if (!$pages) throw new RuntimeException('store does not answer');
         } else {
             // Category list: from the store's sitemap, refreshed once a day.
-            $cats = $store->load("cats_$id");
+            $cname = $kind === 'phones' ? "cats_$id" : "cats_{$kind}_$id";
+            $cats = $store->load($cname);
             if (!$cats || ($cats['at'] ?? 0) < $now - 86400) {
                 $sm = Shop::parseSitemap(Http::get($s['sitemap'], $config));
                 $urls = array_values(array_filter($sm['urls'], fn($u) => preg_match($s['cat_match'], $u) && !preg_match($s['cat_skip'], $u)));
                 if (!$urls) throw new RuntimeException('no phone categories in sitemap');
                 $cats = ['at' => $now, 'urls' => array_slice(array_values(array_unique($urls)), 0, $s['max_pages'])];
-                $store->save($cats, "cats_$id");
+                $store->save($cats, $cname);
             }
             foreach (array_slice($cats['urls'], 0, $limit) as $i => $u) {
                 if ($i) usleep($s['pause_ms'] * 1000);
@@ -99,14 +108,14 @@ foreach ($config['stores'] as $id => $s) {
                 }
             }
         }
-        $grouped = Catalog::group($items, $now);
-        if (!$grouped) throw new RuntimeException("no phones found on $pages pages");
+        $grouped = Catalog::group($items, $now, $kind);
+        if (!$grouped) throw new RuntimeException("no $kind found on $pages pages");
         $cat = Catalog::merge($cat, $id, $grouped, $now);
         $status[$id] = ['ok' => $now, 'err' => null, 'pages' => $pages, 'fails' => $fails, 'items' => count($items), 'models' => count($grouped), 'sec' => (int) (microtime(true) - $t0)];
-        echo date('c') . " $id: $pages pages, " . count($items) . ' items, ' . count($grouped) . " models\n";
+        echo date('c') . " $kind $id: $pages pages, " . count($items) . ' items, ' . count($grouped) . " models\n";
     } catch (Throwable $e) {
         $status[$id] = ['ok' => $status[$id]['ok'] ?? null, 'err' => $now, 'pages' => 0, 'fails' => 0, 'items' => 0, 'models' => 0, 'sec' => (int) (microtime(true) - $t0)];
-        echo date('c') . " $id FAILED: " . mb_substr($e->getMessage(), 0, 200) . "\n";
+        echo date('c') . " $kind $id FAILED: " . mb_substr($e->getMessage(), 0, 200) . "\n";
     }
 }
 
@@ -132,7 +141,8 @@ foreach ($cat['products'] as $k => &$p) {
 unset($p);
 
 if ($cat['products']) {
-    $store->save($cat, 'phones');
-    $store->save(Catalog::addHistory($store->load('history') ?? [], $cat, date('Y-m-d')), 'history');
+    $store->save($cat, $kc['file']);
+    $store->save(Catalog::addHistory($store->load($kc['hist']) ?? [], $cat, date('Y-m-d')), $kc['hist']);
 }
-$store->save($status, 'status');
+$store->save($status, $kc['status']);
+}

@@ -89,7 +89,7 @@ if (preg_match('~^go/([a-z0-9-]{1,32})/([a-z0-9-]{1,90})/$~', $sub, $m)) {
 if ($sub === 'xato/' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $k = Inbox::clean($_POST['key'] ?? '', 90);
     $p = preg_match('~^[a-z0-9-]{1,90}$~', $k) ? W::product($k) : null;
-    if (!$p) { header('Location: ' . W::url('telefonlar/'), true, 303); exit; }
+    if (!$p) { header('Location: ' . W::list(), true, 303); exit; }
     $state = 'ok';
     $sid = Inbox::clean($_POST['store'] ?? '', 32);
     $kind = Inbox::clean($_POST['kind'] ?? '', 10);
@@ -98,7 +98,7 @@ if ($sub === 'xato/' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             'note' => Inbox::clean($_POST['note'] ?? '', 300), 'price' => (int) $p['offers'][$sid]['price'], 'lang' => $lang], (string) ($_SERVER['REMOTE_ADDR'] ?? ''));
         if (!$ok) $state = 'limit';
     }
-    header('Location: ' . W::url("telefon/$k/") . '?xato=' . $state . '#narxlar', true, 303);
+    header('Location: ' . W::item($k) . '?xato=' . $state . '#narxlar', true, 303);
     exit;
 }
 $leadState = null; $leadOld = [];
@@ -119,13 +119,14 @@ if ($sub === 'dokonlarga/' && isset($_GET['ok'])) $leadState = 'ok';
 $page = null; $key = null;
 if ($sub === '') $page = 'home';
 elseif ($sub === 'telefonlar/') $page = 'category';
+elseif ($sub === 'televizorlar/') { $page = 'category'; W::useKind('tv'); }
 elseif ($sub === 'solishtirish/') $page = 'compare';
 elseif ($sub === 'dokonlar/') $page = 'stores';
 elseif ($sub === 'haqida/') $page = 'about';
 elseif ($sub === 'maxfiylik/') $page = 'privacy';
 elseif ($sub === 'dokonlarga/') $page = 'partners';
-elseif (preg_match('~^telefon/([a-z0-9-]{1,90})/$~', $sub, $m) && W::product($m[1])) { $page = 'product'; $key = $m[1]; }
-elseif (preg_match('~^(telefonlar|solishtirish|dokonlar|dokonlarga|haqida|maxfiylik|telefon/[a-z0-9-]{1,90})$~', $sub) && !str_starts_with($sub, 'go/')) {
+elseif (preg_match('~^(telefon|televizor)/([a-z0-9-]{1,90})/$~', $sub, $m) && ($pp = W::product($m[2])) && $pp['kind'] === ($m[1] === 'televizor' ? 'tv' : 'phones')) { $page = 'product'; $key = $m[2]; W::useKind($pp['kind']); }
+elseif (preg_match('~^(telefonlar|televizorlar|solishtirish|dokonlar|dokonlarga|haqida|maxfiylik|telefon/[a-z0-9-]{1,90}|televizor/[a-z0-9-]{1,90})$~', $sub) && !str_starts_with($sub, 'go/')) {
     header('Location: ' . $reqPath . '/', true, 301); exit; // canonical URLs end with a slash
 }
 
@@ -149,32 +150,36 @@ switch ($page) {
             '', v_home(), $ld);
         break;
     case 'category':
-        echo v_page('category', W::t('Telefonlar narxi: eng arzonini toping | Arzonbek', 'Цены на телефоны: найдите дешевле | Arzonbek'),
-            W::t("$count ta telefon modeli: Samsung, iPhone, Redmi, Honor va boshqalar. Brend, narx va xotira bo‘yicha filtr, eng arzon narx va do‘konga havola.", "$count моделей телефонов: Samsung, iPhone, Redmi, Honor и другие. Фильтр по бренду, цене и памяти, самая низкая цена и ссылка на магазин."),
-            'telefonlar/', v_category(), [['@type' => 'BreadcrumbList', 'itemListElement' => [
+        $lp = W::$config['kinds'][W::$kind]['list'];
+        echo v_page('category', W::k('Telefonlar narxi: eng arzonini toping | Arzonbek', 'Цены на телефоны: найдите дешевле | Arzonbek', 'Televizorlar narxi: eng arzonini toping | Arzonbek', 'Цены на телевизоры: найдите дешевле | Arzonbek'),
+            W::k("$count ta telefon modeli: Samsung, iPhone, Redmi, Honor va boshqalar. Brend, narx va xotira bo‘yicha filtr, eng arzon narx va do‘konga havola.", "$count моделей телефонов: Samsung, iPhone, Redmi, Honor и другие. Фильтр по бренду, цене и памяти, самая низкая цена и ссылка на магазин.",
+                "$count ta televizor modeli: Samsung, LG, Artel, Premier, TCL va boshqalar. Brend, narx va diagonal bo‘yicha filtr, eng arzon narx va do‘konga havola.", "$count моделей телевизоров: Samsung, LG, Artel, Premier, TCL и другие. Фильтр по бренду, цене и диагонали, самая низкая цена и ссылка на магазин."),
+            $lp, v_category(), [['@type' => 'BreadcrumbList', 'itemListElement' => [
                 ['@type' => 'ListItem', 'position' => 1, 'name' => W::t('Bosh sahifa', 'Главная'), 'item' => W::abs()],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => W::t('Telefonlar', 'Телефоны'), 'item' => W::abs('telefonlar/')]]]]);
+                ['@type' => 'ListItem', 'position' => 2, 'name' => W::k('Telefonlar', 'Телефоны', 'Televizorlar', 'Телевизоры'), 'item' => W::abs($lp)]]]]);
         break;
     case 'product':
         $p = W::product($key);
         $offers = Catalog::offers($p);
         $low = W::low($p); $high = max(array_column($offers, 'price'));
-        $mem = W::mem($p['rom']);
+        $mem = W::size($p);
+        $ip = W::$config['kinds'][W::$kind]['item'] . $key . '/';
+        $lp = W::$config['kinds'][W::$kind]['list'];
         $ld = [
-            ['@type' => 'Product', 'name' => $p['name'] . ' ' . $mem, 'brand' => ['@type' => 'Brand', 'name' => $p['brand']], 'image' => $p['image'] ?: null, 'url' => W::abs("telefon/$key/"),
+            ['@type' => 'Product', 'name' => $p['name'] . ' ' . $mem, 'brand' => ['@type' => 'Brand', 'name' => $p['brand']], 'image' => $p['image'] ?: null, 'url' => W::abs($ip),
                 'offers' => ['@type' => 'AggregateOffer', 'priceCurrency' => 'UZS', 'lowPrice' => $low, 'highPrice' => $high, 'offerCount' => count($offers),
                     'offers' => array_values(array_map(fn($s, $o) => ['@type' => 'Offer', 'price' => $o['price'], 'priceCurrency' => 'UZS', 'url' => $o['url'],
                         'availability' => 'https://schema.org/' . ($o['avail'] ? 'InStock' : 'OutOfStock'), 'seller' => ['@type' => 'Organization', 'name' => W::store($s)['name']]], array_keys($offers), $offers))]],
             ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], v_product_faq($key))],
             ['@type' => 'BreadcrumbList', 'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => W::t('Telefonlar', 'Телефоны'), 'item' => W::abs('telefonlar/')],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => $p['name'] . ' ' . $mem, 'item' => W::abs("telefon/$key/")]]],
+                ['@type' => 'ListItem', 'position' => 1, 'name' => W::k('Telefonlar', 'Телефоны', 'Televizorlar', 'Телевизоры'), 'item' => W::abs($lp)],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => $p['name'] . ' ' . $mem, 'item' => W::abs($ip)]]],
         ];
         $title = $p['name'] . ' ' . $mem . W::t(' narxi', ' цена');
         $title = mb_strlen($title . ' | Arzonbek') <= 60 ? $title . ' | Arzonbek' : $title;
         echo v_page('product', $title,
             W::t("{$p['name']} $mem: eng arzon narx " . W::price($low) . ', ' . W::inStores(count($offers)) . '. Narx tarixi va do‘konga havola, Arzonbek.', "{$p['name']} $mem: самая низкая цена " . W::price($low) . ', ' . W::inStores(count($offers)) . '. История цены и ссылка на магазин, Arzonbek.'),
-            "telefon/$key/", v_product($key), $ld);
+            $ip, v_product($key), $ld);
         break;
     case 'compare':
         $keys = is_string($_GET['p'] ?? null) ? array_slice(array_filter(explode(',', $_GET['p']), fn($k) => (bool) preg_match('~^[a-z0-9-]{1,90}$~', $k)), 0, 4) : [];

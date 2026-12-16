@@ -15,12 +15,12 @@ final class Catalog
      * @param list<array{name:string, price:int, url:string, avail:bool, image:?string}> $items
      * @return array<string, array> key => ['model' => phoneKey(), 'offer' => [...]]
      */
-    public static function group(array $items, int $now): array
+    public static function group(array $items, int $now, string $kind = 'phones'): array
     {
         $out = []; $seen = [];
         foreach ($items as $it) {
-            $k = Shop::phoneKey($it['name']);
-            if ($k === null || $it['price'] < 300000 || $it['price'] > 100000000) continue; // a phone in UZS, not a typo
+            $k = $kind === 'tv' ? Shop::tvKey($it['name']) : Shop::phoneKey($it['name']);
+            if ($k === null || $it['price'] < 300000 || $it['price'] > ($kind === 'tv' ? 400000000 : 100000000)) continue; // a price in UZS, not a typo
             $offer = ['price' => $it['price'], 'url' => $it['url'], 'title' => $it['name'], 'avail' => $it['avail'], 'seen' => $now, 'colors' => 1, 'image' => $it['image'] ?? null];
             if (!empty($it['month']) && $it['month'] < $it['price']) $offer['month'] = (int) $it['month'];
             $prev = $out[$k['key']] ?? null;

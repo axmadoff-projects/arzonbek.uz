@@ -404,6 +404,52 @@ final class Shop
         return ['key' => $slug, 'brand' => $brand, 'model' => $model, 'name' => $full, 'rom' => $rom, 'ram' => $ram];
     }
 
+    /** TV brands: lower-case spelling in store titles => our spelling. */
+    public const TV_BRANDS = ['samsung' => 'Samsung', 'lg' => 'LG', 'sony' => 'Sony', 'tcl' => 'TCL', 'hisense' => 'Hisense', 'xiaomi' => 'Xiaomi', 'mi' => 'Xiaomi',
+        'artel' => 'Artel', 'premier' => 'Premier', 'shivaki' => 'Shivaki', 'avalon' => 'Avalon', 'bq' => 'BQ', 'ferre' => 'Ferre', 'ssmart' => 'Ssmart', 'sonor' => 'Sonor',
+        'konnen' => 'Konnen', 'loretto' => 'Loretto', 'ziffler' => 'Ziffler', 'haier' => 'Haier', 'philips' => 'Philips', 'skyworth' => 'Skyworth', 'gazer' => 'Gazer',
+        'avangard' => 'Avangard', 'toshiba' => 'Toshiba', 'panasonic' => 'Panasonic', 'sharp' => 'Sharp', 'hofmann' => 'Hofmann', 'moonx' => 'MoonX', 'yasin' => 'Yasin',
+        'roison' => 'Roison', 'immer' => 'Immer', 'vesta' => 'Vesta', 'akai' => 'Akai', 'thomson' => 'Thomson', 'kivi' => 'KIVI', 'hyundai' => 'Hyundai', 'polar' => 'Polar',
+        'huawei' => 'Huawei', 'realme' => 'Realme', 'volto' => 'Volto', 'matin' => 'Matin', 'guarante' => 'Guarante', 'berg' => 'Berg', 'vityaz' => 'Vityaz', 'blackton' => 'Blackton'];
+
+    /**
+     * TV model from a store title: brand + the manufacturer's model code, which already holds the screen size.
+     * "Телевизор Samsung UE55DU7100UXUZ" -> key samsung-ue55du7100, model "UEDU7100" (the series, for other sizes), rom 55 (inches).
+     * Titles without a model code ("Телевизор 85 TV webOS") are skipped: we cannot match them across stores.
+     */
+    public static function tvKey(string $title): ?array
+    {
+        $t = mb_strtolower(html_entity_decode($title, ENT_QUOTES | ENT_HTML5));
+        if (preg_match('~кронштейн|пульт|приставк|антенн|тюнер|подставк|креплени|кабел|чехол|пленк|plyonka|kronshteyn|pult|antenna~u', $t)) return null;
+        $t = strtr($t, ['ö' => 'o', 'ü' => 'u', '”' => '"', '″' => '"', '«' => ' ', '»' => ' ']);
+        $t = (string) preg_replace('~\([^)]*\)~u', ' ', $t);
+        $t = (string) preg_replace('~^\s*(телевизор|televizor|smart tv|тв)\s+~u', '', $t);
+        $brand = null; $after = '';
+        foreach (preg_split('~[\s,]+~u', $t) as $i => $w) {
+            if ($brand === null) { if (isset(self::TV_BRANDS[$w])) $brand = self::TV_BRANDS[$w]; continue; }
+            $after .= ' ' . $w;
+        }
+        if ($brand === null) return null;
+        // The first token with both letters and digits is the model code ("43snr/100sv" -> 43snr100sv).
+        $code = null;
+        foreach (preg_split('~\s+~u', trim($after)) as $w) {
+            $c = (string) preg_replace('~[^a-z0-9]~', '', str_replace('/', '', $w));
+            if (strlen($c) < 5 || !preg_match('~\d~', $c) || !preg_match('~[a-z]~', $c)) continue;
+            if (preg_match('~^\d+(smart|led|tv|uhd|hd|qled|oled|k|dyuym)$~', $c)) continue;
+            $code = $c; break;
+        }
+        if ($code === null) return null;
+        if ($brand === 'Artel' && preg_match('~^\d{2}[a-z]~', $code)) $code = 'a' . $code; // "50PUCH010" = "A50PUCH010"
+        if ($brand === 'Samsung') $code = (string) preg_replace('~ux[a-z]{2}$~', '', $code); // regional suffix: UE55DU7100UXUZ = UE55DU7100
+        $size = null;
+        if (preg_match('~^[a-z]{0,4}(\d{2,3})(?=[a-z])~', $code, $m) && (int) $m[1] >= 19 && (int) $m[1] <= 115) $size = (int) $m[1];
+        elseif (preg_match('~(\d{2,3})\s*("|дюйм|dyuym|inch)~u', $t, $m) && (int) $m[1] >= 19 && (int) $m[1] <= 115) $size = (int) $m[1];
+        if ($size === null) return null;
+        $series = strtoupper((string) preg_replace('~^([a-z]{0,4})' . $size . '~', '$1', $code, 1));
+        $name = $brand . ' ' . strtoupper($code);
+        return ['key' => trim(preg_replace('~[^a-z0-9]+~', '-', strtolower($brand . ' ' . $code)), '-'), 'brand' => $brand, 'model' => $series, 'name' => $name, 'rom' => $size, 'ram' => null];
+    }
+
     private static function prettyModel(string $m, string $title = ''): string
     {
         // Keep the store's own spelling when it has capitals (X7a, 12SE, OnePlus); otherwise apply our rules.

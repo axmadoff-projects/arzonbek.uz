@@ -16,15 +16,15 @@ function v_mascot(int $w = 201, int $h = 260, string $cls = ''): string
 function v_card(string $key, array $p, bool $compare = false): string
 {
     [$sid, $o] = W::best($p);
-    $href = W::url("telefon/$key/");
-    $badge = (!$o['avail'] ? '<span class="badge badge--grey">' . e(W::t('Sotuvda yo‘q', 'Нет в наличии')) . '</span>' : '<span class="badge badge--plain">' . e(W::ram($p['ram'], $p['rom'])) . '</span>');
+    $href = W::item($key);
+    $badge = (!$o['avail'] ? '<span class="badge badge--grey">' . e(W::t('Sotuvda yo‘q', 'Нет в наличии')) . '</span>' : '<span class="badge badge--plain">' . e(W::spec($p)) . '</span>');
     $n = count($p['offers']);
     $d = W::spread($p)[2];
     $mo = W::month($p);
     return '<article class="card" data-brand="' . e($p['brand']) . '" data-price="' . $o['price'] . '" data-rom="' . $p['rom'] . '" data-avail="' . ($o['avail'] ? 1 : 0) . '" data-month="' . ($mo ? 1 : 0) . '" data-new="' . (int) ($p['first'] ?? 0) . '">'
         . '<div class="card__top">' . $badge . '<span class="card__acts">' . v_favbtn($key, $p) . v_cmpbtn($key, $p) . '</span></div>'
         . '<a href="' . $href . '" class="card__img" tabindex="-1" aria-hidden="true">' . W::img($p, 240, 240) . '</a>'
-        . '<h3><a href="' . $href . '">' . e($p['name']) . ' <span>' . e(W::mem($p['rom'])) . '</span></a></h3>'
+        . '<h3><a href="' . $href . '">' . e($p['name']) . ' <span>' . e(W::size($p)) . '</span></a></h3>'
         . '<p class="card__price"><b>' . ($n > 1 ? W::from($o['price']) : W::price($o['price'])) . '</b>' . ($mo ? '<small class="card__mo">' . e(W::perMonth($mo[0])) . '</small>' : '') . '</p>'
         . v_dots($p)
         . '<p class="muted">' . W::inStores($n) . ($d > 0 ? ' · <span class="gap">' . e(W::t(W::mln($d) . ' farq', 'разница ' . W::mln($d))) . '</span>' : ' · ' . W::ago((int) $o['seen'])) . '</p>'
@@ -96,9 +96,9 @@ function v_showcase(): string
         $p = W::product($k);
         $offers = W::live($p);
         [$lo, $hi, $d] = W::spread($p);
-        $href = W::url("telefon/$k/");
+        $href = W::item($k);
         $id = 'sc-' . $i;
-        $tabs .= '<button type="button" role="tab" id="t-' . $id . '" aria-controls="' . $id . '" aria-selected="' . ($i ? 'false' : 'true') . '"' . ($i ? ' tabindex="-1"' : '') . '>' . e($p['model']) . ' <small>' . e(W::mem($p['rom'])) . '</small></button>';
+        $tabs .= '<button type="button" role="tab" id="t-' . $id . '" aria-controls="' . $id . '" aria-selected="' . ($i ? 'false' : 'true') . '"' . ($i ? ' tabindex="-1"' : '') . '>' . e($p['model']) . ' <small>' . e(W::size($p)) . '</small></button>';
         $rows = ''; $j = 0; $more = count($offers) - 4;
         foreach ($offers as $s => $o) {
             if ($j === 4) $rows .= '<details class="rows__more"><summary>' . e(W::t("Yana $more ta do‘kon", 'Ещё ' . $more . ' ' . W::plural($more, 'магазин', 'магазина', 'магазинов'))) . '</summary><div class="rows">';
@@ -115,12 +115,12 @@ function v_showcase(): string
             $mx = max(array_map(fn($q) => W::low($q), $sibs)) ?: 1;
             $mem = '<h3 class="panel__h">' . e(W::t('Xotira bo‘yicha narx', 'Цена по объёму памяти')) . '</h3><ul class="bars bars--mem">';
             foreach ($sibs as $sk => $q) {
-                $mem .= '<li' . ($sk === $k ? ' class="is-cur"' : '') . '><a class="bars__n" href="' . W::url("telefon/$sk/") . '">' . e(W::ram($q['ram'], $q['rom'])) . '</a><span class="bars__t"><i style="--w:' . max(18, round(W::low($q) / $mx * 100)) . '%"></i></span><b>' . e(W::mln(W::low($q))) . '</b></li>';
+                $mem .= '<li' . ($sk === $k ? ' class="is-cur"' : '') . '><a class="bars__n" href="' . W::item($sk) . '">' . e(W::spec($q)) . '</a><span class="bars__t"><i style="--w:' . max(18, round(W::low($q) / $mx * 100)) . '%"></i></span><b>' . e(W::mln(W::low($q))) . '</b></li>';
             }
             $mem .= '</ul>';
         }
         $panels .= '<div class="top__panel" role="tabpanel" id="' . $id . '" aria-labelledby="t-' . $id . '"' . ($i ? ' hidden' : '') . '>'
-            . '<a class="top__prod" href="' . $href . '">' . W::img($p, 260, 260) . '<span class="top__text"><b class="top__name">' . e($p['name']) . '</b><span class="muted">' . e(W::ram($p['ram'], $p['rom'])) . ' · ' . W::inStores(count($offers)) . '</span>'
+            . '<a class="top__prod" href="' . $href . '">' . W::img($p, 260, 260) . '<span class="top__text"><b class="top__name">' . e($p['name']) . '</b><span class="muted">' . e(W::spec($p)) . ' · ' . W::inStores(count($offers)) . '</span>'
             . '<b class="top__from">' . W::from($lo) . '</b></span></a>'
             . '<div class="panel"><h2>' . e(W::t('Do‘konlardagi narxlar', 'Цены в магазинах')) . '</h2><div class="rows">' . $rows . '</div>'
             . ($d > 0 ? '<p class="save">' . e(W::t('Arzonbek bilan ' . W::price($d) . ' tejaysiz', 'С Arzonbek экономия ' . W::price($d))) . '</p>' : '')
@@ -142,7 +142,7 @@ function v_ticker(): string
     foreach ($gaps as $k => $d) {
         $p = W::product($k);
         [$sid] = W::best($p);
-        $items .= '<a href="' . W::url("telefon/$k/") . '"><b>' . e($p['name'] . ' ' . W::mem($p['rom'])) . '</b> ' . e(W::t(W::store($sid)['name'] . 'da ' . W::mln($d) . ' arzonroq', 'в ' . W::store($sid)['name'] . ' дешевле на ' . W::mln($d))) . '</a>';
+        $items .= '<a href="' . W::item($k) . '"><b>' . e($p['name'] . ' ' . W::size($p)) . '</b> ' . e(W::t(W::store($sid)['name'] . 'da ' . W::mln($d) . ' arzonroq', 'в ' . W::store($sid)['name'] . ' дешевле на ' . W::mln($d))) . '</a>';
     }
     return '<section class="ticker" aria-label="' . e(W::t('Do‘konlar orasidagi eng katta farqlar', 'Самая большая разница между магазинами')) . '"><span class="ticker__l">' . v_mascot(28, 36) . e(W::t('Arzonbek topdi', 'Arzonbek нашёл')) . '</span>'
         . '<div class="ticker__m"><div class="ticker__in">' . $items . '</div><div class="ticker__in" aria-hidden="true">' . preg_replace('~<a ~', '<a tabindex="-1" ', $items) . '</div></div></section>';
@@ -166,20 +166,32 @@ function v_home(): string
     if (count($gaps) >= 4) {
         $h .= '<section class="wrap reveal">' . v_two(W::t('Farq katta.', 'Большая разница.'), W::t('Do‘konlar orasida narxi eng ko‘p farq qiladiganlar.', 'Где цены в магазинах отличаются сильнее всего.')) . '<div class="grid">';
         foreach (array_slice(array_keys($gaps), 0, 8) as $k) $h .= v_card($k, $all[$k]);
-        $h .= '</div><p class="more"><a class="pill" href="' . W::url('telefonlar/') . '">' . e(W::t("Barcha telefonlar ($count)", "Все телефоны ($count)")) . '</a></p></section>';
+        $h .= '</div><p class="more"><a class="pill" href="' . W::list() . '">' . e(W::t("Barcha telefonlar ($count)", "Все телефоны ($count)")) . '</a></p></section>';
+    }
+
+    // TVs: the second catalog, where stores differ the most (or the cheapest in stock while few are shared).
+    if (!empty(W::$cats['tv']['products'])) {
+        W::useKind('tv');
+        $tvGaps = array_keys(W::gaps(8));
+        $tvs = array_slice(array_unique(array_merge($tvGaps, array_keys(W::sorted(fn($q) => W::best($q)[1]['avail'] && W::low($q) >= 2500000)))), 0, 8);
+        $tvCount = count(W::$cat['products']);
+        $h .= '<section class="wrap reveal">' . v_two(W::t('Televizorlar.', 'Телевизоры.'), W::t('Endi televizor narxini ham solishtiraman.', 'Теперь сравниваю и цены на телевизоры.')) . '<div class="grid">';
+        foreach ($tvs as $k) $h .= v_card($k, W::$cat['products'][$k]);
+        $h .= '</div><p class="more"><a class="pill" href="' . W::list() . '">' . e(W::t("Barcha televizorlar ($tvCount)", "Все телевизоры ($tvCount)")) . '</a></p></section>';
+        W::useKind('phones');
     }
 
     // Brands and price bands.
     $brands = array_count_values(array_column($all, 'brand'));
     arsort($brands);
     $h .= '<section class="wrap split reveal"><div class="tile"><h2 class="tile__t">' . e(W::t('Brendlar', 'Бренды')) . '</h2><div class="chips chips--links">';
-    foreach ($brands as $b => $n) $h .= '<a href="' . W::url('telefonlar/') . '#brand=' . rawurlencode($b) . '">' . e($b) . ' <span>' . $n . '</span></a>';
+    foreach ($brands as $b => $n) $h .= '<a href="' . W::list() . '#brand=' . rawurlencode($b) . '">' . e($b) . ' <span>' . $n . '</span></a>';
     $h .= '</div></div><div class="tile"><h2 class="tile__t">' . e(W::t('Byudjet bo‘yicha', 'По бюджету')) . '</h2><div class="bands">';
     foreach ([[0, 2000000], [2000000, 4000000], [4000000, 8000000], [8000000, 15000000], [15000000, 0]] as [$a, $b]) {
         $n = count(array_filter($all, fn($p) => W::low($p) >= $a && ($b === 0 || W::low($p) < $b)));
         if (!$n) continue;
         $label = $b === 0 ? W::t(W::mln($a) . ' dan qimmat', 'дороже ' . W::mln($a)) : ($a === 0 ? W::t(W::mln($b) . ' gacha', 'до ' . W::mln($b)) : W::mln($a) . ' – ' . W::mln($b));
-        $h .= '<a href="' . W::url('telefonlar/') . '#price=' . $a . '-' . $b . '"><b>' . e($label) . '</b><span>' . $n . ' ' . e(W::t('ta model', W::plural($n, 'модель', 'модели', 'моделей'))) . '</span></a>';
+        $h .= '<a href="' . W::list() . '#price=' . $a . '-' . $b . '"><b>' . e($label) . '</b><span>' . $n . ' ' . e(W::t('ta model', W::plural($n, 'модель', 'модели', 'моделей'))) . '</span></a>';
     }
     $h .= '</div></div></section>';
 
@@ -213,22 +225,22 @@ function v_category(): string
     arsort($brands);
     $roms = array_unique(array_column($list, 'rom'));
     sort($roms);
-    $h = '<section class="wrap cathead"><nav class="crumbs"><a href="' . W::url() . '">' . e(W::t('Bosh sahifa', 'Главная')) . '</a> / ' . e(W::t('Telefonlar', 'Телефоны')) . '</nav>'
-        . '<h1 class="two">' . e(W::t('Telefonlar.', 'Телефоны.')) . ' <span id="found" data-t="' . e(W::t('{n} ta model', '{n} моделей')) . '">' . e(W::t("$count ta model", "$count моделей")) . '</span></h1>'
+    $h = '<section class="wrap cathead"><nav class="crumbs"><a href="' . W::url() . '">' . e(W::t('Bosh sahifa', 'Главная')) . '</a> / ' . e(W::k('Telefonlar', 'Телефоны', 'Televizorlar', 'Телевизоры')) . '</nav>'
+        . '<h1 class="two">' . e(W::k('Telefonlar.', 'Телефоны.', 'Televizorlar.', 'Телевизоры.')) . ' <span id="found" data-t="' . e(W::t('{n} ta model', '{n} моделей')) . '">' . e(W::t("$count ta model", "$count моделей")) . '</span></h1>'
         . '<div class="chips" id="brands"><button type="button" data-brand="" aria-pressed="true">' . e(W::t('Hammasi', 'Все')) . '</button>';
     foreach ($brands as $b => $n) $h .= '<button type="button" data-brand="' . e($b) . '" aria-pressed="false">' . e($b) . '</button>';
     $h .= '</div><div class="filters">'
         . '<label>' . e(W::t('Narx', 'Цена')) . ' <select id="price"><option value="">' . e(W::t('Istalgan', 'Любая')) . '</option>';
-    foreach ([[0, 2000000], [2000000, 4000000], [4000000, 8000000], [8000000, 15000000], [15000000, 0]] as [$a, $b]) {
+    foreach (W::isTv() ? [[0, 3000000], [3000000, 6000000], [6000000, 10000000], [10000000, 20000000], [20000000, 0]] : [[0, 2000000], [2000000, 4000000], [4000000, 8000000], [8000000, 15000000], [15000000, 0]] as [$a, $b]) {
         $h .= '<option value="' . $a . '-' . $b . '">' . e($b === 0 ? W::t(W::mln($a) . ' dan qimmat', 'дороже ' . W::mln($a)) : ($a === 0 ? W::t(W::mln($b) . ' gacha', 'до ' . W::mln($b)) : W::mln($a) . ' – ' . W::mln($b))) . '</option>';
     }
-    $h .= '</select></label><label>' . e(W::t('Xotira', 'Память')) . ' <select id="rom"><option value="">' . e(W::t('Istalgan', 'Любая')) . '</option>';
-    foreach ($roms as $r) $h .= '<option value="' . $r . '">' . W::mem((int) $r) . '</option>';
+    $h .= '</select></label><label>' . e(W::k('Xotira', 'Память', 'Diagonal', 'Диагональ')) . ' <select id="rom"><option value="">' . e(W::t('Istalgan', 'Любая')) . '</option>';
+    foreach ($roms as $r) $h .= '<option value="' . $r . '">' . e(W::isTv() ? $r . '″' : W::mem((int) $r)) . '</option>';
     $h .= '</select></label><label class="cmp"><input type="checkbox" id="avail" checked>' . e(W::t('Faqat sotuvdagilar', 'Только в наличии')) . '</label><label class="cmp"><input type="checkbox" id="month">' . e(W::t('Bo‘lib to‘lash bor', 'Есть рассрочка')) . '</label>'
         . '<label>' . e(W::t('Saralash', 'Сортировка')) . ' <select id="sort"><option value="price">' . e(W::t('Avval arzoni', 'Сначала дешёвые')) . '</option><option value="-price">' . e(W::t('Avval qimmati', 'Сначала дорогие')) . '</option><option value="new">' . e(W::t('Yangi qo‘shilganlar', 'Новые на сайте')) . '</option></select></label></div></section>';
     $h .= '<section class="wrap"><div class="grid" id="list">';
     foreach ($list as $k => $p) $h .= v_card($k, $p, true);
-    $h .= '</div><p class="more"><button type="button" class="pill" id="more" hidden>' . e(W::t('Yana ko‘rsatish', 'Показать ещё')) . '</button></p><div class="empty" id="empty" hidden>' . v_mascot(120, 155) . '<p>' . e(W::t('Bunday telefon topilmadi. Filtrlarni o‘zgartirib ko‘ring.', 'Таких телефонов не нашлось. Попробуйте изменить фильтры.')) . '</p></div></section>'
+    $h .= '</div><p class="more"><button type="button" class="pill" id="more" hidden>' . e(W::t('Yana ko‘rsatish', 'Показать ещё')) . '</button></p><div class="empty" id="empty" hidden>' . v_mascot(120, 155) . '<p>' . e(W::k('Bunday telefon topilmadi. Filtrlarni o‘zgartirib ko‘ring.', 'Таких телефонов не нашлось. Попробуйте изменить фильтры.', 'Bunday televizor topilmadi. Filtrlarni o‘zgartirib ko‘ring.', 'Таких телевизоров не нашлось. Попробуйте изменить фильтры.')) . '</p></div></section>'
         ;
     return $h;
 }
@@ -240,17 +252,17 @@ function v_product(string $key): string
     $offers = Catalog::offers($p);
     $sibs = W::siblings($p);
     $h = '<section class="wrap pdp"><div class="gallery">' . W::img($p, 440, 440, 'gallery__img') . '</div><div class="buy">'
-        . '<nav class="crumbs"><a href="' . W::url('telefonlar/') . '">' . e(W::t('Telefonlar', 'Телефоны')) . '</a> / <a href="' . W::url('telefonlar/') . '#brand=' . rawurlencode($p['brand']) . '">' . e($p['brand']) . '</a></nav>'
-        . '<div class="pdp__h"><h1>' . e($p['name']) . ' <span>' . e(W::mem($p['rom'])) . '</span></h1>' . '<span class="pdp__acts">' . v_favbtn($key, $p, true) . v_cmpbtn($key, $p, true) . '</span></div>';
+        . '<nav class="crumbs"><a href="' . W::list() . '">' . e(W::k('Telefonlar', 'Телефоны', 'Televizorlar', 'Телевизоры')) . '</a> / <a href="' . W::list() . '#brand=' . rawurlencode($p['brand']) . '">' . e($p['brand']) . '</a></nav>'
+        . '<div class="pdp__h"><h1>' . e($p['name']) . ' <span>' . e(W::size($p)) . '</span></h1>' . '<span class="pdp__acts">' . v_favbtn($key, $p, true) . v_cmpbtn($key, $p, true) . '</span></div>';
     if (count($sibs) > 1) {
-        $h .= '<div class="mems" aria-label="' . e(W::t('Xotira', 'Память')) . '">';
+        $h .= '<div class="mems" aria-label="' . e(W::k('Xotira', 'Память', 'Diagonal', 'Диагональ')) . '">';
         foreach ($sibs as $k => $q) {
-            $h .= $k === $key ? '<span class="mem" aria-current="true">' . e(W::ram($q['ram'], $q['rom'])) . '</span>'
-                : '<a class="mem mem--off" href="' . W::url("telefon/$k/") . '">' . e(W::ram($q['ram'], $q['rom'])) . '<small>' . e(W::mln(W::low($q))) . '</small></a>';
+            $h .= $k === $key ? '<span class="mem" aria-current="true">' . e(W::spec($q)) . '</span>'
+                : '<a class="mem mem--off" href="' . W::item($k) . '">' . e(W::spec($q)) . '<small>' . e(W::mln(W::low($q))) . '</small></a>';
         }
         $h .= '</div>';
     } else {
-        $h .= '<span class="mem">' . e(W::ram($p['ram'], $p['rom'])) . '</span>';
+        $h .= '<span class="mem">' . e(W::spec($p)) . '</span>';
     }
     $n = count($offers);
     $live = W::live($p);
@@ -295,17 +307,17 @@ function v_product(string $key): string
     }
     $h .= '</div></section>';
 
-    $ser = W::seriesModels($p);
+    $ser = W::isTv() ? [] : W::seriesModels($p);
     if (count($ser) >= 2) {
         $h .= '<section class="wrap reveal">' . v_two(W::t('Shu seriyadan.', 'Из той же серии.'), trim((string) preg_replace('~\s*\d.*$~u', '', $p['name']))) . '<div class="series">';
         foreach (array_slice($ser, 0, 10, true) as $q) {
             $sk = $q['key'];
-            $h .= '<a class="series__i" href="' . W::url("telefon/$sk/") . '"><b>' . e($q['name']) . '</b><span>' . e(W::from(W::low($q))) . '</span><small class="muted">' . e(W::inStores(count($q['offers']))) . '</small></a>';
+            $h .= '<a class="series__i" href="' . W::item($sk) . '"><b>' . e($q['name']) . '</b><span>' . e(W::from(W::low($q))) . '</span><small class="muted">' . e(W::inStores(count($q['offers']))) . '</small></a>';
         }
         $h .= '</div></section>';
     }
     $faq = v_product_faq($key);
-    $h .= '<section class="wrap reveal faq">' . v_two(W::t('Savollar.', 'Вопросы.'), $p['name'] . ' ' . W::mem($p['rom']));
+    $h .= '<section class="wrap reveal faq">' . v_two(W::t('Savollar.', 'Вопросы.'), $p['name'] . ' ' . W::size($p));
     foreach ($faq as [$q, $a]) $h .= '<details><summary>' . e($q) . '</summary><p>' . e($a) . '</p></details>';
     $h .= '</section>';
 
@@ -314,7 +326,7 @@ function v_product(string $key): string
     $sim = W::sorted(fn($q) => $q['model'] !== $p['model'] && abs(W::low($q) - $lo) <= $lo * 0.3 && W::best($q)[1]['avail']);
     uasort($sim, fn($a, $b) => abs(W::low($a) - $lo) <=> abs(W::low($b) - $lo));
     if ($sim) {
-        $h .= '<section class="wrap reveal">' . v_two(W::t('Yana qarang.', 'Ещё варианты.'), W::t('Shu narxdagi telefonlar.', 'Телефоны в той же цене.')) . '<div class="grid">';
+        $h .= '<section class="wrap reveal">' . v_two(W::t('Yana qarang.', 'Ещё варианты.'), W::k('Shu narxdagi telefonlar.', 'Телефоны в той же цене.', 'Shu narxdagi televizorlar.', 'Телевизоры в той же цене.')) . '<div class="grid">';
         foreach (array_slice($sim, 0, 4, true) as $k => $q) $h .= v_card($k, $q);
         $h .= '</div></section>';
     }
@@ -326,12 +338,12 @@ function v_product(string $key): string
 /** Save (heart) toggle, kept in the browser like the compare list. */
 function v_favbtn(string $key, array $p, bool $big = false): string
 {
-    return '<button type="button" class="addfav' . ($big ? ' addfav--big' : '') . '" data-fav="' . e($key) . '" data-n="' . e($p['name'] . ' ' . W::mem($p['rom'])) . '" data-p="' . e(W::price(W::low($p))) . '" data-i="' . e(W::src($p)) . '" data-u="' . e(W::url("telefon/$key/")) . '" aria-pressed="false" aria-label="' . e(W::t('Saqlash', 'В избранное')) . '">'
+    return '<button type="button" class="addfav' . ($big ? ' addfav--big' : '') . '" data-fav="' . e($key) . '" data-n="' . e($p['name'] . ' ' . W::size($p)) . '" data-p="' . e(W::price(W::low($p))) . '" data-i="' . e(W::src($p)) . '" data-u="' . e(W::item($key)) . '" aria-pressed="false" aria-label="' . e(W::t('Saqlash', 'В избранное')) . '">'
         . '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>';
 }
 function v_cmpbtn(string $key, array $p, bool $big = false): string
 {
-    return '<button type="button" class="addcmp' . ($big ? ' addcmp--big' : '') . '" data-cmp="' . e($key) . '" data-n="' . e($p['name'] . ' ' . W::mem($p['rom'])) . '" data-p="' . e(W::price(W::low($p))) . '" data-i="' . e(W::src($p)) . '" data-u="' . e(W::url("telefon/$key/")) . '" aria-pressed="false">'
+    return '<button type="button" class="addcmp' . ($big ? ' addcmp--big' : '') . '" data-cmp="' . e($key) . '" data-n="' . e($p['name'] . ' ' . W::size($p)) . '" data-p="' . e(W::price(W::low($p))) . '" data-i="' . e(W::src($p)) . '" data-u="' . e(W::item($key)) . '" aria-pressed="false">'
         . '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14M12 4l-1 3M5 7l-3 6.5a3 3 0 0 0 6 0zM19 7l-3 6.5a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
         . '<span class="addcmp__off">' . e(W::t('Solishtirish', 'Сравнить')) . '</span><span class="addcmp__on">' . e(W::t('Ro‘yxatda', 'В сравнении')) . '</span></button>';
 }
@@ -339,11 +351,13 @@ function v_compare(array $keys): string
 {
     $ps = [];
     foreach ($keys as $k) if ($p = W::product($k)) $ps[$k] = $p;
+    // One kind per comparison: the kind of the first product (a phone and a TV have nothing to compare).
+    if ($ps) { W::useKind(reset($ps)['kind']); $ps = array_filter($ps, fn($p) => $p['kind'] === W::$kind); }
     $h = '<section class="wrap pagehead"><nav class="crumbs"><a href="' . W::url() . '">' . e(W::t('Bosh sahifa', 'Главная')) . '</a> / ' . e(W::t('Solishtirish', 'Сравнение')) . '</nav>'
         . '<h1 class="two">' . e(W::t('Solishtirish.', 'Сравнение.')) . ' <span>' . e(W::t('Farqi bir qarashda.', 'Разница с одного взгляда.')) . '</span></h1>'
         . (count($ps) >= 2 ? '<div class="cmptools"><label class="switch"><input type="checkbox" id="diff"><i aria-hidden="true"></i>' . e(W::t('Faqat farqlar', 'Только различия')) . '</label><span class="muted">' . e(W::t('Yashil — eng yaxshi qiymat', 'Зелёным — лучшее значение')) . '</span></div>' : '') . '</section>';
     if (count($ps) < 2) {
-        return $h . '<section class="wrap"><div class="emptybox" data-cmp-empty>' . v_mascot(120, 155) . '<div><h2>' . e(W::t('Solishtirish uchun 2–4 ta telefon tanlang', 'Выберите 2–4 телефона для сравнения')) . '</h2><p>' . e(W::t('Telefon kartochkasidagi «Solishtirish» tugmasini bosing. Ro‘yxat o‘ng pastdagi tugmada saqlanadi.', 'Нажмите «Сравнить» на карточке телефона. Список хранится в кнопке справа внизу.')) . '</p><a class="pill pill--blue" href="' . W::url('telefonlar/') . '">' . e(W::t('Telefonlarga o‘tish', 'К телефонам')) . ' →</a></div></div></section>';
+        return $h . '<section class="wrap"><div class="emptybox" data-cmp-empty>' . v_mascot(120, 155) . '<div><h2>' . e(W::t('Solishtirish uchun 2–4 ta telefon tanlang', 'Выберите 2–4 телефона для сравнения')) . '</h2><p>' . e(W::t('Telefon kartochkasidagi «Solishtirish» tugmasini bosing. Ro‘yxat o‘ng pastdagi tugmada saqlanadi.', 'Нажмите «Сравнить» на карточке телефона. Список хранится в кнопке справа внизу.')) . '</p><a class="pill pill--blue" href="' . W::list() . '">' . e(W::t('Telefonlarga o‘tish', 'К телефонам')) . ' →</a></div></div></section>';
     }
     $n = count($ps);
     $h .= '<section class="wrap compare" style="--n:' . $n . '"><div class="compare__row compare__row--head">';
@@ -352,7 +366,7 @@ function v_compare(array $keys): string
         [$sid, $o] = W::best($p);
         $h .= '<div class="compare__card' . (W::low($p) === min($lows) ? ' is-best' : '') . '">' . (W::low($p) === min($lows) ? '<span class="badge">' . e(W::t('Eng arzoni', 'Дешевле всех')) . '</span>' : '')
             . '<button type="button" class="compare__x" data-cmp-remove="' . e($k) . '" aria-label="' . e(W::t('Olib tashlash', 'Убрать')) . '">×</button>'
-            . '<a href="' . W::url("telefon/$k/") . '" class="compare__img">' . W::img($p, 200, 200) . '</a><a class="compare__n" href="' . W::url("telefon/$k/") . '">' . e($p['name']) . ' <span>' . e(W::mem($p['rom'])) . '</span></a>'
+            . '<a href="' . W::item($k) . '" class="compare__img">' . W::img($p, 200, 200) . '</a><a class="compare__n" href="' . W::item($k) . '">' . e($p['name']) . ' <span>' . e(W::size($p)) . '</span></a>'
             . '<b class="compare__p">' . W::price($o['price']) . '</b><small class="muted">' . e(W::store($sid)['name']) . ' · ' . e(W::ago((int) $o['seen'])) . '</small>'
             . '<a class="pill pill--blue pill--sm" href="' . W::go($sid, $k) . '" rel="nofollow noopener" target="_blank">' . e(W::t('Do‘konga ↗', 'В магазин ↗')) . '</a></div>';
     }
@@ -363,9 +377,14 @@ function v_compare(array $keys): string
         [W::t('Eng qimmat narx', 'Самая высокая цена'), fn($p) => W::price(max(array_column($p['offers'], 'price'))), null],
         [W::t('Narxlar farqi', 'Разброс цен'), fn($p) => ($d = W::spread($p)[2]) > 0 ? W::price($d) : '—', null],
         [W::t('Bo‘lib to‘lash', 'Рассрочка'), fn($p) => ($m = W::month($p)) ? W::perMonth($m[0]) : '—', fn($p) => ($m = W::month($p)) ? -$m[0] : null],
-        [W::t('Xotira', 'Память'), fn($p) => W::mem($p['rom']), fn($p) => $p['rom']],
-        ['RAM', fn($p) => $p['ram'] ? $p['ram'] . ' GB' : '—', fn($p) => $p['ram'] ?: null],
-        [W::t('1 GB narxi', 'Цена за 1 GB'), fn($p) => W::price((int) round(W::low($p) / max(1, $p['rom']))), fn($p) => -W::low($p) / max(1, $p['rom'])],
+        ...(W::isTv() ? [
+            [W::t('Diagonal', 'Диагональ'), fn($p) => W::size($p) . ' (' . round($p['rom'] * 2.54) . ' sm)', fn($p) => $p['rom']],
+            [W::t('1 dyuym narxi', 'Цена за 1 дюйм'), fn($p) => W::price((int) round(W::low($p) / max(1, $p['rom']))), fn($p) => -W::low($p) / max(1, $p['rom'])],
+        ] : [
+            [W::t('Xotira', 'Память'), fn($p) => W::size($p), fn($p) => $p['rom']],
+            ['RAM', fn($p) => $p['ram'] ? $p['ram'] . ' GB' : '—', fn($p) => $p['ram'] ?: null],
+            [W::t('1 GB narxi', 'Цена за 1 GB'), fn($p) => W::price((int) round(W::low($p) / max(1, $p['rom']))), fn($p) => -W::low($p) / max(1, $p['rom'])],
+        ]),
         [W::t('Do‘konlar soni', 'Магазинов'), fn($p) => (string) count($p['offers']), fn($p) => count($p['offers'])],
         [W::t('Sotuvda', 'В наличии'), fn($p) => W::best($p)[1]['avail'] ? W::t('Bor', 'Есть') : W::t('Yo‘q', 'Нет'), null],
         [W::t('Brend', 'Бренд'), fn($p) => $p['brand'], null],
@@ -465,7 +484,7 @@ function v_product_faq(string $key): array
 {
     $p = W::product($key);
     [$sid, $best] = W::best($p);
-    $name = $p['name'] . ' ' . W::mem($p['rom']);
+    $name = $p['name'] . ' ' . W::size($p);
     $n = count($p['offers']);
     $day = W::day(time());
     $out = [];
@@ -477,8 +496,8 @@ function v_product_faq(string $key): array
         $out[] = [W::t("$name ni bo‘lib to‘lashga olsa bo‘ladimi?", "Можно ли купить $name в рассрочку?"),
             W::t('Ha. ' . W::store($mo[1])['name'] . 'da ' . W::perMonth($mo[0]) . '. Muddat va shartlar do‘konga bog‘liq.', 'Да. В ' . W::store($mo[1])['name'] . ' ' . W::perMonth($mo[0]) . '. Срок и условия зависят от магазина.')];
     }
-    if ($prev = W::previous($p)) {
-        $pn = $prev['name'] . ' ' . W::mem($prev['rom']);
+    if (!W::isTv() && ($prev = W::previous($p))) {
+        $pn = $prev['name'] . ' ' . W::size($prev);
         $a = W::low($p); $b = W::low($prev);
         $out[] = [W::t("$name yoki $pn: qaysi biri arzon?", "$name или $pn: что дешевле?"),
             W::t("Bugun $name " . W::price($a) . "dan, $pn " . W::price($b) . 'dan. ' . ($a === $b ? 'Narxi bir xil.' : ($a < $b ? $name : $pn) . ' ' . W::price(abs($a - $b)) . ' arzonroq.'),
@@ -486,8 +505,8 @@ function v_product_faq(string $key): array
     }
     $sibs = W::siblings($p);
     if (count($sibs) > 1) {
-        $list = implode(', ', array_map(fn($q) => W::ram($q['ram'], $q['rom']) . ' — ' . W::from(W::low($q)), $sibs));
-        $out[] = [W::t($p['name'] . ' qaysi xotira bilan bor?', 'Какая память есть у ' . $p['name'] . '?'), W::t("Do‘konlarda: $list.", "В магазинах: $list.")];
+        $list = implode(', ', array_map(fn($q) => W::spec($q) . ' — ' . W::from(W::low($q)), $sibs));
+        $out[] = [W::k($p['name'] . ' qaysi xotira bilan bor?', 'Какая память есть у ' . $p['name'] . '?', $p['name'] . ' qaysi diagonallarda bor?', 'Какие диагонали есть у ' . $p['name'] . '?'), W::t("Do‘konlarda: $list.", "В магазинах: $list.")];
     }
     return $out;
 }
