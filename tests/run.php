@@ -192,7 +192,16 @@ $st = Insights::stores(['phones' => $ip], ['s1', 's2'], $now);
 check($st['s1']['wins'] === 1 && $st['s2']['wins'] === 0 && $st['s2']['only'] === 1 && round($st['s2']['overMed']) == 50 && $st['_overlap']['s1']['s2'] === 1, 'insights stores');
 check(Insights::median([3, 1, 2]) == 2 && Insights::median([1, 2, 3, 4]) == 2.5, 'median');
 
-// Assistant (no network): settings, limits, history, tools, cards
+// Assistant (no network): settings, limits, history, tools, cards. Own catalog in its own folder.
+$config['storage'] = sys_get_temp_dir() . '/arzonbek-ai-test-' . getmypid();
+$aiCat = ['products' => []];
+foreach (['honor-600-pro-512' => ['Honor 600 Pro', 512, [['texnomart', 11000000, 990000], ['idea', 10500000, null]]], 'honor-400-256' => ['Honor 400', 256, [['texnomart', 5000000, null]]],
+    'honor-500-pro-512' => ['Honor 500 Pro', 512, [['texnomart', 9000000, null]]]] as $kk => [$nm, $rom, $offs]) {
+    $o = [];
+    foreach ($offs as [$sid, $pr, $mo]) $o[$sid] = ['price' => $pr, 'url' => "https://$sid.uz/p/$kk", 'title' => $nm, 'avail' => true, 'seen' => time(), 'colors' => 1] + ($mo ? ['month' => $mo] : []);
+    $aiCat['products'][$kk] = ['name' => $nm, 'brand' => 'Honor', 'model' => substr($nm, 6), 'rom' => $rom, 'ram' => 12, 'image' => null, 'first' => 1, 'offers' => $o];
+}
+(new Store($config['storage']))->save($aiCat, 'phones');
 W::boot($config, 'ru');
 $ast = new Store($config['storage']);
 check(Assistant::settings($ast)['enabled'] === false && !Assistant::ready($ast, $config['storage']), 'assistant off by default');
