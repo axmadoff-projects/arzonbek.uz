@@ -609,6 +609,8 @@ function v_info(string $page): string
         ];
         $h .= '<section class="wrap"><div class="tiles">';
         foreach ($cards as [$d, $t, $p]) $h .= '<div class="tile reveal">' . $ic($d) . '<h2>' . e($t) . '</h2><p>' . e($p) . '</p></div>';
+        $h .= '<div class="tile tile--wide reveal" id="huquq">' . $ic('M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z M9 12h6') . '<h2>' . e(W::t('Huquq egalariga', 'Правообладателям')) . '</h2><p>'
+            . e(W::t('Narxlar va mavjudlik do‘konlarning ochiq sahifalaridan olinadi, har bir narx yonida manba va vaqt ko‘rsatilgan. Mahsulot rasmlari, do‘kon va brend logotiplari faqat ularni tanib olish uchun ko‘rsatiladi va ularning egalariga tegishli. Arzonbek ularning hamkori emas. Rasm, logotip yoki do‘kon ma’lumotini olib tashlashni xohlasangiz, hello@arzonbek.uz ga yozing: 3 ish kuni ichida olib tashlaymiz.', 'Цены и наличие берутся с открытых страниц магазинов, у каждой цены указаны источник и время. Фото товаров, логотипы магазинов и брендов показаны только для узнаваемости и принадлежат их владельцам. Arzonbek не является их партнёром. Если хотите убрать фото, логотип или данные магазина, напишите на hello@arzonbek.uz: уберём в течение 3 рабочих дней.')) . '</p></div>';
         return $h . '</div></section>' . v_faq();
     }
     $blocks = [

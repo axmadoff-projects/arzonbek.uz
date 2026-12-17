@@ -1398,3 +1398,6 @@ a.soc__a:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(14,26,51,.
 @media (max-width:900px){.brands{grid-template-columns:repeat(3,minmax(0,1fr))}.trust__facts{grid-template-columns:1fr}}
 @media (max-width:600px){.trust__stores{grid-template-columns:repeat(3,minmax(0,1fr))}.brand{min-height:96px}.brand svg{height:26px;max-width:92px}.brand__w{font-size:16px!important;height:26px}}
 [data-theme=dark] .trust__facts li{color:var(--ink2)}
+
+.tile--wide{grid-column:1/-1}
+.foot__bot a{color:inherit;text-decoration:underline;text-underline-offset:3px}
