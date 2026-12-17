@@ -63,6 +63,11 @@ check($ck('Кондиционер Loretto ASW-H12A4/QIC1DI') !== $ck('Конди
 $ak = fn($t) => Shop::audioKey($t)['key'] ?? null;
 check($ak('Наушники Apple AirPods Pro 3, белый') === 'apple-airpods-pro-3' && $ak('Беспроводные наушники Xiaomi Redmi Buds 6 Play White') === $ak('Наушники True Wireless Xiaomi Redmi Buds 6 Play, черный')
     && $ak('Наушники Samsung Galaxy Buds3 FE, графит') === 'samsung-galaxy-buds-3-fe' && $ak('Portativ kolonka JBL Go 5, Qora') === null && $ak('Чехол для наушников Apple AirPods 4') === null, 'audio key: colours and type words dropped, speakers and cases skipped');
+$lk = fn($t) => Shop::laptopKey($t)['key'] ?? null;
+check($lk('Ноутбук Lenovo IdeaPad Slim 3 15AMN8 82XQ01SJRK R5-40/8/512GB Arctic Grey') === 'lenovo-82xq01sjrk' && $lk('Ноутбук Lenovo IdeaPad 3 82XQ01SJRK') === 'lenovo-82xq01sjrk'
+    && $lk('Ноутбук HP D9QL6EA') === $lk('Ноутбук HP Laptop Clamshell 24C1 D9QL6EA C5-120U/16/512GB'), 'laptop key: same part number = one model');
+check($lk('Ноутбук ASUS Vivobook 15 X1504VAP, 16/512 ГБ, синий') === $lk('Noutbuk ASUS Vivobook 15 X1504VAP Intel Core 7 150U 16GB DDR5 512GB 15.6"') && $lk('Рюкзак для ноутбука HP 15') === null
+    && $lk('Noutbuk Apple MacBook Air 13" M5 16/512GB') === $lk('Ноутбук Apple MacBook Air / M5 / 16/512 ГБ / SSD / 13", Starlight'), 'laptop key: code + RAM/SSD without a part number; MacBooks; bags skipped');
 check(Shop::tvKey('Телевизор Samsung UE65DU7100UXUZ')['model'] === Shop::tvKey('Телевизор Samsung UE55DU7100UXUZ')['model'], 'tv key: one series for all sizes');
 
 // Search: spellings in Cyrillic and Latin find the same words; database and JSON give the same order.

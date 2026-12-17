@@ -579,6 +579,77 @@ final class Shop
         return ['key' => trim(preg_replace('~[^a-z0-9]+~', '-', strtolower($brand . ' ' . str_replace('+', ' plus', $m))), '-'), 'brand' => $brand, 'model' => $pretty, 'name' => $brand . ' ' . $pretty, 'rom' => 0, 'ram' => null];
     }
 
+    /** Laptop brands: lower-case spelling in store titles => our spelling. */
+    public const LAPTOP_BRANDS = ['lenovo' => 'Lenovo', 'asus' => 'ASUS', 'hp' => 'HP', 'acer' => 'Acer', 'dell' => 'Dell', 'apple' => 'Apple', 'macbook' => 'Apple', 'msi' => 'MSI',
+        'huawei' => 'Huawei', 'honor' => 'Honor', 'xiaomi' => 'Xiaomi', 'redmibook' => 'Xiaomi', 'gigabyte' => 'Gigabyte', 'samsung' => 'Samsung', 'microsoft' => 'Microsoft',
+        'chuwi' => 'Chuwi', 'infinix' => 'Infinix', 'tecno' => 'Tecno', 'thunderobot' => 'Thunderobot', 'machenike' => 'Machenike', 'razer' => 'Razer', 'zett' => 'ZETT'];
+
+    /**
+     * Laptop model. Stores name laptops very differently, so the best match is the manufacturer's part number
+     * (Lenovo 82XQ01SJRK, HP D9QL6EA, ASUS 90NB1541-M00KN0, Acer NX.JJLAA.001, Apple MHFG4RU/A): brand + part number.
+     * Without one: brand + model code + RAM/SSD ("ASUS X1504VAP 16/512"). rom = SSD in GB when known.
+     */
+    public static function laptopKey(string $title): ?array
+    {
+        $orig = html_entity_decode($title, ENT_QUOTES | ENT_HTML5);
+        $t = mb_strtolower($orig);
+        if (preg_match('~(сумк|рюкзак|чехол|sumka|ryukzak|подставк|кулер|охлажд|клавиатур|мышь|адаптер|зарядн|блок питания|монитор|док-станц|ноутбук-трансформер для детей)~u', $t)) return null;
+        $t = strtr($t, ['гб' => 'gb', 'тб' => 'tb', '″' => '"', '”' => '"', '™' => '', '®' => '']);
+        $words = preg_split('~[\s,/()|]+~u', trim($t)) ?: [];
+        $brand = null; $bi = -1;
+        foreach ($words as $i => $w) if (isset(self::LAPTOP_BRANDS[$w])) { $brand = self::LAPTOP_BRANDS[$w]; $bi = $i; break; }
+        if ($brand === null) return null;
+        $ram = null; $ssd = null;
+        if (preg_match('~\b(\d{1,2})\s*(?:gb)?\s*/\s*(?:ssd\s*)?(\d{3,4}|[12])\s*(gb|tb)?~u', $t, $m) && (int) $m[1] <= 64) {
+            $ram = (int) $m[1]; $ssd = (int) $m[2] * (($m[3] ?? '') === 'tb' || (int) $m[2] <= 2 ? 1024 : 1);
+        } elseif (preg_match_all('~\b(\d{1,4})\s*(gb|tb)\b~u', $t, $mm, PREG_SET_ORDER)) {
+            foreach ($mm as $m) {
+                $v = (int) $m[1] * ($m[2] === 'tb' ? 1024 : 1);
+                if ($ram === null && $v >= 4 && $v <= 64) $ram = $v;
+                elseif ($v >= 128 && $v <= 8192) { $ssd = $v; break; }
+            }
+        }
+        // Manufacturer part number.
+        $pn = null;
+        $pats = ['Lenovo' => '~\b(8[0-9a-z]{9})\b~', 'HP' => '~\b([0-9a-z]{4,6}(?:ea|et|ua|at|em|ar|ur))\b~', 'ASUS' => '~\b(90nb[0-9a-z]{4}-m[0-9a-z]{5})\b~',
+            'Acer' => '~\b((?:nx|nh)\.[0-9a-z]{5}\.[0-9a-z]{3})\b~', 'Apple' => '~\b((?:m[a-z0-9]{4}[a-z]{2}/a)|z[0-9a-z]{3}000[0-9a-z]{2,3})\b~'];
+        if (isset($pats[$brand]) && preg_match($pats[$brand], $t, $m) && preg_match('~\d~', $m[1]) && preg_match('~[a-z]~', $m[1])) $pn = $m[1];
+        if ($pn !== null) {
+            $code = (string) preg_replace('~[^a-z0-9]~', '', $pn);
+            $model = strtoupper($pn);
+        } else {
+            if ($ssd === null) return null;
+            // MacBooks without a part number: line + screen + chip + memory ("MacBook Air 15 M5 24/1TB").
+            if ($brand === 'Apple' && preg_match('~macbook\s+(air|pro|neo)?\s*(\d{2})?(?:[.,]\d)?"?.*?\b(m\d(?:\s+(?:pro|max))?|a18\s+pro)\b~u', $t, $am)) {
+                if (!$am[2] && preg_match('~\b(13|14|15|16)(?:[.,]\d)?\s*"~', $t, $sm)) $am[2] = $sm[1];
+                $code = 'macbook-' . ($am[1] ?: 'x') . '-' . ($am[2] ?: '0') . '-' . str_replace(' ', '', $am[3]) . '-' . ($ram ?? 0) . '-' . $ssd;
+                $nm = 'MacBook ' . ucfirst($am[1] ?: '') . ($am[2] ? ' ' . $am[2] : '') . ' ' . strtoupper(str_replace(' pro', ' Pro', $am[3])) . ' ' . ($ram ? $ram . '/' : '') . ($ssd >= 1024 ? ($ssd / 1024) . 'TB' : $ssd . 'GB');
+                $nm = (string) preg_replace('~\s+~', ' ', str_replace(' PRO', ' Pro', $nm));
+                return ['key' => 'apple-' . $code, 'brand' => 'Apple', 'model' => $nm, 'name' => 'Apple ' . $nm, 'rom' => 0, 'ram' => $ram];
+            }
+            $skip = '~^(\d+-\d+|i[3579]|r[3579]|ryzen|ultra|core|n\d{2,3}$|c[3579]|u[3579]|m[1-5]|a1[5-9]|rtx|gtx|rx\d|mx\d|ddr|lpddr|\d+(gb|tb|hz|k|mah|wh|w)$|wuxga|fhd|qhd|uhd|oled|ips|w1[01]|win|x86|gen\d|\d+th|\d+(core|cpu|gpu)|\d{4}$|20\d\d|\d{3,4}[a-z]{1,2}$)~';
+            $code = null;
+            foreach (array_slice($words, $bi + 1) as $w) {
+                $c = (string) preg_replace('~[^a-z0-9-]~', '', $w);
+                $flat = str_replace('-', '', $c);
+                if (strlen($flat) < 5 || !preg_match('~\d~', $flat) || !preg_match('~[a-z]~', $flat) || preg_match($skip, $c)) continue;
+                $code = $flat; $model = strtoupper($c); break;
+            }
+            if ($code === null) return null;
+            $code .= '-' . ($ram ?? 0) . '-' . $ssd;
+            $model .= ' ' . ($ram ? $ram . '/' : '') . ($ssd >= 1024 ? ($ssd / 1024) . 'TB' : $ssd . 'GB');
+        }
+        // Series words right after the brand ("IdeaPad Slim 3", "Vivobook 15", "MacBook Air 13").
+        $ow = preg_split('~[\s,/()|]+~u', trim($orig)) ?: [];
+        $series = [];
+        foreach (array_slice($ow, $bi + 1, 4) as $w) {
+            if (preg_match('~\d.*[a-z]|[a-z].*\d~i', $w) && !preg_match('~^(i[3579]|m[1-5]|g\d+)$~i', $w) || preg_match('~^(ноутбук|laptop|noutbuk)$~iu', $w) || mb_strlen($w) > 14) break;
+            $series[] = $w;
+        }
+        $name = trim($brand . ' ' . implode(' ', $series)) . ' ' . $model;
+        return ['key' => trim(preg_replace('~[^a-z0-9]+~', '-', strtolower($brand . ' ' . $code)), '-'), 'brand' => $brand, 'model' => trim(implode(' ', $series) . ' ' . $model), 'name' => $name, 'rom' => 0, 'ram' => $ram];
+    }
+
     private static function prettyModel(string $m, string $title = ''): string
     {
         // Keep the store's own spelling when it has capitals (X7a, 12SE, OnePlus); otherwise apply our rules.
