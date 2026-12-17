@@ -110,8 +110,6 @@ foreach ($sources as $id => $s) {
                 }
             }
         }
-        if (!empty($config['stores'][$id]['no_img'])) foreach ($items as &$it) $it['image'] = null; // store's terms reserve its photos
-        unset($it);
         $grouped = Catalog::group($items, $now, $kind);
         if (!$grouped) throw new RuntimeException("no $kind found on $pages pages");
         $cat = Catalog::merge($cat, $id, $grouped, $now);
@@ -128,11 +126,7 @@ foreach ($sources as $id => $s) {
 $media = __DIR__ . '/../media/p';
 @mkdir($media, 0775, true);
 $done = 0;
-$noImg = array_filter(array_column($config['stores'], 'no_img'));
 foreach ($cat['products'] as $k => &$p) {
-    if ($noImg && preg_match('~//[^/]*(' . implode('|', array_map(fn($h) => preg_quote($h, '~'), $noImg)) . ')/~', ($p['image'] ?? '') . ' ' . ($p['thumb_src'] ?? ''))) {
-        $p['image'] = null; unset($p['thumb_src']); @unlink("$media/$k.webp"); // another store's photo fills in on a later run
-    }
     if (isset($opt['no-thumbs']) || $done >= 40 || !$p['image'] || !preg_match('~^[a-z0-9-]{1,90}$~', $k)) continue;
     $file = "$media/$k.webp";
     if (is_file($file) && ($p['thumb_src'] ?? '') === $p['image']) continue;
