@@ -142,7 +142,16 @@ final class W
     public static function av(string $id): string
     {
         $s = self::store($id);
+        foreach (['png', 'svg'] as $x) if (is_file(__DIR__ . "/../assets/logos/stores/$id.$x")) return '<span class="av av--logo" aria-hidden="true"><img src="' . self::asset("logos/stores/$id.$x") . '" alt="" width="32" height="32"></span>';
         return '<span class="av" style="background:' . e($s['color']) . '" aria-hidden="true">' . e(mb_substr($s['name'], 0, 1)) . '</span>';
+    }
+
+    /** Brand mark (inline SVG from assets/logos/brands, so black marks follow the theme) or '' when we have none. */
+    public static function brandLogo(string $brand): string
+    {
+        static $memo = [];
+        $f = __DIR__ . '/../assets/logos/brands/' . preg_replace('~[^a-z0-9]~', '', strtolower($brand)) . '.svg';
+        return $memo[$f] ??= is_file($f) ? (string) preg_replace(['~<title>.*?</title>~', '~ role="img"~'], ['', ' aria-hidden="true"'], (string) file_get_contents($f)) : '';
     }
     /** Outbound link: through /go/ so only catalog URLs are ever opened. */
     public static function go(string $store, string $key): string { return '/go/' . rawurlencode($store) . '/' . rawurlencode($key) . '/'; }

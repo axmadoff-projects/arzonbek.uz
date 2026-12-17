@@ -242,8 +242,8 @@ function v_home(): string
     $bk = [];
     foreach ($secs as $kind => $s) foreach ($s['brands'] as $b => $n) { $bk[$b]['n'] = ($bk[$b]['n'] ?? 0) + $n; if ($n > ($bk[$b]['top'] ?? 0)) { $bk[$b]['top'] = $n; $bk[$b]['url'] = W::brandUrl($kind, (string) $b); } }
     uasort($bk, fn($a, $b) => $b['n'] <=> $a['n']);
-    $h .= '<section class="wrap reveal">' . v_two(W::t('Brendlar.', 'Бренды.'), W::t('Eng ko‘p modeli borlar.', 'У кого больше всего моделей.')) . '<div class="chips chips--links">';
-    foreach (array_slice($bk, 0, 18, true) as $b => $x) $h .= '<a href="' . e($x['url']) . '">' . e((string) $b) . ' <span>' . $x['n'] . '</span></a>';
+    $h .= '<section class="wrap reveal">' . v_two(W::t('Brendlar.', 'Бренды.'), W::t('Eng ko‘p modeli borlar.', 'У кого больше всего моделей.')) . '<div class="brands">';
+    foreach (array_slice($bk, 0, 18, true) as $b => $x) $h .= '<a class="brand" href="' . e($x['url']) . '">' . (($l = W::brandLogo((string) $b)) ? $l . '<b>' . e((string) $b) . '</b>' : '<b class="brand__w">' . e((string) $b) . '</b>') . '<small>' . e(W::t($x['n'] . ' ta model', $x['n'] . ' ' . W::plural($x['n'], 'модель', 'модели', 'моделей'))) . '</small></a>';
     $h .= '</div></section>';
 
     // Stores and how the site works.
