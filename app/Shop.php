@@ -160,9 +160,14 @@ final class Shop
             $prices = array_filter($prices, fn($v) => $v > 0);
             if (!$prices) continue;
             // Image: the product photo sits before the title link, inside the same card.
-            $before = substr($html, max(0, $mm[0][1] - 6000), min(6000, $mm[0][1]));
+            // Look back to the previous card's title (photos can sit far above the title, e.g. 7 KB on Katta Chegirma).
+            $prevEnd = $i > 0 ? $m[$i - 1][0][1] + strlen($m[$i - 1][0][0]) : 0;
+            $start = max($prevEnd, $mm[0][1] - 12000);
+            $before = substr($html, $start, $mm[0][1] - $start);
             $img = null;
             if (preg_match_all('~url=(https%3A%2F%2Fapi\.[a-z]+\.uz%2F[^&"]+)~', $before, $im)) $img = rawurldecode(end($im[1]));
+            // Site's own image proxy with a relative path (Katta Chegirma): keep the proxy URL, the raw path redirects.
+            elseif (preg_match_all('~src="(/api/img\?url=%2F[^"]+)"~', $before, $im)) $img = rtrim($base, '/') . html_entity_decode(end($im[1]), ENT_QUOTES | ENT_HTML5);
             $out[] = [
                 'name' => trim(preg_replace('~\s+~u', ' ', html_entity_decode($mm[3][0], ENT_QUOTES | ENT_HTML5))),
                 'category' => '',
