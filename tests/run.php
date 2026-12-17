@@ -63,6 +63,12 @@ check($ck('Кондиционер Loretto ASW-H12A4/QIC1DI') !== $ck('Конди
 $ak = fn($t) => Shop::audioKey($t)['key'] ?? null;
 check($ak('Наушники Apple AirPods Pro 3, белый') === 'apple-airpods-pro-3' && $ak('Беспроводные наушники Xiaomi Redmi Buds 6 Play White') === $ak('Наушники True Wireless Xiaomi Redmi Buds 6 Play, черный')
     && $ak('Наушники Samsung Galaxy Buds3 FE, графит') === 'samsung-galaxy-buds-3-fe' && $ak('Portativ kolonka JBL Go 5, Qora') === null && $ak('Чехол для наушников Apple AirPods 4') === null, 'audio key: colours and type words dropped, speakers and cases skipped');
+$wk = fn($t) => Shop::audioKey($t, 'watch')['key'] ?? null;
+check($wk('Смарт-часы Apple Watch Series 10 GPS 42, черный') === $wk('Смарт-часы Apple Watch 10 42mm (S/M) GPS Jet Black') && $wk('Смарт часы Honor Choice Watch 2 Pro Black') === 'honor-choice-watch-2-pro'
+    && $wk('Ремешок для Apple Watch 45mm') === null && Shop::audioKey('Портативная колонка JBL Flip 6, черный', 'speaker')['key'] === 'jbl-flip-6', 'watch/speaker key: Series, GPS, colours and case size normalised');
+$hk = fn($t, $k) => Shop::codeKey($t, $k)['key'] ?? null;
+check($hk('Пылесос Samsung VC18M21A0SB/EV', 'vacuum') === 'samsung-vc18m21a0sb' && $hk('Микроволновая печь Samsung MS23K3614AW/BW', 'microwave') === 'samsung-ms23k3614aw' && $hk('Газовая плита Artel Apetito 01-G', 'stove') === 'artel-apetito01g'
+    && $hk('Газовая плита Artel Apetito 01-G', 'vacuum') === null, 'appliance key: code; stoves fall back to model words');
 $lk = fn($t) => Shop::laptopKey($t)['key'] ?? null;
 check($lk('Ноутбук Lenovo IdeaPad Slim 3 15AMN8 82XQ01SJRK R5-40/8/512GB Arctic Grey') === 'lenovo-82xq01sjrk' && $lk('Ноутбук Lenovo IdeaPad 3 82XQ01SJRK') === 'lenovo-82xq01sjrk'
     && $lk('Ноутбук HP D9QL6EA') === $lk('Ноутбук HP Laptop Clamshell 24C1 D9QL6EA C5-120U/16/512GB'), 'laptop key: same part number = one model');

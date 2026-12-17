@@ -559,3 +559,16 @@
     });
   }
 })();
+
+// Light / dark theme: the choice is kept in this browser only.
+(() => {
+  const b = document.querySelector('[data-theme-toggle]');
+  if (!b) return;
+  const root = document.documentElement, sync = () => b.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  sync();
+  b.addEventListener('click', () => {
+    if (root.dataset.theme === 'dark') delete root.dataset.theme; else root.dataset.theme = 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme || 'light'); } catch (e) {}
+    sync();
+  });
+})();

@@ -484,11 +484,15 @@ final class Shop
         'goodwell' => 'Goodwell', 'bosch' => 'Bosch', 'indesit' => 'Indesit', 'ariston' => 'Ariston', 'hotpoint' => 'Hotpoint', 'electrolux' => 'Electrolux', 'candy' => 'Candy',
         'atlant' => 'Atlant', 'vestel' => 'Vestel', 'whirlpool' => 'Whirlpool', 'zanussi' => 'Zanussi', 'gorenje' => 'Gorenje', 'liebherr' => 'Liebherr', 'welkin' => 'Welkin',
         'huamei' => 'Huamei', 'biryusa' => 'Biryusa', 'бирюса' => 'Biryusa', 'атлант' => 'Atlant', 'hoffmann' => 'Hofmann', 'cooper&hunter' => 'Cooper&Hunter', 'royal' => 'Royal Clima',
-        'ballu' => 'Ballu', 'dauscher' => 'Dauscher', 'grand' => 'Grand', 'kraft' => 'Kraft', 'hyundai' => 'Hyundai', 'daewoo' => 'Daewoo', 'mabe' => 'Mabe', 'evvo' => 'Evvo', 'aufit' => 'Aufit', 'tcl' => 'TCL', 'centek' => 'Centek', 'almacom' => 'Almacom', 'kleo' => 'Kleo', 'vita' => 'Vita', 'vitech' => 'Vitech', 'hansa' => 'Hansa', 'volna' => 'Volna', 'toshiba' => 'Toshiba'];
+        'ballu' => 'Ballu', 'dauscher' => 'Dauscher', 'grand' => 'Grand', 'kraft' => 'Kraft', 'hyundai' => 'Hyundai', 'daewoo' => 'Daewoo', 'mabe' => 'Mabe', 'evvo' => 'Evvo', 'aufit' => 'Aufit', 'tcl' => 'TCL', 'centek' => 'Centek', 'almacom' => 'Almacom', 'kleo' => 'Kleo', 'vita' => 'Vita', 'vitech' => 'Vitech', 'hansa' => 'Hansa', 'volna' => 'Volna', 'toshiba' => 'Toshiba',
+        // vacuums, kitchen
+        'tefal' => 'Tefal', 'rowenta' => 'Rowenta', 'karcher' => 'Karcher', 'dyson' => 'Dyson', 'dreame' => 'Dreame', 'roborock' => 'Roborock', 'polaris' => 'Polaris', 'vitek' => 'Vitek', 'thomas' => 'Thomas', 'kitfort' => 'Kitfort', 'deerma' => 'Deerma', 'sencor' => 'Sencor', 'moulinex' => 'Moulinex', 'braun' => 'Braun',
+        'gefest' => 'Gefest', 'thermex' => 'Thermex', 'garanterm' => 'Garanterm', 'edisson' => 'Edisson', 'termex' => 'Thermex', 'zass' => 'Zass', 'neos' => 'Neos', 'smeg' => 'Smeg', 'siemens' => 'Siemens', 'miele' => 'Miele', 'weissgauff' => 'Weissgauff', 'maunfeld' => 'Maunfeld', 'korting' => 'Korting', 'kuppersberg' => 'Kuppersberg',
+        'aoc' => 'AOC', 'asus' => 'ASUS', 'acer' => 'Acer', 'dell' => 'Dell', 'hp' => 'HP', 'msi' => 'MSI', 'benq' => 'BenQ', 'viewsonic' => 'ViewSonic', 'lenovo' => 'Lenovo', 'gigabyte' => 'Gigabyte', 'iiyama' => 'Iiyama', 'redmi' => 'Xiaomi'];
 
     /**
      * Appliance model by brand + model code, like TVs ("Кондиционер Premier PRM-12SHSPA-INV (W)" -> premier-12shspa-inv).
-     * $kind: ac (size = BTU in thousands from the code), washer (size = load in kg), fridge (no size).
+     * $kind: ac (size = BTU in thousands from the code), washer (size = load in kg), others (fridge, vacuum, monitor...) no size.
      */
     public static function codeKey(string $title, string $kind): ?array
     {
@@ -525,6 +529,11 @@ final class Shop
             if (preg_match('~^(r32|r410a?|r290|\d+(btu|kg|кг|l|л|w|вт|m2|м2|кв|sm|см|k|db)|a\+*|inverter|wifi|\d{4,5})$~u', $c)) continue;
             $code = $c; $orig = $w2; break;
         }
+        if ($code === null && $kind === 'stove') {
+            // Stoves often have no code: "Gefest 3200-08", "Artel Apetito 01-G". Latin words + numbers after the brand.
+            $ws = array_slice(array_values(array_filter($rest, fn($w) => preg_match('~^[a-z0-9][a-z0-9-]*$~', $w) && !preg_match('~^(\d+(l|л|w|вт|kw|квт)|inox|white|black|silver)$~', $w))), 0, 5);
+            if ($ws && preg_match('~\d~', implode('', $ws))) { $orig = implode(' ', $ws); $code = (string) preg_replace('~[^a-z0-9]~', '', $orig); }
+        }
         if ($code === null) return null;
         if ($brand === 'Premier') $code = (string) preg_replace('~^prm~', '', $code);
         $code = (string) preg_replace(['~^asw(?=h\d)~', '~inv$~'], '', $code); // "ASW-H12A4" = "AUX-H12A4"; "-INV" is not always written
@@ -537,7 +546,7 @@ final class Shop
             $size = (int) round($kg * 10); // tenths of a kg: 6,5 kg = 65
         }
         if ($kind === 'washer' && !$size && preg_match('~^(?:ww|lw|prm)?(\d{2})(?!\d{3})~', $code, $m) && (int) $m[1] >= 50 && (int) $m[1] <= 99 && in_array($brand, ['Samsung', 'Loretto', 'Premier', 'Artel'], true)) $size = (int) $m[1];
-        $model = strtoupper((string) preg_replace('~[^a-z0-9-]~i', '', (string) $orig));
+        $model = strtoupper(trim((string) preg_replace('~[^a-z0-9 -]~i', '', (string) $orig)));
         return ['key' => trim(preg_replace('~[^a-z0-9]+~', '-', strtolower($brand . ' ' . $code)), '-'), 'brand' => $brand, 'model' => $model, 'name' => $brand . ' ' . $model, 'rom' => $size, 'ram' => null];
     }
 
@@ -547,19 +556,25 @@ final class Shop
         'nothing' => 'Nothing', 'cmf' => 'CMF', 'beats' => 'Beats', 'bose' => 'Bose', 'sennheiser' => 'Sennheiser', 'jabra' => 'Jabra', 'haylou' => 'Haylou', 'qcy' => 'QCY',
         'edifier' => 'Edifier', 'baseus' => 'Baseus', 'hoco' => 'Hoco', 'borofone' => 'Borofone', 'remax' => 'Remax', 'awei' => 'Awei', 'canyon' => 'Canyon', 'xo' => 'XO',
         'defender' => 'Defender', 'logitech' => 'Logitech', 'hyperx' => 'HyperX', 'razer' => 'Razer', 'steelseries' => 'SteelSeries', 'tecno' => 'Tecno', 'infinix' => 'Infinix',
-        'oneplus' => 'OnePlus', 'philips' => 'Philips', 'panasonic' => 'Panasonic', 'audio-technica' => 'Audio-Technica', 'skullcandy' => 'Skullcandy', 'yandex' => 'Yandex', 'belkin' => 'Belkin'];
+        'oneplus' => 'OnePlus', 'philips' => 'Philips', 'panasonic' => 'Panasonic', 'audio-technica' => 'Audio-Technica', 'skullcandy' => 'Skullcandy', 'yandex' => 'Yandex', 'belkin' => 'Belkin',
+        'amazfit' => 'Amazfit', 'garmin' => 'Garmin', 'mibro' => 'Mibro', 'kieslect' => 'Kieslect', 'imilab' => 'IMILAB', 'zeblaze' => 'Zeblaze', 'harman/kardon' => 'Harman Kardon', 'harman' => 'Harman Kardon', 'tronsmart' => 'Tronsmart', 'sven' => 'Sven', 'artel' => 'Artel', 'blackview' => 'Blackview', 'colmi' => 'Colmi'];
 
     /**
      * Headphones: brand + model words, without the type, colour and case words
      * ("Наушники True Wireless Xiaomi Redmi Buds 8, черный" -> Redmi Buds 8).
      */
-    public static function audioKey(string $title): ?array
+    public static function audioKey(string $title, string $kind = 'audio'): ?array
     {
         $t = mb_strtolower(html_entity_decode($title, ENT_QUOTES | ENT_HTML5));
-        if (preg_match('~(чехол|кейс для|амбушюр|кабель|переходник|адаптер|колонк|kolonka|sabvufer|саундбар|soundbar|микрофон|подставк|g‘ilof|g\'ilof|chexol)~u', $t)) return null;
+        $skip = ['audio' => 'колонк|kolonka|sabvufer|саундбар|soundbar|микрофон|часы|soat', 'speaker' => 'наушник|quloqchin|автомобил|avtomobil|сабвуфер|микрофон|часы|soat', 'watch' => 'ремеш|браслет для|зарядн|защитн|стекл|пленк|наушник|колонк|детск|bolalar'][$kind];
+        if (preg_match('~(чехол|кейс для|амбушюр|кабель|переходник|адаптер|подставк|g‘ilof|g\'ilof|chexol|' . $skip . ')~u', $t)) return null;
+        $t = (string) preg_replace('~(\d{2})\s*(mm|мм)\b~u', '$1mm', $t); // watch case size: "46 мм" = "46mm"
+        if ($kind === 'watch') { // "Apple Watch Series 10 GPS 46mm Jet Black Aluminium Case with Sport Band" = "Apple Watch 10 46mm"
+            $t = (string) preg_replace(['~\s(aluminium|aluminum|titanium|case|with|sport band|milanese|single tour|\+).*$~u', '~\b(series|gps|cellular|lte|smart watch|s/m|m/l|jet|space|gray|grey|starlight|midnight|natural|slate|rose|bronze|dark|черно-\S+|тёмн\S*|темн\S*)\b~u', '~\b(4[0-9])(?!\d|mm)\b~u'], [' ', ' ', '$1mm'], $t);
+        }
         $t = (string) preg_replace('~\([^)]*\)|\[[^\]]*\]~u', ' ', $t);
         $t = (string) preg_replace('~,.*$~u', '', $t); // "…, белый": the rest after a comma is colour or extras
-        $t = (string) preg_replace('~(наушники|наушник|гарнитура|вставные|накладные|полноразмерные|беспроводные|проводные|игровые|спортивные|вакуумные|bluetooth|true wireless|\btws\b(?!-)|simsiz|sport|o‘yin|o\'yin|quloqchinlari|quloqchini|quloqchin|headphones?|earphones?|headset|с алисой ai|с алисой)~u', ' ', $t);
+        $t = (string) preg_replace('~(наушники|наушник|гарнитура|вставные|накладные|полноразмерные|беспроводные|проводные|игровые|спортивные|вакуумные|bluetooth|true wireless|\btws\b(?!-)|simsiz|sport|o‘yin|o\'yin|quloqchinlari|quloqchini|quloqchin|headphones?|earphones?|headset|с алисой ai|с алисой|умная колонка|портативная колонка|портативная акустика|беспроводная колонка|колонка|акустика|kolonkasi|kolonka|смарт-часы|смарт часы|умные часы|часы|aqlli soat|smart soat|soati|soat|smart watch(?= )|фитнес-браслет)~u', ' ', $t);
         $t = (string) preg_replace('~\b(white|black|blue|red|green|pink|gray|grey|silver|gold|purple|beige|graphite|midnight|starlight|белый|белые|черный|чёрный|черные|чёрные|синий|голубой|голубые|красный|зеленый|розовый|серый|серебристый|золотистый|золотистые|фиолетовый|бежевый|qora|oq|kulrang|ko‘k|pushti|цвет)\b~u', ' ', $t);
         $words = array_values(array_filter(preg_split('~[\s.]+~u', trim($t)) ?: [], fn($w) => $w !== '' && $w !== '-'));
         $brand = null; $model = [];

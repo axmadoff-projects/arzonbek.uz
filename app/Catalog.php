@@ -19,8 +19,8 @@ final class Catalog
     {
         $out = []; $seen = [];
         foreach ($items as $it) {
-            $k = match ($kind) { 'tv' => Shop::tvKey($it['name']), 'tablets' => Shop::tabletKey($it['name']), 'ac' => Shop::codeKey($it['name'], 'ac'), 'washer' => Shop::codeKey($it['name'], 'washer'), 'fridge' => Shop::codeKey($it['name'], 'fridge'), 'audio' => Shop::audioKey($it['name']), 'laptops' => Shop::laptopKey($it['name']), default => Shop::phoneKey($it['name']) };
-            if ($k === null || $it['price'] < ($kind === 'audio' ? 50000 : 300000) || $it['price'] > ($kind === 'tv' ? 400000000 : 100000000)) continue; // a price in UZS, not a typo
+            $k = match ($kind) { 'tv' => Shop::tvKey($it['name']), 'tablets' => Shop::tabletKey($it['name']), 'ac', 'washer', 'fridge', 'vacuum', 'microwave', 'dishwasher', 'stove' => Shop::codeKey($it['name'], $kind), 'audio', 'speaker', 'watch' => Shop::audioKey($it['name'], $kind), 'laptops' => Shop::laptopKey($it['name']), default => Shop::phoneKey($it['name']) };
+            if ($k === null || $it['price'] < (in_array($kind, ['audio', 'speaker', 'watch'], true) ? 50000 : 300000) || $it['price'] > ($kind === 'tv' ? 400000000 : 100000000)) continue; // a price in UZS, not a typo
             $offer = ['price' => $it['price'], 'url' => $it['url'], 'title' => $it['name'], 'avail' => $it['avail'], 'seen' => $now, 'colors' => 1, 'image' => $it['image'] ?? null];
             if (!empty($it['month']) && $it['month'] < $it['price']) $offer['month'] = (int) $it['month'];
             $prev = $out[$k['key']] ?? null;

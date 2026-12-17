@@ -38,7 +38,7 @@ final class Search
     /** The text a product is found by. */
     public static function index(array $p, string $key): string
     {
-        $kind = ['tv' => 'televizor tv', 'tablets' => 'planshet', 'ac' => 'konditsioner split', 'audio' => 'quloqchin naushnik', 'laptops' => 'noutbuk laptop', 'washer' => 'kir yuvish mashina stiralka', 'fridge' => 'muzlatgich xolodilnik'][$p['kind'] ?? 'phones'] ?? 'telefon';
+        $kind = ['tv' => 'televizor tv', 'tablets' => 'planshet', 'ac' => 'konditsioner split', 'audio' => 'quloqchin naushnik', 'laptops' => 'noutbuk laptop', 'washer' => 'kir yuvish mashina stiralka', 'fridge' => 'muzlatgich xolodilnik', 'watch' => 'soat smart watch chasy', 'speaker' => 'kolonka', 'vacuum' => 'changyutgich pilesos', 'microwave' => 'mikroto lqinli pech mikrovolnovka', 'dishwasher' => 'idish yuvish mashina posudomoyka', 'stove' => 'gaz plita'][$p['kind'] ?? 'phones'] ?? 'telefon';
         $size = in_array($p['kind'] ?? 'phones', ['phones', 'tablets'], true) ? ((int) $p['rom'] >= 1024 ? ((int) $p['rom'] / 1024) . ' tb' : (int) $p['rom'] . ' gb') : (int) $p['rom'];
         return self::norm(implode(' ', [$p['brand'], $p['name'], $p['model'] ?? '', $size, str_replace('-', ' ', $key), $kind]));
     }

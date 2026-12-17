@@ -66,10 +66,12 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= W::asset('site.css') ?>">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 </head>
 <body class="pg-<?= e($page) ?>">
 <a class="skip" href="#main"><?= e(W::t('Asosiy qismga o‘tish', 'К содержимому')) ?></a>
+<aside class="side" aria-label="Katalog"><b class="side__t">Katalog</b><?php foreach (W::groups() as $g => [$gname, $kinds]): ?><div class="side__g"><span class="side__h"><?= e($gname) ?></span><?php foreach ($kinds as $kind): $sc = W::sections()[$kind]; $on = in_array($page, ['category', 'product'], true) && W::$kind === $kind; ?><a class="side__s" href="<?= $sc['url'] ?>"<?= $on ? ' aria-current="true"' : '' ?>><img src="<?= $sc['ph'] ?>" alt="" width="28" height="24" loading="lazy"><span><?= e($sc['name']) ?></span><small><?= $sc['count'] ?></small></a><?php if ($on): ?><span class="side__b"><?php foreach (array_slice(array_keys($sc['brands']), 0, 8) as $b): ?><a href="<?= e(W::brandUrl($kind, (string) $b)) ?>"><?= e((string) $b) ?></a><?php endforeach ?></span><?php endif; endforeach ?></div><?php endforeach ?></aside>
 <div class="hdr">
 <header class="nav">
   <a class="logo" href="<?= W::url() ?>" aria-label="Arzonbek"><img src="<?= W::asset('img/mark.svg') ?>" width="44" height="44" alt=""><span>arzon<b>bek</b></span></a>
@@ -77,6 +79,7 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
   <?= v_search('q') ?>
   <div class="nav__act">
     <a class="iconbtn" href="<?= W::url('solishtirish/') ?>" data-cmp-open aria-label="<?= e(W::t('Solishtirish', 'Сравнение')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14M12 4l-1 3M5 7l-3 6.5a3 3 0 0 0 6 0zM19 7l-3 6.5a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b class="cnt" data-count="cmp" hidden>0</b></a>
+    <button type="button" class="iconbtn theme" data-theme-toggle aria-pressed="false" aria-label="<?= e(W::t('Tungi rejim', 'Тёмная тема')) ?>" title="<?= e(W::t('Tungi rejim', 'Тёмная тема')) ?>"><svg class="theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <div class="lang"><a href="/<?= e($sub) ?>" hreflang="uz"<?= W::$lang === 'uz' ? ' aria-current="true"' : '' ?>>O‘zb</a><a href="/ru/<?= e($sub) ?>" hreflang="ru"<?= W::$lang === 'ru' ? ' aria-current="true"' : '' ?>>Рус</a></div>
     <button type="button" class="burger" aria-controls="menu" aria-expanded="false" aria-label="<?= e(W::t('Menyu', 'Меню')) ?>"><i></i><i></i><i></i></button>
   </div>

@@ -166,22 +166,22 @@ function v_search(string $id, string $cls = ''): string
 }
 
 /** Section tiles grouped like the catalog menu. $compact: the menu version (with brands). */
-function v_sections(bool $menu = false): string
+function v_sections(): string
 {
+    // Home: one card per group (level 1), its sections (level 2) with their top brands (level 3).
     $secs = W::sections();
     $h = '';
     foreach (W::groups() as $g => [$gname, $kinds]) {
-        $h .= '<div class="secs__g"><h3 class="secs__h">' . e($gname) . '</h3><div class="secs__l">';
+        $h .= '<div class="grp"><h3 class="grp__h">' . e($gname) . '</h3>';
         foreach ($kinds as $kind) {
             $s = $secs[$kind];
-            $brands = '';
-            if ($menu) foreach (array_slice(array_keys($s['brands']), 0, 6) as $b) $brands .= '<a href="' . e(W::brandUrl($kind, (string) $b)) . '">' . e($b) . '</a>';
-            $h .= '<div class="sec"><a class="sec__a" href="' . $s['url'] . '"><span class="sec__img"><img src="' . $s['ph'] . '" alt="" width="96" height="80" loading="lazy"></span>'
-                . '<span class="sec__t"><b>' . e($s['name']) . '</b><small>' . e(W::t($s['count'] . ' ta model · ' . $s['stores'] . ' ta do‘kon', $s['count'] . ' ' . W::plural($s['count'], 'модель', 'модели', 'моделей') . ' · ' . $s['stores'] . ' ' . W::plural($s['stores'], 'магазин', 'магазина', 'магазинов'))) . '</small>'
-                . ($s['from'] ? '<em>' . e(W::from($s['from'])) . '</em>' : '') . '</span></a>'
-                . ($brands ? '<span class="sec__b">' . $brands . '</span>' : '') . '</div>';
+            $brands = implode('', array_map(fn($b) => '<a href="' . e(W::brandUrl($kind, (string) $b)) . '">' . e((string) $b) . '</a>', array_slice(array_keys($s['brands']), 0, 4)));
+            $h .= '<div class="grp__s"><a class="grp__a" href="' . $s['url'] . '"><span class="grp__img"><img src="' . $s['ph'] . '" alt="" width="64" height="54" loading="lazy"></span>'
+                . '<span class="grp__t"><b>' . e($s['name']) . '</b><small>' . e(W::t($s['count'] . ' ta model · ' . $s['stores'] . ' ta do‘kon', $s['count'] . ' ' . W::plural($s['count'], 'модель', 'модели', 'моделей') . ' · ' . $s['stores'] . ' ' . W::plural($s['stores'], 'магазин', 'магазина', 'магазинов'))) . '</small></span>'
+                . ($s['from'] ? '<em>' . e(W::from($s['from'])) . '</em>' : '') . '</a>'
+                . '<span class="grp__b">' . $brands . '</span></div>';
         }
-        $h .= '</div></div>';
+        $h .= '</div>';
     }
     return $h;
 }
@@ -217,7 +217,7 @@ function v_home(): string
         . '<div class="hero__m" aria-hidden="true">' . v_mascot(220, 284) . '</div></section>';
 
     // Sections.
-    $h .= '<section class="wrap reveal" id="bolimlar">' . v_two(W::t('Bo‘limlar.', 'Разделы.'), W::t('Nima qidiryapsiz?', 'Что ищете?')) . '<div class="secs">' . v_sections() . '</div></section>';
+    $h .= '<section class="wrap reveal" id="bolimlar">' . v_two(W::t('Bo‘limlar.', 'Разделы.'), W::t('Nima qidiryapsiz?', 'Что ищете?')) . '<div class="grps">' . v_sections() . '</div></section>';
     $h .= v_ticker();
 
     // Where stores differ the most, a tab per section.
@@ -618,7 +618,7 @@ function v_info(string $page): string
             ['M3 7h18M6 7l1 13h10l1-13M9 7V4h6v3', W::t('Saytda hech narsa sotilmaydi', 'Ничего не продаём'), W::t('Biz faqat narxni ko‘rsatamiz va do‘kon sahifasiga havola beramiz. Xarid do‘kon saytida bo‘ladi.', 'Показываем цену и даём ссылку на страницу магазина. Покупка — на сайте магазина.')],
             ['M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z M9 12l2 2 4-4', W::t('Tartib faqat narx bo‘yicha', 'Порядок только по цене'), W::t('Do‘konlar bizga pul to‘lamaydi va tartibga ta’sir qilmaydi: ro‘yxat faqat narx bo‘yicha.', 'Магазины нам не платят и не влияют на порядок: список только по цене.')],
             ['M12 7v5l3 2 M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z', W::t('Har 3 soatda yangi narx', 'Свежие цены каждые 3 часа'), W::t('Narx va mavjudlikni kuniga 8 marta tekshiramiz, narx tarixini saqlaymiz.', 'Проверяем цену и наличие 8 раз в день и храним историю цены.')],
-            ['M4 6h16M4 12h10M4 18h7', W::t('Keyin yana ko‘proq', 'Дальше — больше'), W::t('Hozir telefonlar, planshetlar, noutbuklar, televizorlar, quloqchinlar, konditsionerlar, kir yuvish mashinalari va muzlatgichlar. Yangi bo‘limlar va do‘konlar qo‘shilib boradi.', 'Сейчас телефоны, планшеты, ноутбуки, телевизоры, наушники, кондиционеры, стиральные машины и холодильники. Новые разделы и магазины будут добавляться.')],
+            ['M4 6h16M4 12h10M4 18h7', W::t('Keyin yana ko‘proq', 'Дальше — больше'), W::t('Hozir ', 'Сейчас ') . mb_strtolower(implode(', ', array_column(W::sections(), 'name'))) . W::t('. Yangi bo‘limlar va do‘konlar qo‘shilib boradi.', '. Новые разделы и магазины будут добавляться.')],
         ];
         $h .= '<section class="wrap"><div class="tiles">';
         foreach ($cards as [$d, $t, $p]) $h .= '<div class="tile reveal">' . $ic($d) . '<h2>' . e($t) . '</h2><p>' . e($p) . '</p></div>';
