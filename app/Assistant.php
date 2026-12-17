@@ -157,7 +157,7 @@ final class Assistant
                         'max_price' => ['type' => 'integer', 'description' => 'Highest price in som, e.g. 5000000 for 5 million.'],
                         'min_price' => ['type' => 'integer', 'description' => 'Lowest price in som.'],
                         'brand' => ['type' => 'string', 'description' => 'Brand, e.g. Samsung, Apple, Xiaomi, Redmi, LG.'],
-                        'size' => ['type' => 'integer', 'description' => 'Phones and tablets: built-in memory in GB (64, 128, 256, 512). TVs: screen size in inches (32, 43, 50, 55, 65).'],
+                        'size' => ['type' => 'integer', 'description' => 'Phones and tablets: built-in memory in GB (64, 128, 256, 512). TVs: screen size in inches (32, 43, 50, 55, 65). Air conditioners: power in thousands of BTU (9, 12, 18, 24). Washers: load in kg.'],
                         'in_stock_only' => ['type' => 'boolean', 'description' => 'Only models in stock somewhere. Default true.'],
                         'sort' => ['type' => 'string', 'enum' => ['cheapest', 'most_stores', 'expensive'], 'description' => 'Order of results. Default most_stores, which favours models many stores sell.'],
                     ],
@@ -215,7 +215,7 @@ final class Assistant
         $ch = Catalog::change(W::$hists[$p['kind']] ?? [], $key, W::$today, 7);
         return [
             'key' => $key, 'name' => $p['name'], 'section' => $p['kind'], 'brand' => $p['brand'],
-            (W::isTv($p['kind']) ? 'screen_inches' : 'memory_gb') => (int) $p['rom'],
+            (['inch' => 'screen_inches', 'btu' => 'btu_thousands', 'kg' => 'load_kg', 'none' => 'size'][W::dim($p['kind'])] ?? 'memory_gb') => (int) $p['rom'],
             'price' => (int) ($best[1]['price'] ?? 0), 'cheapest_store' => self::storeName($config, (string) ($best[0] ?? '')),
             'in_stock' => (bool) ($best[1]['avail'] ?? false), 'stores' => count($p['offers']),
             'month_from' => $month ? min($month) : null,
@@ -244,7 +244,7 @@ final class Assistant
             if ($brand !== '' && mb_strtolower($b['brand']) !== $brand && !str_contains(mb_strtolower($b['name']), $brand)) continue;
             if ($max && $b['price'] > $max) continue;
             if ($min && $b['price'] < $min) continue;
-            if ($size && (int) ($b['memory_gb'] ?? $b['screen_inches'] ?? 0) !== $size) continue;
+            if ($size && (int) ($b['memory_gb'] ?? $b['screen_inches'] ?? $b['btu_thousands'] ?? $b['load_kg'] ?? 0) !== $size) continue;
             if ($stock && !$b['in_stock']) continue;
             $rows[] = $b;
         }

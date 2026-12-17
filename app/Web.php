@@ -73,8 +73,23 @@ final class W
         return self::url(self::$config['kinds'][$kind]['item'] . $key . '/');
     }
     /** Size label: memory for phones, screen size for TVs. */
-    public static function size(array $p): string { return self::isTv($p['kind'] ?? 'phones') ? $p['rom'] . '″' : self::mem((int) $p['rom']); }
-    public static function spec(array $p): string { return self::isTv($p['kind'] ?? 'phones') ? self::size($p) : self::ram($p['ram'] ?? null, (int) $p['rom']); }
+    /** What tells a section's variants apart: mem (GB), inch (screen), btu (AC power, thousands), kg (washer load), none. */
+    public static function dim(?string $kind = null): string { return self::$config['kinds'][$kind ?? self::$kind]['dim'] ?? 'mem'; }
+    /** Label of that dimension for filters and variant chips ('' when the section has none). */
+    public static function dimLabel(?string $kind = null): string
+    {
+        return match (self::dim($kind)) {
+            'mem' => self::t('Xotira', 'Память'), 'inch' => self::t('Diagonal', 'Диагональ'), 'btu' => self::t('Quvvat', 'Мощность'), 'kg' => self::t('Yuklama', 'Загрузка'), default => '',
+        };
+    }
+    public static function size(array $p): string
+    {
+        $r = (int) ($p['rom'] ?? 0);
+        return match (self::dim($p['kind'] ?? 'phones')) {
+            'inch' => $r . '″', 'btu' => $r ? number_format($r * 1000, 0, '', ' ') . ' BTU' : '', 'kg' => $r ? str_replace('.', ',', (string) ($r / 10)) . ' ' . self::t('kg', 'кг') : '', 'none' => '', default => self::mem($r),
+        };
+    }
+    public static function spec(array $p): string { return self::dim($p['kind'] ?? 'phones') === 'mem' ? self::ram($p['ram'] ?? null, (int) $p['rom']) : self::size($p); }
 
     public static function t(string $uz, string $ru): string { return self::$lang === 'ru' ? $ru : $uz; }
     public static function url(string $sub = ''): string { return (self::$lang === 'ru' ? '/ru/' : '/') . $sub; }
@@ -301,7 +316,8 @@ final class W
             $out[$kind] = ['name' => self::kindName($kind), 'url' => self::url($kc['list']), 'ph' => self::asset($kc['ph']), 'group' => $kc['group'],
                 'count' => count($prods), 'shared' => $shared, 'from' => $from, 'stores' => count($stores), 'brands' => $brands];
         }
-        uksort($out, fn($a, $b) => [(int) (self::$sectionCfg[$a]['order'] ?? 50), $a] <=> [(int) (self::$sectionCfg[$b]['order'] ?? 50), $b]);
+        $pos = array_flip(array_keys(self::$config['kinds'])); // without an admin order: the order of the config
+        uksort($out, fn($a, $b) => [(int) (self::$sectionCfg[$a]['order'] ?? 50), $pos[$a]] <=> [(int) (self::$sectionCfg[$b]['order'] ?? 50), $pos[$b]]);
         return $memo[self::$lang] = $out;
     }
 
@@ -345,6 +361,7 @@ final class W
     /** Price bands of the current section for the filter. */
     public static function bands(): array
     {
+        if ($b = self::$config['kinds'][self::$kind]['bands'] ?? null) return $b;
         return self::isTv() ? [[0, 3000000], [3000000, 6000000], [6000000, 10000000], [10000000, 20000000], [20000000, 0]]
             : [[0, 2000000], [2000000, 4000000], [4000000, 8000000], [8000000, 15000000], [15000000, 0]];
     }

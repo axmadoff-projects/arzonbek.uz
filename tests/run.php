@@ -55,6 +55,11 @@ check($tb('Планшет Samsung Galaxy Tab A9+ 8/128GB Wi-Fi Graphite') === 's
     && $tb('Samsung Galaxy Tab A9+ 8/128GB LTE') === 'samsung-galaxy-tab-a9-plus-lte-128', 'tablet key: one model across spellings, LTE is its own model');
 check($tb('Apple iPad 11 (A16) 128GB Wi-Fi Blue') === 'apple-ipad-a16-128' && $tb('iPad A16, 128 ГБ Wi-Fi 2025, Синий') === 'apple-ipad-a16-128' && $tb('Apple iPad Air 11 (M3) Wi-Fi 128 GB') === 'apple-ipad-air-11-m3-128', 'tablet key: iPads with chips');
 check($tb('Чехол для планшета Samsung Tab A9 128GB') === null && $tb('Детский планшет Blackview Tab 20 Kids 4/64GB') === null && $tb('Смартфон Samsung Galaxy A56 8/256GB') === null && Shop::phoneKey('Планшет Xiaomi Pad 7 8/256GB') === null, 'tablet key: no cases, kids toys or phones; phones skip tablets');
+$ck = fn($t) => Shop::codeKey($t, 'ac')['key'] ?? null;
+check($ck('Кондиционер Premier PRM-12SHSPA-INV (W)') === 'premier-12shspa' && $ck('Кондиционер Premier-12SHSPA-INV/GL') === 'premier-12shspa' && $ck('Кондиционер PRM-12SHSPA-INV-WS Sahara') === 'premier-12shspa'
+    && $ck('Кондиционер Premier PRM-12/SHSPA-INV') === 'premier-12shspa', 'ac key: Premier spellings and colours are one model');
+check($ck('Кондиционер Loretto ASW-H12A4/QIC1DI') !== $ck('Кондиционер Loretto ASW-H12A4/QIK1DI') && $ck('Кондиционер AUX ASW-H12A4/QDR') === $ck('Кондиционер AUX-H12A4/QDR')
+    && Shop::codeKey('Кондиционер Samsung AR09TXHQASIXUA', 'ac')['rom'] === 9 && $ck('Пульт для кондиционера Samsung AR09') === null, 'ac key: series suffix kept, BTU from code, accessories skipped');
 check(Shop::tvKey('Телевизор Samsung UE65DU7100UXUZ')['model'] === Shop::tvKey('Телевизор Samsung UE55DU7100UXUZ')['model'], 'tv key: one series for all sizes');
 
 // Search: spellings in Cyrillic and Latin find the same words; database and JSON give the same order.

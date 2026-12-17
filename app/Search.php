@@ -16,7 +16,7 @@ final class Search
         'тсл' => 'tcl', 'шивакі' => 'shivaki', 'шиваки' => 'shivaki', 'иммер' => 'immer', 'ясин' => 'yasin', 'премьер' => 'premier',
         'про' => 'pro', 'макс' => 'max', 'ультра' => 'ultra', 'плюс' => 'plus', 'plyus' => 'plus', 'мини' => 'mini', 'нот' => 'note', 'ноут' => 'note', 'эйр' => 'air', 'эир' => 'air',
         'гб' => 'gb', 'тб' => 'tb', 'дюйм' => '', 'дюймов' => '', 'dyuym' => '',
-        'smartfon' => 'telefon', 'смартфон' => 'telefon', 'телефон' => 'telefon', 'тв' => 'tv', 'телевизор' => 'televizor', 'телевизоры' => 'televizor', 'televizorlar' => 'televizor', 'telefonlar' => 'telefon', 'планшет' => 'planshet', 'планшеты' => 'planshet', 'planshetlar' => 'planshet', 'айпад' => 'ipad', 'tablet' => 'planshet',
+        'smartfon' => 'telefon', 'смартфон' => 'telefon', 'телефон' => 'telefon', 'тв' => 'tv', 'телевизор' => 'televizor', 'телевизоры' => 'televizor', 'televizorlar' => 'televizor', 'telefonlar' => 'telefon', 'планшет' => 'planshet', 'планшеты' => 'planshet', 'planshetlar' => 'planshet', 'айпад' => 'ipad', 'tablet' => 'planshet', 'кондиционер' => 'konditsioner', 'кондиционеры' => 'konditsioner', 'konditsionerlar' => 'konditsioner', 'kondisioner' => 'konditsioner', 'kondicioner' => 'konditsioner', 'сплит' => 'split', 'стиральная' => 'stiralka', 'стиральные' => 'stiralka', 'стиралка' => 'stiralka', 'машина' => 'mashina', 'машинка' => 'mashina', 'холодильник' => 'xolodilnik', 'холодильники' => 'xolodilnik', 'holodilnik' => 'xolodilnik', 'muzlatgichlar' => 'muzlatgich', 'muzlatkich' => 'muzlatgich',
     ];
     private const CYR = ['а' => 'a', 'б' => 'b', 'в' => 'v', 'г' => 'g', 'д' => 'd', 'е' => 'e', 'ё' => 'e', 'ж' => 'j', 'з' => 'z', 'и' => 'i', 'й' => 'y', 'к' => 'k', 'л' => 'l', 'м' => 'm',
         'н' => 'n', 'о' => 'o', 'п' => 'p', 'р' => 'r', 'с' => 's', 'т' => 't', 'у' => 'u', 'ф' => 'f', 'х' => 'x', 'ц' => 's', 'ч' => 'ch', 'ш' => 'sh', 'щ' => 'sh', 'ъ' => '', 'ы' => 'i',
@@ -38,8 +38,8 @@ final class Search
     /** The text a product is found by. */
     public static function index(array $p, string $key): string
     {
-        $kind = ['tv' => 'televizor tv', 'tablets' => 'planshet'][$p['kind'] ?? 'phones'] ?? 'telefon';
-        $size = ($p['kind'] ?? 'phones') !== 'tv' ? ((int) $p['rom'] >= 1024 ? ((int) $p['rom'] / 1024) . ' tb' : (int) $p['rom'] . ' gb') : (int) $p['rom'];
+        $kind = ['tv' => 'televizor tv', 'tablets' => 'planshet', 'ac' => 'konditsioner split', 'washer' => 'kir yuvish mashina stiralka', 'fridge' => 'muzlatgich xolodilnik'][$p['kind'] ?? 'phones'] ?? 'telefon';
+        $size = in_array($p['kind'] ?? 'phones', ['phones', 'tablets'], true) ? ((int) $p['rom'] >= 1024 ? ((int) $p['rom'] / 1024) . ' tb' : (int) $p['rom'] . ' gb') : (int) $p['rom'];
         return self::norm(implode(' ', [$p['brand'], $p['name'], $p['model'] ?? '', $size, str_replace('-', ' ', $key), $kind]));
     }
 

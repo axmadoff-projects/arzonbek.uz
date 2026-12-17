@@ -479,6 +479,68 @@ final class Shop
         return ['key' => trim(preg_replace('~[^a-z0-9]+~', '-', strtolower($brand . ' ' . $code)), '-'), 'brand' => $brand, 'model' => $series, 'name' => $name, 'rom' => $size, 'ram' => null];
     }
 
+    /** Appliance brands (ACs, washers, fridges) on top of the TV list. */
+    public const HOME_BRANDS = ['aux' => 'AUX', 'arg' => 'ARG', 'arctic' => 'Arctic', 'ava' => 'AVA', 'beko' => 'Beko', 'sitronic' => 'Sitronic', 'midea' => 'Midea', 'gree' => 'Gree',
+        'goodwell' => 'Goodwell', 'bosch' => 'Bosch', 'indesit' => 'Indesit', 'ariston' => 'Ariston', 'hotpoint' => 'Hotpoint', 'electrolux' => 'Electrolux', 'candy' => 'Candy',
+        'atlant' => 'Atlant', 'vestel' => 'Vestel', 'whirlpool' => 'Whirlpool', 'zanussi' => 'Zanussi', 'gorenje' => 'Gorenje', 'liebherr' => 'Liebherr', 'welkin' => 'Welkin',
+        'huamei' => 'Huamei', 'biryusa' => 'Biryusa', 'бирюса' => 'Biryusa', 'атлант' => 'Atlant', 'hoffmann' => 'Hofmann', 'cooper&hunter' => 'Cooper&Hunter', 'royal' => 'Royal Clima',
+        'ballu' => 'Ballu', 'dauscher' => 'Dauscher', 'grand' => 'Grand', 'kraft' => 'Kraft', 'hyundai' => 'Hyundai', 'daewoo' => 'Daewoo', 'mabe' => 'Mabe', 'evvo' => 'Evvo', 'aufit' => 'Aufit', 'tcl' => 'TCL', 'centek' => 'Centek', 'almacom' => 'Almacom', 'kleo' => 'Kleo', 'vita' => 'Vita', 'vitech' => 'Vitech', 'hansa' => 'Hansa', 'volna' => 'Volna', 'toshiba' => 'Toshiba'];
+
+    /**
+     * Appliance model by brand + model code, like TVs ("Кондиционер Premier PRM-12SHSPA-INV (W)" -> premier-12shspa-inv).
+     * $kind: ac (size = BTU in thousands from the code), washer (size = load in kg), fridge (no size).
+     */
+    public static function codeKey(string $title, string $kind): ?array
+    {
+        $t = mb_strtolower(html_entity_decode($title, ENT_QUOTES | ENT_HTML5));
+        if (preg_match('~(пульт|кронштейн|фильтр|шланг|подставк|чехол|полк|уплотнител|средство|таблетк|ремкомплект|монтаж|установк|xizmat|o‘rnatish)~u', $t)) return null;
+        $t = strtr($t, ['”' => '"', '″' => '"', '«' => ' ', '»' => ' ', 'ö' => 'o', 'ü' => 'u', '\\' => '/']);
+        $kg = preg_match('~(\d{1,2}(?:[.,]\d)?)\s*(кг|kg)~u', $t, $km) ? (float) str_replace(',', '.', $km[1]) : 0.0;
+        $t = (string) preg_replace('~\([^)]*\)~u', ' ', $t);
+        $brands = self::HOME_BRANDS + self::TV_BRANDS;
+        $words = preg_split('~[\s,]+~u', trim($t)) ?: [];
+        $brand = null; $rest = [];
+        foreach ($words as $w) {
+            if ($brand === null) {
+                if (isset($brands[$w])) { $brand = $brands[$w]; continue; }
+                if (preg_match('~^prm[a-z]{0,2}-\d~', $w)) { $brand = 'Premier'; $rest[] = $w; continue; } // code without the brand: "PRM-12SRSPA-INV
+                // Brand glued to the code: "Premier-12ELSPA-INV", "AUX-H12A4/QDR".
+                if (preg_match('~^([a-z]+)-(.+)$~', $w, $m) && isset($brands[$m[1]])) { $brand = $brands[$m[1]]; $rest[] = $m[2]; }
+                continue;
+            }
+            $rest[] = $w;
+        }
+        if ($brand === null) return null;
+        $code = null; $orig = null;
+        foreach ($rest as $w) {
+            // After a slash: a colour ("/W", "/SL", "/2G") is dropped; a longer series suffix ("ASW-H12A4/QIC1DI") is part of the model.
+            $parts = explode('/', $w, 2);
+            $tail = $parts[1] ?? '';
+            if ($tail !== '' && strlen((string) preg_replace('~[^a-z0-9]~', '', $parts[0])) < 6) $w2 = $parts[0] . $tail; // "PRM-12/MGSPA-INV"
+            elseif ($tail !== '' && (strlen($tail) <= 2 || preg_match('~^\d[a-z]$~', $tail))) $w2 = $parts[0];
+            else $w2 = $tail !== '' ? $parts[0] . '/' . $tail : $parts[0];
+            $w2 = (string) preg_replace('~-(w|b|g|s|i|ws|wg|gl|sl|ds|gr|bk|si|di|bl|bg|dg|ix)$~', '', $w2);
+            $c = (string) preg_replace('~[^a-z0-9]~', '', $w2);
+            if (strlen($c) < 4 || !preg_match('~\d~', $c) || !preg_match('~[a-z]~', $c)) continue;
+            if (preg_match('~^(r32|r410a?|r290|\d+(btu|kg|кг|l|л|w|вт|m2|м2|кв|sm|см|k|db)|a\+*|inverter|wifi|\d{4,5})$~u', $c)) continue;
+            $code = $c; $orig = $w2; break;
+        }
+        if ($code === null) return null;
+        if ($brand === 'Premier') $code = (string) preg_replace('~^prm~', '', $code);
+        $code = (string) preg_replace(['~^asw(?=h\d)~', '~inv$~'], '', $code); // "ASW-H12A4" = "AUX-H12A4"; "-INV" is not always written
+        if ($brand === 'Samsung') $code = (string) preg_replace('~(xua|nev|ner|xer|xuz|lp|klv)$~', '', $code);
+        $size = 0;
+        if ($kind === 'ac') {
+            if (preg_match('~(?<!\d)(07|09|12|18|24|30|36|48)(?!\d)~', $code, $m)) $size = (int) $m[1];
+            elseif (preg_match('~(\d{1,2})\s*000\s*btu~u', $t, $m)) $size = (int) $m[1];
+        } elseif ($kind === 'washer' && $kg >= 3 && $kg <= 25) {
+            $size = (int) round($kg * 10); // tenths of a kg: 6,5 kg = 65
+        }
+        if ($kind === 'washer' && !$size && preg_match('~^(?:ww|lw|prm)?(\d{2})(?!\d{3})~', $code, $m) && (int) $m[1] >= 50 && (int) $m[1] <= 99 && in_array($brand, ['Samsung', 'Loretto', 'Premier', 'Artel'], true)) $size = (int) $m[1];
+        $model = strtoupper((string) preg_replace('~[^a-z0-9-]~i', '', (string) $orig));
+        return ['key' => trim(preg_replace('~[^a-z0-9]+~', '-', strtolower($brand . ' ' . $code)), '-'), 'brand' => $brand, 'model' => $model, 'name' => $brand . ' ' . $model, 'rom' => $size, 'ram' => null];
+    }
+
     private static function prettyModel(string $m, string $title = ''): string
     {
         // Keep the store's own spelling when it has capitals (X7a, 12SE, OnePlus); otherwise apply our rules.
