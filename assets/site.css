@@ -503,7 +503,7 @@ h1,h2,h3,p{margin:0}
 @keyframes marq{to{transform:translateX(-100%)}}
 
 .card{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s}
-.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(14,26,51,.12);background:#eef3fd}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(14,26,51,.12);background:var(--tint)}
 .card__img img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .card:hover .card__img img{transform:scale(1.06)}
 .dots{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--sub)}
@@ -1351,3 +1351,30 @@ a.soc__a:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(14,26,51,.
 @media (min-width:721px) and (max-width:1100px){.gnav__a img{display:none}.gnav__a{padding:0 10px;font-size:13px}}
 .gnav__p{font-style:normal}
 .gnav__dd:has(> :nth-child(5)){grid-template-columns:1fr 1fr} /* big groups become a two-column panel */
+/* phones: compact list rows instead of tall cards, tighter headings and spacing */
+@media (max-width:600px){
+  .wrap{margin-top:32px}
+  .two{font-size:22px;margin-bottom:14px}
+  .grid{grid-template-columns:1fr;gap:8px}
+  .card{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-areas:"img h" "img price" "img meta";align-content:center;min-height:116px;gap:2px 12px;padding:10px;border-radius:18px}
+  .card:hover{transform:none}
+  .card__img{grid-area:img;height:96px;padding:6px;border-radius:14px;align-self:start}
+  .card__img img{max-height:84px}
+  .card__top{position:absolute;top:8px;right:8px;z-index:1;flex-wrap:nowrap}
+  .card__top .badge{height:22px;font-size:11px;padding:0 8px}
+  .card__top .badge--plain{display:none} /* the size is already in the name */
+  .card__acts .fav,.card__acts button{transform:scale(.9)}
+  .card h3{grid-area:h;font-size:14px;min-height:0;padding-right:76px}
+  .card h3 a::after{content:'';position:absolute;inset:0;border-radius:18px} /* the whole row opens the model */
+  .card__price{grid-area:price}
+  .card__price b{font-size:17px}
+  .card>.muted{grid-area:meta;font-size:12px}
+  .card .dots,.card>.pill{display:none}
+  .gallery{max-height:220px}
+  .gallery img{max-height:200px;width:auto;margin:0 auto}
+  .foot__stats{display:none}
+  .foot__grid{gap:20px 16px;padding:28px 0 20px}
+  .foot__col:last-child{display:none}
+  .foot__col:nth-last-child(2){grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:8px 16px}
+  .foot__col:nth-last-child(2) h2{flex-basis:100%}
+}
