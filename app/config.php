@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 return [
     'site_url' => 'https://arzonbek.uz',
+    // Footer links; an empty one shows as "coming soon".
+    'social' => ['telegram' => '', 'bot' => '', 'instagram' => ''],
     'name'     => 'Arzonbek',
     'storage'  => __DIR__ . '/../storage',
     'user_agent' => 'Arzonbek/1.0 (+https://arzonbek.uz)',
