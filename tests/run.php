@@ -60,6 +60,9 @@ check($ck('Кондиционер Premier PRM-12SHSPA-INV (W)') === 'premier-12s
     && $ck('Кондиционер Premier PRM-12/SHSPA-INV') === 'premier-12shspa', 'ac key: Premier spellings and colours are one model');
 check($ck('Кондиционер Loretto ASW-H12A4/QIC1DI') !== $ck('Кондиционер Loretto ASW-H12A4/QIK1DI') && $ck('Кондиционер AUX ASW-H12A4/QDR') === $ck('Кондиционер AUX-H12A4/QDR')
     && Shop::codeKey('Кондиционер Samsung AR09TXHQASIXUA', 'ac')['rom'] === 9 && $ck('Пульт для кондиционера Samsung AR09') === null, 'ac key: series suffix kept, BTU from code, accessories skipped');
+$ak = fn($t) => Shop::audioKey($t)['key'] ?? null;
+check($ak('Наушники Apple AirPods Pro 3, белый') === 'apple-airpods-pro-3' && $ak('Беспроводные наушники Xiaomi Redmi Buds 6 Play White') === $ak('Наушники True Wireless Xiaomi Redmi Buds 6 Play, черный')
+    && $ak('Наушники Samsung Galaxy Buds3 FE, графит') === 'samsung-galaxy-buds-3-fe' && $ak('Portativ kolonka JBL Go 5, Qora') === null && $ak('Чехол для наушников Apple AirPods 4') === null, 'audio key: colours and type words dropped, speakers and cases skipped');
 check(Shop::tvKey('Телевизор Samsung UE65DU7100UXUZ')['model'] === Shop::tvKey('Телевизор Samsung UE55DU7100UXUZ')['model'], 'tv key: one series for all sizes');
 
 // Search: spellings in Cyrillic and Latin find the same words; database and JSON give the same order.

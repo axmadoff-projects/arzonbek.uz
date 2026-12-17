@@ -541,6 +541,44 @@ final class Shop
         return ['key' => trim(preg_replace('~[^a-z0-9]+~', '-', strtolower($brand . ' ' . $code)), '-'), 'brand' => $brand, 'model' => $model, 'name' => $brand . ' ' . $model, 'rom' => $size, 'ram' => null];
     }
 
+    /** Headphone brands: lower-case spelling => our spelling. */
+    public const AUDIO_BRANDS = ['apple' => 'Apple', 'airpods' => 'Apple', 'samsung' => 'Samsung', 'xiaomi' => 'Xiaomi', 'mi' => 'Xiaomi', 'redmi' => 'Redmi', 'honor' => 'Honor', 'huawei' => 'Huawei',
+        'jbl' => 'JBL', 'sony' => 'Sony', 'marshall' => 'Marshall', 'lg' => 'LG', 'anker' => 'Anker', 'soundcore' => 'Anker', 'oppo' => 'Oppo', 'realme' => 'Realme', 'vivo' => 'Vivo',
+        'nothing' => 'Nothing', 'cmf' => 'CMF', 'beats' => 'Beats', 'bose' => 'Bose', 'sennheiser' => 'Sennheiser', 'jabra' => 'Jabra', 'haylou' => 'Haylou', 'qcy' => 'QCY',
+        'edifier' => 'Edifier', 'baseus' => 'Baseus', 'hoco' => 'Hoco', 'borofone' => 'Borofone', 'remax' => 'Remax', 'awei' => 'Awei', 'canyon' => 'Canyon', 'xo' => 'XO',
+        'defender' => 'Defender', 'logitech' => 'Logitech', 'hyperx' => 'HyperX', 'razer' => 'Razer', 'steelseries' => 'SteelSeries', 'tecno' => 'Tecno', 'infinix' => 'Infinix',
+        'oneplus' => 'OnePlus', 'philips' => 'Philips', 'panasonic' => 'Panasonic', 'audio-technica' => 'Audio-Technica', 'skullcandy' => 'Skullcandy', 'yandex' => 'Yandex', 'belkin' => 'Belkin'];
+
+    /**
+     * Headphones: brand + model words, without the type, colour and case words
+     * ("Наушники True Wireless Xiaomi Redmi Buds 8, черный" -> Redmi Buds 8).
+     */
+    public static function audioKey(string $title): ?array
+    {
+        $t = mb_strtolower(html_entity_decode($title, ENT_QUOTES | ENT_HTML5));
+        if (preg_match('~(чехол|кейс для|амбушюр|кабель|переходник|адаптер|колонк|kolonka|sabvufer|саундбар|soundbar|микрофон|подставк|g‘ilof|g\'ilof|chexol)~u', $t)) return null;
+        $t = (string) preg_replace('~\([^)]*\)|\[[^\]]*\]~u', ' ', $t);
+        $t = (string) preg_replace('~,.*$~u', '', $t); // "…, белый": the rest after a comma is colour or extras
+        $t = (string) preg_replace('~(наушники|наушник|гарнитура|вставные|накладные|полноразмерные|беспроводные|проводные|игровые|спортивные|вакуумные|bluetooth|true wireless|\btws\b(?!-)|simsiz|sport|o‘yin|o\'yin|quloqchinlari|quloqchini|quloqchin|headphones?|earphones?|headset|с алисой ai|с алисой)~u', ' ', $t);
+        $t = (string) preg_replace('~\b(white|black|blue|red|green|pink|gray|grey|silver|gold|purple|beige|graphite|midnight|starlight|белый|белые|черный|чёрный|черные|чёрные|синий|голубой|голубые|красный|зеленый|розовый|серый|серебристый|золотистый|золотистые|фиолетовый|бежевый|qora|oq|kulrang|ko‘k|pushti|цвет)\b~u', ' ', $t);
+        $words = array_values(array_filter(preg_split('~[\s.]+~u', trim($t)) ?: [], fn($w) => $w !== '' && $w !== '-'));
+        $brand = null; $model = [];
+        foreach ($words as $w) {
+            if ($brand === null) { if (isset(self::AUDIO_BRANDS[$w])) { $brand = self::AUDIO_BRANDS[$w]; if ($w === 'airpods') $model[] = $w; } continue; }
+            if ($w !== 'airpods' && isset(self::AUDIO_BRANDS[$w]) && self::AUDIO_BRANDS[$w] === $brand && !$model) continue; // "Xiaomi Mi", "Anker Soundcore"
+            $model[] = $w;
+            if (count($model) >= 5) break;
+        }
+        if ($brand === null || !$model) return null;
+        if ($model[0] === 'redmi') { $brand = 'Redmi'; array_shift($model); }
+        if (!$model) return null;
+        $m = implode(' ', $model);
+        if (!preg_match('~[a-z0-9]~', $m)) return null;
+        $m = (string) preg_replace(['~\bbuds(\d)~', '~\bplus\b~'], ['buds $1', '+'], $m);
+        $pretty = implode(' ', array_map(fn($w) => preg_match('~\d~', $w) && preg_match('~[a-z]~', $w) ? strtoupper($w) : (in_array($w, ['airpods'], true) ? 'AirPods' : (mb_strlen($w) <= 3 && !preg_match('~\d~', $w) && !in_array($w, ['pro', 'max', 'go', 'air', 'fit', 'neo', 'one', 'mix', 'lite'], true) ? strtoupper($w) : ucfirst($w))), explode(' ', $m)));
+        return ['key' => trim(preg_replace('~[^a-z0-9]+~', '-', strtolower($brand . ' ' . str_replace('+', ' plus', $m))), '-'), 'brand' => $brand, 'model' => $pretty, 'name' => $brand . ' ' . $pretty, 'rom' => 0, 'ram' => null];
+    }
+
     private static function prettyModel(string $m, string $title = ''): string
     {
         // Keep the store's own spelling when it has capitals (X7a, 12SE, OnePlus); otherwise apply our rules.
