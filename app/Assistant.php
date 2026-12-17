@@ -157,7 +157,7 @@ final class Assistant
                         'max_price' => ['type' => 'integer', 'description' => 'Highest price in som, e.g. 5000000 for 5 million.'],
                         'min_price' => ['type' => 'integer', 'description' => 'Lowest price in som.'],
                         'brand' => ['type' => 'string', 'description' => 'Brand, e.g. Samsung, Apple, Xiaomi, Redmi, LG.'],
-                        'size' => ['type' => 'integer', 'description' => 'Phones: built-in memory in GB (128, 256, 512). TVs: screen size in inches (32, 43, 50, 55, 65).'],
+                        'size' => ['type' => 'integer', 'description' => 'Phones and tablets: built-in memory in GB (64, 128, 256, 512). TVs: screen size in inches (32, 43, 50, 55, 65).'],
                         'in_stock_only' => ['type' => 'boolean', 'description' => 'Only models in stock somewhere. Default true.'],
                         'sort' => ['type' => 'string', 'enum' => ['cheapest', 'most_stores', 'expensive'], 'description' => 'Order of results. Default most_stores, which favours models many stores sell.'],
                     ],
@@ -215,7 +215,7 @@ final class Assistant
         $ch = Catalog::change(W::$hists[$p['kind']] ?? [], $key, W::$today, 7);
         return [
             'key' => $key, 'name' => $p['name'], 'section' => $p['kind'], 'brand' => $p['brand'],
-            ($p['kind'] === 'tv' ? 'screen_inches' : 'memory_gb') => (int) $p['rom'],
+            (W::isTv($p['kind']) ? 'screen_inches' : 'memory_gb') => (int) $p['rom'],
             'price' => (int) ($best[1]['price'] ?? 0), 'cheapest_store' => self::storeName($config, (string) ($best[0] ?? '')),
             'in_stock' => (bool) ($best[1]['avail'] ?? false), 'stores' => count($p['offers']),
             'month_from' => $month ? min($month) : null,

@@ -175,6 +175,10 @@ if ($sub === 'dokonlarga/' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 if ($sub === 'dokonlarga/' && isset($_GET['ok'])) $leadState = 'ok';
 
 $page = null; $key = null;
+// Section and product paths from the config: telefonlar/ + telefon/<key>/, televizorlar/ + televizor/<key>/, ...
+$itemKind = []; $lists = [];
+foreach ($config['kinds'] as $kind => $kc) { $itemKind[rtrim($kc['item'], '/')] = $kind; $lists[] = rtrim($kc['list'], '/'); }
+$itemRe = implode('|', array_map('preg_quote', array_keys($itemKind))); $listRe = implode('|', array_map('preg_quote', $lists));
 if ($sub === '') $page = 'home';
 $brandPage = null;
 foreach ($config['kinds'] as $kind => $kc) {
@@ -199,14 +203,14 @@ elseif ($sub === 'dokonlar/') $page = 'stores';
 elseif ($sub === 'haqida/') $page = 'about';
 elseif ($sub === 'maxfiylik/') $page = 'privacy';
 elseif ($sub === 'dokonlarga/') $page = 'partners';
-elseif (preg_match('~^(telefon|televizor)/([a-z0-9-]{1,90})/$~', $sub, $m) && ($pp = W::product($m[2])) && $pp['kind'] === ($m[1] === 'televizor' ? 'tv' : 'phones')) { $page = 'product'; $key = $m[2]; W::useKind($pp['kind']); }
-elseif (preg_match('~^(telefonlar|televizorlar|solishtirish|dokonlar|dokonlarga|haqida|maxfiylik|telefon/[a-z0-9-]{1,90}|televizor/[a-z0-9-]{1,90})$~', $sub) && !str_starts_with($sub, 'go/')) {
+elseif (preg_match('~^(' . $itemRe . ')/([a-z0-9-]{1,90})/$~', $sub, $m) && ($pp = W::product($m[2])) && $pp['kind'] === $itemKind[$m[1]]) { $page = 'product'; $key = $m[2]; W::useKind($pp['kind']); }
+elseif (preg_match('~^(' . $listRe . '|solishtirish|dokonlar|dokonlarga|haqida|maxfiylik|(?:' . $itemRe . ')/[a-z0-9-]{1,90})$~', $sub) && !str_starts_with($sub, 'go/')) {
     header('Location: ' . $reqPath . '/', true, 301); exit; // canonical URLs end with a slash
 }
 }
 
 // A model merged in the admin: its old address leads to the model it joined.
-if ($page === null && preg_match('~^(telefon|televizor)/([a-z0-9-]{1,90})/$~', $sub, $m) && ($to = W::$overrides['merge'][$m[2]] ?? null) && W::product($to)) {
+if ($page === null && preg_match('~^(' . $itemRe . ')/([a-z0-9-]{1,90})/$~', $sub, $m) && ($to = W::$overrides['merge'][$m[2]] ?? null) && W::product($to)) {
     header('Location: ' . W::item($to), true, 301); exit;
 }
 if ($page === null) {
@@ -273,7 +277,7 @@ switch ($page) {
                         'availability' => 'https://schema.org/' . ($o['avail'] ? 'InStock' : 'OutOfStock'), 'seller' => ['@type' => 'Organization', 'name' => W::store($s)['name']]], array_keys($offers), $offers))]],
             ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], v_product_faq($key))],
             ['@type' => 'BreadcrumbList', 'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => W::k('Telefonlar', 'Телефоны', 'Televizorlar', 'Телевизоры'), 'item' => W::abs($lp)],
+                ['@type' => 'ListItem', 'position' => 1, 'name' => W::kindName(), 'item' => W::abs($lp)],
                 ['@type' => 'ListItem', 'position' => 2, 'name' => $p['name'] . ' ' . $mem, 'item' => W::abs($ip)]]],
         ];
         $title = $p['name'] . ' ' . $mem . W::t(' narxi', ' цена');

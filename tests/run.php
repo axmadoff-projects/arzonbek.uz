@@ -50,6 +50,11 @@ $tk = fn($t) => Shop::tvKey($t)['key'] ?? null;
 check($tk('Телевизор Samsung UE55DU7100UXUZ') === 'samsung-ue55du7100' && $tk('Телевизор Samsung UE55DU7100UXUZ Smart') === 'samsung-ue55du7100', 'tv key: Samsung regional suffix dropped');
 check($tk('Телевизор Artel 50PUCH010 Smart TV 50", Чёрный') === $tk('Телевизор Artel A50PUCH010 Черный') && $tk('Телевизор KÖNNEN 43KN100FHS') === $tk('Телевизор Konnen 43KN100FHS 43", Чёрный'), 'tv key: Artel prefix and Können spelling');
 check(Shop::tvKey('Телевизор LG OLED55B4RLA Smart')['rom'] === 55 && $tk('Телевизор 85 TV webOS') === null && $tk('Кронштейн для телевизора Samsung 55') === null && $tk('Телевизор Sonor 43SNR/100SV') === 'sonor-43snr100sv', 'tv key: size from code, no code = skip, accessories skipped');
+$tb = fn($t) => Shop::tabletKey($t)['key'] ?? null;
+check($tb('Планшет Samsung Galaxy Tab A9+ 8/128GB Wi-Fi Graphite') === 'samsung-galaxy-tab-a9-plus-128' && $tb('Планшет Samsung TAB A9+ 8+128 WiFi') === 'samsung-galaxy-tab-a9-plus-128'
+    && $tb('Samsung Galaxy Tab A9+ 8/128GB LTE') === 'samsung-galaxy-tab-a9-plus-lte-128', 'tablet key: one model across spellings, LTE is its own model');
+check($tb('Apple iPad 11 (A16) 128GB Wi-Fi Blue') === 'apple-ipad-a16-128' && $tb('iPad A16, 128 ГБ Wi-Fi 2025, Синий') === 'apple-ipad-a16-128' && $tb('Apple iPad Air 11 (M3) Wi-Fi 128 GB') === 'apple-ipad-air-11-m3-128', 'tablet key: iPads with chips');
+check($tb('Чехол для планшета Samsung Tab A9 128GB') === null && $tb('Детский планшет Blackview Tab 20 Kids 4/64GB') === null && $tb('Смартфон Samsung Galaxy A56 8/256GB') === null && Shop::phoneKey('Планшет Xiaomi Pad 7 8/256GB') === null, 'tablet key: no cases, kids toys or phones; phones skip tablets');
 check(Shop::tvKey('Телевизор Samsung UE65DU7100UXUZ')['model'] === Shop::tvKey('Телевизор Samsung UE55DU7100UXUZ')['model'], 'tv key: one series for all sizes');
 
 // Search: spellings in Cyrillic and Latin find the same words; database and JSON give the same order.

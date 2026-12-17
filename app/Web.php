@@ -55,9 +55,16 @@ final class W
         self::$hist = self::$hists[self::$kind] ?? [];
         self::$status = self::$statuses['phones'] ?? [];
     }
-    public static function isTv(): bool { return self::$kind === 'tv'; }
-    /** Text for the current kind: phones (uz, ru) or TVs (uz, ru). */
+    /** True when a section's models differ by screen size (TVs), not by memory. */
+    public static function isTv(?string $kind = null): bool { return (self::$config['kinds'][$kind ?? self::$kind]['dim'] ?? 'mem') === 'inch'; }
+    /** Text by what tells variants apart: memory (uz, ru) or screen size (uz, ru). */
     public static function k(string $uz, string $ru, string $tvUz, string $tvRu): string { return self::isTv() ? self::t($tvUz, $tvRu) : self::t($uz, $ru); }
+    /** Section name: plural ("Planshetlar") or, with $one, one item lower case ("planshet"). */
+    public static function kindName(?string $kind = null, bool $one = false): string
+    {
+        $kc = self::$config['kinds'][$kind ?? self::$kind];
+        return $one ? self::t($kc['one_uz'], $kc['one_ru']) : self::t($kc['uz'], $kc['ru']);
+    }
     public static function list(?string $kind = null): string { return self::url(self::$config['kinds'][$kind ?? self::$kind]['list']); }
     /** URL of a product page, by the product's own kind. */
     public static function item(string $key): string
@@ -66,8 +73,8 @@ final class W
         return self::url(self::$config['kinds'][$kind]['item'] . $key . '/');
     }
     /** Size label: memory for phones, screen size for TVs. */
-    public static function size(array $p): string { return ($p['kind'] ?? 'phones') === 'tv' ? $p['rom'] . '″' : self::mem((int) $p['rom']); }
-    public static function spec(array $p): string { return ($p['kind'] ?? 'phones') === 'tv' ? self::size($p) : self::ram($p['ram'] ?? null, (int) $p['rom']); }
+    public static function size(array $p): string { return self::isTv($p['kind'] ?? 'phones') ? $p['rom'] . '″' : self::mem((int) $p['rom']); }
+    public static function spec(array $p): string { return self::isTv($p['kind'] ?? 'phones') ? self::size($p) : self::ram($p['ram'] ?? null, (int) $p['rom']); }
 
     public static function t(string $uz, string $ru): string { return self::$lang === 'ru' ? $ru : $uz; }
     public static function url(string $sub = ''): string { return (self::$lang === 'ru' ? '/ru/' : '/') . $sub; }
@@ -269,9 +276,6 @@ final class W
         }
         return array_slice($out ?: self::picks($n), 0, $n);
     }
-
-    /** Section name in the current language. */
-    public static function kindName(string $kind): string { $kc = self::$config['kinds'][$kind]; return self::t($kc['uz'], $kc['ru']); }
 
     /**
      * Sections that have products, with what the menu and the home page show about them.

@@ -19,7 +19,7 @@ final class Catalog
     {
         $out = []; $seen = [];
         foreach ($items as $it) {
-            $k = $kind === 'tv' ? Shop::tvKey($it['name']) : Shop::phoneKey($it['name']);
+            $k = match ($kind) { 'tv' => Shop::tvKey($it['name']), 'tablets' => Shop::tabletKey($it['name']), default => Shop::phoneKey($it['name']) };
             if ($k === null || $it['price'] < 300000 || $it['price'] > ($kind === 'tv' ? 400000000 : 100000000)) continue; // a price in UZS, not a typo
             $offer = ['price' => $it['price'], 'url' => $it['url'], 'title' => $it['name'], 'avail' => $it['avail'], 'seen' => $now, 'colors' => 1, 'image' => $it['image'] ?? null];
             if (!empty($it['month']) && $it['month'] < $it['price']) $offer['month'] = (int) $it['month'];

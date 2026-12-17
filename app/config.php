@@ -21,8 +21,13 @@ return [
         'kichik' => ['uz' => 'Kichik texnika', 'ru' => 'Мелкая техника'],
     ],
     'kinds' => [
-        'phones' => ['file' => 'phones', 'hist' => 'history', 'status' => 'status', 'list' => 'telefonlar/', 'item' => 'telefon/', 'ph' => 'img/phone.svg', 'group' => 'gadjetlar', 'uz' => 'Telefonlar', 'ru' => 'Телефоны', 'uz_of' => 'telefonlari'],
-        'tv' => ['file' => 'tv', 'hist' => 'tv_history', 'status' => 'status_tv', 'list' => 'televizorlar/', 'item' => 'televizor/', 'ph' => 'img/tv.svg', 'group' => 'tv-audio', 'uz' => 'Televizorlar', 'ru' => 'Телевизоры', 'uz_of' => 'televizorlari'],
+        // dim: what tells variants apart (mem = built-in memory, inch = screen size). word: search word for the section.
+        'phones' => ['file' => 'phones', 'hist' => 'history', 'status' => 'status', 'list' => 'telefonlar/', 'item' => 'telefon/', 'ph' => 'img/phone.svg', 'group' => 'gadjetlar', 'uz' => 'Telefonlar', 'ru' => 'Телефоны', 'uz_of' => 'telefonlari',
+            'dim' => 'mem', 'word' => 'telefon', 'one_uz' => 'telefon', 'one_ru' => 'телефон'],
+        'tv' => ['file' => 'tv', 'hist' => 'tv_history', 'status' => 'status_tv', 'list' => 'televizorlar/', 'item' => 'televizor/', 'ph' => 'img/tv.svg', 'group' => 'tv-audio', 'uz' => 'Televizorlar', 'ru' => 'Телевизоры', 'uz_of' => 'televizorlari',
+            'dim' => 'inch', 'word' => 'televizor tv', 'one_uz' => 'televizor', 'one_ru' => 'телевизор'],
+        'tablets' => ['file' => 'tablets', 'hist' => 'tablets_history', 'status' => 'status_tablets', 'list' => 'planshetlar/', 'item' => 'planshet/', 'ph' => 'img/tablet.svg', 'group' => 'gadjetlar', 'uz' => 'Planshetlar', 'ru' => 'Планшеты', 'uz_of' => 'planshetlari',
+            'dim' => 'mem', 'word' => 'planshet', 'one_uz' => 'planshet', 'one_ru' => 'планшет'],
     ],
     // Stores we read. Only public pages allowed by the store's robots.txt, plain User-Agent, a pause between requests.
     'stores' => [
@@ -45,6 +50,13 @@ return [
                 'item_skip' => '~кронштейн|пульт|приставк|антенн|тюнер|аксессуар~iu',
                 'max_pages' => 40,
             ],
+            'tablets' => [
+                'sitemap' => 'https://texnomart.uz/sitemap-ru-categories.xml',
+                'cat_match' => '~^https://texnomart\.uz/ru/katalog/[^/]*planshet~i',
+                'cat_skip' => '~klaviatur|aksessuar|chehl|stilus|zaryad|plenk|steklo|detsk|derzhatel~i',
+                'item_skip' => '~чехл|клавиатур|стилус|аксессуар|пленк|стекл|заряд|держател~iu',
+                'max_pages' => 30,
+            ],
         ],
         'alifshop' => [
             'name' => 'Alif Shop',
@@ -61,6 +73,8 @@ return [
             'pause_ms' => 1500,
             'tv' => ['list' => 'https://alifshop.uz/ru/categories/televizori', 'page' => '?page=%d', 'parser' => 'parseCards',
                 'name_match' => '~^телевизор~iu', 'name_skip' => '~б/у|восстановл|уценк~iu', 'max_pages' => 40],
+            'tablets' => ['list' => 'https://alifshop.uz/ru/categories/plansheti-i-elektronnie-knigi', 'page' => '?page=%d', 'parser' => 'parseCards',
+                'name_match' => '~^планшет~iu', 'name_skip' => '~б/у|восстановл|уценк|реплик|копия~iu', 'max_pages' => 40],
         ],
         'idea' => [
             'name' => 'Idea',
@@ -76,6 +90,8 @@ return [
             'pause_ms' => 2000,
             'tv' => ['list' => 'https://idea.uz/category/9-televizor', 'page' => '/page_%d', 'parser' => 'parseIdea',
                 'name_match' => '~^телевизор~iu', 'name_skip' => '~б/у|восстановл|уценк~iu', 'max_pages' => 15],
+            'tablets' => ['list' => 'https://idea.uz/category/63-planshety', 'page' => '/page_%d', 'parser' => 'parseIdea',
+                'name_match' => '~^планшет~iu', 'name_skip' => '~б/у|восстановл|уценк~iu', 'max_pages' => 10],
         ],
         'radius' => [
             'name' => 'Radius',
@@ -117,6 +133,8 @@ return [
             'name_skip' => '~чехол|case|стекло~iu',
             'max_pages' => 1,
             'pause_ms' => 2000,
+            'tablets' => ['list' => ['https://ispace.uz/category/ipad', 'https://ispace.uz/category/ipad-10', 'https://ispace.uz/category/ipad-air', 'https://ispace.uz/category/ipad-mini', 'https://ispace.uz/category/ipad-mini-a20pro', 'https://ispace.uz/category/ipad-pro'],
+                'page' => '', 'parser' => 'parseLd', 'name_match' => '~ipad~iu', 'name_skip' => '~чехол|case|стекло|pencil|keyboard|клавиатур~iu', 'max_pages' => 1],
         ],
         'kattachegirma' => [
             'name' => 'Katta Chegirma',
@@ -131,6 +149,8 @@ return [
             'pause_ms' => 2000,
             'tv' => ['list' => 'https://kattachegirma.uz/category/televizor', 'page' => '?page=%d', 'parser' => 'parseIdea',
                 'name_match' => '~телевизор|televizor~iu', 'name_skip' => '~б/у|восстановл|кронштейн|пульт~iu', 'max_pages' => 10],
+            'tablets' => ['list' => 'https://kattachegirma.uz/category/planshet', 'page' => '?page=%d', 'parser' => 'parseIdea',
+                'name_match' => '~планшет|planshet~iu', 'name_skip' => '~б/у|восстановл|чехол~iu', 'max_pages' => 10],
         ],
         'diskont' => [
             'name' => 'Diskont',
@@ -158,6 +178,8 @@ return [
             'name_skip' => '~b/u|refurb|g\'ilof|chexol|buds|soat|watch|\s\+\s~iu',
             'max_pages' => 30,
             'pause_ms' => 2000,
+            'tablets' => ['list' => 'https://openshop.uz/shop/subcategory/100-planshetlar?lang=uz', 'page' => '&page=%d', 'parser' => 'parseOpenshop',
+                'name_match' => '~\d~u', 'name_skip' => '~b/u|refurb|g\'ilof|chexol|klaviatura~iu', 'max_pages' => 15],
         ],
     ],
 ];

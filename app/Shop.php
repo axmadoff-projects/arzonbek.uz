@@ -13,6 +13,7 @@ final class Shop
         'honor' => 'Honor', 'huawei' => 'Huawei', 'vivo' => 'Vivo', 'oppo' => 'Oppo', 'realme' => 'Realme', 'tecno' => 'Tecno',
         'infinix' => 'Infinix', 'itel' => 'Itel', 'nokia' => 'Nokia', 'motorola' => 'Motorola', 'oneplus' => 'OnePlus', 'google' => 'Google',
         'nothing' => 'Nothing', 'zte' => 'ZTE', 'nubia' => 'Nubia', 'meizu' => 'Meizu', 'blackview' => 'Blackview', 'doogee' => 'Doogee',
+        'ipad' => 'Apple', 'lenovo' => 'Lenovo', 'teclast' => 'Teclast', 'novey' => 'Novey', 'oukitel' => 'Oukitel', 'alldocube' => 'Alldocube', 'chuwi' => 'Chuwi',
     ];
 
     /** <loc> entries of a sitemap or a sitemap index. @return array{urls: string[], sitemaps: string[]} */
@@ -355,7 +356,30 @@ final class Shop
      * "Smartfon Samsung Galaxy S25 12/256GB Navy" -> key samsung-galaxy-s25-256, model "Galaxy S25", rom 256, ram 12.
      * @return array{key:string, brand:string, model:string, name:string, rom:int, ram:?int}|null  null when it is not a phone we can identify.
      */
-    public static function phoneKey(string $title, ?string $brandHint = null): ?array
+    /**
+     * Tablet model from a store title, same shape as phoneKey ("Планшет Samsung Galaxy Tab A11 8/128GB Wi-Fi" -> Galaxy Tab A11 128 GB).
+     * Cellular versions are their own model (they cost more); a chip in brackets stays part of the name (iPad Air 11 (M3)).
+     */
+    public static function tabletKey(string $title, ?string $brandHint = null): ?array
+    {
+        $t = mb_strtolower(html_entity_decode($title, ENT_QUOTES | ENT_HTML5));
+        if (preg_match('~(chexol|g‘ilof|gʻilof|g\'ilof|чехол|стекло|plyonka|пленк|klaviatura|клавиатур|stilus|стилус|pencil|zaryad|заряд|кабель|держател|подставк|детск|bolalar|kids)~u', $t)) return null;
+        if (!preg_match('~(planshet|планшет|ipad|\btab\b|\bpad\b|tab\s?[a-z]?\d|pad\s?\d|matepad|mediapad)~u', $t)) return null;
+        $cell = (bool) preg_match('~(cellular|\blte\b|\b4g\b|\b5g\b|sim\b)~u', $t);
+        $t = (string) preg_replace('~\((m\d|a\d{2})\)~u', ' $1 ', $t);
+        $t = (string) preg_replace(['~\b(\d{1,2})\s*\+\s*(\d{2,4})\b~u', '~\bsamsung\s+tab\b~u', '~\bipad\s+(?:11|10\.9)\s+a16\b~u', '~\ba[23]\d{3}\b~u', '~\b\d{1,2}(?:[.,]\d)?\s*(?:inch|дюйм\S*|"|″|\'\')~u', '~\bwi-?fii?\b~u'], ['$1/$2', 'samsung galaxy tab', 'ipad a16', ' ', ' ', ' '], $t);
+        $t = (string) preg_replace('~^\s*(planshet|планшет|планшетный компьютер)\s+~u', '', $t);
+        $t = (string) preg_replace('~\b(wi-?fi|cellular|wifi\s?\+\s?cellular)\b~u', ' ', $t);
+        $k = self::phoneKey($t, $brandHint, true, (string) preg_replace('~[()]~', ' ', $title));
+        if ($k === null) return null;
+        if ($cell) {
+            $k['model'] .= ' LTE'; $k['name'] .= ' LTE';
+            $k['key'] = (string) preg_replace('~-(\d+)$~', '-lte-$1', $k['key']);
+        }
+        return $k;
+    }
+
+    public static function phoneKey(string $title, ?string $brandHint = null, bool $tablet = false, ?string $spelling = null): ?array
     {
         $t = mb_strtolower(html_entity_decode($title, ENT_QUOTES | ENT_HTML5));
         $t = strtr($t, ['гб' => 'gb', 'тб' => 'tb', 'гбайт' => 'gb', '”' => '"', '″' => '"']);
@@ -364,7 +388,7 @@ final class Shop
         $t = preg_replace(['~\+(?=\s|$)~u', '~\+~u'], [' plus', ' '], $t); // "Pro+" is its own model: Pro Plus
         $t = preg_replace('~\([^)]*\)|\[[^\]]*\]~u', ' ', $t);
         // Accessories and other things that only mention a phone.
-        if (preg_match('~(chexol|g‘ilof|gʻilof|g\'ilof|чехол|стекло|plyonka|пленк|zaryad|заряд|кабель|kabel|наушник|quloqchin|soat|часы|planshet|планшет|ноутбук|noutbuk|watch|buds|tab\s|pad\s|airpods)~u', $t)) return null;
+        if (preg_match($tablet ? '~(наушник|quloqchin|soat|часы|ноутбук|noutbuk|watch|buds|airpods)~u' : '~(chexol|g‘ilof|gʻilof|g\'ilof|чехол|стекло|plyonka|пленк|zaryad|заряд|кабель|kabel|наушник|quloqchin|soat|часы|planshet|планшет|ноутбук|noutbuk|watch|buds|tab\s|pad\s|airpods)~u', $t)) return null;
         $t = preg_replace('~^(smartfon|smartfoni|смартфон|mobil telefon|мобильный телефон|telefon|телефон)\s+~u', '', trim($t));
 
         $rom = null; $ram = null;
@@ -401,7 +425,7 @@ final class Shop
         $model = trim(preg_replace('~\s+~u', ' ', $model));
         if ($model === '' || !preg_match('~[a-z0-9]~u', $model)) return null;
         if (!preg_match('~\d~u', $model) && mb_strlen($model) < 3) return null;
-        $model = self::prettyModel($model, $title);
+        $model = self::prettyModel($model, $spelling ?? $title);
 
         $full = str_starts_with(strtolower($model), strtolower($brand)) ? $model : $brand . ' ' . $model;
         $slug = trim(preg_replace('~[^a-z0-9]+~', '-', strtolower($full . ' ' . $rom)), '-');
@@ -466,6 +490,8 @@ final class Shop
             if ($o !== null && $w !== 'iphone' && preg_match('~\d~', $o) && preg_match('~[a-z]~i', $o)) { $w = $o; continue; }
             $w = match (true) {
                 $w === 'iphone' => 'iPhone',
+                $w === 'ipad' => 'iPad',
+                in_array($w, ['tab', 'pad', 'matepad', 'air', 'se', 'fe', 'x'], true) => $w === 'matepad' ? 'MatePad' : ($w === 'se' || $w === 'fe' || $w === 'x' ? strtoupper($w) : ucfirst($w)),
                 in_array($w, ['pro', 'max', 'plus', 'ultra', 'lite', 'mini', 'neo', 'edge', 'note', 'galaxy', 'redmi', 'poco', 'magic', 'nova', 'camon', 'spark', 'pova', 'phantom', 'hot', 'smart', 'zero', 'reno', 'find'], true) => ucfirst($w),
                 (bool) preg_match('~^[a-z]{1,3}\d~', $w) => strtoupper($w), // a56, s25, x9c, y36 -> A56, S25, X9C
                 (bool) preg_match('~^\d+[a-z]{1,2}$~', $w) => strtoupper($w), // 14c -> 14C

@@ -326,7 +326,7 @@ function v_category(array $f = [], bool $brandPage = false): string
     $h = '<section class="wrap cathead"><nav class="crumbs" aria-label="' . e(W::t('Yo‘l', 'Навигация')) . '"><a href="' . W::url() . '">' . e(W::t('Bosh sahifa', 'Главная')) . '</a> / '
         . ($brandPage ? '<a href="' . W::list() . '">' . e($secName) . '</a> / ' . e($f['brand']) : e($secName)) . '</nav>'
         . '<h1 class="two">' . e($title . '.') . ' <span id="found">' . e(W::t("$count ta model", $count . ' ' . W::plural($count, 'модель', 'модели', 'моделей'))) . '</span></h1>';
-    if (!W::isTv() && $clean && !$brandPage) $h .= '</section><section class="top top--cat">' . v_showcase() . '</section><section class="wrap cathead cathead--f">';
+    if (W::$kind === 'phones' && $clean && !$brandPage) $h .= '</section><section class="top top--cat">' . v_showcase() . '</section><section class="wrap cathead cathead--f">';
 
     // Brands: links (brand pages for big brands), with counts.
     $h .= '<nav class="chips chips--nav" id="brands" aria-label="' . e(W::t('Brendlar', 'Бренды')) . '"><a href="' . e(W::listUrl($f, ['brand' => '', 'page' => 1])) . '"' . ($f['brand'] === '' ? ' aria-current="true"' : '') . '>' . e(W::t('Hammasi', 'Все')) . '</a>';
@@ -406,7 +406,7 @@ function v_product(string $key): string
     $offers = Catalog::offers($p);
     $sibs = W::siblings($p);
     $h = '<section class="wrap pdp"><div class="gallery">' . W::img($p, 440, 440, 'gallery__img') . '</div><div class="buy">'
-        . '<nav class="crumbs"><a href="' . W::list() . '">' . e(W::k('Telefonlar', 'Телефоны', 'Televizorlar', 'Телевизоры')) . '</a> / <a href="' . e(W::brandUrl($p['kind'] ?? W::$kind, $p['brand'])) . '">' . e($p['brand']) . '</a></nav>'
+        . '<nav class="crumbs"><a href="' . W::list() . '">' . e(W::kindName()) . '</a> / <a href="' . e(W::brandUrl($p['kind'] ?? W::$kind, $p['brand'])) . '">' . e($p['brand']) . '</a></nav>'
         . '<div class="pdp__h"><h1>' . e($p['name']) . ' <span>' . e(W::size($p)) . '</span></h1>' . '<span class="pdp__acts">' . v_favbtn($key, $p, true) . v_cmpbtn($key, $p, true) . '</span></div>';
     if (count($sibs) > 1) {
         $h .= '<div class="mems" aria-label="' . e(W::k('Xotira', 'Память', 'Diagonal', 'Диагональ')) . '">';
@@ -480,7 +480,7 @@ function v_product(string $key): string
     $sim = W::sorted(fn($q) => $q['model'] !== $p['model'] && abs(W::low($q) - $lo) <= $lo * 0.3 && W::best($q)[1]['avail']);
     uasort($sim, fn($a, $b) => abs(W::low($a) - $lo) <=> abs(W::low($b) - $lo));
     if ($sim) {
-        $h .= '<section class="wrap reveal">' . v_two(W::t('Yana qarang.', 'Ещё варианты.'), W::k('Shu narxdagi telefonlar.', 'Телефоны в той же цене.', 'Shu narxdagi televizorlar.', 'Телевизоры в той же цене.')) . '<div class="grid">';
+        $h .= '<section class="wrap reveal">' . v_two(W::t('Yana qarang.', 'Ещё варианты.'), W::t('Shu narxdagi ' . mb_strtolower(W::kindName()) . '.', W::kindName() . ' в той же цене.')) . '<div class="grid">';
         foreach (array_slice($sim, 0, 4, true) as $k => $q) $h .= v_card($k, $q);
         $h .= '</div></section>';
     }
@@ -511,7 +511,7 @@ function v_compare(array $keys): string
         . '<h1 class="two">' . e(W::t('Solishtirish.', 'Сравнение.')) . ' <span>' . e(W::t('Farqi bir qarashda.', 'Разница с одного взгляда.')) . '</span></h1>'
         . (count($ps) >= 2 ? '<div class="cmptools"><label class="switch"><input type="checkbox" id="diff"><i aria-hidden="true"></i>' . e(W::t('Faqat farqlar', 'Только различия')) . '</label><span class="muted">' . e(W::t('Yashil — eng yaxshi qiymat', 'Зелёным — лучшее значение')) . '</span></div>' : '') . '</section>';
     if (count($ps) < 2) {
-        return $h . '<section class="wrap"><div class="emptybox" data-cmp-empty>' . v_mascot(120, 155) . '<div><h2>' . e(W::t('Solishtirish uchun 2–4 ta telefon tanlang', 'Выберите 2–4 телефона для сравнения')) . '</h2><p>' . e(W::t('Telefon kartochkasidagi «Solishtirish» tugmasini bosing. Ro‘yxat o‘ng pastdagi tugmada saqlanadi.', 'Нажмите «Сравнить» на карточке телефона. Список хранится в кнопке справа внизу.')) . '</p><a class="pill pill--blue" href="' . W::list() . '">' . e(W::t('Telefonlarga o‘tish', 'К телефонам')) . ' →</a></div></div></section>';
+        return $h . '<section class="wrap"><div class="emptybox" data-cmp-empty>' . v_mascot(120, 155) . '<div><h2>' . e(W::t('Solishtirish uchun 2–4 ta model tanlang', 'Выберите 2–4 модели для сравнения')) . '</h2><p>' . e(W::t('Model kartochkasidagi «Solishtirish» tugmasini bosing. Ro‘yxat o‘ng pastdagi tugmada saqlanadi.', 'Нажмите «Сравнить» на карточке модели. Список хранится в кнопке справа внизу.')) . '</p><a class="pill pill--blue" href="' . W::list() . '">' . e(W::t('Telefonlarga o‘tish', 'К телефонам')) . ' →</a></div></div></section>';
     }
     $n = count($ps);
     $h .= '<section class="wrap compare" style="--n:' . $n . '"><div class="compare__row compare__row--head">';
@@ -578,7 +578,7 @@ function v_stores(): string
     $live = count(array_filter($rows, fn($r) => !empty($r[1]['ok'])));
     $h = '<section class="wrap pagehead"><nav class="crumbs"><a href="' . W::url() . '">' . e(W::t('Bosh sahifa', 'Главная')) . '</a> / ' . e(W::t('Do‘konlar', 'Магазины')) . '</nav>'
         . '<h1 class="two">' . e(W::t('Do‘konlar.', 'Магазины.')) . ' <span>' . e(W::t('Narxlar qayerdan olinadi.', 'Откуда берутся цены.')) . '</span></h1>'
-        . '<div class="kpis"><div><b data-count="' . count($rows) . '">' . count($rows) . '</b><small>' . e(W::t('do‘kon ulangan', 'магазинов подключено')) . '</small></div><div><b data-count="' . $live . '">' . $live . '</b><small>' . e(W::t('hozir ishlayapti', 'работают сейчас')) . '</small></div><div><b data-count="' . $total . '">' . $total . '</b><small>' . e(W::t('telefon modeli', 'моделей телефонов')) . '</small></div><div><b>3 ' . e(W::t('soat', 'ч')) . '</b><small>' . e(W::t('yangilanish oralig‘i', 'интервал обновления')) . '</small></div></div></section>';
+        . '<div class="kpis"><div><b data-count="' . count($rows) . '">' . count($rows) . '</b><small>' . e(W::t('do‘kon ulangan', 'магазинов подключено')) . '</small></div><div><b data-count="' . $live . '">' . $live . '</b><small>' . e(W::t('hozir ishlayapti', 'работают сейчас')) . '</small></div><div><b data-count="' . $total . '">' . $total . '</b><small>' . e(W::t('model', 'моделей')) . '</small></div><div><b>3 ' . e(W::t('soat', 'ч')) . '</b><small>' . e(W::t('yangilanish oralig‘i', 'интервал обновления')) . '</small></div></div></section>';
     $h .= '<section class="wrap"><div class="shops">';
     foreach ($rows as $id => [$s, $st, $n, $cheap, $months]) {
         $ok = !empty($st['ok']);
@@ -593,7 +593,7 @@ function v_stores(): string
     $h .= '</div></section>';
     $h .= '<section class="wrap reveal">' . v_two(W::t('Qanday ishlaydi.', 'Как это работает.'), W::t('Oddiy va ochiq.', 'Просто и открыто.')) . '<div class="steps">'
         . '<div class="step"><span>1</span><h3>' . e(W::t('Ochiq sahifalarni o‘qiymiz', 'Читаем открытые страницы')) . '</h3><p>' . e(W::t('Do‘konning robots.txt qoidalariga amal qilamiz, o‘zimizni «Arzonbek» deb tanishtiramiz va so‘rovlar orasida pauza qilamiz.', 'Соблюдаем robots.txt магазина, представляемся как «Arzonbek» и делаем паузы между запросами.')) . '</p></div>'
-        . '<div class="step"><span>2</span><h3>' . e(W::t('Modellarni birlashtiramiz', 'Объединяем модели')) . '</h3><p>' . e(W::t('Bir xil telefonni model, xotira va RAM bo‘yicha birlashtiramiz. Ranglardan eng arzonini ko‘rsatamiz.', 'Один телефон в разных магазинах склеиваем по модели, памяти и RAM. Из цветов показываем самый дешёвый.')) . '</p></div>'
+        . '<div class="step"><span>2</span><h3>' . e(W::t('Modellarni birlashtiramiz', 'Объединяем модели')) . '</h3><p>' . e(W::t('Bir xil modelni xotira yoki diagonal bo‘yicha birlashtiramiz. Ranglardan eng arzonini ko‘rsatamiz.', 'Одну модель в разных магазинах склеиваем по памяти или диагонали. Из цветов показываем самый дешёвый.')) . '</p></div>'
         . '<div class="step"><span>3</span><h3>' . e(W::t('Har 3 soatda yangilaymiz', 'Обновляем каждые 3 часа')) . '</h3><p>' . e(W::t('Ro‘yxat faqat narx bo‘yicha: do‘konlar tartibga pul to‘lamaydi.', 'Порядок только по цене: магазины не платят за место в списке.')) . '</p></div></div></section>';
     $h .= '<section class="wrap reveal"><div class="ctaband"><div><h2>' . e(W::t('Do‘koningiz ro‘yxatda yo‘qmi?', 'Вашего магазина нет в списке?')) . '</h2><p>' . e(W::t('Fid yoki API bering, narxlaringiz bir-ikki kunda saytda chiqadi.', 'Дайте фид или API, и ваши цены появятся на сайте через день-два.')) . '</p></div><a class="pill pill--blue" href="' . W::url('dokonlarga/') . '">' . e(W::t('So‘rov qoldirish', 'Оставить заявку')) . ' →</a></div></section>';
     return $h;
@@ -607,14 +607,14 @@ function v_info(string $page): string
         $n = count(W::$cat['products']); $st = W::storeCount();
         $h = '<section class="wrap aboutHero">' . '<div class="aboutHero__text">' . $crumb(W::t('Biz haqimizda', 'Об Arzonbek'))
             . '<h1 class="two">' . e(W::t('Arzonbek haqida.', 'Об Arzonbek.')) . ' <span>' . e(W::t('Do‘ppi kiygan narx yordamchisi.', 'Помощник по ценам в тюбетейке.')) . '</span></h1>'
-            . '<p class="lead">' . e(W::t('Arzonbek O‘zbekistondagi internet-do‘konlarda telefon narxlarini solishtiradi va eng arzonini ko‘rsatadi. Bir telefon uchun o‘nta saytni ochish shart emas.', 'Arzonbek сравнивает цены на телефоны в интернет-магазинах Узбекистана и показывает самую низкую. Не нужно открывать десять сайтов ради одного телефона.')) . '</p>'
-            . '<div class="kpis kpis--3"><div><b data-count="' . $n . '">' . $n . '</b><small>' . e(W::t('telefon modeli', 'моделей')) . '</small></div><div><b data-count="' . $st . '">' . $st . '</b><small>' . e(W::t('do‘kon', 'магазинов')) . '</small></div><div><b>8×</b><small>' . e(W::t('kuniga tekshiruv', 'проверок в день')) . '</small></div></div></div>'
+            . '<p class="lead">' . e(W::t('Arzonbek O‘zbekistondagi internet-do‘konlarda texnika narxlarini solishtiradi va eng arzonini ko‘rsatadi. Bitta xarid uchun o‘nta saytni ochish shart emas.', 'Arzonbek сравнивает цены на технику в интернет-магазинах Узбекистана и показывает самую низкую. Не нужно открывать десять сайтов ради одной покупки.')) . '</p>'
+            . '<div class="kpis kpis--3"><div><b data-count="' . $n . '">' . $n . '</b><small>' . e(W::t('model', 'моделей')) . '</small></div><div><b data-count="' . $st . '">' . $st . '</b><small>' . e(W::t('do‘kon', 'магазинов')) . '</small></div><div><b>8×</b><small>' . e(W::t('kuniga tekshiruv', 'проверок в день')) . '</small></div></div></div>'
             . '<div class="aboutHero__m">' . v_mascot(220, 285) . '</div></section>';
         $cards = [
             ['M3 7h18M6 7l1 13h10l1-13M9 7V4h6v3', W::t('Saytda hech narsa sotilmaydi', 'Ничего не продаём'), W::t('Biz faqat narxni ko‘rsatamiz va do‘kon sahifasiga havola beramiz. Xarid do‘kon saytida bo‘ladi.', 'Показываем цену и даём ссылку на страницу магазина. Покупка — на сайте магазина.')],
             ['M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z M9 12l2 2 4-4', W::t('Tartib faqat narx bo‘yicha', 'Порядок только по цене'), W::t('Do‘konlar bizga pul to‘lamaydi va tartibga ta’sir qilmaydi: ro‘yxat faqat narx bo‘yicha.', 'Магазины нам не платят и не влияют на порядок: список только по цене.')],
             ['M12 7v5l3 2 M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z', W::t('Har 3 soatda yangi narx', 'Свежие цены каждые 3 часа'), W::t('Narx va mavjudlikni kuniga 8 marta tekshiramiz, narx tarixini saqlaymiz.', 'Проверяем цену и наличие 8 раз в день и храним историю цены.')],
-            ['M4 6h16M4 12h10M4 18h7', W::t('Keyin yana ko‘proq', 'Дальше — больше'), W::t('Hozir faqat telefonlar. Keyin planshetlar, soatlar, noutbuklar va maishiy texnika.', 'Сейчас только телефоны. Дальше планшеты, часы, ноутбуки и бытовая техника.')],
+            ['M4 6h16M4 12h10M4 18h7', W::t('Keyin yana ko‘proq', 'Дальше — больше'), W::t('Hozir telefonlar, televizorlar va planshetlar. Keyin noutbuklar, quloqchinlar va maishiy texnika.', 'Сейчас телефоны, телевизоры и планшеты. Дальше ноутбуки, наушники и бытовая техника.')],
         ];
         $h .= '<section class="wrap"><div class="tiles">';
         foreach ($cards as [$d, $t, $p]) $h .= '<div class="tile reveal">' . $ic($d) . '<h2>' . e($t) . '</h2><p>' . e($p) . '</p></div>';
@@ -623,7 +623,7 @@ function v_info(string $page): string
     $blocks = [
         ['M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z', W::t('Ro‘yxatdan o‘tish yo‘q', 'Без регистрации'), W::t('Arzonbek ro‘yxatdan o‘tishni so‘ramaydi va kuzatuv cookie-larini ishlatmaydi. Biz o‘zimiz ism, telefon raqami yoki to‘lov ma’lumotlarini yig‘maymiz.', 'Arzonbek не просит регистрации и не использует cookie для слежки. Сами мы не собираем имя, номер телефона или платёжные данные.')],
         ['M4 5h16v11H8l-4 4z', W::t('Siz yuborgan formalar', 'Формы, которые вы отправили'), W::t('Agar siz o‘zingiz forma yuborsangiz («Do‘konlarga» so‘rovi yoki narx xatosi haqida xabar), biz faqat yozganingizni saqlaymiz va undan faqat javob berish yoki narxni tuzatish uchun foydalanamiz. Kunlik cheklov uchun IP-manzilning bir tomonlama xeshi bir kun saqlanadi.', 'Если вы сами отправляете форму (заявка «Магазинам» или сообщение об ошибке в цене), мы храним только то, что вы написали, и используем это только для ответа или исправления цены. Для дневного лимита сутки хранится односторонний хеш IP-адреса.')],
-        ['M12 4v16M8 20h8M5 7h14M12 4l-1 3M5 7l-3 6.5a3 3 0 0 0 6 0zM19 7l-3 6.5a3 3 0 0 0 6 0z', W::t('Solishtirish ro‘yxati', 'Список сравнения'), W::t('Solishtirish uchun tanlagan telefonlaringiz faqat sizning brauzeringizda saqlanadi, serverga yuborilmaydi.', 'Телефоны, которые вы выбрали для сравнения, хранятся только в вашем браузере и не отправляются на сервер.')],
+        ['M12 4v16M8 20h8M5 7h14M12 4l-1 3M5 7l-3 6.5a3 3 0 0 0 6 0zM19 7l-3 6.5a3 3 0 0 0 6 0z', W::t('Solishtirish ro‘yxati', 'Список сравнения'), W::t('Solishtirish uchun tanlagan modellaringiz faqat sizning brauzeringizda saqlanadi, serverga yuborilmaydi.', 'Модели, которые вы выбрали для сравнения, хранятся только в вашем браузере и не отправляются на сервер.')],
         ['M5 18l-1.5 3.5L8 20a9 9 0 1 0-3-2z', W::t('Arzonbek yordamchisi', 'Помощник Arzonbek'), W::t('Yordamchiga yozgan savolingiz javob olish uchun ' . W::$aiCo . ' sun’iy intellekt xizmatiga yuboriladi' . (str_starts_with(W::$aiCo, 'Anthropic') ? '' : ', bu xizmat savollarni o‘z modellarini yaxshilash uchun ishlatishi mumkin') . '. Savolni IP-manzilsiz saqlaymiz, xizmatni yaxshilash uchun. Suhbatga shaxsiy ma’lumot yozmang.', 'Вопрос помощнику отправляется в сервис ИИ ' . W::$aiCo . ', чтобы получить ответ' . (str_starts_with(W::$aiCo, 'Anthropic') ? '' : '; этот сервис может использовать вопросы для улучшения своих моделей') . '. Мы храним вопрос без IP-адреса, чтобы улучшать сервис. Не пишите в чат личные данные.')],
         ['M4 6h16v12H4z M4 10h16', W::t('Texnik loglar', 'Технические логи'), W::t('Server odatdagidek texnik loglarni (IP-manzil, sahifa, vaqt) xavfsizlik uchun qisqa muddat saqlaydi.', 'Сервер, как обычно, недолго хранит технические логи (IP-адрес, страница, время) для безопасности.')],
         ['M14 4h6v6 M20 4l-9 9 M18 14v6H4V6h6', W::t('Do‘kon saytlari', 'Сайты магазинов'), W::t('«Do‘konga o‘tish» tugmasini bossangiz, do‘kon saytiga o‘tasiz: u yerda do‘konning o‘z maxfiylik qoidalari amal qiladi.', 'Нажав «В магазин», вы переходите на сайт магазина: там действуют его правила конфиденциальности.')],
@@ -712,9 +712,9 @@ function v_partners(?string $state = null, array $old = []): string
     $h = '<section class="wrap pHero"><div class="pHero__text"><nav class="crumbs"><a href="' . W::url() . '">' . e(W::t('Bosh sahifa', 'Главная')) . '</a> / ' . e(W::t('Do‘konlarga', 'Магазинам')) . '</nav>'
         . '<p class="chip"><span class="chip__dot" aria-hidden="true"></span>' . e(W::t('Ulanish bepul', 'Подключение бесплатно')) . '</p>'
         . '<h1>' . e(W::t('Xaridorlar narxni solishtiradi.', 'Покупатели сравнивают цены.')) . ' <span>' . e(W::t('Do‘koningiz ham ro‘yxatda bo‘lsin.', 'Пусть ваш магазин тоже будет в списке.')) . '</span></h1>'
-        . '<p class="lead">' . e(W::t("Arzonbek $stores ta do‘kondagi $models ta telefon narxini solishtiradi va xaridorni to‘g‘ridan-to‘g‘ri do‘kon sahifasiga yuboradi. Savatcha yo‘q: xarid sizning saytingizda.", "Arzonbek сравнивает цены на $models моделей телефонов в $stores магазинах и отправляет покупателя прямо на страницу магазина. Корзины нет: покупка на вашем сайте.")) . '</p>'
+        . '<p class="lead">' . e(W::t("Arzonbek $stores ta do‘kondagi $models ta model narxini solishtiradi va xaridorni to‘g‘ridan-to‘g‘ri do‘kon sahifasiga yuboradi. Savatcha yo‘q: xarid sizning saytingizda.", "Arzonbek сравнивает цены на $models моделей техники в $stores магазинах и отправляет покупателя прямо на страницу магазина. Корзины нет: покупка на вашем сайте.")) . '</p>'
         . '<div class="pHero__cta"><a class="pill pill--blue" href="#lead">' . e(W::t('So‘rov qoldirish', 'Оставить заявку')) . ' →</a><a class="pill" href="#how">' . e(W::t('Qanday ulanadi', 'Как подключиться')) . '</a></div>'
-        . '<div class="kpis kpis--3"><div><b data-count="' . $stores . '">' . $stores . '</b><small>' . e(W::t('do‘kon ulangan', 'магазинов подключено')) . '</small></div><div><b data-count="' . $models . '">' . $models . '</b><small>' . e(W::t('telefon modeli', 'моделей')) . '</small></div><div><b>0 ' . e(W::t('so‘m', 'сум')) . '</b><small>' . e(W::t('ulanish narxi', 'стоимость подключения')) . '</small></div></div></div>'
+        . '<div class="kpis kpis--3"><div><b data-count="' . $stores . '">' . $stores . '</b><small>' . e(W::t('do‘kon ulangan', 'магазинов подключено')) . '</small></div><div><b data-count="' . $models . '">' . $models . '</b><small>' . e(W::t('model', 'моделей')) . '</small></div><div><b>0 ' . e(W::t('so‘m', 'сум')) . '</b><small>' . e(W::t('ulanish narxi', 'стоимость подключения')) . '</small></div></div></div>'
         . '<div class="pHero__vis">' . $card . v_mascot(150, 194, 'pHero__m') . '</div></section>';
     $h .= '<section class="wrap reveal">' . v_two(W::t('Nima olasiz.', 'Что вы получаете.'), W::t('Tayyor xaridor.', 'Готового покупателя.')) . '<div class="tiles">';
     foreach ([

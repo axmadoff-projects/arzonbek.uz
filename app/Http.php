@@ -68,6 +68,8 @@ final class Http
 
     public static function get(string $url, array $config, ?string $postBody = null, array $headers = []): string
     {
+        // Spaces and non-ASCII letters in a store's image path ("Без названия (40).jpg") must be percent-encoded for curl.
+        $url = (string) preg_replace_callback('~[^\x21-\x7e]~', fn($m) => rawurlencode($m[0]), $url);
         $ch = curl_init($url);
         if ($postBody !== null) {
             curl_setopt($ch, CURLOPT_POSTFIELDS, $postBody);
