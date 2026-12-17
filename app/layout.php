@@ -71,7 +71,6 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
 </head>
 <body class="pg-<?= e($page) ?>">
 <a class="skip" href="#main"><?= e(W::t('Asosiy qismga o‘tish', 'К содержимому')) ?></a>
-<aside class="side" aria-label="Katalog"><b class="side__t">Katalog</b><?php foreach (W::groups() as $g => [$gname, $kinds]): ?><div class="side__g"><span class="side__h"><?= e($gname) ?></span><?php foreach ($kinds as $kind): $sc = W::sections()[$kind]; $on = in_array($page, ['category', 'product'], true) && W::$kind === $kind; ?><a class="side__s" href="<?= $sc['url'] ?>"<?= $on ? ' aria-current="true"' : '' ?>><img src="<?= $sc['ph'] ?>" alt="" width="28" height="24" loading="lazy"><span><?= e($sc['name']) ?></span><small><?= $sc['count'] ?></small></a><?php if ($on): ?><span class="side__b"><?php foreach (array_slice(array_keys($sc['brands']), 0, 8) as $b): ?><a href="<?= e(W::brandUrl($kind, (string) $b)) ?>"><?= e((string) $b) ?></a><?php endforeach ?></span><?php endif; endforeach ?></div><?php endforeach ?></aside>
 <div class="hdr">
 <header class="nav">
   <a class="logo" href="<?= W::url() ?>" aria-label="Arzonbek"><img src="<?= W::asset('img/mark.svg') ?>" width="44" height="44" alt=""><span>arzon<b>bek</b></span></a>
