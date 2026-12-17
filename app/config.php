@@ -222,6 +222,7 @@ return [
         ],
         'beemarket' => [
             'name' => 'Beeline Market',
+            'no_img' => 'beemarket.uz', // its offer (p. 4.4, 15.2) reserves photos: we show only price and link
             'site' => 'https://market.beeline.uz',
             'color' => '#f2c200',
             // schema.org ItemList with prices on every listing page; robots.txt asks for 10 s between requests.
