@@ -72,7 +72,9 @@ if (preg_match('~^(/ru)?/preview(/.*)?$~', $reqPath, $m)) { header('Location: ' 
 $lang = str_starts_with($reqPath, '/ru/') ? 'ru' : 'uz';
 $sub = $lang === 'ru' ? substr($reqPath, 4) : substr($reqPath, 1);
 W::boot($config, $lang);
-W::$ai = Assistant::ready(new Store($config['storage']), $config['storage']);
+$aiSet = Assistant::settings(new Store($config['storage']));
+W::$ai = $aiSet['enabled'] && Assistant::usable($aiSet, $config['storage']);
+W::$aiCo = Assistant::PROVIDERS[$aiSet['provider']]['co'];
 W::$preview = $admin && !$siteOpen;
 
 // Header search: up to 8 models as JSON. From the database; from the JSON catalogs while it is unavailable.
@@ -103,16 +105,21 @@ if ($sub === 'api/ask') {
     if ($q === '') $reply(['error' => 'empty'], 400);
     $store = new Store($config['storage']);
     $set = Assistant::settings($store);
-    if (!Assistant::hasKey($config['storage'])) $set['enabled'] = false;
+    if (!Assistant::usable($set, $config['storage'])) $set['enabled'] = false;
     $pdo = Db::get($config);
     $day = (new DateTimeImmutable('now', new DateTimeZone('Asia/Tashkent')))->format('Y-m-d');
     $vh = Db::visitor($config, $_SERVER, $day);
     if ($why = Assistant::blocked($set, Assistant::usage($pdo, $day, $vh))) $reply(['error' => $why]);
-    require_once __DIR__ . '/app/AskClaude.php';
     $t0 = microtime(true);
     $msgs = Assistant::history($in['h'] ?? []);
     $msgs[] = ['role' => 'user', 'content' => $q];
-    $a = AskClaude::answer($config, $pdo, $msgs);
+    if ($set['provider'] === 'claude') {
+        require_once __DIR__ . '/app/AskClaude.php';
+        $a = AskClaude::answer($config, $pdo, $msgs);
+    } else {
+        require_once __DIR__ . '/app/AskOpen.php';
+        $a = AskOpen::answer($config, $pdo, $msgs, $set['provider'], Assistant::model($set));
+    }
     $r = $a['ok'] ? Assistant::render($a['answer']) : ['text' => '', 'cards' => []];
     Assistant::log($pdo, ['day' => $day, 'vh' => $vh, 'lang' => $lang, 'adm' => $admin, 'q' => $q, 'answer' => $a['ok'] ? $a['answer'] : 'ERROR ' . $a['error'],
         'cards' => $r['cards'], 'tools' => $a['tools'], 'tin' => $a['tin'], 'tout' => $a['tout'], 'cost' => $a['cost'], 'ok' => $a['ok'], 'ms' => (int) ((microtime(true) - $t0) * 1000)]);

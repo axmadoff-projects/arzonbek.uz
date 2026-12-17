@@ -15,7 +15,20 @@ final class Assistant
     public const PRICE_CACHE = 0.01;
     public const MAX_Q = 400;
     public const MAX_TURNS = 10;
-    public const DEFAULTS = ['enabled' => false, 'daily_usd' => 1.0, 'per_visitor' => 20];
+    public const DEFAULTS = ['enabled' => false, 'daily_usd' => 1.0, 'per_visitor' => 20, 'provider' => 'claude', 'models' => []];
+    /**
+     * Who answers. claude: paid Claude Haiku via the Anthropic SDK (AskClaude). The rest: free tiers behind an
+     * OpenAI-compatible chat API (AskOpen); the model is picked in the admin from the provider's own model list.
+     */
+    public const PROVIDERS = [
+        'claude' => ['name' => 'Claude Haiku 5.5', 'note' => 'платный, лучшее качество', 'co' => 'Anthropic (Claude)', 'file' => 'anthropic.json', 'site' => 'console.anthropic.com → API Keys', 'key' => '~^sk-ant-[A-Za-z0-9_\-]{20,300}$~'],
+        'gemini' => ['name' => 'Google Gemini', 'note' => 'бесплатный тариф', 'co' => 'Google (Gemini)', 'file' => 'ai_gemini.json', 'site' => 'aistudio.google.com → Get API key', 'key' => '~^[A-Za-z0-9_\-]{30,200}$~',
+            'base' => 'https://generativelanguage.googleapis.com/v1beta/openai/'],
+        'groq' => ['name' => 'Groq', 'note' => 'бесплатный тариф, открытые модели', 'co' => 'Groq', 'file' => 'ai_groq.json', 'site' => 'console.groq.com → API Keys', 'key' => '~^gsk_[A-Za-z0-9]{20,200}$~',
+            'base' => 'https://api.groq.com/openai/v1/'],
+        'openrouter' => ['name' => 'OpenRouter', 'note' => 'бесплатные модели «:free»', 'co' => 'OpenRouter', 'file' => 'ai_openrouter.json', 'site' => 'openrouter.ai → Keys', 'key' => '~^sk-or-[A-Za-z0-9_\-]{20,200}$~',
+            'base' => 'https://openrouter.ai/api/v1/'],
+    ];
 
     /** Settings from storage/assistant.json merged with defaults. */
     public static function settings(Store $store): array
@@ -24,13 +37,40 @@ final class Assistant
         $s['daily_usd'] = max(0.0, (float) $s['daily_usd']);
         $s['per_visitor'] = max(1, (int) $s['per_visitor']);
         $s['enabled'] = !empty($s['enabled']);
+        if (!isset(self::PROVIDERS[$s['provider']])) $s['provider'] = 'claude';
+        $s['models'] = is_array($s['models']) ? array_map('strval', $s['models']) : [];
         return $s;
     }
 
-    /** True when an API key file exists. The key itself is written by the admin form and read only when calling the API. */
-    public static function hasKey(string $storage): bool { return is_file(rtrim($storage, '/') . '/anthropic.json'); }
+    /** Model id used for the chosen provider ('' when a free provider has no model picked yet). */
+    public static function model(array $s): string
+    {
+        return $s['provider'] === 'claude' ? self::MODEL : (string) ($s['models'][$s['provider']] ?? '');
+    }
 
-    public static function ready(Store $store, string $storage): bool { return self::settings($store)['enabled'] && self::hasKey($storage); }
+    public static function keyFile(string $storage, string $provider = 'claude'): string
+    {
+        return rtrim($storage, '/') . '/' . (self::PROVIDERS[$provider]['file'] ?? 'anthropic.json');
+    }
+
+    /** True when an API key file exists. The key itself is written by the admin form and read only when calling the API. */
+    public static function hasKey(string $storage, string $provider = 'claude'): bool { return is_file(self::keyFile($storage, $provider)); }
+
+    /** Ready to answer: switched on, key saved and (for free providers) a model picked. */
+    public static function usable(array $s, string $storage): bool { return self::hasKey($storage, $s['provider']) && self::model($s) !== ''; }
+
+    public static function ready(Store $store, string $storage): bool { $s = self::settings($store); return $s['enabled'] && self::usable($s, $storage); }
+
+    /** Tools in the OpenAI-compatible form (Gemini, Groq, OpenRouter). Keywords some of them reject are dropped. */
+    public static function openTools(array $config): array
+    {
+        $clean = function (array $schema) use (&$clean): array {
+            unset($schema['additionalProperties'], $schema['minItems'], $schema['maxItems']);
+            foreach ($schema as $k => $v) if (is_array($v)) $schema[$k] = $clean($v);
+            return $schema;
+        };
+        return array_map(fn($t) => ['type' => 'function', 'function' => ['name' => $t['name'], 'description' => $t['description'], 'parameters' => $clean($t['inputSchema'])]], self::tools($config));
+    }
 
     /** Cost of one call in micro-dollars. */
     public static function cost(int $in, int $out, int $cacheRead = 0): int

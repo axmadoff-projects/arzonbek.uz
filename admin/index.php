@@ -88,29 +88,56 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         if ($act === 'ai') {
             $cur = Assistant::settings($store);
-            $new = ['enabled' => !empty($_POST['enabled']), 'daily_usd' => max(0, min(100, round((float) str_replace(',', '.', (string) ($_POST['daily_usd'] ?? '1')), 2))), 'per_visitor' => max(1, min(500, (int) ($_POST['per_visitor'] ?? 20)))];
+            $prov = isset(Assistant::PROVIDERS[$_POST['provider'] ?? '']) ? $_POST['provider'] : $cur['provider'];
+            $new = ['enabled' => !empty($_POST['enabled']), 'daily_usd' => max(0, min(100, round((float) str_replace(',', '.', (string) ($_POST['daily_usd'] ?? '1')), 2))), 'per_visitor' => max(1, min(500, (int) ($_POST['per_visitor'] ?? 20))),
+                'provider' => $prov, 'models' => $cur['models']];
             $store->save($new, 'assistant');
-            $log('Помощник: ' . ($new['enabled'] ? 'включён' : 'выключен') . ", лимит \${$new['daily_usd']}/день, {$new['per_visitor']} вопросов на посетителя");
+            $log('Помощник: ' . ($new['enabled'] ? 'включён' : 'выключен') . ', ' . Assistant::PROVIDERS[$prov]['name'] . ", лимит \${$new['daily_usd']}/день, {$new['per_visitor']} вопросов на посетителя");
             header('Location: ' . $back('assistant', 'saved'), true, 303); exit;
         }
+        $aiProv = isset(Assistant::PROVIDERS[$_POST['prov'] ?? '']) ? (string) $_POST['prov'] : 'claude';
         if ($act === 'ai-key') {
             $k = trim((string) ($_POST['api_key'] ?? ''));
-            $file = $config['storage'] . '/anthropic.json';
-            if ($k === '' || !preg_match('~^sk-ant-[A-Za-z0-9_\-]{20,300}$~', $k)) { header('Location: ' . $back('assistant', 'key-bad'), true, 303); exit; }
+            $file = Assistant::keyFile($config['storage'], $aiProv);
+            if ($k === '' || !preg_match(Assistant::PROVIDERS[$aiProv]['key'], $k)) { header('Location: ' . $back('assistant', 'key-bad'), true, 303); exit; }
             file_put_contents($file, json_encode(['key' => $k, 'at' => time()]), LOCK_EX);
             @chmod($file, 0600);
-            $log('Помощник: сохранён новый API-ключ');
-            header('Location: ' . $back('assistant', 'key-saved'), true, 303); exit;
+            $log('Помощник: сохранён API-ключ ' . Assistant::PROVIDERS[$aiProv]['name']);
+            header('Location: ' . $back('assistant', $aiProv === 'claude' ? 'key-saved' : 'key-saved-free'), true, 303); exit;
         }
         if ($act === 'ai-key-del') {
-            @unlink($config['storage'] . '/anthropic.json');
-            $log('Помощник: API-ключ удалён');
+            @unlink(Assistant::keyFile($config['storage'], $aiProv));
+            $log('Помощник: удалён API-ключ ' . Assistant::PROVIDERS[$aiProv]['name']);
             header('Location: ' . $back('assistant', 'key-deleted'), true, 303); exit;
         }
         if ($act === 'ai-check') {
-            require_once __DIR__ . '/../app/AskClaude.php';
-            $why = AskClaude::check($config['storage']);
+            $cur = Assistant::settings($store);
+            if ($aiProv === 'claude') {
+                require_once __DIR__ . '/../app/AskClaude.php';
+                $why = AskClaude::check($config['storage']);
+            } else {
+                require_once __DIR__ . '/../app/AskOpen.php';
+                $why = AskOpen::check($config, $aiProv, (string) ($cur['models'][$aiProv] ?? ''));
+            }
             header('Location: ' . $back('assistant', $why === '' ? 'key-ok' : 'key-fail', $why === '' ? [] : ['why' => $why]), true, 303); exit;
+        }
+        if ($act === 'ai-models' && $aiProv !== 'claude') {
+            require_once __DIR__ . '/../app/AskOpen.php';
+            $r = AskOpen::models($config['storage'], $aiProv);
+            if ($r['error'] !== '') { header('Location: ' . $back('assistant', 'key-fail', ['why' => $r['error']]), true, 303); exit; }
+            $lists = $store->load('ai_models') ?? [];
+            $lists[$aiProv] = ['list' => $r['models'], 'at' => time()];
+            $store->save($lists, 'ai_models');
+            header('Location: ' . $back('assistant', 'models'), true, 303); exit;
+        }
+        if ($act === 'ai-model' && $aiProv !== 'claude') {
+            $m = trim((string) ($_POST['model'] ?? ''));
+            if (!preg_match('~^[A-Za-z0-9._:/\-]{2,120}$~', $m)) { header('Location: ' . $back('assistant', 'model-bad'), true, 303); exit; }
+            $cur = Assistant::settings($store);
+            $cur['models'][$aiProv] = $m;
+            $store->save($cur, 'assistant');
+            $log('Помощник: модель ' . Assistant::PROVIDERS[$aiProv]['name'] . ' → ' . $m);
+            header('Location: ' . $back('assistant', 'model-saved'), true, 303); exit;
         }
         if ($act === 'inbox') {
             $id = preg_match('~^[a-f0-9]{12}$~', (string) ($_POST['id'] ?? '')) ? $_POST['id'] : '';
@@ -136,11 +163,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $okText = ['open' => 'Сайт открыт для всех.', 'close' => 'Сайт закрыт: посетители видят заглушку.', 'saved' => 'Сохранено.', 'hide' => 'Товар скрыт с сайта.', 'unhide' => 'Товар снова на сайте.',
     'merged' => 'Модели склеены. Старый адрес ведёт на эту модель.', 'unmerge' => 'Склейка снята.', 'merge-bad' => 'Не получилось: нужна существующая модель того же раздела.',
     'started' => 'Обновление запущено в фоне, через пару минут оно появится в журнале.', 'run-bad' => 'Сервер не разрешает запуск из админки. Команда: php8.3 cron/update.php --kind=… --store=…',
-    'key-saved' => 'Ключ сохранён. Нажмите «Проверить ключ».', 'key-bad' => 'Это не похоже на ключ Anthropic: он начинается с sk-ant-.', 'key-deleted' => 'Ключ удалён, помощник не отвечает.',
-    'key-ok' => 'Ключ работает: Claude ответил.', 'key-fail' => 'Ключ не работает: '];
+    'key-saved' => 'Ключ сохранён. Нажмите «Проверить ключ».', 'key-saved-free' => 'Ключ сохранён. Теперь нажмите «Загрузить список моделей» и выберите модель.', 'key-bad' => 'Это не похоже на ключ этого провайдера. Скопируйте его целиком, без пробелов.',
+    'models' => 'Список моделей обновлён. Выберите модель и нажмите «Сохранить модель».', 'model-saved' => 'Модель сохранена. Нажмите «Проверить», чтобы убедиться, что она отвечает.', 'model-bad' => 'Неверное имя модели.', 'key-deleted' => 'Ключ удалён, помощник не отвечает.',
+    'key-ok' => 'Работает: модель ответила.', 'key-fail' => 'Ключ не работает: '];
 if (($_GET['ok'] ?? '') === 'key-fail') $okText['key-fail'] .= mb_substr((string) ($_GET['why'] ?? ''), 0, 160);
 if (isset($okText[$_GET['ok'] ?? ''])) $msg = $okText[$_GET['ok']];
-if (in_array($_GET['ok'] ?? '', ['merge-bad', 'run-bad', 'key-bad', 'key-fail'], true)) { $err = $msg; $msg = null; }
+if (in_array($_GET['ok'] ?? '', ['merge-bad', 'run-bad', 'key-bad', 'key-fail', 'model-bad'], true)) { $err = $msg; $msg = null; }
 
 $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 $v = fn(string $f): string => '/assets/' . $f . '?v=' . filemtime(__DIR__ . '/../assets/' . $f);
@@ -446,36 +474,58 @@ if ($in) {
 
     if ($page === 'assistant') {
         $set = Assistant::settings($store);
-        $hasKey = Assistant::hasKey($config['storage']);
+        $prov = $set['provider']; $pv = Assistant::PROVIDERS[$prov]; $free = $prov !== 'claude';
+        $hasKey = Assistant::hasKey($config['storage'], $prov); $usable = Assistant::usable($set, $config['storage']); $mdl = Assistant::model($set);
         $ad = $stats->aiDaily(30);
         $usd = fn(int $micro) => '$' . number_format($micro / 1e6, $micro < 1e5 ? 3 : 2, ',', ' ');
         $today = $ad[Stats::day(0)] ?? ['n' => 0, 'ok' => 0, 'cost' => 0, 'users' => 0];
         $n30 = array_sum(array_column($ad, 'n')); $ok30 = array_sum(array_column($ad, 'ok'));
         $costToday = $stats->aiCost(Stats::day(0)); $cost30 = $stats->aiCost(Stats::day(29));
-        $state = !$hasKey ? a_status('warn', 'нет ключа') : ($set['enabled'] ? a_status('good', 'включён') : a_status('warn', 'выключен'));
+        $state = !$usable ? a_status('warn', $hasKey ? 'нет модели' : 'нет ключа') : ($set['enabled'] ? a_status('good', 'включён') : a_status('warn', 'выключен'));
+        $csrf = '<input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="prov" value="' . $e($prov) . '">';
         $body .= $note . '<div class="tiles">'
-            . a_tile('Состояние', $set['enabled'] && $hasKey ? 'Включён' : 'Не отвечает', null, $hasKey ? 'ключ сохранён' : 'нужен API-ключ')
+            . a_tile('Состояние', $set['enabled'] && $usable ? 'Включён' : 'Не отвечает', null, !$hasKey ? 'нужен API-ключ' : ($usable ? 'ключ сохранён' : 'выберите модель'))
             . a_tile('Вопросов сегодня', a_n($today['n']), null, 'людей: ' . a_n($today['users']))
-            . a_tile('Расход сегодня', $usd($costToday), null, 'лимит ' . $usd((int) ($set['daily_usd'] * 1e6)) . ' в день')
+            . a_tile('Расход сегодня', $free ? '$0' : $usd($costToday), null, $free ? 'бесплатный тариф' : 'лимит ' . $usd((int) ($set['daily_usd'] * 1e6)) . ' в день')
             . a_tile('Расход за 30 дней', $usd($cost30), null, $n30 ? 'в среднем ' . $usd((int) round($cost30 / max(1, $n30))) . ' за вопрос' : 'пока нет вопросов')
             . a_tile('Вопросов за 30 дней', a_n($n30), null, 'с ответом: ' . ($n30 ? round($ok30 / $n30 * 100) : 0) . '%')
-            . a_tile('Модель', 'Haiku 5.5', null, '$0,10 / $0,50 за 1 млн токенов')
+            . a_tile('Модель', $pv['name'], null, $free ? ($mdl !== '' ? $mdl : 'модель не выбрана') : '$0,10 / $0,50 за 1 млн токенов')
             . '</div>';
+        $radios = '';
+        foreach (Assistant::PROVIDERS as $pid => $pp) {
+            $radios .= '<label class="chk"><input type="radio" name="provider" value="' . $e($pid) . '"' . ($pid === $prov ? ' checked' : '') . '> <b>' . $e($pp['name']) . '</b>&nbsp;<span class="muted">' . $e($pp['note'])
+                . (Assistant::hasKey($config['storage'], $pid) ? ' · ключ есть' : '') . '</span></label>';
+        }
         $body .= '<div class="cols cols--2"><section class="card"><h2>Настройки ' . $state . '</h2>'
             . '<form method="post" class="form"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="act" value="ai">'
             . '<label class="chk"><input type="checkbox" name="enabled" value="1"' . ($set['enabled'] ? ' checked' : '') . '> Показывать помощника на сайте</label>'
+            . '<fieldset class="form"><legend>Кто отвечает</legend>' . $radios . '</fieldset>'
+            . '<p class="muted small">Бесплатные тарифы: лимит запросов в минуту и в день (при наплыве посетителей чат ответит «занят»), вопросы могут идти на обучение моделей провайдера (это написано на странице приватности), на узбекском отвечают слабее Claude.</p>'
             . '<label>Дневной лимит расходов, $<input class="num" type="number" name="daily_usd" min="0" max="100" step="0.1" value="' . $e((string) $set['daily_usd']) . '"></label>'
             . '<label>Вопросов от одного посетителя в день<input class="num" type="number" name="per_visitor" min="1" max="500" value="' . (int) $set['per_visitor'] . '"></label>'
-            . '<p class="muted small">Когда лимит расходов на день исчерпан, чат вежливо отвечает «вернусь завтра». Пока сайт закрыт, помощника видите только вы.</p>'
+            . '<p class="muted small">Лимит расходов действует только для Claude. Пока сайт закрыт, помощника видите только вы.</p>'
             . '<p><button class="btn btn--blue">Сохранить</button></p></form></section>'
-            . '<section class="card"><h2>API-ключ Anthropic</h2>'
+            . '<section class="card"><h2>API-ключ ' . $e($pv['name']) . '</h2>'
             . '<p>' . ($hasKey ? a_status('good', 'ключ сохранён на сервере') : a_status('warn', 'ключа нет')) . '</p>'
-            . '<p class="muted small">Ключ создаётся на console.anthropic.com → API Keys, там же пополняется баланс. Ключ хранится в storage на сервере и обратно не показывается.</p>'
-            . '<form method="post" class="form"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="act" value="ai-key">'
-            . '<label>' . ($hasKey ? 'Заменить ключ' : 'Ключ') . '<input type="password" name="api_key" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>'
-            . '<p><button class="btn btn--blue">Сохранить ключ</button></p></form>'
-            . ($hasKey ? '<div class="row"><form method="post"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="act" value="ai-check"><button class="btn">Проверить ключ</button></form>'
-                . '<form method="post"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><input type="hidden" name="act" value="ai-key-del"><button class="btn btn--red">Удалить ключ</button></form></div>' : '')
+            . '<p class="muted small">Ключ создаётся на ' . $e($pv['site']) . ($free ? '' : ', там же пополняется баланс') . '. Ключ хранится в storage на сервере и обратно не показывается. Чтобы настроить другого провайдера, выберите его слева и нажмите «Сохранить».</p>'
+            . '<form method="post" class="form">' . $csrf . '<input type="hidden" name="act" value="ai-key">'
+            . '<label>' . ($hasKey ? 'Заменить ключ' : 'Ключ') . '<input type="password" name="api_key" autocomplete="off" spellcheck="false"></label>'
+            . '<p><button class="btn btn--blue">Сохранить ключ</button></p></form>';
+        if ($free && $hasKey) {
+            $list = ($store->load('ai_models') ?? [])[$prov] ?? ['list' => [], 'at' => 0];
+            $opts = $list['list'];
+            if ($mdl !== '' && !in_array($mdl, $opts, true)) array_unshift($opts, $mdl);
+            $body .= '<h3>Модель</h3>'
+                . '<form method="post" class="row">' . $csrf . '<input type="hidden" name="act" value="ai-models"><button class="btn">Загрузить список моделей</button>'
+                . ($list['at'] ? '<span class="muted small">обновлён ' . date('d.m H:i', (int) $list['at']) . ', моделей: ' . count($list['list']) . '</span>' : '') . '</form>';
+            if ($opts) {
+                $body .= '<form method="post" class="form">' . $csrf . '<input type="hidden" name="act" value="ai-model"><label>Модель<select name="model">';
+                foreach ($opts as $o) $body .= '<option' . ($o === $mdl ? ' selected' : '') . '>' . $e($o) . '</option>';
+                $body .= '</select></label><p class="muted small">Берите быструю модель с поддержкой инструментов (function calling): у Gemini это варианты Flash, у Groq крупные Llama/Qwen, у OpenRouter модели с «:free».</p><p><button class="btn btn--blue">Сохранить модель</button></p></form>';
+            }
+        }
+        $body .= ($hasKey ? '<div class="row"><form method="post">' . $csrf . '<input type="hidden" name="act" value="ai-check"><button class="btn">Проверить' . ($free ? ' модель' : ' ключ') . '</button></form>'
+                . '<form method="post">' . $csrf . '<input type="hidden" name="act" value="ai-key-del"><button class="btn btn--red">Удалить ключ</button></form></div>' : '')
             . '</section></div>';
         $body .= '<div class="cols"><section class="card card--wide"><h2>Вопросы по дням <small>30 дней</small></h2>'
             . '<div class="scrollx">' . a_columns(array_combine(array_keys($ad), array_column($ad, 'n')), 'Вопросы') . '</div>'
@@ -487,7 +537,7 @@ if ($in) {
         $flt = in_array($_GET['f'] ?? '', ['nocards', 'errors'], true) ? $_GET['f'] : '';
         $body .= '<section class="card"><h2>Последние вопросы</h2><div class="row small"><a href="/admin/?p=assistant"' . ($flt === '' ? ' aria-current="page"' : '') . '>Все</a> · <a href="/admin/?p=assistant&amp;f=nocards"' . ($flt === 'nocards' ? ' aria-current="page"' : '') . '>Без модели в ответе</a> · <a href="/admin/?p=assistant&amp;f=errors"' . ($flt === 'errors' ? ' aria-current="page"' : '') . '>Ошибки</a></div>';
         $rows = $stats->aiRecent(60, $flt);
-        $aiErr = ['auth' => 'ошибка: ключ не принят', 'nokey' => 'ошибка: нет ключа', 'network' => 'ошибка: нет связи с Anthropic', 'busy' => 'ошибка: лимит запросов Anthropic', 'refusal' => 'отказ модели (тема не по делу)', 'empty' => 'пустой ответ', 'rounds' => 'не уложился в 4 шага поиска', 'fail' => 'ошибка сервера'];
+        $aiErr = ['auth' => 'ошибка: ключ не принят', 'nokey' => 'ошибка: нет ключа', 'network' => 'ошибка: нет связи с провайдером', 'busy' => 'ошибка: лимит запросов провайдера', 'refusal' => 'отказ модели (тема не по делу)', 'empty' => 'пустой ответ', 'rounds' => 'не уложился в 4 шага поиска', 'fail' => 'ошибка сервера'];
         if (!$rows) $body .= '<p class="empty">Пока вопросов нет.</p>';
         else {
             $body .= '<div class="tbl"><table><tr><th>Когда</th><th>Вопрос</th><th>Ответ</th><th>Карточки</th><th class="r">Токены</th><th class="r">Цена</th><th class="r">Время</th></tr>';

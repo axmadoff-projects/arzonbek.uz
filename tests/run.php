@@ -229,5 +229,38 @@ $html = v_page('home', 'T', 'D', '', v_home(), [], true);
 check(str_contains($html, 'id="ask"') && str_contains($html, 'data-ask-open') && str_contains($html, '/ru/api/ask'), 'assistant chat renders when on');
 W::$ai = false;
 check(!str_contains(v_page('home', 'T', 'D', '', v_home(), [], true), 'id="ask"'), 'assistant chat hidden when off');
+// Free providers (OpenAI-compatible): settings, tools, and the tool loop against a fake HTTP server.
+$ast->save(['enabled' => true, 'provider' => 'gemini', 'models' => []], 'assistant');
+$gs = Assistant::settings($ast);
+check($gs['provider'] === 'gemini' && Assistant::model($gs) === '' && !Assistant::ready($ast, $config['storage']), 'assistant free provider: not ready without key and model');
+file_put_contents(Assistant::keyFile($config['storage'], 'gemini'), json_encode(['key' => 'test-key-not-real-0123456789abcdef']));
+$ast->save(['enabled' => true, 'provider' => 'gemini', 'models' => ['gemini' => 'gemini-test-flash']], 'assistant');
+check(Assistant::ready($ast, $config['storage']) && !Assistant::hasKey($config['storage'], 'claude'), 'assistant free provider: ready with its own key and model');
+$ast->save(['enabled' => true, 'provider' => 'nope'], 'assistant');
+check(Assistant::settings($ast)['provider'] === 'claude', 'assistant: unknown provider falls back to claude');
+$ot = json_encode(Assistant::openTools($config));
+check(str_contains($ot, '"type":"function"') && str_contains($ot, '"parameters"') && !str_contains($ot, 'additionalProperties') && !str_contains($ot, 'minItems'), 'assistant open tools: OpenAI form, no rejected keywords');
+if (is_file(__DIR__ . '/../app/vendor/autoload.php')) {
+    require_once __DIR__ . '/../app/AskOpen.php';
+    require_once __DIR__ . '/../app/vendor/autoload.php';
+    $sent = [];
+    $mock = new GuzzleHttp\Handler\MockHandler([
+        new GuzzleHttp\Psr7\Response(200, [], json_encode(['choices' => [['finish_reason' => 'tool_calls', 'message' => ['role' => 'assistant', 'content' => null,
+            'tool_calls' => [['id' => 'c1', 'type' => 'function', 'function' => ['name' => 'find_models', 'arguments' => '{"query":"honor 400"}']]]]]], 'usage' => ['prompt_tokens' => 100, 'completion_tokens' => 10]])),
+        new GuzzleHttp\Psr7\Response(200, [], json_encode(['choices' => [['finish_reason' => 'stop', 'message' => ['role' => 'assistant', 'content' => "Mana:\n[[honor-400-256]]"]]], 'usage' => ['prompt_tokens' => 200, 'completion_tokens' => 20]])),
+        new GuzzleHttp\Psr7\Response(429, [], '{"error":"quota"}'),
+    ]);
+    $hs = GuzzleHttp\HandlerStack::create($mock);
+    $hs->push(GuzzleHttp\Middleware::history($sent));
+    $fake = new GuzzleHttp\Client(['handler' => $hs]);
+    $oa = AskOpen::answer($config, null, [['role' => 'user', 'content' => 'honor 400 qancha?']], 'gemini', 'gemini-test-flash', $fake);
+    $b2 = json_decode((string) ($sent[1]['request'] ?? null)?->getBody(), true);
+    check($oa['ok'] && str_contains($oa['answer'], '[[honor-400-256]]') && $oa['tools'] === ['find_models'] && $oa['tin'] === 300 && $oa['cost'] === 0, 'assistant open: tool loop answers');
+    check(($b2['messages'][0]['role'] ?? '') === 'system' && ($b2['messages'][3]['role'] ?? '') === 'tool' && str_contains((string) ($b2['messages'][3]['content'] ?? ''), 'honor-400-256')
+        && str_contains((string) $sent[0]['request']->getUri(), 'generativelanguage.googleapis.com/v1beta/openai/chat/completions') && $sent[0]['request']->getHeaderLine('Authorization') !== '', 'assistant open: request shape');
+    $ob = AskOpen::answer($config, null, [['role' => 'user', 'content' => 'x']], 'gemini', 'gemini-test-flash', $fake);
+    check(!$ob['ok'] && $ob['error'] === 'busy', 'assistant open: 429 means busy');
+}
+@unlink(Assistant::keyFile($config['storage'], 'gemini'));
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
 exit($fail ? 1 : 0);

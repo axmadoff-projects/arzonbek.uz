@@ -19,6 +19,8 @@ final class W
     public static string $today = '';
     /** The assistant chat is on (enabled in the admin and a key is saved). */
     public static bool $ai = false;
+    /** Who answers the assistant's questions, for the privacy page. */
+    public static string $aiCo = 'Anthropic (Claude)';
     /** Admin corrections (storage/overrides.json) and section settings (storage/sections.json). */
     public static array $overrides = [];
     public static array $sectionCfg = [];
