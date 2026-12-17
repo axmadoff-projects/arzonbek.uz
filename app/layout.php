@@ -16,7 +16,6 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
         ['@type' => 'WebSite', '@id' => $site . '/#site', 'name' => 'Arzonbek', 'url' => $site . '/', 'inLanguage' => ['uz', 'ru'], 'publisher' => ['@id' => $site . '/#org']],
         ['@type' => 'WebPage', '@id' => $self . '#page', 'url' => $self, 'name' => $title, 'description' => $desc, 'inLanguage' => W::$lang, 'isPartOf' => ['@id' => $site . '/#site']],
     ], $ld);
-    $nav = [['telefonlar/', W::t('Telefonlar', 'Телефоны'), 'category:phones'], ['televizorlar/', W::t('Televizorlar', 'Телевизоры'), 'category:tv'], ['solishtirish/', W::t('Solishtirish', 'Сравнение'), 'compare'], ['dokonlar/', W::t('Do‘konlar', 'Магазины'), 'stores'], ['dokonlarga/', W::t('Do‘konlarga', 'Магазинам'), 'partners'], ['haqida/', W::t('Biz haqimizda', 'Об Arzonbek'), 'about']];
     $nModels = count(W::$cat['products']); $nStores = W::storeCount();
     if (in_array($page, ['home', 'stores', 'about', 'partners', 'privacy'], true)) { // site-wide pages count every section
         $nModels = array_sum(array_column(W::sections(), 'count'));
@@ -24,12 +23,6 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
         foreach (W::$cats as $c) foreach ($c['products'] as $p) foreach ($p['offers'] as $sid => $_) $ids[$sid] = true;
         $nStores = count($ids);
     }
-    $brands = array_count_values(array_column(W::$cat['products'], 'brand'));
-    arsort($brands);
-    $topBrands = array_slice(array_keys($brands), 0, 6);
-    $cur = in_array($page, ['category', 'product'], true) ? 'category:' . W::$kind : $page;
-    $navHtml = '';
-    foreach ($nav as [$u, $l, $pg]) $navHtml .= '<a href="' . W::url($u) . '"' . ($cur === $pg ? ' aria-current="page"' : '') . '>' . e($l) . '</a>';
     ob_start(); ?><!DOCTYPE html>
 <html lang="<?= W::$lang ?>">
 <head>
@@ -84,7 +77,7 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
   </div>
 </header>
 <nav class="subnav" id="menu" aria-label="<?= e(W::t('Menyu', 'Меню')) ?>">
-  <div class="subnav__in"><?= $navHtml ?><span class="subnav__sep" aria-hidden="true"></span><?php foreach (array_slice($topBrands, 0, 5) as $b): ?><a class="subnav__b" href="<?= e(W::brandUrl(W::$kind, (string) $b)) ?>"><?= e($b) ?></a><?php endforeach ?>
+  <div class="subnav__in"><?php foreach (W::groups() as $g => [$gname, $kinds]): $on = in_array($page, ['category', 'product'], true) && in_array(W::$kind, $kinds, true); ?><div class="gnav"><button type="button" class="gnav__a"<?= $on ? ' aria-current="true"' : '' ?>><img src="<?= W::sections()[$kinds[0]]['ph'] ?>" alt="" width="24" height="22"><?= e($gname) ?><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="gnav__dd"><?php foreach ($kinds as $kind): $sc = W::sections()[$kind]; ?><a class="gnav__s" href="<?= $sc['url'] ?>"<?= $on && W::$kind === $kind ? ' aria-current="page"' : '' ?>><img src="<?= $sc['ph'] ?>" alt="" width="44" height="38" loading="lazy"><span><b><?= e($sc['name']) ?></b><small><?= e(W::t($sc['count'] . ' ta model', $sc['count'] . ' ' . W::plural($sc['count'], 'модель', 'модели', 'моделей'))) ?><?= $sc['from'] ? '<i class="gnav__p"> · ' . e(W::from($sc['from'])) . '</i>' : '' ?></small></span></a><?php endforeach ?></div></div><?php endforeach ?>
   <div class="lang lang--m"><a href="/<?= e($sub) ?>" hreflang="uz"<?= W::$lang === 'uz' ? ' aria-current="true"' : '' ?>>O‘zbekcha</a><a href="/ru/<?= e($sub) ?>" hreflang="ru"<?= W::$lang === 'ru' ? ' aria-current="true"' : '' ?>>Русский</a></div>
   <span class="live" title="<?= e(W::t('Narxlar har 3 soatda yangilanadi', 'Цены обновляются каждые 3 часа')) ?>"><i aria-hidden="true"></i><?= e(W::t($nModels . ' model · ' . $nStores . ' do‘kon', $nModels . ' ' . W::plural($nModels, 'модель', 'модели', 'моделей') . ' · ' . $nStores . ' ' . W::plural($nStores, 'магазин', 'магазина', 'магазинов'))) ?></span></div>
 </nav>
@@ -112,10 +105,10 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
     <div class="foot__brand"><a class="logo" href="<?= W::url() ?>"><img src="<?= W::asset('img/mark.svg') ?>" width="40" height="40" alt=""><span>arzon<b>bek</b></span></a>
     <p><?= e(W::t('Texnika narxlarini do‘konlar bo‘yicha solishtiramiz. Xarid do‘kon saytida bo‘ladi.', 'Сравниваем цены на технику по магазинам. Покупка — на сайте магазина.')) ?></p>
     <div class="soc"><?php foreach ([
-        'telegram' => [W::t('Telegram kanal', 'Telegram-канал'), '', 'M21 4 3 11l6 2 2 6 3-4 5 4z M9 13l9-6-7 8'],
+        'telegram' => [W::t('Telegram kanal', 'Telegram-канал'), '', 'M17.6 6.6 4.9 11.5c-.9.4-.9.9-.2 1.1l3.3 1 1.2 3.8c.2.4.3.6.7.6.3 0 .5-.1.7-.3l1.8-1.7 3.6 2.7c.7.4 1.2.2 1.3-.6l2.3-11c.2-1-.4-1.4-1-1.1z'],
         'bot' => [W::t('Telegram bot', 'Telegram-бот'), W::t('narx tushsa xabar', 'сообщит о скидке'), 'M5 9a7 7 0 0 1 14 0v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z M9 12h.01M15 12h.01M12 2v3'],
-        'instagram' => ['Instagram', '', 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M17.5 6.5h.01'],
-    ] as $id => [$name, $what, $d]): $url = W::$config['social'][$id] ?? ''; $tag = $url !== '' ? 'a href="' . e($url) . '" target="_blank" rel="noopener"' : 'span'; ?><?php $label = $name . ' · ' . ($url === '' ? W::t('tez kunda', 'скоро') : ($what ?: '@' . basename(rtrim($url, '/')))); ?><<?= $tag ?> class="soc__a soc__a--<?= $id ?><?= $url === '' ? ' is-soon' : '' ?>" title="<?= e($label) ?>" aria-label="<?= e($label) ?>"><?php if ($id === 'bot'): ?><img src="<?= W::asset('img/mark.svg') ?>" width="34" height="34" alt=""><?php else: ?><svg viewBox="0 0 24 24" aria-hidden="true"><path d="<?= $d ?>"/></svg><?php endif ?></<?= $url !== '' ? 'a' : 'span' ?>><?php endforeach ?></div></div>
+        'instagram' => ['Instagram', '', 'M8 4.5h8A3.5 3.5 0 0 1 19.5 8v8a3.5 3.5 0 0 1-3.5 3.5H8A3.5 3.5 0 0 1 4.5 16V8A3.5 3.5 0 0 1 8 4.5z M12 8.6a3.4 3.4 0 1 1 0 6.8 3.4 3.4 0 0 1 0-6.8z M16.4 7.4h.01'],
+    ] as $id => [$name, $what, $d]): $url = W::$config['social'][$id] ?? ''; $tag = $url !== '' ? 'a href="' . e($url) . '" target="_blank" rel="noopener"' : 'span'; ?><?php $label = $name . ' · ' . ($url === '' ? W::t('tez kunda', 'скоро') : ($what ?: '@' . basename(rtrim($url, '/')))); ?><<?= $tag ?> class="soc__a soc__a--<?= $id ?><?= $url === '' ? ' is-soon' : '' ?>" title="<?= e($label) ?>" aria-label="<?= e($label) ?>"><?php if ($id === 'bot'): ?><img src="<?= W::asset('img/mark.svg') ?>" width="28" height="28" alt=""><?php else: ?><svg viewBox="0 0 24 24" aria-hidden="true"><path d="<?= $d ?>"/></svg><?php endif ?></<?= $url !== '' ? 'a' : 'span' ?>><?php endforeach ?></div></div>
     <?php $all = W::sections(); foreach (array_chunk($all, (int) ceil(count($all) / 2), true) as $ci => $chunk): ?><div class="foot__col"><h2><?= $ci ? '&nbsp;' : e(W::t('Bo‘limlar', 'Разделы')) ?></h2><?php foreach ($chunk as $sc): ?><a href="<?= $sc['url'] ?>"><?= e($sc['name']) ?></a><?php endforeach ?></div><?php endforeach ?>
     <div class="foot__col"><h2><?= e(W::t('Sayt', 'Сайт')) ?></h2><a href="<?= W::url('solishtirish/') ?>"><?= e(W::t('Solishtirish', 'Сравнение')) ?></a><a href="<?= W::url('dokonlar/') ?>"><?= e(W::t('Do‘konlar', 'Магазины')) ?></a><a href="<?= W::url('dokonlarga/') ?>"><?= e(W::t('Do‘konlarga', 'Магазинам')) ?></a><a href="<?= W::url('haqida/') ?>"><?= e(W::t('Biz haqimizda', 'Об Arzonbek')) ?></a><a href="<?= W::url('maxfiylik/') ?>"><?= e(W::t('Maxfiylik', 'Конфиденциальность')) ?></a><a href="mailto:hello@arzonbek.uz">hello@arzonbek.uz</a></div>
     <div class="foot__col"><h2><?= e(W::t('Do‘konlar', 'Магазины')) ?></h2><?php foreach (W::$config['stores'] as $sid => $st): $ok = W::$status[$sid]['ok'] ?? null; ?><a href="<?= W::url('dokonlar/') ?>#<?= e($sid) ?>" class="foot__store"><i class="<?= $ok ? 'is-ok' : '' ?>" aria-hidden="true"></i><?= e($st['name']) ?></a><?php endforeach ?></div>

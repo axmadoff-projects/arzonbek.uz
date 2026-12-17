@@ -572,3 +572,13 @@
     sync();
   });
 })();
+
+// Header menu: the highlight pill follows the pointer between groups.
+(() => {
+  const row = document.querySelector('.subnav__in');
+  if (!row) return;
+  row.querySelectorAll('.gnav__a').forEach(a => a.addEventListener('mouseenter', () => {
+    row.style.setProperty('--px', a.parentElement.offsetLeft + 'px'); row.style.setProperty('--pw', a.offsetWidth + 'px'); row.style.setProperty('--po', '1');
+  }));
+  row.addEventListener('mouseleave', () => row.style.setProperty('--po', '0'));
+})();
