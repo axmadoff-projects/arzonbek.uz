@@ -488,7 +488,7 @@ final class Shop
         // vacuums, kitchen
         'tefal' => 'Tefal', 'rowenta' => 'Rowenta', 'karcher' => 'Karcher', 'dyson' => 'Dyson', 'dreame' => 'Dreame', 'roborock' => 'Roborock', 'polaris' => 'Polaris', 'vitek' => 'Vitek', 'thomas' => 'Thomas', 'kitfort' => 'Kitfort', 'deerma' => 'Deerma', 'sencor' => 'Sencor', 'moulinex' => 'Moulinex', 'braun' => 'Braun',
         'gefest' => 'Gefest', 'thermex' => 'Thermex', 'garanterm' => 'Garanterm', 'edisson' => 'Edisson', 'termex' => 'Thermex', 'zass' => 'Zass', 'neos' => 'Neos', 'smeg' => 'Smeg', 'siemens' => 'Siemens', 'miele' => 'Miele', 'weissgauff' => 'Weissgauff', 'maunfeld' => 'Maunfeld', 'korting' => 'Korting', 'kuppersberg' => 'Kuppersberg',
-        'aoc' => 'AOC', 'asus' => 'ASUS', 'acer' => 'Acer', 'dell' => 'Dell', 'hp' => 'HP', 'msi' => 'MSI', 'benq' => 'BenQ', 'viewsonic' => 'ViewSonic', 'lenovo' => 'Lenovo', 'gigabyte' => 'Gigabyte', 'iiyama' => 'Iiyama', 'redmi' => 'Xiaomi'];
+        'aoc' => 'AOC', 'asus' => 'ASUS', 'acer' => 'Acer', 'dell' => 'Dell', 'hp' => 'HP', 'msi' => 'MSI', 'benq' => 'BenQ', 'viewsonic' => 'ViewSonic', 'lenovo' => 'Lenovo', 'gigabyte' => 'Gigabyte', 'philips' => 'Philips', 'panasonic' => 'Panasonic', 'scarlett' => 'Scarlett', 'redmond' => 'Redmond', 'ardesto' => 'Ardesto', 'remington' => 'Remington', 'babyliss' => 'BaByliss', 'kenwood' => 'Kenwood', 'delonghi' => 'DeLonghi', 'de\'longhi' => 'DeLonghi', 'timberk' => 'Timberk', 'xiaomi' => 'Xiaomi', 'mi' => 'Xiaomi', 'galanz' => 'Galanz', 'ferre' => 'Ferre', 'zigmund' => 'Zigmund', 'ufesa' => 'Ufesa', 'starwind' => 'Starwind', 'energy' => 'Energy', 'maxwell' => 'Maxwell', 'first' => 'First', 'beurer' => 'Beurer', 'rozia' => 'Rozia', 'kelli' => 'Kelli', 'sokany' => 'Sokany', 'dsp' => 'DSP', 'enchen' => 'Enchen', 'xiaomi-mijia' => 'Xiaomi', 'russell' => 'Russell Hobbs', 'bork' => 'Bork', 'endever' => 'Endever', 'ariete' => 'Ariete', 'iiyama' => 'Iiyama', 'redmi' => 'Xiaomi'];
 
     /**
      * Appliance model by brand + model code, like TVs ("Кондиционер Premier PRM-12SHSPA-INV (W)" -> premier-12shspa-inv).
@@ -546,7 +546,7 @@ final class Shop
             $size = (int) round($kg * 10); // tenths of a kg: 6,5 kg = 65
         }
         if ($kind === 'washer' && !$size && preg_match('~^(?:ww|lw|prm)?(\d{2})(?!\d{3})~', $code, $m) && (int) $m[1] >= 50 && (int) $m[1] <= 99 && in_array($brand, ['Samsung', 'Loretto', 'Premier', 'Artel'], true)) $size = (int) $m[1];
-        $model = strtoupper(trim((string) preg_replace('~[^a-z0-9 -]~i', '', (string) $orig)));
+        $model = strtoupper(trim((string) preg_replace('~[^a-z0-9 -]~i', '', (string) $orig), ' -'));
         return ['key' => trim(preg_replace('~[^a-z0-9]+~', '-', strtolower($brand . ' ' . $code)), '-'), 'brand' => $brand, 'model' => $model, 'name' => $brand . ' ' . $model, 'rom' => $size, 'ram' => null];
     }
 

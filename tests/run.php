@@ -69,6 +69,7 @@ check($wk('Смарт-часы Apple Watch Series 10 GPS 42, черный') === 
 $hk = fn($t, $k) => Shop::codeKey($t, $k)['key'] ?? null;
 check($hk('Пылесос Samsung VC18M21A0SB/EV', 'vacuum') === 'samsung-vc18m21a0sb' && $hk('Микроволновая печь Samsung MS23K3614AW/BW', 'microwave') === 'samsung-ms23k3614aw' && $hk('Газовая плита Artel Apetito 01-G', 'stove') === 'artel-apetito01g'
     && $hk('Газовая плита Artel Apetito 01-G', 'vacuum') === null, 'appliance key: code; stoves fall back to model words');
+check($hk('Утюг Artel ART-SI-281, чёрный / металлик', 'iron') === 'artel-artsi281' && $hk('Электрочайник Artel ART-KE-5802W, белый', 'kettle') === 'artel-artke5802w' && $hk('Варочная панель Ferre BH-31 BR (F)', 'hob') === $hk('Варочная панель Ferre BH-31 B (F)', 'hob'), 'iron, kettle, hob keys');
 $lk = fn($t) => Shop::laptopKey($t)['key'] ?? null;
 check($lk('Ноутбук Lenovo IdeaPad Slim 3 15AMN8 82XQ01SJRK R5-40/8/512GB Arctic Grey') === 'lenovo-82xq01sjrk' && $lk('Ноутбук Lenovo IdeaPad 3 82XQ01SJRK') === 'lenovo-82xq01sjrk'
     && $lk('Ноутбук HP D9QL6EA') === $lk('Ноутбук HP Laptop Clamshell 24C1 D9QL6EA C5-120U/16/512GB'), 'laptop key: same part number = one model');
