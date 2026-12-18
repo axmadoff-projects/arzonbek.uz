@@ -103,7 +103,8 @@ function v_showcase(): string
         foreach ($offers as $s => $o) {
             if ($j === 4) $rows .= '<details class="rows__more"><summary>' . e(W::t("Yana $more ta do‘kon", 'Ещё ' . $more . ' ' . W::plural($more, 'магазин', 'магазина', 'магазинов'))) . '</summary><div class="rows">';
             $rows .= '<a class="orow' . ($j === 0 && count($offers) > 1 ? ' is-best' : '') . '" href="' . W::go($s, $k) . '" rel="nofollow noopener" target="_blank">' . W::av($s)
-                . '<span class="orow__n"><b>' . e(W::store($s)['name']) . '</b><small>' . e(W::ago((int) $o['seen'])) . ((int) ($o['colors'] ?? 1) > 1 ? ' · ' . e(W::t($o['colors'] . ' xil rang', $o['colors'] . ' ' . W::plural((int) $o['colors'], 'цвет', 'цвета', 'цветов'))) : '') . '</small></span>'
+                // marketplaces count every seller listing as a colour: "102 colours" misleads, so large counts are hidden
+                . '<span class="orow__n"><b>' . e(W::store($s)['name']) . '</b><small>' . e(W::ago((int) $o['seen'])) . (((int) ($o['colors'] ?? 1) > 1 && (int) $o['colors'] <= 12) ? ' · ' . e(W::t($o['colors'] . ' xil rang', $o['colors'] . ' ' . W::plural((int) $o['colors'], 'цвет', 'цвета', 'цветов'))) : '') . '</small></span>'
                 . '<span class="orow__p"><b>' . W::price($o['price']) . '</b>' . ($j === 0 && $d > 0 ? '<small>' . e(W::t('eng arzoni', 'дешевле всех')) . '</small>' : ($d > 0 ? '<small>+' . e(W::mln($o['price'] - $lo)) . '</small>' : '')) . '</span><i aria-hidden="true">↗</i></a>';
             $j++;
         }
@@ -162,7 +163,7 @@ function v_search(string $id, string $cls = ''): string
         . '<input id="' . $id . '" class="search__q" type="search" placeholder="' . e(W::t('Qidiruv: iPhone 17, Samsung 55″, Redmi…', 'Поиск: iPhone 17, Samsung 55″, Redmi…')) . '" aria-autocomplete="list" aria-controls="' . $id . '-sg">'
         . ($cls ? '' : '<kbd class="search__kbd" aria-hidden="true">/</kbd>')
         . '<button class="search__go" aria-label="' . e(W::t('Qidirish', 'Найти')) . '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
-        . '<div class="suggest" id="' . $id . '-sg" role="listbox" hidden data-api="' . W::url('api/search') . '" data-empty="' . e(W::t('Hech narsa topilmadi. Boshqacha yozib ko‘ring.', 'Ничего не нашлось. Попробуйте иначе.')) . '" data-stores="' . e(W::t('{n} ta do‘kon', 'магазинов: {n}')) . '"></div></form>';
+        . '<div class="suggest" id="' . $id . '-sg" role="listbox" hidden data-api="' . W::url('api/search') . '" data-empty="' . e(W::t('Hech narsa topilmadi. Boshqacha yozib ko‘ring.', 'Ничего не нашлось. Попробуйте иначе.')) . '" data-stores="' . e(W::t('{n} ta do‘kon', '{n} магазин|{n} магазина|{n} магазинов')) . '"></div></form>';
 }
 
 /** Section tiles grouped like the catalog menu. $compact: the menu version (with brands). */
@@ -432,7 +433,7 @@ function v_product(string $key): string
     $i = 0;
     foreach ($offers as $s => $o) {
         $h .= '<div class="tr' . ($i === 0 && $o['avail'] ? ' is-best' : '') . '"><span class="td-n">' . W::av($s) . '<b>' . e(W::store($s)['name']) . '</b></span><b class="td-p">' . W::price($o['price']) . '</b>'
-            . '<span class="td-d">' . ($o['avail'] ? e(W::t('Sotuvda bor', 'В наличии')) : e(W::t('Sotuvda yo‘q', 'Нет в наличии'))) . ((int) ($o['colors'] ?? 1) > 1 ? ' · ' . e(W::t($o['colors'] . ' xil rang', $o['colors'] . ' ' . W::plural((int) $o['colors'], 'цвет', 'цвета', 'цветов'))) : '') . (!empty($o['month']) ? ' · ' . e(W::perMonth((int) $o['month'])) : '') . '</span>'
+            . '<span class="td-d">' . ($o['avail'] ? e(W::t('Sotuvda bor', 'В наличии')) : e(W::t('Sotuvda yo‘q', 'Нет в наличии'))) . (((int) ($o['colors'] ?? 1) > 1 && (int) $o['colors'] <= 12) ? ' · ' . e(W::t($o['colors'] . ' xil rang', $o['colors'] . ' ' . W::plural((int) $o['colors'], 'цвет', 'цвета', 'цветов'))) : '') . (!empty($o['month']) ? ' · ' . e(W::perMonth((int) $o['month'])) : '') . '</span>'
             . '<span class="td-t muted">' . e(W::ago((int) $o['seen'])) . '</span>'
             . '<a class="pill pill--sm' . ($i === 0 ? ' pill--blue' : '') . '" href="' . W::go($s, $key) . '" rel="nofollow noopener" target="_blank">' . e(W::t('Do‘konga o‘tish ↗', 'В магазин ↗')) . '</a></div>';
         $i++;
@@ -595,7 +596,7 @@ function v_info(string $page): string
     $crumb = fn($t) => '<nav class="crumbs"><a href="' . W::url() . '">' . e(W::t('Bosh sahifa', 'Главная')) . '</a> / ' . e($t) . '</nav>';
     $ic = fn($d) => '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="' . $d . '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
     if ($page === 'about') {
-        $n = count(W::$cat['products']); $st = W::storeCount();
+        $n = W::total(); $st = W::storeCount();
         $h = '<section class="wrap aboutHero">' . '<div class="aboutHero__text">' . $crumb(W::t('Biz haqimizda', 'Об Arzonbek'))
             . '<h1 class="two">' . e(W::t('Arzonbek haqida.', 'Об Arzonbek.')) . ' <span>' . e(W::t('Do‘ppi kiygan narx yordamchisi.', 'Помощник по ценам в тюбетейке.')) . '</span></h1>'
             . '<p class="lead">' . e(W::t('Arzonbek O‘zbekistondagi internet-do‘konlarda texnika narxlarini solishtiradi va eng arzonini ko‘rsatadi. Bitta xarid uchun o‘nta saytni ochish shart emas.', 'Arzonbek сравнивает цены на технику в интернет-магазинах Узбекистана и показывает самую низкую. Не нужно открывать десять сайтов ради одной покупки.')) . '</p>'
@@ -682,7 +683,7 @@ function v_report(string $key, array $stores): string
 /** Page for stores: why and how to connect, and a request form. Only real numbers from the catalog. */
 function v_partners(?string $state = null, array $old = []): string
 {
-    $models = count(W::$cat['products']);
+    $models = W::total();
     $stores = W::storeCount();
     $ic = fn($d) => '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="' . $d . '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
     // Demo card: the real model that most stores sell, plus an empty "your store" row.
@@ -705,7 +706,7 @@ function v_partners(?string $state = null, array $old = []): string
     $h = '<section class="wrap pHero"><div class="pHero__text"><nav class="crumbs"><a href="' . W::url() . '">' . e(W::t('Bosh sahifa', 'Главная')) . '</a> / ' . e(W::t('Do‘konlarga', 'Магазинам')) . '</nav>'
         . '<p class="chip"><span class="chip__dot" aria-hidden="true"></span>' . e(W::t('Ulanish bepul', 'Подключение бесплатно')) . '</p>'
         . '<h1>' . e(W::t('Xaridorlar narxni solishtiradi.', 'Покупатели сравнивают цены.')) . ' <span>' . e(W::t('Do‘koningiz ham ro‘yxatda bo‘lsin.', 'Пусть ваш магазин тоже будет в списке.')) . '</span></h1>'
-        . '<p class="lead">' . e(W::t("Arzonbek $stores ta do‘kondagi $models ta model narxini solishtiradi va xaridorni to‘g‘ridan-to‘g‘ri do‘kon sahifasiga yuboradi. Savatcha yo‘q: xarid sizning saytingizda.", "Arzonbek сравнивает цены на $models моделей техники в $stores магазинах и отправляет покупателя прямо на страницу магазина. Корзины нет: покупка на вашем сайте.")) . '</p>'
+        . '<p class="lead">' . e(W::t("Arzonbek $stores ta do‘kondagi $models ta model narxini solishtiradi va xaridorni to‘g‘ridan-to‘g‘ri do‘kon sahifasiga yuboradi. Savatcha yo‘q: xarid sizning saytingizda.", "Arzonbek сравнивает цены на $models " . W::plural($models, 'модель', 'модели', 'моделей') . " техники в $stores " . W::plural($stores, 'магазине', 'магазинах', 'магазинах') . " и отправляет покупателя прямо на страницу магазина. Корзины нет: покупка на вашем сайте.")) . '</p>'
         . '<div class="pHero__cta"><a class="pill pill--blue" href="#lead">' . e(W::t('So‘rov qoldirish', 'Оставить заявку')) . ' →</a><a class="pill" href="#how">' . e(W::t('Qanday ulanadi', 'Как подключиться')) . '</a></div>'
         . '<div class="kpis kpis--3"><div><b data-count="' . $stores . '">' . $stores . '</b><small>' . e(W::t('do‘kon ulangan', 'магазинов подключено')) . '</small></div><div><b data-count="' . $models . '">' . $models . '</b><small>' . e(W::t('model', 'моделей')) . '</small></div><div><b>0 ' . e(W::t('so‘m', 'сум')) . '</b><small>' . e(W::t('ulanish narxi', 'стоимость подключения')) . '</small></div></div></div>'
         . '<div class="pHero__vis">' . $card . v_mascot(150, 194, 'pHero__m') . '</div></section>';

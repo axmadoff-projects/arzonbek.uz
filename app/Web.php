@@ -38,7 +38,7 @@ final class W
             $ids = array_keys(array_filter($config['stores'], fn($s) => $kind === 'phones' || isset($s[$kind])));
             $cat = Catalog::overrides(Catalog::prune($store->load($kc['file']) ?? ['products' => []], $ids), self::$overrides);
             $cat['products'] ??= [];
-            foreach ($cat['products'] as $k => &$p) { $p['key'] = $k; $p['kind'] = $kind; }
+            foreach ($cat['products'] as $k => &$p) { $p['key'] = $k; $p['kind'] = $kind; $p['name'] = Shop::cleanName((string) $p['name']); }
             unset($p);
             self::$cats[$kind] = $cat;
             self::$hists[$kind] = $store->load($kc['hist']) ?? [];
@@ -167,9 +167,11 @@ final class W
     public static function storeCount(): int
     {
         $s = [];
-        foreach (self::$cat['products'] as $p) foreach ($p['offers'] as $id => $_) $s[$id] = true;
+        foreach (self::$cats as $c) foreach ($c['products'] as $p) foreach ($p['offers'] as $id => $_) $s[$id] = true;
         return count($s);
     }
+    /** Models in all sections. */
+    public static function total(): int { return array_sum(array_map(fn($c) => count($c['products']), self::$cats)); }
     public static function updated(): int { return (int) (self::$cat['updated'] ?? 0); }
     /** Change of the lowest price over $days: [old, now, diff] or null. */
     public static function change(string $key, int $days = 7): ?array { return Catalog::change(self::$hist, $key, self::$today, $days); }

@@ -224,12 +224,12 @@ if ($page === null) {
 
 header('Content-Type: text/html; charset=utf-8');
 if (!$admin) header('Cache-Control: no-cache');
-$count = count(W::$cat['products']);
+$count = W::total();
 switch ($page) {
     case 'home':
         $ld = [['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], v_faq_items())]];
-        echo v_page('home', W::t('Telefon narxlarini solishtirish | Arzonbek', 'Сравнение цен на телефоны | Arzonbek'),
-            W::t("Arzonbek $count ta telefon modelining do‘konlardagi narxini solishtiradi va eng arzonini ko‘rsatadi. Narx tarixi, mavjudlik, do‘konga havola.", "Arzonbek сравнивает цены на $count моделей телефонов в магазинах и показывает самую низкую. История цены, наличие, ссылка на магазин."),
+        echo v_page('home', W::t('Texnika narxlarini solishtirish | Arzonbek', 'Сравнение цен на технику | Arzonbek'),
+            W::t("Arzonbek $count ta texnika modelining do‘konlardagi narxini solishtiradi va eng arzonini ko‘rsatadi. Narx tarixi, mavjudlik, do‘konga havola.", "Arzonbek сравнивает цены на $count моделей техники в магазинах и показывает самую низкую. История цены, наличие, ссылка на магазин."),
             '', v_home(), $ld);
         break;
     case 'category':
@@ -288,13 +288,13 @@ switch ($page) {
         break;
     case 'compare':
         $keys = is_string($_GET['p'] ?? null) ? array_slice(array_filter(explode(',', $_GET['p']), fn($k) => (bool) preg_match('~^[a-z0-9-]{1,90}$~', $k)), 0, 4) : [];
-        echo v_page('compare', W::t('Telefonlarni solishtirish | Arzonbek', 'Сравнение телефонов | Arzonbek'), W::t('2–3 ta telefonni narx va xotira bo‘yicha yonma-yon solishtiring.', 'Сравните 2–3 телефона по цене и памяти.'), 'solishtirish/', v_compare($keys), [], false);
+        echo v_page('compare', W::t('Modellarni solishtirish | Arzonbek', 'Сравнение моделей | Arzonbek'), W::t('2–4 ta modelni narx va xususiyatlari bo‘yicha yonma-yon solishtiring.', 'Сравните 2–4 модели по цене и характеристикам.'), 'solishtirish/', v_compare($keys), [], false);
         break;
     case 'stores':
         echo v_page('stores', W::t('Do‘konlar va narxlar manbasi | Arzonbek', 'Магазины и источники цен | Arzonbek'), W::t('Arzonbek qaysi do‘konlardan narx oladi, qanchalik tez yangilaydi va qanday ishlaydi.', 'Из каких магазинов Arzonbek берёт цены, как часто обновляет и как работает.'), 'dokonlar/', v_stores());
         break;
     case 'about':
-        echo v_page('about', W::t('Arzonbek haqida: narx solishtiruvchi | Arzonbek', 'Об Arzonbek: сервис сравнения цен'), W::t('Arzonbek — do‘ppi kiygan AI yordamchi: O‘zbekiston do‘konlarida telefon narxlarini solishtiradi.', 'Arzonbek — ИИ-помощник в тюбетейке: сравнивает цены на телефоны в магазинах Узбекистана.'), 'haqida/', v_info('about'));
+        echo v_page('about', W::t('Arzonbek haqida: narx solishtiruvchi | Arzonbek', 'Об Arzonbek: сервис сравнения цен'), W::t('Arzonbek — do‘ppi kiygan AI yordamchi: O‘zbekiston do‘konlarida texnika narxlarini solishtiradi.', 'Arzonbek — ИИ-помощник в тюбетейке: сравнивает цены на технику в магазинах Узбекистана.'), 'haqida/', v_info('about'));
         break;
     case 'partners':
         if ($leadState === 'bad' || $leadState === 'limit') http_response_code(422);

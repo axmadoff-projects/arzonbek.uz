@@ -285,6 +285,7 @@ if (is_file(__DIR__ . '/../app/vendor/autoload.php')) {
     $ob = AskOpen::answer($config, null, [['role' => 'user', 'content' => 'x']], 'gemini', 'gemini-test-flash', $fake);
     check(!$ob['ok'] && $ob['error'] === 'busy', 'assistant open: 429 means busy');
 }
+foreach (['Realme Note 80 черный, 4 GB' => 'Realme Note 80, 4 GB', 'Xiaomi Pocket Speaker 2 белая' => 'Xiaomi Pocket Speaker 2', 'Remax RM-100H коричневый' => 'Remax RM-100H', 'LG Серия 5 серый' => 'LG Серия 5', 'Samsung Galaxy A16' => 'Samsung Galaxy A16'] as $in => $want) check(Shop::cleanName($in) === $want, "cleanName $in -> " . Shop::cleanName($in));
 @unlink(Assistant::keyFile($config['storage'], 'gemini'));
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
 exit($fail ? 1 : 0);

@@ -1,4 +1,5 @@
 /* Arzonbek: menu, search suggestions, catalog filters, comparison. No dependencies; pages work without it. */
+const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] : f[{ one: 0, few: 1 }[new Intl.PluralRules('ru').select(+n)] ?? 2]).replace('{n}', n); };
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -121,7 +122,7 @@
         const nm = document.createElement('b');
         nm.textContent = p.n;
         const sm = document.createElement('small');
-        sm.textContent = box.dataset.stores.replace('{n}', p.s);
+        sm.textContent = nStores(box.dataset.stores, p.s);
         t.append(nm, sm);
         const pr = document.createElement('span');
         pr.className = 'sg__p';
@@ -497,7 +498,7 @@
       list.forEach((c) => {
         const a = document.createElement('a'); a.className = 'ask__card'; a.href = c.u;
         a.innerHTML = '<img src="' + esc(c.i) + '" alt="" loading="lazy" width="56" height="56"><b>' + esc(c.n) + '</b><strong>' + num(c.p) + ' ' + esc(ask.dataset.sum) + '</strong>'
-          + '<span>' + esc(c.s) + ' · ' + esc(ask.dataset.stores.replace('{n}', c.c)) + '</span>';
+          + '<span>' + esc(c.s) + ' · ' + esc(nStores(ask.dataset.stores, c.c)) + '</span>';
         const img = a.querySelector('img'); img.addEventListener('error', () => { if (img.src.indexOf(c.ph) < 0) img.src = c.ph; });
         const go = document.createElement('a'); go.className = 'pill pill--blue'; go.href = c.g; go.rel = 'nofollow sponsored'; go.target = '_blank'; go.textContent = ask.dataset.buy + ' →';
         a.append(go); w.append(a);

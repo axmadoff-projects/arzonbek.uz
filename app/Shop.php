@@ -687,4 +687,12 @@ final class Shop
         }
         return implode(' ', $words);
     }
+
+    /** Store titles keep Russian colour words ("Xiaomi Pocket Speaker 2 белая"): the model name shows without them in both languages. */
+    public static function cleanName(string $n): string
+    {
+        $n = (string) preg_replace('~,?\s*(?<![\p{L}-])(?:(?:темно|тёмно|светло)-)?(?:черн|чёрн|бел|син|голуб|красн|зел[её]н|розов|сер|серебрист|золотист|фиолетов|бежев|коричнев|оранжев|ж[её]лт|графитов|бирюзов|мятн)(?:ый|ий|ая|ое|ые|ой|ого)(?![\p{L}-])~iu', '', $n);
+        $n = (string) preg_replace('~(\d)мB~u', '$1MB', $n);
+        return trim((string) preg_replace(['~\s{2,}~u', '~\s+,~u', '~,(\s*,)+~u', '~[\s,]+$~u'], [' ', ',', ',', ''], $n));
+    }
 }

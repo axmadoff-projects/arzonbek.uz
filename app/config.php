@@ -19,8 +19,8 @@ return [
         'tv-audio' => ['uz' => 'TV va audio', 'ru' => 'ТВ и аудио'],
         'kompyuter' => ['uz' => 'Kompyuterlar', 'ru' => 'Компьютеры'],
         'maishiy' => ['uz' => 'Maishiy texnika', 'ru' => 'Бытовая техника'],
-        'iqlim' => ['uz' => 'Iqlim texnikasi', 'ru' => 'Климатическая техника'],
-        'oshxona' => ['uz' => 'Oshxona texnikasi', 'ru' => 'Техника для кухни'],
+        'iqlim' => ['uz' => 'Iqlim texnikasi', 'ru' => 'Климат'],
+        'oshxona' => ['uz' => 'Oshxona texnikasi', 'ru' => 'Для кухни'],
     ],
     'kinds' => [
         // dim: what tells variants apart (mem = built-in memory, inch = screen size). word: search word for the section.
