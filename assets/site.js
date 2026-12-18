@@ -207,6 +207,31 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
     if (input) setTimeout(() => input.focus(), still ? 0 : 250);
   }));
 
+  // Rows that scroll sideways: arrows on the edges and a fade show there is more (a mouse has no swipe).
+  $$('.gtabs, .seenrow__l, .top__head > .tabs').forEach((el) => {
+    const w = document.createElement('div');
+    w.className = 'hs';
+    el.before(w);
+    w.append(el);
+    const upd = () => {
+      w.classList.toggle('hs--l', el.scrollLeft > 4);
+      w.classList.toggle('hs--r', el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    };
+    [-1, 1].forEach((d) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hs__b hs__b--' + (d < 0 ? 'l' : 'r');
+      b.tabIndex = -1;
+      b.setAttribute('aria-hidden', 'true');
+      b.innerHTML = '<svg viewBox="0 0 24 24"><path d="' + (d < 0 ? 'm15 6-6 6 6 6' : 'm9 6 6 6-6 6') + '"/></svg>';
+      b.addEventListener('click', () => el.scrollBy({ left: d * el.clientWidth * 0.7, behavior: 'smooth' }));
+      w.append(b);
+    });
+    el.addEventListener('scroll', upd, { passive: true });
+    addEventListener('resize', upd);
+    upd();
+  });
+
   // Simple tabs (home: "where stores differ" by section).
   $$('.gtabs').forEach((tl) => {
     const btns = $$('[role=tab]', tl);
