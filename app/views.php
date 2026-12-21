@@ -409,34 +409,35 @@ function v_product(string $key): string
     $h = '<section class="wrap pdp"><nav class="crumbs"><a href="' . W::list() . '">' . e(W::kindName()) . '</a> / <a href="' . e(W::brandUrl($p['kind'] ?? W::$kind, $p['brand'])) . '">' . e($p['brand']) . '</a></nav>'
         . '<div class="pdp__h"><h1>' . e($p['name']) . ' <span>' . e(W::size($p)) . '</span></h1><span class="pdp__acts">' . v_favbtn($key, $p, true) . v_cmpbtn($key, $p, true) . '</span></div>'
         . '<p class="pdp__meta"><span class="' . ($best['avail'] ? 'is-in' : 'is-out') . '">' . e($best['avail'] ? W::t('Sotuvda bor', 'В наличии') : W::t('Sotuvda yo‘q', 'Нет в наличии')) . '</span><span>' . e(W::inStores($n)) . '</span><span>' . e(W::t('Yangilandi ', 'Обновлено ') . W::ago((int) $best['seen'])) . '</span></p>'
-        . '<div class="pdp__row"><div class="gallery">' . W::img($p, 440, 440, 'gallery__img') . '</div><div class="pdp__mid">';
+        . '<div class="pdp__row"><div class="gallery">' . W::img($p, 440, 440, 'gallery__img') . '</div><div class="pdp__main" id="narxlar">';
     if (count($sibs) > 1) {
-        $h .= '<h2 class="mini">' . e(W::dimLabel()) . '</h2><div class="mems" aria-label="' . e(W::dimLabel()) . '">';
+        $h .= '<div class="mems" aria-label="' . e(W::dimLabel()) . '"><span class="mini">' . e(W::dimLabel()) . '</span>';
         foreach ($sibs as $k => $q) {
             $h .= $k === $key ? '<span class="mem" aria-current="true">' . e(W::spec($q)) . '</span>'
                 : '<a class="mem mem--off" href="' . W::item($k) . '">' . e(W::spec($q)) . '<small>' . e(W::mln(W::low($q))) . '</small></a>';
         }
         $h .= '</div>';
     }
-    $h .= '<h2 class="mini" id="malumot">' . e(W::t('Qisqacha ma‘lumot', 'Кратко о товаре')) . '</h2><dl class="specs2">';
-    foreach ($rows as [$k, $v]) $h .= '<div><dt>' . e($k) . '</dt><dd>' . e((string) $v) . '</dd></div>';
-    $h .= '</dl></div><aside class="pdp__side" id="narxlar"><div class="best' . ($best['avail'] ? '' : ' best--off') . '"><p class="best__t">' . e($n > 1 ? W::t('Eng arzon narx', 'Самая низкая цена') : W::t('Topilgan narx', 'Найденная цена')) . '</p>'
+    $h .= '<div class="best' . ($best['avail'] ? '' : ' best--off') . '"><div class="best__l"><p class="best__t">' . e($n > 1 ? W::t('Eng arzon narx', 'Самая низкая цена') : W::t('Topilgan narx', 'Найденная цена')) . '</p>'
         . '<p class="best__p">' . W::price($best['price']) . '</p>'
-        . '<p class="best__s">' . W::av($sid) . '<b>' . e(W::store($sid)['name']) . '</b></p>'
-        . '<a class="pill pill--blue pill--wide" href="' . W::go($sid, $key) . '" rel="nofollow noopener" target="_blank">' . e(W::t('Do‘konga o‘tish ↗', 'Перейти в магазин ↗')) . '</a>';
+        . '<p class="best__s">' . W::av($sid) . '<b>' . e(W::store($sid)['name']) . '</b></p>';
     if ($n > 1 && ($save = end($offers)['price'] - $best['price']) > 0) $h .= '<p class="best__save">' . e(W::t('Eng qimmatidan ' . W::price($save) . ' arzon', 'Дешевле самой дорогой на ' . W::price($save))) . '</p>';
-    $h .= '</div>';
+    $h .= '</div><a class="pill pill--blue best__go" href="' . W::go($sid, $key) . '" rel="nofollow noopener" target="_blank">' . e(W::t('Do‘konga o‘tish ↗', 'Перейти в магазин ↗')) . '</a></div>';
     if ($n > 1) {
-        $h .= '<h2 class="mini">' . e(W::t('Barcha do‘konlar', 'Все магазины')) . '</h2><div class="offs">';
+        $h .= '<div class="offs"><p class="offs__h">' . e(W::t('Narxlarni solishtiring', 'Сравните цены')) . ' · ' . e(W::inStores($n)) . '</p>';
         $i = 0;
         foreach ($offers as $s => $o) {
-            $h .= '<a class="off' . ($i === 0 && $o['avail'] ? ' is-best' : '') . ($o['avail'] ? '' : ' is-out') . '" href="' . W::go($s, $key) . '" rel="nofollow noopener" target="_blank">' . W::av($s) . '<b>' . e(W::store($s)['name']) . '</b><span>' . W::price($o['price']) . '</span></a>';
+            $d = $o['price'] - $best['price'];
+            $h .= '<a class="off' . ($i === 0 && $o['avail'] ? ' is-best' : '') . ($o['avail'] ? '' : ' is-out') . '" href="' . W::go($s, $key) . '" rel="nofollow noopener" target="_blank">' . W::av($s) . '<b>' . e(W::store($s)['name']) . '<small>' . e($o['avail'] ? W::t('sotuvda bor', 'в наличии') : W::t('sotuvda yo‘q', 'нет в наличии')) . '</small></b>'
+                . '<span>' . W::price($o['price']) . ($d > 0 ? '<small>+' . e(W::price($d)) . '</small>' : '<small class="ok">' . e(W::t('eng arzon', 'минимум')) . '</small>') . '</span><i aria-hidden="true">↗</i></a>';
             $i++;
         }
         $h .= '</div>';
     }
     $h .= '<p class="muted note">' . e(W::t('Narx va mavjudlik do‘kon saytida tekshirilgan vaqtdagi holatda. Xariddan oldin do‘kon saytida tekshiring.', 'Цена и наличие указаны на момент проверки. Перед покупкой уточните на сайте магазина.')) . '</p>'
-        . v_report($key, array_keys($offers)) . '</aside></div></section>';
+        . v_report($key, array_keys($offers)) . '</div><aside class="pdp__side" id="malumot"><h2 class="mini">' . e(W::t('Qisqacha ma‘lumot', 'Кратко о товаре')) . '</h2><dl class="specs2">';
+    foreach ($rows as [$k, $v]) $h .= '<div><dt>' . e($k) . '</dt><dd>' . e((string) $v) . '</dd></div>';
+    $h .= '</dl></aside></div></section>';
     $h .= '<nav class="wrap ptabs" aria-label="' . e(W::t('Sahifa bo‘limlari', 'Разделы страницы')) . '"><a href="#narxlar">' . e(W::t('Narxlar', 'Цены')) . '</a><a href="#tarix">' . e(W::t('Narx tarixi', 'История цены')) . '</a><a href="#malumot">' . e(W::t('Ma‘lumot', 'Данные')) . '</a><a href="#savollar">' . e(W::t('Savollar', 'Вопросы')) . '</a></nav>';
 
     $chart = v_chart($key);
