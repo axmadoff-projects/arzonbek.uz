@@ -282,21 +282,7 @@ return [
             'max_pages' => 30,
             'pause_ms' => 10000,
         ],
-        'ispace' => [
-            'name' => 'iSpace',
-            'site' => 'https://ispace.uz',
-            'color' => '#1d1d1f',
-            // Apple partner. robots.txt closes URLs with "?", so only the first page of each iPhone category.
-            'list' => ['https://ispace.uz/category/iphone', 'https://ispace.uz/category/iphone-17', 'https://ispace.uz/category/iphone-17-air', 'https://ispace.uz/category/iphone-17e', 'https://ispace.uz/category/iphone-18-pro', 'https://ispace.uz/category/iphone-series-16', 'https://ispace.uz/category/iphone-series-17-pro', 'https://ispace.uz/category/iphone-series-18-pro', 'https://ispace.uz/category/iphone-duo'],
-            'page' => '',
-            'parser' => 'parseLd',
-            'name_match' => '~iphone~iu',
-            'name_skip' => '~чехол|case|стекло~iu',
-            'max_pages' => 1,
-            'pause_ms' => 2000,
-            'tablets' => ['list' => ['https://ispace.uz/category/ipad', 'https://ispace.uz/category/ipad-10', 'https://ispace.uz/category/ipad-air', 'https://ispace.uz/category/ipad-mini', 'https://ispace.uz/category/ipad-mini-a20pro', 'https://ispace.uz/category/ipad-pro'],
-                'page' => '', 'parser' => 'parseLd', 'name_match' => '~ipad~iu', 'name_skip' => '~чехол|case|стекло|pencil|keyboard|клавиатур~iu', 'max_pages' => 1],
-        ],
+        // iSpace removed 12-21: ispace.uz is behind a Cloudflare challenge (403), no prices could be read.
         'kattachegirma' => [
             'name' => 'Katta Chegirma',
             'site' => 'https://kattachegirma.uz',
