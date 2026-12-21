@@ -1565,3 +1565,12 @@ html{scroll-padding-top:80px}
 /* Section icons: draw the circle as a background so the artwork is never clipped by border-radius */
 .tile7 img{border-radius:0;background:radial-gradient(circle closest-side,var(--soft) 98%,transparent 100%);padding:13px;width:88px;height:88px;overflow:visible}
 @media (max-width:720px){.tile7 img{width:60px;height:60px;padding:7px}}
+/* Hero contrast: solid tiles and chips instead of translucent white-on-indigo */
+.hero .facts li{background:#fff;border:0;color:var(--sub)}
+.hero .facts li b{color:var(--blue-d)}
+.hero .chip{background:#fff;color:var(--ink)}
+.hero .qchips span{color:#fff;font-weight:600}
+.hero .qchips button{background:#fff;border-color:#fff;color:var(--ink)}
+.hero .qchips button:hover{background:var(--tint);color:var(--blue-d)}
+[data-theme=dark] .hero .facts li,[data-theme=dark] .hero .chip,[data-theme=dark] .hero .qchips button{background:var(--bg);color:var(--ink)}
+.hero .facts b{letter-spacing:0;font-weight:700;font-variant-numeric:tabular-nums}
