@@ -1574,3 +1574,15 @@ html{scroll-padding-top:80px}
 .hero .qchips button:hover{background:var(--tint);color:var(--blue-d)}
 [data-theme=dark] .hero .facts li,[data-theme=dark] .hero .chip,[data-theme=dark] .hero .qchips button{background:var(--bg);color:var(--ink)}
 .hero .facts b{letter-spacing:0;font-weight:700;font-variant-numeric:tabular-nums}
+/* Hero compact (12-21): less empty space; the mascot glow washed out the chips and search button */
+.hero__m::before{display:none}
+@media (min-width:721px){
+.hero{padding:28px 40px;gap:16px}
+.hero h1{margin:12px 0 16px;font-size:clamp(28px,3vw,42px)}
+.search--hero{height:58px}.search--hero .search__go{width:46px;height:46px}
+.qchips{margin-top:12px}
+.hero .facts{margin-top:16px}
+.hero .facts li{padding:8px 16px;min-width:130px}
+.hero .facts b{font-size:22px}
+.hero__m img{width:170px;height:auto}
+}
