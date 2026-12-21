@@ -608,16 +608,3 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
   }));
   row.addEventListener('mouseleave', () => row.style.setProperty('--po', '0'));
 })();
-
-// Hero deals: rotate the cards every 5s.
-(() => {
-  const d = document.querySelector('[data-deals]'); if (!d) return;
-  const c = [...d.querySelectorAll('.deal')], dots = [...d.querySelectorAll('.deals__d i')]; if (c.length < 2) { dots.forEach((x) => x.hidden = true); return; }
-  let n = 0;
-  const show = (i) => { n = i; c.forEach((x, j) => x.classList.toggle('is-on', j === i)); dots.forEach((x, j) => x.classList.toggle('is-on', j === i)); };
-  show(0);
-  let t = setInterval(() => show((n + 1) % c.length), 5000);
-  d.addEventListener('mouseenter', () => clearInterval(t));
-  d.addEventListener('mouseleave', () => { t = setInterval(() => show((n + 1) % c.length), 5000); });
-  dots.forEach((x, j) => x.addEventListener('click', () => show(j)));
-})();
