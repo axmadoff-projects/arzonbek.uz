@@ -104,7 +104,7 @@ function v_showcase(): string
             if ($j === 4) $rows .= '<details class="rows__more"><summary>' . e(W::t("Yana $more ta do‘kon", 'Ещё ' . $more . ' ' . W::plural($more, 'магазин', 'магазина', 'магазинов'))) . '</summary><div class="rows">';
             $rows .= '<a class="orow' . ($j === 0 && count($offers) > 1 ? ' is-best' : '') . '" href="' . W::go($s, $k) . '" rel="nofollow noopener" target="_blank">' . W::av($s)
                 // marketplaces count every seller listing as a colour: "102 colours" misleads, so large counts are hidden
-                . '<span class="orow__n"><b>' . e(W::store($s)['name']) . '</b><small>' . e(W::ago((int) $o['seen'])) . (((int) ($o['colors'] ?? 1) > 1 && (int) $o['colors'] <= 12) ? ' · ' . e(W::t($o['colors'] . ' xil rang', $o['colors'] . ' ' . W::plural((int) $o['colors'], 'цвет', 'цвета', 'цветов'))) : '') . '</small></span>'
+                . '<span class="orow__n"><b>' . e(W::store($s)['name']) . '</b><small>' . e(W::ago((int) $o['seen'])) . '</small></span>'
                 . '<span class="orow__p"><b>' . W::price($o['price']) . '</b>' . ($j === 0 && $d > 0 ? '<small>' . e(W::t('eng arzoni', 'дешевле всех')) . '</small>' : ($d > 0 ? '<small>+' . e(W::mln($o['price'] - $lo)) . '</small>' : '')) . '</span><i aria-hidden="true">↗</i></a>';
             $j++;
         }
@@ -342,7 +342,6 @@ function v_category(array $f = [], bool $brandPage = false): string
     }
     $h .= ''
         . '<label class="cmp"><input type="checkbox" name="all" value="1"' . ($f['all'] === '1' ? ' checked' : '') . '>' . e(W::t('Sotuvda yo‘qlari ham', 'И нет в наличии')) . '</label>'
-        . '<label class="cmp"><input type="checkbox" name="mo" value="1"' . ($f['mo'] === '1' ? ' checked' : '') . '>' . e(W::t('Bo‘lib to‘lash bor', 'Есть рассрочка')) . '</label>'
         . '<label>' . e(W::t('Saralash', 'Сортировка')) . ' <select name="sort">';
     foreach (['price' => W::t('Avval arzoni', 'Сначала дешёвые'), '-price' => W::t('Avval qimmati', 'Сначала дорогие'), 'gap' => W::t('Farqi katta', 'Большая разница'), 'new' => W::t('Yangi qo‘shilganlar', 'Новые на сайте')] as $v => $l) {
         $h .= '<option value="' . $v . '"' . ($f['sort'] === $v ? ' selected' : '') . '>' . e($l) . '</option>';
@@ -354,7 +353,6 @@ function v_category(array $f = [], bool $brandPage = false): string
     if ($f['brand'] !== '' && !$brandPage) $sel[] = [$f['brand'], ['brand' => '']];
     if ($f['price'] !== '') { [$a, $b] = array_map('intval', explode('-', $f['price'])); $sel[] = [W::bandLabel($a, $b), ['price' => '']]; }
     if ($f['rom'] !== '') $sel[] = [W::size(['kind' => W::$kind, 'rom' => (int) $f['rom']]), ['rom' => '']];
-    if ($f['mo'] === '1') $sel[] = [W::t('Bo‘lib to‘lash', 'Рассрочка'), ['mo' => '']];
     if ($f['all'] === '1') $sel[] = [W::t('Sotuvda yo‘qlari ham', 'И нет в наличии'), ['all' => '']];
     if ($sel) {
         $h .= '<div class="fsel">';
@@ -413,37 +411,28 @@ function v_product(string $key): string
     $n = count($offers);
     $live = W::live($p);
     $hi = max(array_column($live, 'price'));
-    $h .= '<p class="today">' . e(W::t('Bugun, ' . W::day(time()) . ': ', 'Сегодня, ' . W::day(time()) . ': '))
-        . ($n > 1 && $hi > $best['price'] ? '<b>' . e(W::t(W::price($best['price']) . 'dan ' . W::price($hi) . 'gacha', 'от ' . W::price($best['price']) . ' до ' . W::price($hi))) . '</b>' : '<b>' . e(W::price($best['price'])) . '</b>')
-        . ', ' . e(W::inStores($n)) . '.</p>';
-    $h .= '<div class="best' . ($best['avail'] ? '' : ' best--off') . '"><p class="best__t">' . v_mascot(40, 52) . e($n > 1 ? W::t('Arzonbek topdi: eng arzoni', 'Arzonbek нашёл: дешевле всего') : W::t('Arzonbek topgan narx', 'Цена, которую нашёл Arzonbek')) . '</p>'
+    $h .= '<div class="best' . ($best['avail'] ? '' : ' best--off') . '"><p class="best__t">' . e($n > 1 ? W::t('Eng arzon narx', 'Самая низкая цена') : W::t('Topilgan narx', 'Найденная цена')) . '</p>'
         . '<p class="best__p">' . W::price($best['price']) . '</p>'
-        . '<p class="best__s">' . W::av($sid) . '<b>' . e(W::store($sid)['name']) . '</b><span class="muted">· ' . ($best['avail'] ? e(W::t('sotuvda bor', 'в наличии')) : e(W::t('hozir sotuvda yo‘q', 'сейчас нет в наличии'))) . ' · ' . e(W::t('tekshirildi ', 'проверено ') . W::ago((int) $best['seen'])) . '</span></p>'
+        . '<p class="best__s">' . W::av($sid) . '<b>' . e(W::store($sid)['name']) . '</b><span class="muted">· ' . ($best['avail'] ? e(W::t('sotuvda bor', 'в наличии')) : e(W::t('hozir sotuvda yo‘q', 'сейчас нет в наличии'))) . '</span></p>'
         . '<a class="pill pill--blue pill--wide" href="' . W::go($sid, $key) . '" rel="nofollow noopener" target="_blank">' . e(W::t('Do‘konga o‘tish ↗', 'Перейти в магазин ↗')) . '</a>';
-    if ($mo = W::month($p)) $h .= '<p class="best__mo">' . e(W::t('Bo‘lib to‘lash: ', 'Рассрочка: ') . W::perMonth($mo[0]) . ' · ' . W::store($mo[1])['name']) . '</p>';
-    if ($n > 1) {
-        $save = end($offers)['price'] - $best['price'];
-        if ($save > 0) $h .= '<p class="best__save">' . e(W::t('Eng qimmatiga nisbatan ' . W::price($save) . ' tejab qolasiz', 'Экономия ' . W::price($save) . ' против самой высокой цены')) . '</p>';
-    } else {
-        $h .= '<p class="best__note">' . e(W::t('Hozircha bu modelni faqat bitta do‘kondan topdim. Yangi do‘konlar ulanganda solishtirish shu yerda chiqadi.', 'Пока нашёл эту модель только в одном магазине. Подключим новые — сравнение появится здесь.')) . '</p>';
-    }
+    if ($n > 1 && ($save = end($offers)['price'] - $best['price']) > 0) $h .= '<p class="best__save">' . e(W::t('Eng qimmatidan ' . W::price($save) . ' arzon', 'Дешевле самой дорогой на ' . W::price($save))) . '</p>';
     $h .= '</div></div></section>';
 
     $h .= '<section class="wrap reveal" id="narxlar">' . v_two(W::t('Barcha narxlar.', 'Все цены.'), W::t("$n ta do‘kon.", $n . ' ' . W::plural($n, 'магазин', 'магазина', 'магазинов') . '.')) . '<div class="table">';
     $i = 0;
     foreach ($offers as $s => $o) {
         $h .= '<div class="tr' . ($i === 0 && $o['avail'] ? ' is-best' : '') . '"><span class="td-n">' . W::av($s) . '<b>' . e(W::store($s)['name']) . '</b></span><b class="td-p">' . W::price($o['price']) . '</b>'
-            . '<span class="td-d">' . ($o['avail'] ? e(W::t('Sotuvda bor', 'В наличии')) : e(W::t('Sotuvda yo‘q', 'Нет в наличии'))) . (((int) ($o['colors'] ?? 1) > 1 && (int) $o['colors'] <= 12) ? ' · ' . e(W::t($o['colors'] . ' xil rang', $o['colors'] . ' ' . W::plural((int) $o['colors'], 'цвет', 'цвета', 'цветов'))) : '') . (!empty($o['month']) ? ' · ' . e(W::perMonth((int) $o['month'])) : '') . '</span>'
+            . '<span class="td-d">' . ($o['avail'] ? e(W::t('Sotuvda bor', 'В наличии')) : e(W::t('Sotuvda yo‘q', 'Нет в наличии'))) . '</span>'
             . '<span class="td-t muted">' . e(W::ago((int) $o['seen'])) . '</span>'
             . '<a class="pill pill--sm' . ($i === 0 ? ' pill--blue' : '') . '" href="' . W::go($s, $key) . '" rel="nofollow noopener" target="_blank">' . e(W::t('Do‘konga o‘tish ↗', 'В магазин ↗')) . '</a></div>';
         $i++;
     }
-    $h .= '</div><p class="muted note">' . e(W::t('Narx va mavjudlik do‘kon saytida tekshirilgan vaqtdagi holatda. Bo‘lib to‘lash muddati va shartlari do‘konga bog‘liq. Xariddan oldin do‘kon saytida tekshiring.', 'Цена и наличие указаны на момент проверки. Срок и условия рассрочки зависят от магазина. Перед покупкой уточните на сайте магазина.')) . '</p>'
+    $h .= '</div><p class="muted note">' . e(W::t('Narx va mavjudlik do‘kon saytida tekshirilgan vaqtdagi holatda. Xariddan oldin do‘kon saytida tekshiring.', 'Цена и наличие указаны на момент проверки. Перед покупкой уточните на сайте магазина.')) . '</p>'
         . v_report($key, array_keys($offers)) . '</section>';
 
     $chart = v_chart($key);
     $hh = W::$hist[$key] ?? [];
-    $h .= '<section class="wrap">' . v_two(W::t('Narx tarixi.', 'История цены.'), W::t('Eng arzon narx kunlar bo‘yicha.', 'Минимальная цена по дням.')) . '<div class="histbox">';
+    $h .= '<section class="wrap pgrid"><div>' . v_two(W::t('Narx tarixi.', 'История цены.'), W::t('Kunlar bo‘yicha.', 'По дням.')) . '<div class="histbox">';
     if ($chart) {
         $vals = array_values($hh);
         $h .= '<div class="stats stats--3"><div><small>' . e(W::t('Eng past', 'Минимум')) . '</small><b>' . W::price(min($vals)) . '</b></div><div><small>' . e(W::t('Eng yuqori', 'Максимум')) . '</small><b>' . W::price(max($vals)) . '</b></div><div><small>' . e(W::t('Kuzatilmoqda', 'Отслеживаем')) . '</small><b>' . e(W::t(count($vals) . ' kun', count($vals) . ' ' . W::plural(count($vals), 'день', 'дня', 'дней'))) . '</b></div></div>' . $chart;
@@ -451,7 +440,20 @@ function v_product(string $key): string
         if (count(W::live($p)) > 1) $h .= '<h3 class="panel__h">' . e(W::t('Bugun do‘konlar bo‘yicha', 'Сегодня по магазинам')) . '</h3>' . v_bars($p, $key);
         $h .= '<div class="histempty">' . v_mascot(90, 116) . '<p>' . e(W::t('Narx tarixini ' . W::day(strtotime(array_key_first($hh) ?? W::$today)) . 'dan beri yig‘yapman. Bir necha kundan keyin bu yerda grafik paydo bo‘ladi.', 'Собираю историю цены с ' . W::day(strtotime(array_key_first($hh) ?? W::$today)) . '. Через несколько дней здесь появится график.')) . '</p></div>';
     }
-    $h .= '</div></section>';
+    $h .= '</div></div>';
+    $vals2 = array_column($offers, 'price');
+    $rows = [[W::t('Brend', 'Бренд'), $p['brand']], [W::t('Model', 'Модель'), $p['model'] ?? $p['name']]];
+    if (W::spec($p) !== '') $rows[] = [W::dimLabel(), W::spec($p)];
+    $rows[] = [W::t('Do‘konlarda', 'В магазинах'), (string) $n];
+    $rows[] = [W::t('Eng arzon', 'Минимум'), W::price(min($vals2))];
+    if ($n > 1) {
+        $rows[] = [W::t('Eng qimmat', 'Максимум'), W::price(max($vals2))];
+        $rows[] = [W::t('Farq', 'Разница'), W::price(max($vals2) - min($vals2))];
+    }
+    if (!empty($p['first'])) $rows[] = [W::t('Kuzatuv boshlandi', 'Отслеживаем с'), W::day((int) $p['first'])];
+    $h .= '<div>' . v_two(W::t('Ma‘lumot.', 'Данные.'), W::t('Qisqacha.', 'Кратко.')) . '<dl class="specs2">';
+    foreach ($rows as [$k, $v]) $h .= '<div><dt>' . e($k) . '</dt><dd>' . e((string) $v) . '</dd></div>';
+    $h .= '</dl></div></section>';
 
     $ser = W::dim() !== 'mem' ? [] : W::seriesModels($p);
     if (count($ser) >= 2) {
@@ -522,7 +524,6 @@ function v_compare(array $keys): string
         [W::t('Eng arzon narx', 'Самая низкая цена'), fn($p) => W::price(W::low($p)), fn($p) => -W::low($p)],
         [W::t('Eng qimmat narx', 'Самая высокая цена'), fn($p) => W::price(max(array_column($p['offers'], 'price'))), null],
         [W::t('Narxlar farqi', 'Разброс цен'), fn($p) => ($d = W::spread($p)[2]) > 0 ? W::price($d) : '—', null],
-        [W::t('Bo‘lib to‘lash', 'Рассрочка'), fn($p) => ($m = W::month($p)) ? W::perMonth($m[0]) : '—', fn($p) => ($m = W::month($p)) ? -$m[0] : null],
         ...(W::isTv() ? [
             [W::t('Diagonal', 'Диагональ'), fn($p) => W::size($p) . ' (' . round($p['rom'] * 2.54) . ' sm)', fn($p) => $p['rom']],
             [W::t('1 dyuym narxi', 'Цена за 1 дюйм'), fn($p) => W::price((int) round(W::low($p) / max(1, $p['rom']))), fn($p) => -W::low($p) / max(1, $p['rom'])],

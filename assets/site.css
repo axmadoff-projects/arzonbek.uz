@@ -1491,3 +1491,23 @@ a.soc__a:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(20,20,43,.
 .pg-product .card__img img{height:auto;max-height:146px;max-width:100%}
 .pg-product .card{padding:12px;gap:8px}
 @media (max-width:900px){.pg-product .series{grid-template-columns:repeat(2,minmax(0,1fr))}.pg-product .gallery{min-height:260px}}
+/* Quiet product page (12-21) */
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.pgrid>div{display:flex;flex-direction:column;min-width:0}
+.pgrid .histbox,.pgrid .specs2{flex:1}
+.specs2{margin:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);overflow:hidden}
+.specs2>div{display:flex;justify-content:space-between;gap:16px;padding:9px 16px;border-top:1px solid var(--line);font-size:14px}
+.specs2>div:first-child{border-top:0}
+.specs2 dt{color:var(--sub)}.specs2 dd{margin:0;font-weight:600;text-align:right}
+.pg-product .best{background:var(--bg);border:1px solid var(--line);gap:6px}
+.pg-product .best__t{color:var(--sub);font-weight:600}
+.pg-product .best__s{font-size:14px}
+.pg-product .best .pill{margin-top:4px}
+.pg-product .best__save{color:var(--green-d);font-size:13px;font-weight:600}
+.pg-product .tr.is-best{background:var(--green-s)}
+.pg-product .table .td-t{display:none}
+.pg-product .tr{grid-template-columns:2fr 1.6fr 1.4fr auto}
+@media (max-width:900px){.pgrid{grid-template-columns:1fr}}
+.pg-product .histempty img,.pg-product .histempty svg{display:none}
+.pg-product .histempty{padding:8px 0 0;color:var(--sub);font-size:13px}
+.pg-product .histempty p{max-width:none}

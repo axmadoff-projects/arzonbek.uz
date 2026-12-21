@@ -168,10 +168,10 @@ foreach (['uz', 'ru'] as $lang) {
     $pp = v_product('honor-600-pro-512');
     check(str_contains($pp, 'href="/go/texnomart/honor-600-pro-512/"') && !str_contains($pp, 'https://b/1'), "$lang product: store link via /go/");
     check(str_contains($pp, '10' . "\u{00A0}" . '500' . "\u{00A0}" . '000'), "$lang product: price formatted");
-    check(str_contains($pp, '990' . "\u{00A0}" . '000') && str_contains($pp, 'class="today"') && str_contains($pp, 'class="series"'), "$lang product: instalment, today line, series");
-    check((W::previous(W::product('honor-600-pro-512'))['model'] ?? '') === '500 Pro' && count(v_product_faq('honor-600-pro-512')) === 4, "$lang product: previous model and data FAQ");
+    check(str_contains($pp, 'class="series"') && str_contains($pp, 'class="specs2"') && !str_contains($pp, 'best__mo'), "$lang product: series, specs, no instalment");
+    check((W::previous(W::product('honor-600-pro-512'))['model'] ?? '') === '500 Pro' && count(v_product_faq('honor-600-pro-512')) === 3, "$lang product: previous model and data FAQ");
     check(str_contains($pp, 'action="' . W::url('xato/') . '"') , "$lang product: error report form");
-    check(str_contains(v_partners('bad', ['shop' => '<b>']), '&lt;b&gt;') && str_contains(v_category(), 'data-month="1"'), "$lang partners: old input escaped; catalog has instalment flag");
+    check(str_contains(v_partners('bad', ['shop' => '<b>']), '&lt;b&gt;'), "$lang partners: old input escaped");
     $fq = W::filterFromQuery(['sort' => 'evil', 'page' => '-3', 'brand' => '<x>', 'price' => '1-2', 'all' => 'yes']);
     check($fq['sort'] === 'price' && $fq['page'] === 1 && $fq['brand'] === '' && $fq['price'] === '1-2' && $fq['all'] === '', "$lang filters: query cleaned");
     $fb = array_key_first(array_count_values(array_column(W::$cat['products'], 'brand')));

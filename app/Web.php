@@ -211,16 +211,8 @@ final class W
         return $out;
     }
 
-    /** Lowest monthly instalment among offers that show one: [sum, store id] or null. */
-    public static function month(array $p): ?array
-    {
-        $best = null;
-        foreach ($p['offers'] as $s => $o) {
-            $m = (int) ($o['month'] ?? 0);
-            if ($m > 0 && ($o['avail'] ?? true) && ($best === null || $m < $best[0])) $best = [$m, $s];
-        }
-        return $best;
-    }
+    /** Instalments are not shown on the site (user, 12-21). */
+    public static function month(array $p): ?array { return null; }
     public static function perMonth(int $n): string { return self::t('oyiga ' . self::price($n) . 'dan', 'от ' . self::price($n) . '/мес'); }
 
     /** Series of a model: brand + the letters before the model number ("Galaxy A57" -> "galaxy a"). */
@@ -408,7 +400,7 @@ final class W
     {
         $str = fn($k, $re) => is_string($q[$k] ?? null) && preg_match($re, $q[$k]) ? $q[$k] : '';
         return ['brand' => mb_substr($str('brand', '~^[\p{L}\p{N} .&+-]{1,40}$~u'), 0, 40), 'price' => $str('price', '~^\d{1,9}-\d{1,9}$~'), 'rom' => $str('rom', '~^\d{1,5}$~'),
-            'all' => ($q['all'] ?? '') === '1' ? '1' : '', 'mo' => ($q['mo'] ?? '') === '1' ? '1' : '', 'sort' => in_array($q['sort'] ?? '', ['-price', 'new', 'gap'], true) ? $q['sort'] : 'price',
+            'all' => ($q['all'] ?? '') === '1' ? '1' : '', 'mo' => '', 'sort' => in_array($q['sort'] ?? '', ['-price', 'new', 'gap'], true) ? $q['sort'] : 'price',
             'page' => max(1, min(500, (int) ($q['page'] ?? 1)))];
     }
 
