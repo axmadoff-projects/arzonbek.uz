@@ -608,26 +608,3 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
   }));
   row.addEventListener('mouseleave', () => row.style.setProperty('--po', '0'));
 })();
-
-// Home hero slider: autoplay 7s, pauses on hover/focus, arrows + dots, swipe.
-(() => {
-  const root = document.querySelector('[data-slides]'); if (!root) return;
-  const s = [...root.querySelectorAll('.slide')], dots = [...root.querySelectorAll('.slides__dots i')];
-  if (s.length < 2 || !dots.length) return;
-  let n = 0, t = null;
-  const show = (i) => {
-    n = (i + s.length) % s.length;
-    s.forEach((x, j) => { const on = j === n; x.classList.toggle('is-on', on); x.setAttribute('aria-hidden', on ? 'false' : 'true'); x.querySelectorAll('a,button,input').forEach((a) => a.tabIndex = on ? 0 : -1); });
-    dots.forEach((x, j) => x.classList.toggle('is-on', j === n));
-  };
-  const stop = () => { clearInterval(t); t = null; };
-  const play = () => { stop(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches && innerWidth > 720) t = setInterval(() => show(n + 1), 7000); };
-  root.querySelectorAll('.slides__btn').forEach((b) => b.addEventListener('click', () => { show(n + +b.dataset.dir); play(); }));
-  dots.forEach((d, j) => d.addEventListener('click', () => { show(j); play(); }));
-  root.addEventListener('mouseenter', stop); root.addEventListener('mouseleave', play);
-  root.addEventListener('focusin', stop); root.addEventListener('focusout', play);
-  let x0 = null;
-  root.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-  root.addEventListener('touchend', (e) => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) { show(n + (d < 0 ? 1 : -1)); play(); } x0 = null; });
-  show(0); play();
-})();
