@@ -1511,3 +1511,6 @@ a.soc__a:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(20,20,43,.
 .pg-product .histempty img,.pg-product .histempty svg{display:none}
 .pg-product .histempty{padding:8px 0 0;color:var(--sub);font-size:13px}
 .pg-product .histempty p{max-width:none}
+.pagehead .kpis>div{padding:12px 16px;border-radius:14px}
+.pagehead .kpis b{font-size:24px}
+.shops .shop__nums div{padding:8px}

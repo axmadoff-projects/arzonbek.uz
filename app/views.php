@@ -555,31 +555,36 @@ function v_compare(array $keys): string
 
 function v_stores(): string
 {
-    $total = count(W::$cat['products']);
+    $total = W::total();
     $rows = [];
     foreach (W::$config['stores'] as $id => $s) {
-        $n = 0; $cheap = 0; $months = 0;
-        foreach (W::$cat['products'] as $p) {
-            if (!isset($p['offers'][$id])) continue;
-            $n++;
-            if (count($p['offers']) > 1 && W::best($p)[0] === $id) $cheap++;
-            if (!empty($p['offers'][$id]['month'])) $months++;
+        $n = 0; $cheap = 0; $secs = 0; $ok = 0;
+        foreach (W::$cats as $kind => $c) {
+            $has = 0;
+            foreach ($c['products'] as $p) {
+                if (!isset($p['offers'][$id])) continue;
+                $n++; $has = 1;
+                if (count($p['offers']) > 1 && W::best($p)[0] === $id) $cheap++;
+            }
+            $secs += $has;
+            $ok = max($ok, (int) (W::$statuses[$kind][$id]['ok'] ?? 0));
         }
-        $rows[$id] = [$s, W::$status[$id] ?? [], $n, $cheap, $months];
+        $rows[$id] = [$s, ['ok' => $ok], $n, $cheap, $secs];
     }
     uasort($rows, fn($a, $b) => $b[2] <=> $a[2]);
-    $live = count(array_filter($rows, fn($r) => !empty($r[1]['ok'])));
+    $live = count(array_filter($rows, fn($r) => $r[2] > 0));
+    $nsec = count(W::$cats);
     $h = '<section class="wrap pagehead"><nav class="crumbs"><a href="' . W::url() . '">' . e(W::t('Bosh sahifa', 'Главная')) . '</a> / ' . e(W::t('Do‘konlar', 'Магазины')) . '</nav>'
         . '<h1 class="two">' . e(W::t('Do‘konlar.', 'Магазины.')) . ' <span>' . e(W::t('Narxlar qayerdan olinadi.', 'Откуда берутся цены.')) . '</span></h1>'
-        . '<div class="kpis"><div><b data-count="' . count($rows) . '">' . count($rows) . '</b><small>' . e(W::t('do‘kon ulangan', 'магазинов подключено')) . '</small></div><div><b data-count="' . $live . '">' . $live . '</b><small>' . e(W::t('hozir ishlayapti', 'работают сейчас')) . '</small></div><div><b data-count="' . $total . '">' . $total . '</b><small>' . e(W::t('model', 'моделей')) . '</small></div><div><b>3 ' . e(W::t('soat', 'ч')) . '</b><small>' . e(W::t('yangilanish oralig‘i', 'интервал обновления')) . '</small></div></div></section>';
+        . '<div class="kpis"><div><b data-count="' . $live . '">' . $live . '</b><small>' . e(W::t('do‘kon ishlayapti', W::plural($live, 'магазин работает', 'магазина работают', 'магазинов работают'))) . '</small></div><div><b data-count="' . $nsec . '">' . $nsec . '</b><small>' . e(W::t('bo‘lim', W::plural($nsec, 'раздел', 'раздела', 'разделов'))) . '</small></div><div><b data-count="' . $total . '">' . $total . '</b><small>' . e(W::t('model', W::plural($total, 'модель', 'модели', 'моделей'))) . '</small></div><div><b>3 ' . e(W::t('soat', 'ч')) . '</b><small>' . e(W::t('yangilanish oralig‘i', 'интервал обновления')) . '</small></div></div></section>';
     $h .= '<section class="wrap"><div class="shops">';
-    foreach ($rows as $id => [$s, $st, $n, $cheap, $months]) {
+    foreach ($rows as $id => [$s, $st, $n, $cheap, $secs]) {
         $ok = !empty($st['ok']);
         $share = $total ? max(2, (int) round($n / $total * 100)) : 0;
         $h .= '<article class="shop reveal" id="' . e($id) . '" style="--c:' . e($s['color']) . '">'
             . '<div class="shop__top"><span class="shop__av">' . e(mb_substr($s['name'], 0, 1)) . '</span><div><h2>' . e($s['name']) . '</h2><a href="' . e($s['site']) . '" rel="nofollow noopener" target="_blank" class="muted">' . e((string) parse_url($s['site'], PHP_URL_HOST)) . ' ↗</a></div>'
             . '<span class="state' . ($ok ? ' is-ok' : '') . '"><i aria-hidden="true"></i>' . e($ok ? W::t('Ishlayapti', 'Работает') : W::t('Ulanmoqda', 'Подключается')) . '</span></div>'
-            . '<div class="shop__nums"><div><b>' . $n . '</b><small>' . e(W::t('model', W::plural($n, 'модель', 'модели', 'моделей'))) . '</small></div><div><b>' . $cheap . '</b><small>' . e(W::t('eng arzoni shu yerda', 'здесь дешевле всех')) . '</small></div><div><b>' . $months . '</b><small>' . e(W::t('bo‘lib to‘lash bilan', 'с рассрочкой')) . '</small></div></div>'
+            . '<div class="shop__nums"><div><b>' . $n . '</b><small>' . e(W::t('model', W::plural($n, 'модель', 'модели', 'моделей'))) . '</small></div><div><b>' . $cheap . '</b><small>' . e(W::t('eng arzoni shu yerda', 'здесь дешевле всех')) . '</small></div><div><b>' . $secs . '</b><small>' . e(W::t('bo‘lim', W::plural($secs, 'раздел', 'раздела', 'разделов'))) . '</small></div></div>'
             . '<div class="shop__bar" title="' . e(W::t('Katalogdagi ulushi', 'Доля в каталоге')) . '"><i style="width:' . $share . '%"></i></div>'
             . '<p class="muted">' . e($ok ? W::t(W::ago((int) $st['ok']) . ' yangilandi', 'Обновлено ' . W::ago((int) $st['ok'])) : W::t('Narxlar tez orada chiqadi', 'Цены скоро появятся')) . '</p></article>';
     }
