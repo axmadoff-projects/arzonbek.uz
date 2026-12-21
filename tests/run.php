@@ -198,7 +198,7 @@ foreach (['uz', 'ru'] as $lang) {
     ob_start(); require __DIR__ . '/../app/404.php'; $nf = (string) ob_get_clean();
     check(str_contains($nf, 'noindex') && str_contains($nf, $T['nf_h']), "$lang: 404 page");
 }
-foreach (['og-c-uz.jpg', 'og-c-ru.jpg'] as $f) {
+foreach (['og-p-uz.jpg', 'og-p-ru.jpg'] as $f) {
     $s = @getimagesize(__DIR__ . '/../assets/' . $f);
     check($s && $s[0] === 1200 && $s[1] === 630, "$f is 1200x630");
 }
