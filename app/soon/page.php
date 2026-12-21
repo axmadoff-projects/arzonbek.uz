@@ -18,7 +18,7 @@ $demoSave = max($demoPrices) - min($demoPrices);
 $ld = [
     '@context' => 'https://schema.org',
     '@graph' => [
-        ['@type' => 'Organization', '@id' => $site . '/#org', 'name' => 'Arzonbek', 'url' => $site . '/', 'logo' => $site . '/assets/icon-512.png'],
+        ['@type' => 'Organization', '@id' => $site . '/#org', 'name' => 'Arzonbek', 'url' => $site . '/', 'logo' => $site . '/assets/icon-c-512.png'],
         ['@type' => 'WebSite', '@id' => $site . '/#site', 'name' => 'Arzonbek', 'url' => $site . '/', 'inLanguage' => ['uz', 'ru'], 'publisher' => ['@id' => $site . '/#org']],
         ['@type' => 'WebPage', '@id' => $self . '#page', 'url' => $self, 'name' => $T['title'], 'description' => $T['desc'], 'inLanguage' => $lang, 'isPartOf' => ['@id' => $site . '/#site']],
     ],
@@ -41,17 +41,17 @@ $js = ['demo' => $config['demo'], 'T' => ['store' => $T['store'], 'checking' => 
 <meta property="og:title" content="<?= $e($T['title']) ?>">
 <meta property="og:description" content="<?= $e($T['desc']) ?>">
 <meta property="og:url" content="<?= $self ?>">
-<meta property="og:image" content="<?= $site ?>/assets/og-<?= $lang ?>.jpg">
+<meta property="og:image" content="<?= $site ?>/assets/og-c-<?= $lang ?>.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="<?= $e($T['og_alt']) ?>">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1652f0">
+<meta name="theme-color" content="#c8471b">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
-<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-c-32.png">
+<link rel="apple-touch-icon" href="/assets/icon-c-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= $asset('soon/style.css') ?>">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
 </head>

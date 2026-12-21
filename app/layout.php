@@ -12,7 +12,7 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
     $self = W::abs($sub);
     $uz = W::abs($sub, 'uz'); $ru = W::abs($sub, 'ru');
     $graph = array_merge([
-        ['@type' => 'Organization', '@id' => $site . '/#org', 'name' => 'Arzonbek', 'url' => $site . '/', 'logo' => $site . '/assets/icon-512.png'],
+        ['@type' => 'Organization', '@id' => $site . '/#org', 'name' => 'Arzonbek', 'url' => $site . '/', 'logo' => $site . '/assets/icon-c-512.png'],
         ['@type' => 'WebSite', '@id' => $site . '/#site', 'name' => 'Arzonbek', 'url' => $site . '/', 'inLanguage' => ['uz', 'ru'], 'publisher' => ['@id' => $site . '/#org']],
         ['@type' => 'WebPage', '@id' => $self . '#page', 'url' => $self, 'name' => $title, 'description' => $desc, 'inLanguage' => W::$lang, 'isPartOf' => ['@id' => $site . '/#site']],
     ], $ld);
@@ -45,19 +45,19 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
 <meta property="og:title" content="<?= e($title) ?>">
 <meta property="og:description" content="<?= e($desc) ?>">
 <meta property="og:url" content="<?= e($self) ?>">
-<meta property="og:image" content="<?= $site ?>/assets/og-<?= W::$lang ?>.jpg">
+<meta property="og:image" content="<?= $site ?>/assets/og-c-<?= W::$lang ?>.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1652f0">
+<meta name="theme-color" content="#c8471b">
 <?php foreach (W::$config['verify'] ?? [] as $name => $code) if ($code !== ''): ?>
 <meta name="<?= e($name) ?>" content="<?= e($code) ?>">
 <?php endif ?>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
-<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-c-32.png">
+<link rel="apple-touch-icon" href="/assets/icon-c-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= W::asset('site.css') ?>">
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
