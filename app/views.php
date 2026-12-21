@@ -27,7 +27,7 @@ function v_card(string $key, array $p, bool $compare = false): string
         . '<h3><a href="' . $href . '">' . e($p['name']) . ' <span>' . e(W::size($p)) . '</span></a></h3>'
         . '<p class="card__price"><b>' . ($n > 1 ? W::from($o['price']) : W::price($o['price'])) . '</b>' . ($mo ? '<small class="card__mo">' . e(W::perMonth($mo[0])) . '</small>' : '') . '</p>'
         . v_dots($p)
-        . '<p class="muted">' . W::inStores($n) . ($d > 0 ? ' · <span class="gap">' . e(W::t(W::mln($d) . ' farq', 'разница ' . W::mln($d))) . '</span>' : ' · ' . W::ago((int) $o['seen'])) . '</p>'
+        . '<p class="muted">' . W::inStores($n) . ($d > 0 ? ' · <span class="gap">' . e(W::t(W::mln($d) . ' farq', 'разница ' . W::mln($d))) . '</span>' : '<span class="card__ago"> · ' . W::ago((int) $o['seen']) . '</span>') . '</p>'
         . '<a class="pill pill--blue" href="' . $href . '">' . e(W::t('Narxlarni ko‘rish', 'Смотреть цены')) . '</a></article>';
 }
 
@@ -205,7 +205,7 @@ function v_home(): string
         . '<div class="hero__m" aria-hidden="true">' . v_mascot(220, 284) . '</div></section>';
 
     // Sections.
-    $h .= '<section class="wrap reveal" id="bolimlar">' . v_two(W::t('Bo‘limlar.', 'Разделы.'), W::t('Nima qidiryapsiz?', 'Что ищете?')) . '<div class="tiles7">' . v_sections() . '</div></section>';
+    $h .= '<section class="wrap reveal sects" id="bolimlar">' . v_two(W::t('Bo‘limlar.', 'Разделы.'), W::t('Nima qidiryapsiz?', 'Что ищете?')) . '<div class="tiles7 is-cut">' . v_sections() . '</div><button type="button" class="m-more" data-more="#bolimlar .tiles7">' . e(W::t('Barcha bo‘limlar', 'Все разделы')) . '</button></section>';
     $h .= v_ticker();
 
     // Where stores differ the most, a tab per section.
@@ -224,7 +224,7 @@ function v_home(): string
     }
     W::useKind($was);
     if ($panels) {
-        $h .= '<section class="wrap reveal"><div class="headrow">' . v_two(W::t('Farq katta.', 'Большая разница.'), W::t('Do‘konlar orasida narxi eng ko‘p farq qiladiganlar.', 'Где цены в магазинах отличаются сильнее всего.'))
+        $h .= '<section class="wrap reveal deals"><div class="headrow">' . v_two(W::t('Farq katta.', 'Большая разница.'), W::t('Do‘konlar orasida narxi eng ko‘p farq qiladiganlar.', 'Где цены в магазинах отличаются сильнее всего.'))
             . ($i > 1 ? '<div class="tabs gtabs" role="tablist" aria-label="' . e(W::t('Bo‘limlar', 'Разделы')) . '">' . $tabs . '</div>' : '') . '</div>' . $panels . '</section>';
     }
 
@@ -325,6 +325,9 @@ function v_category(array $f = [], bool $brandPage = false): string
     // Filters: a plain GET form (works without JS); site.js submits it on change. On phones it opens as a sheet.
     $active = ($f['price'] !== '') + ($f['rom'] !== '') + ($f['mo'] === '1') + ($f['all'] === '1');
     $h .= '<button type="button" class="fbtn" data-fsheet aria-expanded="false" aria-controls="filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' . e(W::t('Filtrlar', 'Фильтры')) . ($active ? ' <b>' . $active . '</b>' : '') . '</button>'
+        . '<nav class="qsort" aria-label="' . e(W::t('Saralash', 'Сортировка')) . '">'
+        . '<a href="' . e(W::listUrl($f, ['sort' => 'price', 'page' => 1])) . '"' . ($f['sort'] === 'price' ? ' aria-current="true"' : '') . '>' . e(W::t('Avval arzoni', 'Дешёвые')) . '</a>'
+        . '<a href="' . e(W::listUrl($f, ['sort' => 'gap', 'page' => 1])) . '"' . ($f['sort'] === 'gap' ? ' aria-current="true"' : '') . '>' . e(W::t('Farqi katta', 'Больше выгода')) . '</a></nav>'
         . '<form class="filters" id="filters" method="get" action="' . ($brandPage ? W::list() . W::slug($f['brand']) . '/' : W::list()) . '">';
     if ($f['brand'] !== '' && !$brandPage) $h .= '<input type="hidden" name="brand" value="' . e($f['brand']) . '">';
     $h .= '<label>' . e(W::t('Narx', 'Цена')) . ' <select name="price"><option value="">' . e(W::t('Istalgan', 'Любая')) . '</option>';

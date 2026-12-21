@@ -1586,3 +1586,32 @@ html{scroll-padding-top:80px}
 .hero .facts b{font-size:22px}
 .hero__m img{width:170px;height:auto}
 }
+/* Mobile 12-21: the goal is to reach the best deal fast */
+.m-more{display:none}
+@media (max-width:720px){
+/* home: deals right after the hero, sections cut to 8 with a "show all" button, no ticker */
+.pg-home #main{display:flex;flex-direction:column}
+.pg-home .hero{order:-3}.pg-home .deals{order:-2}
+.pg-home .ticker{display:none}
+.tiles7.is-cut .tile7:nth-child(n+9){display:none}
+.m-more{display:block;width:100%;margin-top:10px;min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);font-weight:700;font-size:15px;color:var(--blue-d)}
+.tile7 b{font-size:13px;overflow-wrap:anywhere;hyphens:auto}
+.tile7 small{font-size:12px}
+.brands .brand:nth-child(n+10){display:none}
+/* list: the product list starts right after the title (no big showcase card) */
+.top--cat{display:none}
+.card .muted{font-size:12px}
+/* product: smaller photo, price block first; sticky bar already shows the price */
+.pg-product .gallery{max-height:190px;min-height:0;aspect-ratio:auto}
+.pg-product .gallery img{max-height:170px;width:auto;margin:0 auto}
+.pg-product .pdp__meta{display:none}
+.pg-product .pdp__h{flex-direction:row;align-items:center}
+}
+@media (max-width:720px){.tile7{padding:10px 8px;gap:6px}.tile7 img{width:42px;height:42px;padding:5px}.tile7 b{overflow-wrap:normal;hyphens:manual;font-size:13px;letter-spacing:-.01em}}
+.qsort{display:none}
+@media (max-width:720px){
+.qsort{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}
+.qsort a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:13px}
+.qsort a[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.card__ago{display:none}
+}

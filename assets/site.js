@@ -608,3 +608,10 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
   }));
   row.addEventListener('mouseleave', () => row.style.setProperty('--po', '0'));
 })();
+
+// "Show all" buttons (mobile): un-cut the target list and hide the button.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-more]'); if (!b) return;
+  const t = document.querySelector(b.dataset.more); if (t) t.classList.remove('is-cut');
+  b.hidden = true;
+});
