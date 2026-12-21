@@ -145,14 +145,22 @@ function v_home_picks(): array
 {
     $was = W::$kind;
     $out = [];
+    $skip = W::$config['home_photo_skip'] ?? [];
+    // The photo shown is the cheapest offer's; stores in home_photo_skip often upload text-filled infographics, not product shots.
+    $clean = function (array $p) use ($skip): bool {
+        foreach (Catalog::offers($p) as $s => $o) if (!empty($o['image'])) return !in_array($s, $skip, true);
+        return false;
+    };
     foreach (array_keys(W::sections()) as $kind) {
         W::useKind($kind);
-        if ($kind === 'phones' && ($sh = W::showcase(1))) { $out[$sh[0]] = $kind; continue; }
         $best = null; $score = null;
-        foreach (W::$cat['products'] as $k => $p) {
+        $pool = $kind === 'phones' ? W::showcase(12) : array_keys(W::$cat['products']);
+        foreach ($pool as $k) {
+            $p = W::$cat['products'][$k] ?? null;
+            if (!$p || !$clean($p)) continue;
             $n = count(array_filter($p['offers'], fn($o) => $o['avail']));
             if ($n < 2 || empty($p['image'])) continue;
-            $sc = [$n, W::spread($p)[2]];
+            $sc = $kind === 'phones' ? [-array_search($k, $pool)] : [$n, W::spread($p)[2]];
             if ($score === null || $sc > $score) { $score = $sc; $best = $k; }
         }
         if ($best !== null) $out[$best] = $kind;

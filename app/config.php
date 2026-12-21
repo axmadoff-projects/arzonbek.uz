@@ -70,6 +70,8 @@ return [
         'oven' => ['file' => 'oven', 'hist' => 'oven_history', 'status' => 'status_oven', 'list' => 'duxovkalar/', 'item' => 'duxovka/', 'ph' => 'img/oven.svg', 'group' => 'oshxona', 'uz' => 'Duxovkalar', 'ru' => 'Духовые шкафы', 'uz_of' => 'duxovkalari',
             'dim' => 'none', 'word' => 'duxovka duxovoy shkaf', 'one_uz' => 'duxovka', 'one_ru' => 'духовой шкаф', 'bands' => [[0, 2000000], [2000000, 4000000], [4000000, 7000000], [7000000, 12000000], [12000000, 0]]],
     ],
+    // Stores whose cheapest-offer photo is never used on the home showcase (text-filled infographics).
+    'home_photo_skip' => ['alifshop'],
     // Stores we read. Only public pages allowed by the store's robots.txt, plain User-Agent, a pause between requests.
     'stores' => [
         'texnomart' => [
