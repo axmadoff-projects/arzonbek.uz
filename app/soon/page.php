@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
-$asset = fn(string $f): string => '/assets/' . $f . '?v=' . filemtime(__DIR__ . '/../assets/' . $f);
+$asset = fn(string $f): string => '/assets/' . $f . '?v=' . filemtime(__DIR__ . '/../../assets/' . $f);
 $site = rtrim($config['site_url'], '/');
 $self = $site . ($lang === 'ru' ? '/ru/' : '/');
 $fmt = fn(int $n): string => number_format($n, 0, '', "\u{202F}");
