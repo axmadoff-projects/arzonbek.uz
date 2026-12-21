@@ -127,7 +127,7 @@ $media = __DIR__ . '/../media/p';
 @mkdir($media, 0775, true);
 $done = 0;
 foreach ($cat['products'] as $k => &$p) {
-    if (isset($opt['no-thumbs']) || $done >= 40 || !$p['image'] || !preg_match('~^[a-z0-9-]{1,90}$~', $k)) continue;
+    if (isset($opt['no-thumbs']) || $done >= 150 || !$p['image'] || !preg_match('~^[a-z0-9-]{1,90}$~', $k)) continue;
     $file = "$media/$k.webp";
     if (is_file($file) && ($p['thumb_src'] ?? '') === $p['image']) continue;
     try {

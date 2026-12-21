@@ -466,7 +466,7 @@ final class W
     public static function src(array $p): string
     {
         $local = __DIR__ . '/../media/p/' . ($p['key'] ?? '') . '.webp';
-        if (isset($p['key']) && is_file($local)) return '/media/p/' . $p['key'] . '.webp?v=' . filemtime($local);
+        if (isset($p['key']) && is_file($local) && ($p['thumb_src'] ?? '') === ($p['image'] ?? '')) return '/media/p/' . $p['key'] . '.webp?v=' . filemtime($local);
         return ($p['image'] ?? null) ?: self::ph($p);
     }
     /** Our own picture for a product without a photo: one per section, in the site's style. */
@@ -475,7 +475,7 @@ final class W
     {
         $src = $p['image'] ?? null;
         $local = __DIR__ . '/../media/p/' . ($p['key'] ?? '') . '.webp';
-        if (isset($p['key']) && is_file($local)) $src = '/media/p/' . $p['key'] . '.webp?v=' . filemtime($local);
+        if (isset($p['key']) && is_file($local) && ($p['thumb_src'] ?? '') === ($p['image'] ?? '')) $src = '/media/p/' . $p['key'] . '.webp?v=' . filemtime($local);
         $alt = e($p['name'] . ' ' . self::size($p));
         if (!$src) return '<img' . ($cls ? " class=\"$cls\"" : '') . ' src="' . self::ph($p) . '" width="' . $w . '" height="' . $h . '" alt="' . $alt . '">';
         // data-ph: our own picture when the store's photo fails to load (site.js).

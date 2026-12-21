@@ -133,6 +133,7 @@ check(count($g) === 1 && $g['honor-600-pro-512']['offer']['price'] === 10919000 
 $cat = Catalog::merge(['products' => []], 'a', $g, $now);
 $cat = Catalog::merge($cat, 'b', Catalog::group([['name' => 'Honor 600 Pro 12/512GB', 'price' => 10500000, 'url' => 'https://b/1', 'avail' => true, 'image' => null]], $now), $now);
 check(count($cat['products']['honor-600-pro-512']['offers']) === 2 && Catalog::best($cat['products']['honor-600-pro-512'])[0] === 'b', 'merge: two stores, best is the cheaper');
+check(Catalog::image(['image' => 'old', 'offers' => ['a' => ['price' => 9, 'avail' => true, 'image' => 'A'], 'b' => ['price' => 5, 'avail' => true, 'image' => 'B'], 'c' => ['price' => 1, 'avail' => false, 'image' => 'C']]]) === 'B' && Catalog::image(['image' => 'old', 'offers' => ['a' => ['price' => 9, 'avail' => true]]]) === 'old', 'image: cheapest in-stock store photo, old one as fallback');
 check($cat['products']['honor-600-pro-512']['image'] === 'https://s/i.jpg', 'merge: image kept');
 $later = Catalog::merge($cat, 'b', [], $now + Catalog::OFFER_TTL + 10);
 check(!$later['products'], 'merge: stale offers and empty products dropped');

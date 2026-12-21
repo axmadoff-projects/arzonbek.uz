@@ -47,7 +47,7 @@ final class Catalog
     {
         foreach ($cat['products'] ?? [] as $key => $p) {
             $p['offers'] = array_intersect_key($p['offers'], array_flip($storeIds));
-            if ($p['offers']) $cat['products'][$key] = $p; else unset($cat['products'][$key]);
+            if ($p['offers']) { $p['image'] = self::image($p); $cat['products'][$key] = $p; } else unset($cat['products'][$key]);
         }
         return $cat;
     }
@@ -59,15 +59,12 @@ final class Catalog
             $p = $cat['products'][$key] ?? ['name' => $g['model']['name'], 'brand' => $g['model']['brand'], 'model' => $g['model']['model'],
                 'rom' => $g['model']['rom'], 'ram' => $g['model']['ram'], 'image' => null, 'first' => $now, 'offers' => []];
             if (!$p['ram'] && $g['model']['ram']) $p['ram'] = $g['model']['ram'];
-            $img = $g['offer']['image'];
-            unset($g['offer']['image']);
-            if ($img && !$p['image']) $p['image'] = $img;
             $p['offers'][$store] = $g['offer'];
             $cat['products'][$key] = $p;
         }
         foreach ($cat['products'] as $key => &$p) {
             foreach ($p['offers'] as $s => $o) if ($now - (int) $o['seen'] > self::OFFER_TTL) unset($p['offers'][$s]);
-            if (!$p['offers']) unset($cat['products'][$key]);
+            if (!$p['offers']) unset($cat['products'][$key]); else $p['image'] = self::image($p);
         }
         unset($p);
         ksort($cat['products']);
@@ -103,6 +100,13 @@ final class Catalog
             if ($best === null || ($o['avail'] && !$best[1]['avail']) || ($o['avail'] === $best[1]['avail'] && $o['price'] < $best[1]['price'])) $best = [$s, $o];
         }
         return $best;
+    }
+
+    /** Photo of the store with the best price; the next cheapest store's photo if it has none, else the old one. */
+    public static function image(array $p): ?string
+    {
+        foreach (self::offers($p) as $o) if (!empty($o['image'])) return $o['image'];
+        return $p['image'] ?? null;
     }
 
     /** Offers cheapest first, in-stock first. */
