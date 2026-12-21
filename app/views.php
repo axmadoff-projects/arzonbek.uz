@@ -438,7 +438,6 @@ function v_product(string $key): string
         . v_report($key, array_keys($offers)) . '</div><aside class="pdp__side" id="malumot"><h2 class="mini">' . e(W::t('Qisqacha ma‘lumot', 'Кратко о товаре')) . '</h2><dl class="specs2">';
     foreach ($rows as [$k, $v]) $h .= '<div><dt>' . e($k) . '</dt><dd>' . e((string) $v) . '</dd></div>';
     $h .= '</dl></aside></div></section>';
-    $h .= '<nav class="wrap ptabs" aria-label="' . e(W::t('Sahifa bo‘limlari', 'Разделы страницы')) . '"><a href="#narxlar">' . e(W::t('Narxlar', 'Цены')) . '</a><a href="#tarix">' . e(W::t('Narx tarixi', 'История цены')) . '</a><a href="#malumot">' . e(W::t('Ma‘lumot', 'Данные')) . '</a><a href="#savollar">' . e(W::t('Savollar', 'Вопросы')) . '</a></nav>';
 
     $chart = v_chart($key);
     $hh = W::$hist[$key] ?? [];
