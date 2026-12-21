@@ -87,18 +87,23 @@ function v_bars(array $p, string $key, int $limit = 0): string
 }
 
 /** Home showcase: tabs of phones, each with photo, store prices and a price chart. */
-function v_showcase(): string
+function v_showcase(?array $items = null): string
 {
-    $keys = W::showcase(6);
-    if (!$keys) return '';
-    $tabs = ''; $panels = '';
-    foreach ($keys as $i => $k) {
+    $home = $items !== null; // home: one pick per section, [kind => key]
+    $items ??= array_fill_keys(W::showcase(6), W::$kind); // key => kind
+    if (!$items) return '';
+    $was = W::$kind;
+    $tabs = ''; $panels = ''; $i = -1;
+    foreach ($items as $k => $kind) {
+        $i++;
+        $k = (string) $k;
+        W::useKind($kind);
         $p = W::product($k);
         $offers = W::live($p);
         [$lo, $hi, $d] = W::spread($p);
         $href = W::item($k);
         $id = 'sc-' . $i;
-        $tabs .= '<button type="button" role="tab" id="t-' . $id . '" aria-controls="' . $id . '" aria-selected="' . ($i ? 'false' : 'true') . '"' . ($i ? ' tabindex="-1"' : '') . '>' . e($p['model']) . ' <small>' . e(W::size($p)) . '</small></button>';
+        $tabs .= '<button type="button" role="tab" id="t-' . $id . '" aria-controls="' . $id . '" aria-selected="' . ($i ? 'false' : 'true') . '"' . ($i ? ' tabindex="-1"' : '') . '>' . ($home ? e(W::kindName($kind)) : e($p['model']) . ' <small>' . e(W::size($p)) . '</small>') . '</button>';
         $rows = ''; $j = 0; $more = count($offers) - 4;
         foreach ($offers as $s => $o) {
             if ($j === 4) $rows .= '<details class="rows__more"><summary>' . e(W::t("Yana $more ta do‘kon", 'Ещё ' . $more . ' ' . W::plural($more, 'магазин', 'магазина', 'магазинов'))) . '</summary><div class="rows">';
@@ -131,7 +136,29 @@ function v_showcase(): string
                 . '<div class="stats"><div><small>' . e(W::t('Eng arzon', 'Минимум')) . '</small><b>' . e(W::mln($lo)) . '</b></div><div><small>' . e(W::t('Farq', 'Разница')) . '</small><b>' . ($d > 0 ? e(W::mln($d)) . ' · ' . round($d / $hi * 100) . '%' : '—') . '</b></div></div>')
             . $mem . '</div></div>';
     }
-    return '<div class="top__head"><div class="tabs" role="tablist" aria-label="' . e(W::t('Mashhur telefonlar', 'Популярные телефоны')) . '">' . $tabs . '</div></div>' . $panels;
+    W::useKind($was);
+    return '<div class="top__head"><div class="tabs" role="tablist" aria-label="' . e($home ? W::t('Bo‘limlar bo‘yicha tanlov', 'Выбор по разделам') : W::t('Mashhur telefonlar', 'Популярные телефоны')) . '">' . $tabs . '</div></div>' . $panels;
+}
+
+/** Home picks: one product per section, the one sold in most stores (photo first, then the biggest saving). [key => kind] */
+function v_home_picks(): array
+{
+    $was = W::$kind;
+    $out = [];
+    foreach (array_keys(W::sections()) as $kind) {
+        W::useKind($kind);
+        if ($kind === 'phones' && ($sh = W::showcase(1))) { $out[$sh[0]] = $kind; continue; }
+        $best = null; $score = null;
+        foreach (W::$cat['products'] as $k => $p) {
+            $n = count(array_filter($p['offers'], fn($o) => $o['avail']));
+            if ($n < 2 || empty($p['image'])) continue;
+            $sc = [$n, W::spread($p)[2]];
+            if ($score === null || $sc > $score) { $score = $sc; $best = $k; }
+        }
+        if ($best !== null) $out[$best] = $kind;
+    }
+    W::useKind($was);
+    return $out;
 }
 
 /** Running line: the biggest differences between stores right now, every section. */
@@ -181,28 +208,16 @@ function v_home(): string
     $stores = count(array_filter(W::$config['stores'], fn($s, $id) => array_filter(W::$statuses, fn($st) => !empty($st[$id]['ok'])), ARRAY_FILTER_USE_BOTH)) ?: count(W::$config['stores']);
     $upd = max(array_map(fn($c) => (int) ($c['updated'] ?? 0), W::$cats ?: [[]]));
 
-    // Quick queries: the showcase phones and the most common TV brand + size.
-    $qs = [];
-    foreach (array_slice(W::showcase(4), 0, 4) as $k) { $p = W::product($k); $qs[] = $p['name']; }
-    if (!empty(W::$cats['tv']['products'])) {
-        $pairs = [];
-        foreach (W::$cats['tv']['products'] as $p) if (count($p['offers']) > 1) $pairs[$p['brand'] . ' ' . $p['rom']] = ($pairs[$p['brand'] . ' ' . $p['rom']] ?? 0) + 1;
-        arsort($pairs);
-        foreach (array_slice(array_keys($pairs), 0, 2) as $q) $qs[] = $q . '″';
-    }
-    $chips = '';
-    foreach (array_unique($qs) as $q) $chips .= '<button type="button" data-q="' . e(str_replace('″', '', $q)) . '">' . e($q) . '</button>';
-
     $h = '<section class="hero">'
         . '<div class="hero__text"><p class="chip"><span class="chip__dot" aria-hidden="true"></span>' . e(W::t('Narxlar ' . W::ago($upd) . ' yangilandi', 'Цены обновлены ' . W::ago($upd))) . '</p>'
         . '<h1>' . W::t('Salom, men <em>Arzonbek</em>! Do‘konlardagi eng arzon narxni topaman.', 'Привет, я <em>Arzonbek</em>! Найду самую низкую цену в магазинах.') . '</h1>'
-        . v_search('hq', 'search--hero')
-        . ($chips ? '<div class="qchips" aria-label="' . e(W::t('Ko‘p qidiriladi', 'Часто ищут')) . '"><span>' . e(W::t('Ko‘p qidiriladi:', 'Часто ищут:')) . '</span>' . $chips . '</div>' : '')
         . (W::$ai ? '<button type="button" class="askhint" data-ask-open data-ask-q="' . e(W::t('5 mln gacha yaxshi kamerali telefon kerak', 'Нужен телефон с хорошей камерой до 5 млн')) . '"><img src="' . W::asset('img/mark.svg') . '" width="28" height="28" alt=""><span>' . W::t('Yoki <b>Arzonbekdan so‘rang</b>: «5 mln gacha yaxshi kamerali telefon kerak»', 'Или <b>спросите Arzonbek</b>: «Нужен телефон с хорошей камерой до 5 млн»') . '</span></button>' : '')
         . '<ul class="facts"><li><b data-count="' . $count . '">' . $count . '</b>' . e(W::t('ta model', W::plural($count, 'модель', 'модели', 'моделей'))) . '</li>'
         . '<li><b data-count="' . count($secs) . '">' . count($secs) . '</b>' . e(W::t('ta bo‘lim', W::plural(count($secs), 'раздел', 'раздела', 'разделов'))) . '</li>'
         . '<li><b data-count="' . $stores . '">' . $stores . '</b>' . e(W::t('ta do‘kon', W::plural($stores, 'магазин', 'магазина', 'магазинов'))) . '</li></ul></div>'
         . '<div class="hero__m" aria-hidden="true">' . v_mascot(220, 284) . '</div></section>';
+
+    if ($picks = v_home_picks()) $h .= '<section class="top top--home" aria-label="' . e(W::t('Bo‘limlar bo‘yicha tanlov', 'Выбор по разделам')) . '">' . v_showcase($picks) . '</section>';
 
     // Sections.
     $h .= '<section class="wrap reveal sects" id="bolimlar">' . v_two(W::t('Bo‘limlar.', 'Разделы.'), W::t('Nima qidiryapsiz?', 'Что ищете?')) . '<div class="tiles7 is-cut">' . v_sections() . '</div><button type="button" class="m-more" data-more="#bolimlar .tiles7">' . e(W::t('Barcha bo‘limlar', 'Все разделы')) . '</button></section>';
