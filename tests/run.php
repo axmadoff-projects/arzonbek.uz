@@ -4,6 +4,7 @@ declare(strict_types=1);
 require __DIR__ . '/../app/Store.php';
 require __DIR__ . '/../app/Shop.php';
 require __DIR__ . '/../app/Catalog.php';
+require __DIR__ . '/../app/Specs.php';
 require __DIR__ . '/../app/Web.php';
 require __DIR__ . '/../app/views.php';
 require __DIR__ . '/../app/layout.php';
@@ -133,6 +134,10 @@ check(count($g) === 1 && $g['honor-600-pro-512']['offer']['price'] === 10919000 
 $cat = Catalog::merge(['products' => []], 'a', $g, $now);
 $cat = Catalog::merge($cat, 'b', Catalog::group([['name' => 'Honor 600 Pro 12/512GB', 'price' => 10500000, 'url' => 'https://b/1', 'avail' => true, 'image' => null]], $now), $now);
 check(count($cat['products']['honor-600-pro-512']['offers']) === 2 && Catalog::best($cat['products']['honor-600-pro-512'])[0] === 'b', 'merge: two stores, best is the cheaper');
+$sp = Specs::parse('<div class="list__name f-14"><span class="mr-1.5"> Оперативная память (RAM) </span></div> <div class="list__value x">8 ГБ</div><div class="list__name"><span> Процессор </span></div><div class="list__value">A19</div>');
+check($sp === ['Оперативная память (RAM)' => '8 ГБ', 'Процессор' => 'A19'], 'specs: parse name/value pairs');
+$row = Specs::rows('phones', ['s' => Specs::pick('phones', $sp)], 'uz');
+check($row === [['Protsessor', 'A19'], ['Operativ xotira', '8 GB']], 'specs: key rows in map order, uz units');
 check(Catalog::image(['image' => 'old', 'offers' => ['a' => ['price' => 9, 'avail' => true, 'image' => 'A'], 'b' => ['price' => 5, 'avail' => true, 'image' => 'B'], 'c' => ['price' => 1, 'avail' => false, 'image' => 'C']]]) === 'B' && Catalog::image(['image' => 'old', 'offers' => ['a' => ['price' => 9, 'avail' => true]]]) === 'old', 'image: cheapest in-stock store photo, old one as fallback');
 check($cat['products']['honor-600-pro-512']['image'] === 'https://s/i.jpg', 'merge: image kept');
 $later = Catalog::merge($cat, 'b', [], $now + Catalog::OFFER_TTL + 10);

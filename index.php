@@ -6,6 +6,7 @@ require_once __DIR__ . '/app/Store.php';
 require_once __DIR__ . '/app/Shop.php';
 require_once __DIR__ . '/app/Catalog.php';
 require_once __DIR__ . '/app/Search.php';
+require_once __DIR__ . '/app/Specs.php';
 require_once __DIR__ . '/app/Db.php';
 require_once __DIR__ . '/app/Web.php';
 require_once __DIR__ . '/app/views.php';

@@ -13,10 +13,11 @@ require __DIR__ . '/../app/Shop.php';
 require __DIR__ . '/../app/Catalog.php';
 require __DIR__ . '/../app/Search.php';
 require __DIR__ . '/../app/Db.php';
+require __DIR__ . '/../app/Specs.php';
 $config = require __DIR__ . '/../app/config.php';
 date_default_timezone_set('Asia/Tashkent');
 
-$opt = getopt('', ['store::', 'kind::', 'limit::', 'no-thumbs']);
+$opt = getopt('', ['store::', 'kind::', 'limit::', 'no-thumbs', 'no-specs']);
 $dir = $config['storage'];
 @mkdir($dir, 0775, true);
 $log = $dir . '/cron.log';
@@ -157,4 +158,9 @@ if ($cat['products']) {
     }
 }
 $store->save($status, $kc['status']);
+}
+
+// Key specs of models that have none yet (texnomart pages), a batch per run; only on full runs.
+if (!isset($opt['kind']) && !isset($opt['store']) && !isset($opt['no-specs'])) {
+    echo date('c') . ' specs: ' . Specs::refresh($config, $store, 90) . " models read\n";
 }

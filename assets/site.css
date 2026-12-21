@@ -1639,3 +1639,4 @@ html{scroll-padding-top:80px}
 .pg-home .deals .card__img{height:150px;padding:8px}.pg-home .deals .card__img img{max-height:134px}
 .pg-home .brands .brand:nth-child(n+13){display:none}
 @media (max-width:720px){.pg-home .hero{padding:16px}.pg-home .tile7 img{width:42px;height:42px;padding:5px}.pg-home .deals .card__img{height:120px}.pg-home .deals .card__img img{max-height:104px}}
+.specs2--key{margin-bottom:16px}

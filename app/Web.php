@@ -450,6 +450,16 @@ final class W
         return $base . ($q ? '?' . http_build_query($q) : '');
     }
 
+    /** Key specs of a model: [[label, value], ...]; empty until the cron has read its store page. */
+    public static function specs(array $p): array
+    {
+        static $mem = [];
+        $kind = $p['kind'] ?? self::$kind;
+        $mem[$kind] ??= (new Store(self::$config['storage']))->load('specs_' . $kind) ?? [];
+        $e = $mem[$kind][$p['key'] ?? ''] ?? null;
+        return $e ? Specs::rows($kind, $e, self::$lang) : [];
+    }
+
     /** Biggest differences between stores (absolute): key => difference. */
     public static function gaps(int $n = 12): array
     {

@@ -461,7 +461,13 @@ function v_product(string $key): string
         $h .= '</div>';
     }
     $h .= '<p class="muted note">' . e(W::t('Narx va mavjudlik do‘kon saytida tekshirilgan vaqtdagi holatda. Xariddan oldin do‘kon saytida tekshiring.', 'Цена и наличие указаны на момент проверки. Перед покупкой уточните на сайте магазина.')) . '</p>'
-        . v_report($key, array_keys($offers)) . '</div><aside class="pdp__side" id="malumot"><h2 class="mini">' . e(W::t('Qisqacha ma‘lumot', 'Кратко о товаре')) . '</h2><dl class="specs2">';
+        . v_report($key, array_keys($offers)) . '</div><aside class="pdp__side" id="malumot">';
+    if ($sp = W::specs($p)) {
+        $h .= '<h2 class="mini">' . e(W::t('Asosiy xususiyatlar', 'Основные характеристики')) . '</h2><dl class="specs2 specs2--key">';
+        foreach ($sp as [$k, $v]) $h .= '<div><dt>' . e($k) . '</dt><dd>' . e($v) . '</dd></div>';
+        $h .= '</dl>';
+    }
+    $h .= '<h2 class="mini">' . e(W::t('Qisqacha ma‘lumot', 'Кратко о товаре')) . '</h2><dl class="specs2">';
     foreach ($rows as [$k, $v]) $h .= '<div><dt>' . e($k) . '</dt><dd>' . e((string) $v) . '</dd></div>';
     $h .= '</dl></aside></div></section>';
 
@@ -558,6 +564,11 @@ function v_compare(array $keys): string
         [W::t('Sotuvda', 'В наличии'), fn($p) => W::best($p)[1]['avail'] ? W::t('Bor', 'Есть') : W::t('Yo‘q', 'Нет'), null],
         [W::t('Brend', 'Бренд'), fn($p) => $p['brand'], null],
     ];
+    // Key specs of the section (read from a store page): one row per label, '—' where a model has none.
+    $spec = array_map(fn($p) => array_column(W::specs($p), 1, 0), $ps);
+    $labels = [];
+    foreach ($spec as $r) foreach (array_keys($r) as $l) $labels[$l] = true;
+    foreach (array_keys($labels) as $l) $rows[] = [$l, fn($p) => $spec[$p['key']][$l] ?? '—', null];
     foreach ($rows as [$label, $fn, $score]) {
         $vals = array_map($fn, $ps);
         $best = null;
