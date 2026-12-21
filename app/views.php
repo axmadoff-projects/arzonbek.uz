@@ -174,6 +174,42 @@ function v_sections(): string
     return $h;
 }
 
+/** Promo slides of the home hero: one popular model per big section, real best price and store. */
+function v_promo(): string
+{
+    $was = W::$kind;
+    $out = ''; $n = 1;
+    foreach (['phones' => 'p1', 'tv' => 'p2', 'laptops' => 'p3', 'washer' => 'p4'] as $kind => $tone) {
+        if (empty(W::$cats[$kind]['products'])) continue;
+        W::useKind($kind);
+        $pick = null; $score = null;
+        foreach (W::$cat['products'] as $k => $p) {
+            $live = array_filter($p['offers'], fn($o) => $o['avail']);
+            if (count($live) < 2 || empty($p['image'])) continue;
+            $sc = [count($live), W::spread($p)[2]];
+            if ($score === null || $sc > $score) { $score = $sc; $pick = $k; }
+        }
+        if ($kind === 'phones' && ($sh = W::showcase(1))) $pick = $sh[0];
+        $p = $pick ? W::product($pick) : null;
+        if (!$p) continue;
+        [$sid, $best] = W::best($p);
+        $live = count(array_filter($p['offers'], fn($o) => $o['avail']));
+        $sec = W::sections()[$kind] ?? null;
+        $out .= '<div class="slide slide--promo slide--' . $tone . '" aria-hidden="true">'
+            . '<div class="promo__t"><p class="promo__k">' . e(W::kindName($kind)) . ($sec ? ' · ' . e(W::t($sec['count'] . ' ta model', $sec['count'] . ' ' . W::plural($sec['count'], 'модель', 'модели', 'моделей'))) : '') . '</p>'
+            . '<p class="promo__h">' . e($p['name'] . ' ' . W::size($p)) . '</p>'
+            . '<p class="promo__p">' . (W::$lang === 'ru' ? '<small>от</small>' . e(W::price($best['price'])) : e(W::price($best['price'])) . 'dan') . '</p>'
+            . '<p class="promo__s">' . e(W::t('Eng arzoni ' . W::store($sid)['name'] . 'da · ' . $live . ' ta do‘konda solishtirildi', 'Дешевле всего в ' . W::store($sid)['name'] . ' · сравнили ' . $live . ' ' . W::plural($live, 'магазин', 'магазина', 'магазинов'))) . '</p>'
+            . '<p class="promo__b"><a class="promo__go" tabindex="-1" href="' . W::item($pick) . '">' . e(W::t('Narxlarni solishtirish', 'Сравнить цены')) . '</a>'
+            . ($sec ? '<a class="promo__all" tabindex="-1" href="' . $sec['url'] . '">' . e(W::t('Barchasi', 'Все') . ' ' . mb_strtolower(W::kindName($kind))) . '</a>' : '') . '</p></div>'
+            . '<div class="promo__img">' . W::img($p, 300, 300) . '</div></div>';
+        $n++;
+    }
+    W::useKind($was);
+    if ($n < 2) return '';
+    return $out . '<div class="slides__nav"><button type="button" class="slides__btn" data-dir="-1" aria-label="' . e(W::t('Oldingi', 'Назад')) . '">‹</button><span class="slides__dots">' . str_repeat('<i></i>', $n) . '</span><button type="button" class="slides__btn" data-dir="1" aria-label="' . e(W::t('Keyingi', 'Вперёд')) . '">›</button></div>';
+}
+
 function v_home(): string
 {
     $secs = W::sections();
@@ -193,7 +229,8 @@ function v_home(): string
     $chips = '';
     foreach (array_unique($qs) as $q) $chips .= '<button type="button" data-q="' . e(str_replace('″', '', $q)) . '">' . e($q) . '</button>';
 
-    $h = '<section class="hero">'
+    $promo = v_promo();
+    $h = '<section class="hero' . ($promo ? ' slides' : '') . '" data-slides aria-roledescription="carousel"><div class="slide is-on">'
         . '<div class="hero__text"><p class="chip"><span class="chip__dot" aria-hidden="true"></span>' . e(W::t('Narxlar ' . W::ago($upd) . ' yangilandi', 'Цены обновлены ' . W::ago($upd))) . '</p>'
         . '<h1>' . W::t('Salom, men <em>Arzonbek</em>! Do‘konlardagi eng arzon narxni topaman.', 'Привет, я <em>Arzonbek</em>! Найду самую низкую цену в магазинах.') . '</h1>'
         . v_search('hq', 'search--hero')
@@ -202,7 +239,7 @@ function v_home(): string
         . '<ul class="facts"><li><b data-count="' . $count . '">' . $count . '</b>' . e(W::t('ta model', W::plural($count, 'модель', 'модели', 'моделей'))) . '</li>'
         . '<li><b data-count="' . count($secs) . '">' . count($secs) . '</b>' . e(W::t('ta bo‘lim', W::plural(count($secs), 'раздел', 'раздела', 'разделов'))) . '</li>'
         . '<li><b data-count="' . $stores . '">' . $stores . '</b>' . e(W::t('ta do‘kon', W::plural($stores, 'магазин', 'магазина', 'магазинов'))) . '</li></ul></div>'
-        . '<div class="hero__m" aria-hidden="true">' . v_mascot(220, 284) . '</div></section>';
+        . '<div class="hero__m" aria-hidden="true">' . v_mascot(220, 284) . '</div></div>' . $promo . '</section>';
 
     // Sections.
     $h .= '<section class="wrap reveal" id="bolimlar">' . v_two(W::t('Bo‘limlar.', 'Разделы.'), W::t('Nima qidiryapsiz?', 'Что ищете?')) . '<div class="tiles7">' . v_sections() . '</div></section>';
