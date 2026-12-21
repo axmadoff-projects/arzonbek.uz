@@ -1565,3 +1565,24 @@ html{scroll-padding-top:80px}
 /* Section icons: draw the circle as a background so the artwork is never clipped by border-radius */
 .tile7 img{border-radius:0;background:radial-gradient(circle closest-side,var(--soft) 98%,transparent 100%);padding:13px;width:88px;height:88px;overflow:visible}
 @media (max-width:720px){.tile7 img{width:60px;height:60px;padding:7px}}
+
+/* Hero deals card */
+.hero__r{display:flex;align-items:flex-end;gap:8px;min-width:0}
+.deals{position:relative;width:340px;background:#fff;color:var(--ink);border-radius:20px;padding:16px 18px 14px;box-shadow:0 18px 40px rgba(20,15,60,.25)}
+.deals__h{margin:0 0 10px;font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
+.deal{display:none;grid-template-columns:64px 1fr;gap:12px;color:inherit}
+.deal.is-on{display:grid;animation:dealin .4s}
+@keyframes dealin{from{opacity:0;transform:translateY(6px)}}
+.deal img{width:64px;height:64px;object-fit:contain;border-radius:12px;background:var(--soft)}
+.deal b{display:block;font-size:14px;line-height:1.25}
+.deal ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
+.deal li{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:8px;font-size:12px;color:var(--sub)}
+.deal li i{height:6px;border-radius:3px;background:var(--line2);width:var(--w)}
+.deal li.is-best{color:var(--green-d)}.deal li.is-best i{background:var(--green)}.deal li b{font-size:12px;color:var(--ink)}
+.deal p{margin:8px 0 0;font-size:13px;color:var(--sub)}.deal strong{color:var(--green-d)}
+.deals__d{display:flex;gap:5px;justify-content:center;margin-top:10px}.deals__d i{width:6px;height:6px;border-radius:50%;background:var(--line2)}.deals__d i.is-on{background:var(--blue)}
+.hero__r .hero__m{margin-left:-24px}.hero__r .hero__m::before{display:none}
+@media (max-width:1100px){.hero__r .hero__m{display:none}}
+@media (max-width:820px){.hero__r{display:none}}
+[data-theme=dark] .deals{background:var(--bg)}
+.hero__text{min-width:0}

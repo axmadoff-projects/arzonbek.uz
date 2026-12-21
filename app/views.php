@@ -174,6 +174,32 @@ function v_sections(): string
     return $h;
 }
 
+/** Hero card: products with the biggest gap between stores, rotated by JS. Real catalog data only. */
+function v_hero_deals(): string
+{
+    $out = '';
+    $i = 0;
+    foreach (W::gaps(40) as $k => $d) {
+        $p = W::product($k);
+        if (!$p) continue;
+        $o = array_filter(Catalog::offers($p), fn($x) => $x['avail']);
+        if (count($o) < 2) continue;
+        uasort($o, fn($a, $b) => $a['price'] <=> $b['price']);
+        $hi = max(array_column($o, 'price'));
+        $rows = '';
+        $n = 0;
+        foreach ($o as $s => $x) {
+            if (++$n > 4) break;
+            $rows .= '<li' . ($n === 1 ? ' class="is-best"' : '') . '><span>' . e(W::store($s)['name']) . '</span><i style="--w:' . round($x['price'] / $hi * 100) . '%"></i><b>' . e(W::mln($x['price'])) . '</b></li>';
+        }
+        $out .= '<a class="deal' . ($i ? '' : ' is-on') . '" href="' . W::item($k) . '"><img src="' . e(W::src($p)) . '" width="64" height="64" alt="" loading="lazy"><div><b>' . e($p['name'] . ' ' . W::size($p)) . '</b><ul>' . $rows . '</ul>'
+            . '<p>' . e(W::t('Tejaysiz: ', 'Экономия: ')) . '<strong>' . e(W::mln($d)) . '</strong></p></div></a>';
+        if (++$i >= 3) break;
+    }
+    if (!$i) return '';
+    return '<div class="deals" data-deals><p class="deals__h">' . e(W::t('Bugungi eng katta farq', 'Самая большая разница сегодня')) . '</p>' . $out . '<div class="deals__d">' . str_repeat('<i></i>', $i) . '</div></div>';
+}
+
 function v_home(): string
 {
     $secs = W::sections();
@@ -202,7 +228,7 @@ function v_home(): string
         . '<ul class="facts"><li><b data-count="' . $count . '">' . $count . '</b>' . e(W::t('ta model', W::plural($count, 'модель', 'модели', 'моделей'))) . '</li>'
         . '<li><b data-count="' . count($secs) . '">' . count($secs) . '</b>' . e(W::t('ta bo‘lim', W::plural(count($secs), 'раздел', 'раздела', 'разделов'))) . '</li>'
         . '<li><b data-count="' . $stores . '">' . $stores . '</b>' . e(W::t('ta do‘kon', W::plural($stores, 'магазин', 'магазина', 'магазинов'))) . '</li></ul></div>'
-        . '<div class="hero__m" aria-hidden="true">' . v_mascot(220, 284) . '</div></section>';
+        . '<div class="hero__r">' . v_hero_deals() . '<div class="hero__m" aria-hidden="true">' . v_mascot(120, 155) . '</div></div></section>';
 
     // Sections.
     $h .= '<section class="wrap reveal" id="bolimlar">' . v_two(W::t('Bo‘limlar.', 'Разделы.'), W::t('Nima qidiryapsiz?', 'Что ищете?')) . '<div class="tiles7">' . v_sections() . '</div></section>';
