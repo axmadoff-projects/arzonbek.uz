@@ -49,8 +49,8 @@ final class Bot
         $r = self::api($token, 'setWebhook', ['url' => "$url/api/tg.php", 'secret_token' => $secret, 'allowed_updates' => ['message', 'callback_query']]);
         if (empty($r['ok'])) return $r;
         $texts = [
-            '' => [['Boshlash', 'Katalog', 'Kuzatayotganlarim'], "Arzonbek texnika narxlarini do‘konlar bo‘yicha solishtiradi.\n\n🔥 Eng katta narx farqini ko‘rsatadi\n🔔 Narx tushsa xabar beradi\n🔍 Model yoki do‘kon havolasini yuboring\n\nRo‘yxatdan o‘tish shart emas.", 'Do‘konlardagi texnika narxlari. Narx tushsa xabar beraman.'],
-            'ru' => [['Начало', 'Каталог', 'Мои подписки'], "Arzonbek сравнивает цены на технику в магазинах.\n\n🔥 Показывает самую большую разницу цен\n🔔 Сообщает, когда цена падает\n🔍 Пришлите модель или ссылку из магазина\n\nБез регистрации и номера телефона.", 'Цены на технику в магазинах. Сообщу, когда подешевеет.'],
+            '' => [['Boshlash', 'Katalog', 'Kuzatayotganlarim'], "Qimmatga olmang! 🤝\nBir xil tovar do‘konlarda turli narxda turadi, farq ba’zan millionlab so‘m.\n\n🔍 Model nomi yoki havolani yuboring, eng arzonini topaman\n🔥 Eng foydali takliflarni ko‘rsataman\n🔔 Narx tushsa, darhol xabar beraman\n\nBepul, ro‘yxatdan o‘tishsiz. Boshlash tugmasini bosing 👇", 'Eng arzon narxni topaman va narx tushsa xabar beraman. Bepul.'],
+            'ru' => [['Начало', 'Каталог', 'Мои подписки'], "Не переплачивайте! 🤝\nОдин и тот же товар в магазинах стоит по-разному, разница бывает в миллионы сумов.\n\n🔍 Пришлите модель или ссылку, найду где дешевле\n🔥 Покажу самые выгодные предложения\n🔔 Сообщу, когда цена упадёт\n\nБесплатно и без регистрации. Нажмите «Начать» 👇", 'Найду, где дешевле, и сообщу, когда цена упадёт. Бесплатно.'],
         ];
         foreach ($texts as $lc => [$c, $long, $short]) {
             self::api($token, 'setMyCommands', ['language_code' => $lc, 'commands' => [['command' => 'start', 'description' => $c[0]], ['command' => 'catalog', 'description' => $c[1]], ['command' => 'my', 'description' => $c[2]]]]);
@@ -175,7 +175,7 @@ final class Bot
             [self::btn(W::t('🗂 Katalog', '🗂 Каталог'), 'cat'), self::btn(W::t('🔔 Kuzatuvlarim', '🔔 Мои подписки'), 'my')],
             [self::btn(W::$lang === 'uz' ? '🇷🇺 Русский' : '🇺🇿 O‘zbekcha', 'lang:' . (W::$lang === 'uz' ? 'ru' : 'uz'))],
         ];
-        $r = $this->post('sendPhoto', ['chat_id' => $chat, 'photo' => rtrim(W::$config['site_url'] ?? 'https://arzonbek.uz', '/') . '/assets/tg-banner.png', 'caption' => $text, 'parse_mode' => 'HTML', 'reply_markup' => ['inline_keyboard' => $rows]]);
+        $r = $this->post('sendPhoto', ['chat_id' => $chat, 'photo' => rtrim(W::$config['site_url'] ?? 'https://arzonbek.uz', '/') . '/assets/tg-banner.png?v=' . filemtime(__DIR__ . '/../assets/tg-banner.png'), 'caption' => $text, 'parse_mode' => 'HTML', 'reply_markup' => ['inline_keyboard' => $rows]]);
         if (!($r['ok'] ?? false)) $this->say($chat, $text, $rows);
     }
 
