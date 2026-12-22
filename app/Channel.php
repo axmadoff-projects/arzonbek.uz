@@ -48,13 +48,29 @@ final class Channel
     private static function store(array $p): string { return W::store(W::best($p)[0])['name']; }
 
     /** @return array{text:string,photos:string[],rows:array,keys:string[],poll?:array}|null null when there is nothing worth posting */
-    public static function compose(string $type, array $state, string $bot, ?string $key = null, int $old = 0): ?array
+    public static function compose(string $type, array $state, string $bot, ?string $key = null, int $old = 0, string $note = ''): ?array
     {
         $fresh = fn(string $k) => !isset($state['used'][$k]) || $state['used'][$k] < time() - self::REPEAT_DAYS * 86400;
         $rows = fn(array $p) => array_merge([[['text' => W::t('🛒 Narxlarni ko‘rish', '🛒 Смотреть цены'), 'url' => self::link($p['key'])]]],
             $bot !== '' ? [[['text' => W::t('🔔 Narx tushsa xabar ber', '🔔 Сообщить, если подешевеет'), 'url' => "$bot?start=p_" . Bot::id($p['key'])]]] : []);
         $photos = fn(array ...$ps) => array_values(array_filter(array_map(fn($p) => str_starts_with((string) ($p['image'] ?? ''), 'https://') ? $p['image'] : null, $ps)));
         $all = self::all();
+
+        // One model picked in the admin: where it is cheapest today, what the others ask, and the admin's own words.
+        if ($type === 'product') {
+            if (!($p = $all[$key] ?? null)) return null;
+            [$sid, $best] = W::best($p);
+            $text = '💚 <b>' . e(self::title($p)) . "</b>\n\n" . W::t('Bugun eng foydali narx:', 'Сегодня выгоднее всего:') . "\n<b>" . W::price($best['price']) . '</b> · ' . e(W::store($sid)['name']);
+            $others = array_diff_key(Catalog::offers($p), [$sid => 1]);
+            if ($others) {
+                $text .= "\n\n" . W::t('Boshqa do‘konlarda:', 'В других магазинах:');
+                foreach ($others as $s => $o) $text .= "\n▫️ " . e(W::store($s)['name']) . ': ' . W::price($o['price']) . ($o['avail'] ? '' : ' (' . W::t('sotuvda yo‘q', 'нет в наличии') . ')');
+            }
+            if ($note !== '') $text .= "\n\n" . e($note);
+            $shop = rtrim(W::$config['site_url'] ?? 'https://arzonbek.uz', '/') . (W::$lang === 'ru' ? '/ru' : '') . W::go($sid, $p['key']) . '?src=tg';
+            return ['text' => $text, 'photos' => $photos($p), 'keys' => [$p['key']], 'kind' => $p['kind'],
+                'rows' => array_merge([[['text' => W::t('🛒 Do‘konga o‘tish: ', '🛒 В магазин: ') . W::store($sid)['name'], 'url' => $shop]], [['text' => W::t('📊 Hamma narxlar va xususiyatlar', '📊 Все цены и характеристики'), 'url' => self::link($p['key'])]]], array_slice($rows($p), 1))];
+        }
 
         if ($type === 'gap' || $type === 'drop') {
             if ($type === 'gap') {
@@ -134,10 +150,10 @@ final class Channel
     }
 
     /** Composes, sends and remembers one post. @return string '' when sent, 'empty' or Telegram's words */
-    public static function post(string $type, array $set, array &$state, string $bot, callable $send, ?string $key = null, int $old = 0): string
+    public static function post(string $type, array $set, array &$state, string $bot, callable $send, ?string $key = null, int $old = 0, string $note = ''): string
     {
         W::$lang = $set['lang'] === 'ru' ? 'ru' : 'uz';
-        $post = self::compose($type, $state, $bot, $key, $old);
+        $post = self::compose($type, $state, $bot, $key, $old, $note);
         if (!$post) return 'empty';
         $err = self::publish($post, $set['chat'], $send);
         if ($err === '') {

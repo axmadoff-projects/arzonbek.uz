@@ -2,13 +2,14 @@
 /** Admin page "Бот": connection, look, statistics, broadcast. Included by admin/index.php. */
 declare(strict_types=1);
 
-const BOT_TABS = ['setup' => 'Подключение', 'design' => 'Дизайн и тексты', 'stats' => 'Аналитика', 'send' => 'Рассылка', 'channel' => 'Канал'];
+const BOT_TABS = ['setup' => 'Подключение', 'design' => 'Дизайн и тексты', 'stats' => 'Аналитика', 'post' => 'Пост о товаре', 'send' => 'Рассылка', 'channel' => 'Канал'];
 const BOT_OK = ['bot-saved' => 'Бот подключён и включён. Напишите ему /start.', 'bot-bad' => 'Это не похоже на токен бота. Скопируйте его из @BotFather целиком.', 'bot-fail' => 'Telegram не принял: ',
     'ui-saved' => 'Сохранено. Напишите боту /start, чтобы увидеть.', 'img-bad' => 'Картинка не подошла: нужен PNG или JPG до 2 МБ.', 'send-bad' => 'Напишите текст на узбекском и отметьте, что проверили его.',
     'send-busy' => 'Предыдущая рассылка ещё идёт.', 'send-off' => 'Сначала подключите и включите бота.', 'send-started' => 'Рассылка запущена, итог появится здесь через пару минут.',
     'ch-saved' => 'Настройки канала сохранены.', 'ch-bad' => 'Имя канала не похоже на настоящее: нужно @имя.', 'ch-sent' => 'Опубликовано в канале.', 'ch-empty' => 'Сейчас нечего публиковать этим типом: нет подходящих товаров.',
-    'ch-off' => 'Сначала подключите бота.', 'ch-busy' => 'Канал сейчас занят публикацией, попробуйте через минуту.', 'ch-fail' => 'Telegram не принял (проверьте, что бот назначен администратором канала): '];
-const BOT_ERR = ['bot-bad', 'bot-fail', 'img-bad', 'send-bad', 'send-busy', 'send-off', 'ch-bad', 'ch-empty', 'ch-off', 'ch-busy', 'ch-fail'];
+    'ch-off' => 'Сначала подключите бота.', 'ch-busy' => 'Канал сейчас занят публикацией, попробуйте через минуту.', 'ch-fail' => 'Telegram не принял (проверьте, что бот назначен администратором канала): ',
+    'post-where' => 'Отметьте, куда отправить.', 'post-sent' => 'Отправлено. Пользователям бота пост уходит в течение пары минут.'];
+const BOT_ERR = ['bot-bad', 'bot-fail', 'img-bad', 'send-bad', 'send-busy', 'send-off', 'ch-bad', 'ch-empty', 'ch-off', 'ch-busy', 'ch-fail', 'post-where'];
 
 /** A POST of the bot page. @return array{string,string}|null [tab, message key] */
 function bot_action(string $act, array $config, Store $store, callable $log): ?array
@@ -73,9 +74,36 @@ function bot_action(string $act, array $config, Store $store, callable $log): ?a
         if (($cur['state'] ?? '') === 'run' && time() - $cur['at'] < 3600) return ['send', 'send-busy'];
         $store->save(['uz' => $text('uz'), 'ru' => $text('ru'), 'button' => in_array($_POST['button'] ?? '', ['', 'deals', 'app'], true) ? $_POST['button'] : '', 'state' => 'run', 'sent' => 0, 'failed' => 0, 'at' => time()], 'tg_broadcast');
         $log('Бот: рассылка «' . mb_substr($text('uz'), 0, 60) . '»');
-        $php = PHP_BINARY && !str_contains(PHP_BINARY, 'fpm') ? PHP_BINARY : (is_executable('/usr/bin/php8.3') ? '/usr/bin/php8.3' : 'php');
-        @exec(escapeshellarg($php) . ' ' . escapeshellarg(__DIR__ . '/../cron/bot-send.php') . ' >> ' . escapeshellarg("$dir/cron.log") . ' 2>&1 &');
+        bot_send_start($dir);
         return ['send', 'send-started'];
+    }
+    if ($act === 'bot-post') {
+        $key = preg_match('~^[a-z0-9-]{1,90}$~', (string) ($_POST['k'] ?? '')) ? $_POST['k'] : '';
+        $note = mb_substr(trim(str_replace("\r", '', (string) ($_POST['note'] ?? ''))), 0, 300);
+        $toChannel = !empty($_POST['to_channel']);
+        $toUsers = !empty($_POST['to_users']);
+        if (!$toChannel && !$toUsers) return ['post', 'post-where'];
+        if ($set['token'] === '' || ($toUsers && !$set['enabled'])) return ['post', 'send-off'];
+        W::boot($config, 'ru');
+        if (!($p = W::product($key))) return ['post', 'ch-empty'];
+        $cur = $store->load('tg_broadcast') ?? [];
+        if ($toUsers && ($cur['state'] ?? '') === 'run' && time() - $cur['at'] < 3600) return ['post', 'send-busy'];
+        $bot = $set['enabled'] && $set['username'] !== '' ? 'https://t.me/' . $set['username'] : '';
+        if ($toChannel) {
+            if (!($lock = Channel::lock($dir))) return ['post', 'ch-busy'];
+            $state = $store->load('tgchannel_state') ?? [];
+            $err = Channel::post('product', Channel::settings($dir), $state, $bot, fn(string $m, array $a) => Bot::api($set['token'], $m, $a), $key, 0, $note);
+            $store->save($state, 'tgchannel_state');
+            W::$lang = 'ru';
+            if ($err !== '') return ['post', 'ch-fail|' . mb_substr($err, 0, 160)];
+        }
+        $label = trim($p['name'] . ' ' . W::size($p));
+        if ($toUsers) {
+            $store->save(['product' => $key, 'note' => $note, 'uz' => "Пост о товаре: $label", 'ru' => '', 'button' => '', 'state' => 'run', 'sent' => 0, 'failed' => 0, 'at' => time()], 'tg_broadcast');
+            bot_send_start($dir);
+        }
+        $log("Пост о товаре «$label»: " . implode(' и ', array_filter([$toChannel ? 'канал' : '', $toUsers ? 'пользователи бота' : ''])));
+        return ['post', 'post-sent'];
     }
     if ($act === 'bot-ch') {
         $chat = trim((string) ($_POST['chat'] ?? ''));
@@ -104,6 +132,12 @@ function bot_action(string $act, array $config, Store $store, callable $log): ?a
         return ['channel', $err === '' ? 'ch-sent' : ($err === 'empty' ? 'ch-empty' : 'ch-fail|' . mb_substr($err, 0, 160))];
     }
     return null;
+}
+
+function bot_send_start(string $dir): void
+{
+    $php = PHP_BINARY && !str_contains(PHP_BINARY, 'fpm') ? PHP_BINARY : (is_executable('/usr/bin/php8.3') ? '/usr/bin/php8.3' : 'php');
+    @exec(escapeshellarg($php) . ' ' . escapeshellarg(__DIR__ . '/../cron/bot-send.php') . ' >> ' . escapeshellarg("$dir/cron.log") . ' 2>&1 &');
 }
 
 function bot_page(array $config, Store $store, ?PDO $pdo, string $csrfToken, callable $name, callable $plink): string
@@ -208,6 +242,44 @@ function bot_page(array $config, Store $store, ?PDO $pdo, string $csrfToken, cal
         $h .= '<div class="cols cols--2"><section class="card"><h2>Что ищут</h2>' . a_hbars($queries('search')) . '</section><section class="card"><h2>Искали и не нашли</h2>' . a_hbars($queries('miss')) . '</section>'
             . '<section class="card"><h2>Что открывают</h2>' . $models("SELECT pkey, COUNT(*) n FROM tg_events WHERE type = 'card' AND day >= ? GROUP BY pkey ORDER BY n DESC LIMIT 15", [$from]) . '</section>'
             . '<section class="card"><h2>За чем следят</h2>' . $models('SELECT pkey, COUNT(*) n FROM tg_subs GROUP BY pkey ORDER BY n DESC LIMIT 15') . '</section></div>';
+    }
+
+    if ($tab === 'post') {
+        $q = is_string($_GET['q'] ?? null) ? mb_substr(trim($_GET['q']), 0, 80) : '';
+        $key = preg_match('~^[a-z0-9-]{1,90}$~', (string) ($_GET['k'] ?? '')) ? $_GET['k'] : '';
+        $note = is_string($_GET['note'] ?? null) ? mb_substr(trim($_GET['note']), 0, 300) : '';
+        $hidden = '<input type="hidden" name="p" value="bot"><input type="hidden" name="t" value="post">';
+        $h .= '<section class="card"><h2>Выберите товар</h2><form class="row" method="get">' . $hidden
+            . '<input class="inp" type="search" name="q" value="' . a_e($q) . '" placeholder="Например: iphone 17 pro max" aria-label="Название товара" required><button class="btn btn--blue">Найти</button></form>';
+        if ($q !== '') {
+            $found = Search::find($pdo, W::$cats, $q, 12);
+            $h .= $found ? '<ul class="plain">' : '<p class="empty">Ничего не нашлось.</p>';
+            foreach ($found as $r) $h .= '<li><a href="/admin/?p=bot&amp;t=post&amp;k=' . a_e($r['key']) . '">' . a_e($name($r['key'])) . '</a> <span class="muted">от ' . a_n($r['low']) . ' сум, магазинов: ' . (int) $r['stores'] . '</span></li>';
+            $h .= $found ? '</ul>' : '';
+        }
+        $h .= '</section>';
+        $ch = Channel::settings($config['storage']);
+        W::$lang = $ch['lang'];
+        $post = $key !== '' ? Channel::compose('product', [], $has ? 'https://t.me/' . $set['username'] : '', $key, 0, $note) : null;
+        W::$lang = 'ru';
+        if ($post) {
+            $users = $n('SELECT COUNT(*) FROM tg_users');
+            $h .= '<div class="cols cols--2"><section class="card"><h2>Предпросмотр</h2><div class="tgpost">';
+            foreach ($post['photos'] as $src) $h .= '<img src="' . a_e($src) . '" alt="">';
+            // Built by Channel: only b and a tags, everything else is escaped.
+            $h .= '<p>' . nl2br($post['text']) . '</p>';
+            foreach ($post['rows'] as $row) foreach ($row as $b) $h .= '<a class="tgpost__btn" href="' . a_e($b['url']) . '" target="_blank" rel="noopener">' . a_e($b['text']) . '</a>';
+            $h .= '</div></section><section class="card"><h2>Отправка</h2>'
+                . '<form class="form" method="get">' . $hidden . '<input type="hidden" name="k" value="' . a_e($key) . '">'
+                . '<label>Ваш текст под ценами (по желанию)<textarea name="note" rows="4" maxlength="300" placeholder="Masalan: Chegirma hafta oxirigacha.">' . a_e($note) . '</textarea></label>'
+                . '<p><button class="btn">Показать в предпросмотре</button></p></form>'
+                . '<form method="post" class="form">' . $csrf . '<input type="hidden" name="act" value="bot-post"><input type="hidden" name="k" value="' . a_e($key) . '"><input type="hidden" name="note" value="' . a_e($note) . '">'
+                . '<label class="chk"><input type="checkbox" name="to_channel" value="1" checked> В канал ' . a_e($ch['chat']) . '</label>'
+                . '<label class="chk"><input type="checkbox" name="to_users" value="1"> Всем пользователям бота (' . a_n($users) . ')</label>'
+                . '<label class="chk"><input type="checkbox" required> Я проверил предпросмотр, отправить</label>'
+                . '<p class="muted small">Отменить после отправки нельзя. Текст уходит тот, что виден в предпросмотре.</p>'
+                . '<p><button class="btn btn--blue"' . ($has ? '' : ' disabled') . '>Отправить</button></p></form></section></div>';
+        } elseif ($key !== '') $h .= '<p class="empty">Такой модели сейчас нет в каталоге.</p>';
     }
 
     if ($tab === 'send') {

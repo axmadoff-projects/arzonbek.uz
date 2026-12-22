@@ -9,6 +9,11 @@ declare(strict_types=1);
 final class Bot
 {
     private const PER_PAGE = 8;
+    private const ICONS = ['gadjetlar' => '📱', 'tv-audio' => '📺', 'kompyuter' => '💻', 'maishiy' => '🧺', 'iqlim' => '❄️', 'oshxona' => '🍳',
+        'phones' => '📱', 'tablets' => '📲', 'watch' => '⌚', 'tv' => '📺', 'audio' => '🎧', 'speaker' => '🔊', 'laptops' => '💻', 'washer' => '🫧', 'fridge' => '🧊', 'vacuum' => '🌀', 'dishwasher' => '🍽',
+        'iron' => '👔', 'hairdryer' => '💇', 'ac' => '❄️', 'heater' => '🔥', 'microwave' => '♨️', 'stove' => '🍳', 'kettle' => '🫖', 'blender' => '🥤', 'hob' => '🔘', 'oven' => '🥧'];
+    /** The message a navigation button was pressed on: the next screen takes its place. */
+    private ?array $from = null;
     private const MAX_SUBS = 50;
     private const MIN_DROP = 10000; // so'm: smaller moves are not worth a message
 
@@ -127,8 +132,24 @@ final class Bot
             foreach ($params['reply_markup']['inline_keyboard'] as &$row) foreach ($row as &$b) unset($b['style']);
             unset($row, $b);
         }
+        $from = in_array($method, ['sendMessage', 'sendPhoto'], true) ? $this->from : null;
+        // A text screen is rewritten in place; a picture cannot be, so it is sent anew and the old one removed.
+        if ($from && $method === 'sendMessage' && !isset($from['photo']) && isset($params['reply_markup']['inline_keyboard'])) {
+            $r = $this->styled('editMessageText', $params + ['message_id' => $from['message_id']]);
+            if ($r['ok'] ?? false) { $this->from = null; return $r; }
+        }
+        $r = $this->styled($method, $params);
+        if ($from && ($r['ok'] ?? false)) {
+            $this->from = null;
+            ($this->send)('deleteMessage', ['chat_id' => $params['chat_id'], 'message_id' => $from['message_id']]);
+        }
+        return $r;
+    }
+
+    private function styled(string $method, array $params): array
+    {
         $r = ($this->send)($method, $params);
-        if (($r['ok'] ?? false) || ($r['error_code'] ?? 0) !== 400 || !isset($params['reply_markup'])) return $r;
+        if (($r['ok'] ?? false) || ($r['error_code'] ?? 0) !== 400 || !isset($params['reply_markup']['inline_keyboard'])) return $r;
         foreach ($params['reply_markup']['inline_keyboard'] as &$row) foreach ($row as &$b) unset($b['style']);
         return ($this->send)($method, $params);
     }
@@ -164,12 +185,16 @@ final class Bot
         if (!$msg || ($msg['chat']['type'] ?? '') !== 'private') return;
         $chat = (int) $msg['chat']['id'];
         $this->isNew = false;
+        $this->from = null;
         $u = $this->user($chat, (string) (($cb['from'] ?? $msg['from'] ?? [])['language_code'] ?? ''));
         W::$lang = $u['lang'];
         if ($u['wait'] !== '') $this->q('UPDATE tg_users SET wait = ? WHERE chat = ?', ['', $chat]);
         if ($cb) {
             ($this->send)('answerCallbackQuery', ['callback_query_id' => $cb['id']]);
-            $this->button($chat, (string) ($cb['data'] ?? ''));
+            $data = (string) ($cb['data'] ?? '');
+            // Moving around the catalog replaces the screen; alerts, broadcasts and confirmations stay in the chat.
+            if (isset($msg['message_id']) && preg_match('~^(cat|g:|k:|b:|m:|menu)~', $data)) $this->from = $msg;
+            $this->button($chat, $data);
             return;
         }
         $text = trim((string) ($msg['text'] ?? ''));
@@ -198,7 +223,8 @@ final class Bot
     {
         [$a, $x, $y, $z] = explode(':', $data, 4) + [1 => '', 2 => '', 3 => ''];
         match ($a) {
-            'p' => $this->card($chat, $x),
+            'p', 'm' => $this->card($chat, $x),
+            'g' => $this->group($chat, $x),
             's' => $this->subscribe($chat, $x),
             't' => $this->askTarget($chat, $x),
             'u' => $this->unsubscribe($chat, $x),
@@ -259,6 +285,9 @@ final class Bot
         $this->say($chat, $text, $rows);
     }
 
+    private static function home(): array { return self::btn(W::t('🏠 Menyu', '🏠 Меню'), 'menu'); }
+    private static function back(string $data): array { return self::btn(W::t('⬅️ Orqaga', '⬅️ Назад'), $data); }
+
     /** The biggest price differences right now, as buttons. */
     private function deals(int $chat): void
     {
@@ -266,6 +295,7 @@ final class Bot
         $this->log('deals', $chat);
         $rows = [];
         foreach (Tma::deals('', self::PER_PAGE) as $d) $rows[] = [self::btn($d['name'] . ' · −' . W::mln($d['diff']), 'p:' . self::id($d['key']))];
+        if ($rows) $rows[] = [self::home()];
         $rows ? $this->say($chat, W::t('🔥 Hozir do‘konlar orasida eng katta narx farqi:', '🔥 Сейчас самая большая разница цен между магазинами:'), $rows)
             : $this->say($chat, W::t('Hozircha farq yo‘q.', 'Пока разницы нет.'));
     }
@@ -303,9 +333,32 @@ final class Bot
 
     private function sections(int $chat): void
     {
+        $all = W::sections();
+        $rows = [];
+        if ($this->ui['design'] !== 'classic') $rows[] = [$this->app(W::t('🖼 Rasmli katalog', '🖼 Каталог с фото'), ['tab' => 'catalog'])];
+        foreach (W::groups() as $g => [$name, $kinds]) $rows[] = [self::btn((self::ICONS[$g] ?? '📦') . " $name · " . count($kinds), "g:$g")];
+        $rows[] = [self::home()];
+        $models = W::num(array_sum(array_column($all, 'count')));
+        $this->say($chat, '🗂 <b>' . W::t('Katalog', 'Каталог') . "</b>\n\n" . W::t(count($all) . " ta bo‘lim · $models ta model\nNarxlar " . W::liveStores() . ' ta do‘kondan solishtiriladi.',
+            'Разделов: ' . count($all) . " · моделей: $models\nЦены сравниваются по магазинам: " . W::liveStores() . '.') . "\n\n👇 " . W::t('Yo‘nalishni tanlang:', 'Выберите направление:'), $rows);
+    }
+
+    private function group(int $chat, string $g): void
+    {
+        [$name, $kinds] = W::groups()[$g] ?? [null, []];
+        if ($name === null) { $this->sections($chat); return; }
+        $all = W::sections();
+        $text = (self::ICONS[$g] ?? '📦') . ' <b>' . e($name) . "</b>\n";
         $btns = [];
-        foreach (W::sections() as $kind => $s) $btns[] = self::btn($s['name'], "k:$kind");
-        $this->say($chat, W::t('Bo‘limni tanlang:', 'Выберите раздел:'), array_chunk($btns, 2));
+        foreach ($kinds as $kind) {
+            $s = $all[$kind];
+            $icon = self::ICONS[$kind] ?? '📦';
+            $text .= "\n$icon <b>" . e($s['name']) . '</b>: ' . W::num($s['count']) . W::t(' ta model', ' моделей') . ($s['from'] ? ', ' . W::from($s['from']) : '');
+            $btns[] = self::btn("$icon {$s['name']}", "k:$kind");
+        }
+        $rows = array_chunk($btns, 2);
+        $rows[] = [self::back('cat'), self::home()];
+        $this->say($chat, $text, $rows);
     }
 
     private function brands(int $chat, string $kind): void
@@ -314,10 +367,10 @@ final class Bot
         if (!$s) { $this->sections($chat); return; }
         arsort($s['brands']);
         $btns = [];
-        foreach (array_slice($s['brands'], 0, 15, true) as $b => $n) $btns[] = self::btn("$b ($n)", "b:$kind:" . W::slug((string) $b) . ':0');
-        $rows = array_chunk($btns, 3);
-        $rows[] = [self::btn(W::t('Hammasi', 'Все модели'), "b:$kind::0"), self::btn(W::t('Bo‘limlar', 'Разделы'), 'cat')];
-        $this->say($chat, '<b>' . e($s['name']) . '</b>. ' . W::t('Brendni tanlang:', 'Выберите бренд:'), $rows);
+        foreach (array_slice($s['brands'], 0, 15, true) as $b => $n) $btns[] = self::btn("$b · $n", "b:$kind:" . W::slug((string) $b) . ':0');
+        $rows = array_merge([[self::btn(W::t('📋 Hamma modellar', '📋 Все модели'), "b:$kind::0", 'primary')]], array_chunk($btns, 3));
+        $rows[] = [self::back('g:' . $s['group']), self::home()];
+        $this->say($chat, (self::ICONS[$kind] ?? '📦') . ' <b>' . e($s['name']) . '</b> · ' . W::num($s['count']) . "\n\n👇 " . W::t('Brendni tanlang:', 'Выберите бренд:'), $rows);
     }
 
     private function models(int $chat, string $kind, string $brand, int $page): void
@@ -327,13 +380,16 @@ final class Bot
         // Models that can be compared first, the biggest price gap on top: the same order as the site's lists.
         uasort($list, fn($a, $b) => [count($a['offers']) < 2, -W::spread($a)[2], W::low($a)] <=> [count($b['offers']) < 2, -W::spread($b)[2], W::low($b)]);
         $rows = [];
-        foreach (array_slice($list, $page * self::PER_PAGE, self::PER_PAGE, true) as $k => $p) $rows[] = [self::btn(self::title($p) . ' · ' . W::mln(W::low($p)), 'p:' . self::id((string) $k))];
+        foreach (array_slice($list, $page * self::PER_PAGE, self::PER_PAGE, true) as $k => $p) $rows[] = [self::btn(self::title($p) . ' · ' . W::mln(W::low($p)), 'm:' . self::id((string) $k))];
+        $pages = max(1, (int) ceil(count($list) / self::PER_PAGE));
         $nav = [];
-        if ($page > 0) $nav[] = self::btn('←', "b:$kind:$brand:" . ($page - 1));
-        $nav[] = self::btn(W::t('Brendlar', 'Бренды'), "k:$kind");
-        if (($page + 1) * self::PER_PAGE < count($list)) $nav[] = self::btn('→', "b:$kind:$brand:" . ($page + 1));
-        $rows[] = $nav;
-        $this->say($chat, W::t('Modelni tanlang:', 'Выберите модель:'), $rows);
+        if ($page > 0) $nav[] = self::btn('◀️', "b:$kind:$brand:" . ($page - 1));
+        if ($pages > 1) $nav[] = self::btn(($page + 1) . " / $pages", "b:$kind:$brand:$page");
+        if ($page + 1 < $pages) $nav[] = self::btn('▶️', "b:$kind:$brand:" . ($page + 1));
+        if ($nav) $rows[] = $nav;
+        $rows[] = [self::back("k:$kind"), self::home()];
+        $title = $brand === '' ? '' : ' · ' . (string) (current($list)['brand'] ?? '');
+        $this->say($chat, (self::ICONS[$kind] ?? '📦') . ' <b>' . e(W::kindName($kind) . $title) . "</b>\n\n👇 " . W::t('Modelni tanlang, narxi eng arzon do‘kondan:', 'Выберите модель, цена самого дешёвого магазина:'), $rows);
     }
 
     private function card(int $chat, string $id): void
@@ -357,6 +413,7 @@ final class Bot
             self::btn(W::t('🎯 O‘z narxim', '🎯 Своя цена'), "t:$id")];
         if ($this->ui['design'] !== 'classic') $rows[] = [$this->app(W::t('📊 Hamma do‘konlar va xususiyatlar', '📊 Все магазины и характеристики'), ['p' => $key], '')];
         if ($this->ui['design'] === 'list') $rows = array_merge(...array_map(fn($r) => array_map(fn($b) => [$b], $r), $rows));
+        $rows[] = [self::back("b:{$p['kind']}:" . W::slug((string) $p['brand']) . ':0'), self::home()];
         // With the store's photo when Telegram can fetch it, otherwise as plain text.
         $photo = (string) ($p['image'] ?? '');
         if (str_starts_with($photo, 'https://')) {
@@ -456,14 +513,16 @@ final class Bot
             $text .= "\n• " . e(self::title($p)) . ': <b>' . W::price(W::low($p)) . '</b>' . ($s['target'] ? ' (' . W::t('kutilmoqda: ', 'жду: ') . W::price((int) $s['target']) . ')' : '');
             $rows[] = [self::btn(self::title($p), 'p:' . self::id($s['pkey'])), self::btn('✕', 'u:' . self::id($s['pkey']))];
         }
+        if ($rows) $rows[] = [self::home()];
         $rows
             ? $this->say($chat, W::t('<b>Kuzatayotgan modellaringiz</b>', '<b>Вы следите за</b>') . "\n" . $text, $rows)
             : $this->say($chat, W::t('Hozircha hech narsa kuzatilmayapti. Model nomini yozing.', 'Пока ни за чем не следите. Напишите название модели.'), [[self::btn(W::t('Katalog', 'Каталог'), 'cat')]]);
     }
 
     /** One message from the admin to everybody. $save gets the counters now and then. */
-    public function broadcast(array $msg, callable $save): void
+    public function broadcast(array $msg, callable $save, string $bot = ''): void
     {
+        if (isset($msg['product'])) require_once __DIR__ . '/Channel.php';
         foreach ($this->q('SELECT chat, lang FROM tg_users ORDER BY chat')->fetchAll(PDO::FETCH_ASSOC) as $i => $u) {
             W::$lang = $u['lang'];
             $text = e($u['lang'] === 'ru' && $msg['ru'] !== '' ? $msg['ru'] : $msg['uz']);
@@ -472,7 +531,12 @@ final class Bot
                 'app' => $this->app(W::t('🚀 Arzonbek’ni ochish', '🚀 Открыть Arzonbek')),
                 default => null,
             };
-            $r = $this->say((int) $u['chat'], $text, $button ? [[$button]] : []);
+            $r = ['ok' => false];
+            // A post about a model: the same picture, prices and buttons as in the channel, in the person's language.
+            if (isset($msg['product'])) {
+                $post = Channel::compose('product', [], $bot, $msg['product'], 0, (string) $msg['note']);
+                if ($post) Channel::publish($post, (string) $u['chat'], function (string $m, array $p) use (&$r) { return $r = ($this->send)($m, $p); });
+            } else $r = $this->say((int) $u['chat'], $text, $button ? [[$button]] : []);
             $msg[($r['ok'] ?? false) ? 'sent' : 'failed']++;
             if (($r['error_code'] ?? 0) === 403) { // blocked: forget the person
                 $this->q('DELETE FROM tg_subs WHERE chat = ?', [$u['chat']]);

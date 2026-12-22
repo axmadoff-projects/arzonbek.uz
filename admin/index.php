@@ -21,6 +21,7 @@ require __DIR__ . '/../app/Bot.php';
 require __DIR__ . '/../app/Channel.php';
 require __DIR__ . '/ui.php';
 require __DIR__ . '/bot.php';
+require __DIR__ . '/help.php';
 $config = require __DIR__ . '/../app/config.php';
 
 header('X-Robots-Tag: noindex, nofollow');
@@ -614,10 +615,10 @@ if ($in) {
     </div>
   </aside>
   <main class="main">
-    <header class="top"><h1><?= $e($nav[$page]) ?></h1><span class="muted"><?= date('d.m.Y H:i') ?> · Ташкент</span></header>
+    <header class="top"><h1><?= $e($nav[$page]) ?><?= a_i(HELP_PAGES[$page]) ?></h1><span class="muted"><?= date('d.m.Y H:i') ?> · Ташкент</span></header>
 <?php if ($msg): ?><p class="msg"><?= $e($msg) ?></p><?php endif ?>
 <?php if ($err): ?><p class="msg msg--bad"><?= $e($err) ?></p><?php endif ?>
-    <?= $body ?>
+    <?= a_help($body, $page) ?>
   </main>
 </div>
 <div class="tip" role="tooltip" hidden></div>

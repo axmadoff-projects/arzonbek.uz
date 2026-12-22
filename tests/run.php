@@ -375,6 +375,18 @@ check((int) $bpdo->query("SELECT COUNT(*) FROM tg_events WHERE type IN ('start',
 $saved = null; $mk([])->broadcast(['uz' => 'a<', 'ru' => '', 'button' => 'deals', 'sent' => 0, 'failed' => 0, 'state' => 'run'], function (array $m) use (&$saved) { $saved = $m; });
 check($saved['state'] === 'done' && $saved['sent'] === (int) $bpdo->query('SELECT COUNT(*) FROM tg_users')->fetchColumn() && end($out)[1]['text'] === 'a&lt;', 'bot: broadcast reaches everybody once');
 
+// Catalog navigation: one screen that is rewritten, always with a way back.
+$press = function (string $data, array $msg = []) use ($mk) { $mk([])->handle(['callback_query' => ['id' => '1', 'data' => $data, 'from' => [], 'message' => $msg + ['message_id' => 5, 'chat' => ['id' => 99, 'type' => 'private']]]]); };
+$g = W::sections()['phones']['group'];
+foreach (['cat' => 'g:' . $g, "g:$g" => 'k:phones', 'k:phones' => 'b:phones:', 'b:phones::0' => 'm:'] as $data => $next) {
+    $out = []; $press($data);
+    check(array_column($out, 0) === ['answerCallbackQuery', 'editMessageText'] && str_contains(json_encode($out[1][1]), $next) && str_contains(json_encode($out[1][1]), '"menu"'), "bot: $data rewrites the screen");
+}
+$out = []; $press('cat', ['photo' => [['file_id' => 'x']]]);
+check(array_column($out, 0) === ['answerCallbackQuery', 'sendMessage', 'deleteMessage'], 'bot: a picture screen is replaced, not piled up');
+$out = []; $press('deals');
+check(!in_array('editMessageText', array_column($out, 0), true) && !in_array('deleteMessage', array_column($out, 0), true), 'bot: a broadcast button does not eat the message');
+
 // Channel autoposts: what is picked, when it is sent, what a drop is.
 require_once __DIR__ . '/../app/Channel.php';
 $o = fn(int $price, bool $avail = true) => ['price' => $price, 'avail' => $avail, 'seen' => time(), 'url' => 'https://a.uz/x'];
@@ -405,6 +417,13 @@ check($done === ['drop: ok'] && str_contains($sent[0][1]['caption'], 'Arzonlashd
 $st = [];
 $err = Channel::post('gap', $set, $st, '', fn() => ['ok' => false, 'description' => 'no rights']);
 check($err === 'no rights' && empty($st['used']) && $st['log'][0]['error'] === 'no rights', 'channel: a refused post is logged, not remembered');
+// A post about one model, picked by the admin: picture, every store's price, own words, a button to the shop.
+W::$lang = 'uz';
+$pp = Channel::compose('product', [], 'https://t.me/b', 'one', 0, 'Zo‘r <narx>');
+check($pp && str_contains($pp['text'], W::price(4600000)) && str_contains($pp['text'], '&lt;narx&gt;') && str_contains($pp['rows'][0][0]['url'], '/go/idea/one/?src=tg') && $pp['photos'] === ['https://a.uz/i.jpg'], 'post: cheapest store first, others below, own text escaped, shop button');
+$sent = [];
+(new Bot($bpdo, $fake))->broadcast(['product' => 'one', 'note' => '', 'uz' => 'x', 'ru' => '', 'button' => '', 'sent' => 0, 'failed' => 0, 'state' => 'run'], function (array $m) use (&$saved) { $saved = $m; });
+check($saved['sent'] > 0 && $saved['failed'] === 0 && array_unique(array_column($sent, 0)) === ['sendPhoto'], 'post: reaches bot users with the picture');
 W::$cats = $keep;
 
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
