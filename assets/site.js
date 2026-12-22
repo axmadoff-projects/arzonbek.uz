@@ -533,7 +533,29 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
     hist.forEach((m) => { if (m.r === 'u') bubble('u', esc(m.t)); else { bubble('a', fmt(m.t)); cards(m.c); } });
     const chips = $('[data-ask-chips]', ask);
     if (hist.length && chips) chips.hidden = true;
+    const hi = $('[data-ask-hi]');
+    if (hi && !sessionStorage.getItem('ab_hi')) {
+      setTimeout(() => { if (ask.hidden) { hi.hidden = false; sessionStorage.setItem('ab_hi', '1'); setTimeout(() => { hi.hidden = true; }, 9000); } }, 2500);
+    }
+    // Without the AI key: the catalog search, answered in the same chat.
+    const find = async (q, wait) => {
+      const res = await fetch(ask.dataset.search + '?f=1&q=' + encodeURIComponent(q.slice(0, 80)));
+      const j = await res.json();
+      drop(wait);
+      const items = (j.items || []).slice(0, 5);
+      bubble('a', esc(items.length ? ask.dataset.found : ask.dataset.none));
+      if (!items.length) return;
+      const w = document.createElement('div'); w.className = 'ask__cards';
+      items.forEach((c) => {
+        const a = document.createElement('a'); a.className = 'ask__card'; a.href = c.u;
+        a.innerHTML = '<img src="' + esc(c.i) + '" alt="" loading="lazy" width="56" height="56"><b>' + esc(c.n) + '</b><strong>' + esc(c.p) + '</strong><span>' + esc(nStores(ask.dataset.stores, c.s)) + '</span>';
+        const img = a.querySelector('img'); img.addEventListener('error', () => { if (img.src.indexOf(c.h) < 0) img.src = c.h; });
+        w.append(a);
+      });
+      log.append(w); bottom();
+    };
     const open = (q) => {
+      if (hi) hi.hidden = true;
       ask.hidden = false; fabs.forEach((f) => f.setAttribute('aria-expanded', 'true')); document.documentElement.classList.add('ask-open');
       if (q) ta.value = q;
       setTimeout(() => { ta.focus(); bottom(); }, 30);
@@ -566,6 +588,11 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
       bubble('u', esc(q)); ta.value = ''; grow();
       const wait = bubble('a', '<span class="ask__dots" aria-label="…"><i></i><i></i><i></i></span>');
       const prev = hist.map((m) => ({ r: m.r, t: m.t }));
+      if (ask.dataset.ai !== '1') {
+        try { await find(q, wait); } catch (e) { drop(wait); bubble('err', esc(ask.dataset.errFail)); }
+        busy = false; send.disabled = false; ta.focus();
+        return;
+      }
       hist.push({ r: 'u', t: q }); save();
       try {
         const res = await fetch(ask.dataset.api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, h: prev }), credentials: 'same-origin' });

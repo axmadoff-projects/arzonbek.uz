@@ -276,7 +276,8 @@ W::$ai = true;
 $html = v_page('home', 'T', 'D', '', v_home(), [], true);
 check(str_contains($html, 'id="ask"') && str_contains($html, 'data-ask-open') && str_contains($html, '/ru/api/ask'), 'assistant chat renders when on');
 W::$ai = false;
-check(!str_contains(v_page('home', 'T', 'D', '', v_home(), [], true), 'id="ask"'), 'assistant chat hidden when off');
+$html = v_page('home', 'T', 'D', '', v_home(), [], true);
+check(str_contains($html, 'id="ask"') && str_contains($html, 'data-ai="0"') && str_contains($html, '/ru/api/search'), 'without the AI key the helper searches the catalog');
 // Free providers (OpenAI-compatible): settings, tools, and the tool loop against a fake HTTP server.
 $ast->save(['enabled' => true, 'provider' => 'gemini', 'models' => []], 'assistant');
 $gs = Assistant::settings($ast);
