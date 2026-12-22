@@ -50,12 +50,13 @@ final class Bot
         if (empty($r['ok'])) return $r;
         $texts = [
             '' => [['Boshlash', 'Katalog', 'Kuzatayotganlarim'], "Qimmatga olmang! 🤝\nBir xil tovar do‘konlarda turli narxda turadi, farq ba’zan millionlab so‘m.\n\n🔍 Model nomi yoki havolani yuboring, eng arzonini topaman\n🔥 Eng foydali takliflarni ko‘rsataman\n🔔 Narx tushsa, darhol xabar beraman\n\nBepul, ro‘yxatdan o‘tishsiz. Boshlash tugmasini bosing 👇", 'Eng arzon narxni topaman va narx tushsa xabar beraman. Bepul.'],
-            'ru' => [['Начало', 'Каталог', 'Мои подписки'], "Не переплачивайте! 🤝\nОдин и тот же товар в магазинах стоит по-разному, разница бывает в миллионы сумов.\n\n🔍 Пришлите модель или ссылку, найду где дешевле\n🔥 Покажу самые выгодные предложения\n🔔 Сообщу, когда цена упадёт\n\nБесплатно и без регистрации. Нажмите «Начать» 👇", 'Найду, где дешевле, и сообщу, когда цена упадёт. Бесплатно.'],
+            'ru' => [['Начало', 'Каталог', 'Мои подписки'], '', ''],
         ];
         foreach ($texts as $lc => [$c, $long, $short]) {
             self::api($token, 'setMyCommands', ['language_code' => $lc, 'commands' => [['command' => 'start', 'description' => $c[0]], ['command' => 'catalog', 'description' => $c[1]], ['command' => 'my', 'description' => $c[2]]]]);
-            self::api($token, 'setMyDescription', ['language_code' => $lc, 'description' => $long]);
-            self::api($token, 'setMyShortDescription', ['language_code' => $lc, 'short_description' => $short]);
+            // The first screen is Uzbek for everybody: an empty text removes the Russian one, Telegram then shows the default.
+            self::api($token, 'setMyDescription', ['language_code' => $lc, 'description' => $lc === '' ? $long : '']);
+            self::api($token, 'setMyShortDescription', ['language_code' => $lc, 'short_description' => $lc === '' ? $short : '']);
         }
         return self::api($token, 'setChatMenuButton', ['menu_button' => ['type' => 'web_app', 'text' => 'Arzonbek', 'web_app' => ['url' => "$url/tg/"]]]);
     }
@@ -161,7 +162,7 @@ final class Bot
 
     private function chooseLang(int $chat): void
     {
-        $this->say($chat, "🇺🇿 <b>Arzonbek’ka xush kelibsiz!</b> 👋\nDo‘konlardagi texnika narxlarini solishtiramiz.\n\n🇷🇺 <b>Добро пожаловать в Arzonbek!</b> 👋\nСравниваем цены на технику в магазинах.",
+        $this->say($chat, "<b>Arzonbek’ka xush kelibsiz!</b> 👋\n\nQimmatga olmang: do‘konlardagi texnika narxlarini solishtirib, eng arzonini topaman.\n\nTilni tanlang 👇",
             [[self::btn('🇺🇿 O‘zbekcha', 'lang:uz')], [self::btn('🇷🇺 Русский', 'lang:ru')]]);
     }
 
