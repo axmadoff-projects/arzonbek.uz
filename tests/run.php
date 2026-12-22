@@ -375,5 +375,37 @@ check((int) $bpdo->query("SELECT COUNT(*) FROM tg_events WHERE type IN ('start',
 $saved = null; $mk([])->broadcast(['uz' => 'a<', 'ru' => '', 'button' => 'deals', 'sent' => 0, 'failed' => 0, 'state' => 'run'], function (array $m) use (&$saved) { $saved = $m; });
 check($saved['state'] === 'done' && $saved['sent'] === (int) $bpdo->query('SELECT COUNT(*) FROM tg_users')->fetchColumn() && end($out)[1]['text'] === 'a&lt;', 'bot: broadcast reaches everybody once');
 
+// Channel autoposts: what is picked, when it is sent, what a drop is.
+require_once __DIR__ . '/../app/Channel.php';
+$o = fn(int $price, bool $avail = true) => ['price' => $price, 'avail' => $avail, 'seen' => time(), 'url' => 'https://a.uz/x'];
+$ph = fn(string $model, int $a, int $b) => ['kind' => 'phones', 'name' => $model, 'brand' => str_ends_with($model, 'Three') ? 'Vivo' : 'Honor', 'model' => $model, 'rom' => 256, 'ram' => 8, 'image' => 'https://a.uz/i.jpg', 'offers' => ['idea' => $o($a), 'alifshop' => $o($b)]];
+$keep = W::$cats;
+W::$cats = ['phones' => ['products' => ['one' => $ph('Honor One', 4000000, 4600000), 'two' => $ph('Honor Two', 4200000, 4400000), 'wrong' => $ph('Honor Wrong', 1000000, 9000000)]]];
+$sent = [];
+$fake = function (string $m, array $p) use (&$sent) { $sent[] = [$m, $p]; return ['ok' => true]; };
+$set = ['chat' => '@c', 'enabled' => true, 'lang' => 'uz', 'slots' => [['10:00', 'gap'], ['14:00', 'duel']], 'drops' => true];
+$at = fn(string $t) => new DateTimeImmutable("2026-12-22 $t", new DateTimeZone('Asia/Tashkent'));
+$state = [];
+$done = Channel::run($set, $state, 'https://t.me/b', $fake, $at('10:03'));
+check($done === ['gap: ok'] && $sent[0][0] === 'sendPhoto' && str_contains($sent[0][1]['caption'], 'Honor One') && !str_contains($sent[0][1]['caption'], 'Wrong'), 'channel: the biggest believable gap goes out on time');
+check(str_contains(json_encode($sent[0][1]), 'start=p_') && !str_contains(json_encode($sent[0][1]), 'web_app'), 'channel: url buttons only');
+check(Channel::run($set, $state, '', $fake, $at('10:08')) === [] && Channel::run($set, $state, '', $fake, $at('16:00')) === [], 'channel: once, and a long missed slot is skipped');
+W::$cats['phones']['products']['three'] = $ph('Honor Three', 4300000, 4500000);
+$sent = [];
+Channel::run($set, $state, '', $fake, $at('14:01'));
+check(array_column($sent, 0) === ['sendMediaGroup', 'sendPoll'] && count($sent[1][1]['options']) === 2 && !str_contains($sent[0][1]['media'][0]['caption'], 'Honor One'), 'channel: duel of two fresh models with a poll');
+W::$cats['phones']['products']['three']['offers']['idea']['price'] = 3900000;
+$sent = [];
+$done = Channel::run($set, $state, '', $fake, $at('15:00'));
+check($done === [] && $sent === [], 'channel: a model posted lately is not repeated as a drop');
+unset($state['used']['three']);
+W::$cats['phones']['products']['three']['offers']['idea']['price'] = 3600000;
+$done = Channel::run($set, $state, '', $fake, $at('15:05'));
+check($done === ['drop: ok'] && str_contains($sent[0][1]['caption'], 'Arzonlashdi') && Channel::run($set, $state, '', $fake, $at('15:10')) === [], 'channel: a real drop in the same store, once a day');
+$st = [];
+$err = Channel::post('gap', $set, $st, '', fn() => ['ok' => false, 'description' => 'no rights']);
+check($err === 'no rights' && empty($st['used']) && $st['log'][0]['error'] === 'no rights', 'channel: a refused post is logged, not remembered');
+W::$cats = $keep;
+
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
 exit($fail ? 1 : 0);
