@@ -175,6 +175,13 @@ final class W
         return count($s);
     }
     /** Models in all sections. */
+    /** Stores that have at least one offer in any section. */
+    public static function liveStores(): int
+    {
+        $ids = [];
+        foreach (self::$cats as $c) foreach ($c['products'] as $p) $ids += $p['offers'];
+        return count($ids);
+    }
     public static function total(): int { return array_sum(array_map(fn($c) => count($c['products']), self::$cats)); }
     public static function updated(): int { return (int) (self::$cat['updated'] ?? 0); }
     /** Change of the lowest price over $days: [old, now, diff] or null. */

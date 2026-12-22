@@ -16,13 +16,7 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
         ['@type' => 'WebSite', '@id' => $site . '/#site', 'name' => 'Arzonbek', 'url' => $site . '/', 'inLanguage' => ['uz', 'ru'], 'publisher' => ['@id' => $site . '/#org']],
         ['@type' => 'WebPage', '@id' => $self . '#page', 'url' => $self, 'name' => $title, 'description' => $desc, 'inLanguage' => W::$lang, 'isPartOf' => ['@id' => $site . '/#site']],
     ], $ld);
-    $nModels = count(W::$cat['products']); $nStores = W::storeCount();
-    if (in_array($page, ['home', 'stores', 'about', 'partners', 'privacy'], true)) { // site-wide pages count every section
-        $nModels = array_sum(array_column(W::sections(), 'count'));
-        $ids = [];
-        foreach (W::$cats as $c) foreach ($c['products'] as $p) foreach ($p['offers'] as $sid => $_) $ids[$sid] = true;
-        $nStores = count($ids);
-    }
+    $nModels = W::total(); $nStores = W::liveStores(); // the same numbers on every page
     ob_start(); ?><!DOCTYPE html>
 <html lang="<?= W::$lang ?>">
 <head>

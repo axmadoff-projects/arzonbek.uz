@@ -213,14 +213,14 @@ function v_home(): string
 {
     $secs = W::sections();
     $shared = array_sum(array_column($secs, 'shared')); // sold in 2+ stores: what can really be compared
-    $stores = count(array_filter(W::$config['stores'], fn($s, $id) => array_filter(W::$statuses, fn($st) => !empty($st[$id]['ok'])), ARRAY_FILTER_USE_BOTH)) ?: count(W::$config['stores']);
+    $stores = W::liveStores(); $total = W::total();
     $upd = max(array_map(fn($c) => (int) ($c['updated'] ?? 0), W::$cats ?: [[]]));
 
     $h = '<section class="hero">'
         . '<div class="hero__text"><p class="chip"><span class="chip__dot" aria-hidden="true"></span>' . e(W::t('Narxlar ' . W::ago($upd) . ' yangilandi', 'Цены обновлены ' . W::ago($upd))) . '</p>'
         . '<h1>' . W::t('Salom, men <em>Arzonbek</em>! Do‘konlardagi eng arzon narxni topaman.', 'Привет, я <em>Arzonbek</em>! Найду самую низкую цену в магазинах.') . '</h1>'
         . (W::$ai ? '<button type="button" class="askhint" data-ask-open data-ask-q="' . e(W::t('5 mln gacha yaxshi kamerali telefon kerak', 'Нужен телефон с хорошей камерой до 5 млн')) . '"><img src="' . W::asset('img/mark.svg') . '" width="28" height="28" alt=""><span>' . W::t('Yoki <b>Arzonbekdan so‘rang</b>: «5 mln gacha yaxshi kamerali telefon kerak»', 'Или <b>спросите Arzonbek</b>: «Нужен телефон с хорошей камерой до 5 млн»') . '</span></button>' : '')
-        . '<ul class="facts"><li><b data-count="' . $shared . '">' . $shared . '</b>' . e(W::t('ta model solishtiriladi', W::plural($shared, 'модель сравнивается', 'модели сравниваются', 'моделей сравниваются'))) . '</li>'
+        . '<ul class="facts"><li><b data-count="' . $total . '">' . $total . '</b>' . e(W::t("ta model, $shared tasi 2+ do‘konda", W::plural($total, 'модель', 'модели', 'моделей') . ", $shared в 2+ магазинах")) . '</li>'
         . '<li><b data-count="' . count($secs) . '">' . count($secs) . '</b>' . e(W::t('ta bo‘lim', W::plural(count($secs), 'раздел', 'раздела', 'разделов'))) . '</li>'
         . '<li><b data-count="' . $stores . '">' . $stores . '</b>' . e(W::t('ta do‘kon', W::plural($stores, 'магазин', 'магазина', 'магазинов'))) . '</li></ul></div>'
         . '<div class="hero__m" aria-hidden="true">' . v_mascot(220, 284) . '</div></section>';
