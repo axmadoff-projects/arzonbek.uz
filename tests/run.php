@@ -130,6 +130,11 @@ check(Shop::laptopKey('Ноутбук Lenovo LOQ 15IRX10, RTX 5050, 16/512 ГБ'
 $rk = Catalog::rekey(['products' => ['redmi-17-256' => ['offers' => ['a' => ['title' => 'Xiaomi Redmi 17 8/256GB', 'price' => 3, 'avail' => true], 'b' => ['title' => 'Xiaomi Redmi 17 4/256GB', 'price' => 2, 'avail' => true]]]]], 'phones');
 check(array_keys($rk['products']) === ['redmi-17-8-256', 'redmi-17-4-256'], 'rekey: stored offers move to the new model');
 
+// The admin loads its own list of files: booting the catalog with only those must work.
+preg_match_all("~^require __DIR__ \. '/\.\./(app/\w+\.php)';~m", file_get_contents(__DIR__ . '/../admin/index.php'), $am);
+$boot = implode('', array_map(fn($f) => 'require ' . var_export(__DIR__ . '/../' . $f, true) . ';', $am[1])) . 'W::boot(require ' . var_export(__DIR__ . '/../app/config.php', true) . ', "ru"); echo "booted";';
+check(count($am[1]) > 5 && shell_exec(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($boot) . ' 2>&1') === 'booted', 'admin: its file list is enough to boot the catalog');
+
 // Catalog: grouping colours, merging stores, stale offers, history.
 $now = 1797000000;
 $g = Catalog::group([

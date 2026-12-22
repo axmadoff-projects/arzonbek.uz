@@ -2,6 +2,9 @@
 /** Helpers shared by the public pages: language, URLs, formatting, catalog access. */
 declare(strict_types=1);
 
+// Pages and the admin both boot W, and boot() cleans names with Shop.
+require_once __DIR__ . '/Shop.php';
+
 function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 
 final class W
