@@ -340,5 +340,25 @@ check((int) $bpdo->query('SELECT COUNT(*) FROM tg_subs')->fetchColumn() === 0, '
 $n = count($out); $bot->handle(['message' => ['chat' => ['id' => -1, 'type' => 'group'], 'text' => 'x']]);
 check(count($out) === $n, 'bot: silent in groups');
 
+// Mini App: Telegram signature, deals, subscriptions, pasted store link, first /start.
+require_once __DIR__ . '/../app/Tma.php';
+$sign = function (array $d, string $token) { ksort($d); $d['hash'] = hash_hmac('sha256', implode("\n", array_map(fn($k, $v) => "$k=$v", array_keys($d), $d)), hash_hmac('sha256', $token, 'WebAppData', true)); return http_build_query($d); };
+$init = $sign(['auth_date' => '1000', 'query_id' => 'q', 'user' => '{"id":42}'], '1:tok');
+check(Tma::userId($init, '1:tok', 2000) === 42, 'app: signed initData accepted');
+check(Tma::userId($init, '1:other', 2000) === 0 && Tma::userId($init . 'x', '1:tok', 2000) === 0 && Tma::userId($init, '1:tok', 1000 + 90000) === 0 && Tma::userId('', '1:tok', 0) === 0, 'app: wrong, changed or old initData refused');
+W::$cats['phones']['products']['honor-600-12-256']['offers'] = ['idea' => $offer(5000000), 'alifshop' => $offer(4500000)]; W::useKind('phones');
+$d = Tma::deals();
+check(count($d) === 1 && $d[0]['diff'] === 500000 && Tma::deals('c') === [], 'app: deals by price band');
+check($bot->watch(42, 'honor-600-12-256', 9000000) === 'target' && $bot->watch(42, 'nope') === 'gone' && $bot->watch(42, 'honor-600-12-256', 4000000) === '', 'app: watch checks its input');
+check($bot->watched(42)[0]['target'] === 4000000 && $bot->watched(42)[0]['progress'] === 0, 'app: watched list');
+$bot->unwatch(42, 'honor-600-12-256');
+check($bot->watched(42) === [], 'app: unwatch');
+$say('https://a.uz/1?utm=x');
+check(str_contains($last(), "s:$id"), 'bot: a pasted store link opens the model');
+$bot->handle(['message' => ['chat' => ['id' => 99, 'type' => 'private'], 'from' => [], 'text' => '/start']]);
+check(str_contains($last(), 'lang:ru') && str_contains($last(), 'lang:uz'), 'bot: a new person picks the language first');
+$n = count($out); $bot->handle(['message' => ['chat' => ['id' => 99, 'type' => 'private'], 'from' => [], 'text' => '/start']]);
+check($out[$n][0] === 'sendPhoto' && str_contains(json_encode($out[$n][1]), 'web_app'), 'bot: the menu opens the app');
+
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
 exit($fail ? 1 : 0);

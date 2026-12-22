@@ -145,16 +145,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!preg_match('~^\d{5,15}:[A-Za-z0-9_-]{30,60}$~', $t)) { header('Location: ' . $back('bot', 'bot-bad'), true, 303); exit; }
             $me = Bot::api($t, 'getMe');
             $secret = bin2hex(random_bytes(24));
-            $r = !empty($me['ok']) ? Bot::api($t, 'setWebhook', ['url' => rtrim($config['site_url'], '/') . '/api/tg.php', 'secret_token' => $secret, 'allowed_updates' => ['message', 'callback_query']]) : $me;
+            $r = !empty($me['ok']) ? Bot::setup($t, $config['site_url'], $secret) : $me;
             if (empty($r['ok'])) { header('Location: ' . $back('bot', 'bot-fail', ['why' => (string) ($r['description'] ?? '')]), true, 303); exit; }
-            foreach (['' => ['Boshlash', 'Katalog', 'Kuzatayotganlarim'], 'ru' => ['Начало', 'Каталог', 'Мои подписки']] as $lc => $d) {
-                Bot::api($t, 'setMyCommands', ['language_code' => $lc, 'commands' => [['command' => 'start', 'description' => $d[0]], ['command' => 'catalog', 'description' => $d[1]], ['command' => 'my', 'description' => $d[2]]]]);
-            }
             $file = $config['storage'] . '/tgbot.json';
             file_put_contents($file, json_encode(['token' => $t, 'username' => (string) ($me['result']['username'] ?? ''), 'secret' => $secret, 'enabled' => true]), LOCK_EX);
             @chmod($file, 0600);
             $log('Бот подключён: @' . ($me['result']['username'] ?? ''));
             header('Location: ' . $back('bot', 'bot-saved'), true, 303); exit;
+        }
+        if ($act === 'bot-setup') {
+            $set = Bot::settings($config['storage']);
+            $r = $set['token'] !== '' ? Bot::setup($set['token'], $config['site_url'], $set['secret']) : [];
+            if (empty($r['ok'])) { header('Location: ' . $back('bot', 'bot-fail', ['why' => (string) ($r['description'] ?? '')]), true, 303); exit; }
+            $log('Оформление бота обновлено в Telegram');
+            header('Location: ' . $back('bot', 'saved'), true, 303); exit;
         }
         if ($act === 'bot-on' || $act === 'bot-off' || $act === 'bot-del') {
             $file = $config['storage'] . '/tgbot.json';
@@ -595,7 +599,8 @@ if ($in) {
             . '<form method="post" class="form">' . $csrf . '<input type="hidden" name="act" value="bot-token"><label>' . ($has ? 'Заменить токен' : 'Токен бота') . '<input type="password" name="token" autocomplete="off" spellcheck="false" required></label><p><button class="btn btn--blue">Подключить</button></p></form>'
             . ($has ? '<form method="post" class="row">' . $csrf . '<a class="btn" href="https://t.me/' . $e($set['username']) . '" target="_blank" rel="noopener">Открыть бота ↗</a>'
                 . ($set['enabled'] ? '<button class="btn" name="act" value="bot-off">Выключить</button>' : '<button class="btn btn--blue" name="act" value="bot-on">Включить</button>')
-                . '<button class="btn btn--red" name="act" value="bot-del">Удалить токен</button></form>' : '')
+                . '<button class="btn" name="act" value="bot-setup">Обновить оформление</button><button class="btn btn--red" name="act" value="bot-del">Удалить токен</button></form>'
+                . '<h3>Осталось сделать в @BotFather</h3><p class="muted small">1. /mybots → ваш бот → Bot Settings → Configure Mini App → Enable, адрес <code>' . $e(rtrim($config['site_url'], '/')) . '/tg/</code>. Появится кнопка «Открыть приложение» в профиле.<br>2. Edit Bot → Edit Description Picture: загрузите <a href="/assets/tg-banner.png" download>эту картинку</a>.<br>3. Edit Bot → Edit Botpic: <a href="/assets/icon-p-512.png" download>аватар</a>.</p>' : '')
             . '</section><section class="card"><h2>За чем следят чаще всего</h2>';
         $top = []; $links = [];
         foreach ($pdo ? $pdo->query('SELECT pkey, COUNT(*) AS n FROM tg_subs GROUP BY pkey ORDER BY n DESC LIMIT 15')->fetchAll(PDO::FETCH_ASSOC) : [] as $r) { $top[$name($r['pkey'])] = (int) $r['n']; $links[$name($r['pkey'])] = $plink($r['pkey']); }
