@@ -365,7 +365,7 @@ final class Shop
         $t = mb_strtolower(html_entity_decode($title, ENT_QUOTES | ENT_HTML5));
         if (preg_match('~(chexol|g‘ilof|gʻilof|g\'ilof|чехол|стекло|plyonka|пленк|klaviatura|клавиатур|stilus|стилус|pencil|zaryad|заряд|кабель|держател|подставк|детск|bolalar|kids)~u', $t)) return null;
         if (!preg_match('~(planshet|планшет|ipad|\btab\b|\bpad\b|tab\s?[a-z]?\d|pad\s?\d|matepad|mediapad)~u', $t)) return null;
-        $cell = (bool) preg_match('~(cellular|\blte\b|\b4g\b|\b5g\b|sim\b)~u', $t);
+        $cell = (bool) preg_match('~(cellular|\blte\b|\b4g\b|\b5g\b|sim\b|\bsm-[xtp]\d{2}[56])~u', $t); // Samsung codes ending in 5/6 (SM-X526B) are cellular
         $t = (string) preg_replace('~\((m\d|a\d{2})\)~u', ' $1 ', $t);
         $t = (string) preg_replace(['~\b(\d{1,2})\s*\+\s*(\d{2,4})\b~u', '~\bsamsung\s+tab\b~u', '~\bipad\s+(?:11|10\.9)\s+a16\b~u', '~\ba[23]\d{3}\b~u', '~\b\d{1,2}(?:[.,]\d)?\s*(?:inch|дюйм\S*|"|″|\'\')~u', '~\bwi-?fii?\b~u'], ['$1/$2', 'samsung galaxy tab', 'ipad a16', ' ', ' ', ' '], $t);
         $t = (string) preg_replace('~^\s*(planshet|планшет|планшетный компьютер)\s+~u', '', $t);
@@ -374,7 +374,7 @@ final class Shop
         if ($k === null) return null;
         if ($cell) {
             $k['model'] .= ' LTE'; $k['name'] .= ' LTE';
-            $k['key'] = (string) preg_replace('~-(\d+)$~', '-lte-$1', $k['key']);
+            $k['key'] = (string) preg_replace($k['ram'] && $k['brand'] !== 'Apple' ? '~-(\d+-\d+)$~' : '~-(\d+)$~', '-lte-$1', $k['key']);
         }
         return $k;
     }
@@ -428,7 +428,8 @@ final class Shop
         $model = self::prettyModel($model, $spelling ?? $title);
 
         $full = str_starts_with(strtolower($model), strtolower($brand)) ? $model : $brand . ' ' . $model;
-        $slug = trim(preg_replace('~[^a-z0-9]+~', '-', strtolower($full . ' ' . $rom)), '-');
+        // Android memory versions differ in price (6/128 is not 4/128), so RAM is part of the model; Apple sells one RAM per model and most stores omit it.
+        $slug = trim(preg_replace('~[^a-z0-9]+~', '-', strtolower($full . ' ' . ($ram && $brand !== 'Apple' ? $ram . ' ' : '') . $rom)), '-');
         if (strlen($slug) > 80) return null;
         return ['key' => $slug, 'brand' => $brand, 'model' => $model, 'name' => $full, 'rom' => $rom, 'ram' => $ram];
     }
@@ -547,6 +548,8 @@ final class Shop
         }
         if ($kind === 'washer' && !$size && preg_match('~^(?:ww|lw|prm)?(\d{2})(?!\d{3})~', $code, $m) && (int) $m[1] >= 50 && (int) $m[1] <= 99 && in_array($brand, ['Samsung', 'Loretto', 'Premier', 'Artel'], true)) $size = (int) $m[1];
         $model = strtoupper(trim((string) preg_replace('~[^a-z0-9 -]~i', '', (string) $orig), ' -'));
+        // Short vacuum codes are a product line, not a model: "R10S Lite" and "R10S Aqua" are different machines.
+        if ($kind === 'vacuum' && strlen($code) <= 5 && preg_match('~\b(lite|aqua|pro|plus|max|ultra|combo|master)\b~u', $t, $v)) { $code .= ' ' . $v[1]; $model .= ' ' . ucfirst($v[1]); }
         return ['key' => trim(preg_replace('~[^a-z0-9]+~', '-', strtolower($brand . ' ' . $code)), '-'), 'brand' => $brand, 'model' => $model, 'name' => $brand . ' ' . $model, 'rom' => $size, 'ram' => null];
     }
 
@@ -652,6 +655,8 @@ final class Shop
             }
             if ($code === null) return null;
             $code .= '-' . ($ram ?? 0) . '-' . $ssd;
+            // A bare chassis code (LOQ 15IRX10, ROG G614FR) is sold with different graphics cards; a full SKU (15-FB3093DX) is one machine.
+            if (preg_match('~^(\d{2}[a-z]{3,4}\d{1,2}h?|[a-z]{1,2}\d{3}[a-z]{1,3})-~', $code) && preg_match('~\brtx\s?(\d{4})~', $t, $g)) $code .= '-rtx' . $g[1];
             $model .= ' ' . ($ram ? $ram . '/' : '') . ($ssd >= 1024 ? ($ssd / 1024) . 'TB' : $ssd . 'GB');
         }
         // Series words right after the brand ("IdeaPad Slim 3", "Vivobook 15", "MacBook Air 13").

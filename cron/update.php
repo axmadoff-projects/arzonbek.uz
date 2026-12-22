@@ -40,7 +40,7 @@ foreach ($config['stores'] as $id => $s0) {
 $cat = $store->load($kc['file']) ?? ['products' => []];
 $status = $store->load($kc['status']) ?? [];
 // A store removed from the config leaves the catalog at once.
-$cat = Catalog::prune($cat, array_keys($sources));
+$cat = Catalog::rekey(Catalog::prune($cat, array_keys($sources)), $kind);
 $status = array_intersect_key($status, $sources);
 
 foreach ($sources as $id => $s) {

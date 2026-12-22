@@ -19,10 +19,10 @@ function check(bool $ok, string $msg): void { global $fail; echo ($ok ? "ok   " 
 
 // Model keys: the same phone from different titles gets one key; accessories are dropped.
 $k = fn(string $t) => Shop::phoneKey($t)['key'] ?? null;
-check($k('Smartfon Samsung Galaxy S25 12/256GB Navy') === 'samsung-galaxy-s25-256', 'key: Samsung with RAM/ROM');
+check($k('Smartfon Samsung Galaxy S25 12/256GB Navy') === 'samsung-galaxy-s25-12-256', 'key: Samsung with RAM/ROM');
 check($k('Смартфон Apple iPhone 16 128GB Black') === $k('Apple iPhone 16 128 GB Pink'), 'key: colour and prefix ignored');
-check($k('Xiaomi Redmi Note 14 Pro 8/256 ГБ') === 'redmi-note-14-pro-256', 'key: Redmi sub-brand, Cyrillic ГБ');
-check($k('Xiaomi Redmi Note 14 Pro+ 5G 8/256GB') === 'redmi-note-14-pro-plus-256', 'key: Pro+ is not Pro');
+check($k('Xiaomi Redmi Note 14 Pro 8/256 ГБ') === 'redmi-note-14-pro-8-256', 'key: Redmi sub-brand, Cyrillic ГБ');
+check($k('Xiaomi Redmi Note 14 Pro+ 5G 8/256GB') === 'redmi-note-14-pro-plus-8-256', 'key: Pro+ is not Pro');
 check($k('Samsung Galaxy A56 5G 8/256Gb') === $k('Samsung Galaxy A56 8/256GB'), 'key: 5G suffix ignored');
 check($k('Apple iPhone 16 Pro Max 1TB') === 'apple-iphone-16-pro-max-1024', 'key: 1 TB');
 check($k('Чехол для iPhone 16 128GB') === null && $k('Samsung Galaxy S25') === null, 'key: accessory and no memory -> null');
@@ -52,8 +52,8 @@ check($tk('Телевизор Samsung UE55DU7100UXUZ') === 'samsung-ue55du7100' 
 check($tk('Телевизор Artel 50PUCH010 Smart TV 50", Чёрный') === $tk('Телевизор Artel A50PUCH010 Черный') && $tk('Телевизор KÖNNEN 43KN100FHS') === $tk('Телевизор Konnen 43KN100FHS 43", Чёрный'), 'tv key: Artel prefix and Können spelling');
 check(Shop::tvKey('Телевизор LG OLED55B4RLA Smart')['rom'] === 55 && $tk('Телевизор 85 TV webOS') === null && $tk('Кронштейн для телевизора Samsung 55') === null && $tk('Телевизор Sonor 43SNR/100SV') === 'sonor-43snr100sv', 'tv key: size from code, no code = skip, accessories skipped');
 $tb = fn($t) => Shop::tabletKey($t)['key'] ?? null;
-check($tb('Планшет Samsung Galaxy Tab A9+ 8/128GB Wi-Fi Graphite') === 'samsung-galaxy-tab-a9-plus-128' && $tb('Планшет Samsung TAB A9+ 8+128 WiFi') === 'samsung-galaxy-tab-a9-plus-128'
-    && $tb('Samsung Galaxy Tab A9+ 8/128GB LTE') === 'samsung-galaxy-tab-a9-plus-lte-128', 'tablet key: one model across spellings, LTE is its own model');
+check($tb('Планшет Samsung Galaxy Tab A9+ 8/128GB Wi-Fi Graphite') === 'samsung-galaxy-tab-a9-plus-8-128' && $tb('Планшет Samsung TAB A9+ 8+128 WiFi') === 'samsung-galaxy-tab-a9-plus-8-128'
+    && $tb('Samsung Galaxy Tab A9+ 8/128GB LTE') === 'samsung-galaxy-tab-a9-plus-lte-8-128', 'tablet key: one model across spellings, LTE is its own model');
 check($tb('Apple iPad 11 (A16) 128GB Wi-Fi Blue') === 'apple-ipad-a16-128' && $tb('iPad A16, 128 ГБ Wi-Fi 2025, Синий') === 'apple-ipad-a16-128' && $tb('Apple iPad Air 11 (M3) Wi-Fi 128 GB') === 'apple-ipad-air-11-m3-128', 'tablet key: iPads with chips');
 check($tb('Чехол для планшета Samsung Tab A9 128GB') === null && $tb('Детский планшет Blackview Tab 20 Kids 4/64GB') === null && $tb('Смартфон Samsung Galaxy A56 8/256GB') === null && Shop::phoneKey('Планшет Xiaomi Pad 7 8/256GB') === null, 'tablet key: no cases, kids toys or phones; phones skip tablets');
 $ck = fn($t) => Shop::codeKey($t, 'ac')['key'] ?? null;
@@ -107,20 +107,28 @@ check($k($fd[1]['name']) === 'apple-iphone-16-128' && $fd[1]['image'] === null, 
 $os = Shop::parseOpenshop(file_get_contents(__DIR__ . '/fixtures/openshop-cards.html'), 'https://openshop.uz');
 check(count($os) === 3 && $os[0]['price'] > 1000000 && str_starts_with($os[0]['url'], 'https://openshop.uz/shop/product/'), 'openshop cards: 3 offers, price, url');
 check($cards[0]['month'] === 156750 && $idea[0]['month'] === 236000 && $rad[0]['month'] === 180000 && $os[0]['month'] === 167095, 'instalment per month read from cards (Alif, Idea, Radius, OpenShop)');
-check(Catalog::group([['name' => 'Honor X9d 8/256GB', 'price' => 4000000, 'url' => 'u', 'avail' => true, 'month' => 400000]], 1)['honor-x9d-256']['offer']['month'] === 400000, 'group: instalment kept in the offer');
-check(!isset(Catalog::group([['name' => 'Honor X9d 8/256GB', 'price' => 4000000, 'url' => 'u', 'avail' => true, 'month' => 5000000]], 1)['honor-x9d-256']['offer']['month']), 'group: instalment above the price ignored');
-check(Shop::phoneKey('Смартфон Samsung Galaxy S26 Ultra SM-S948BZKBSOZ 12/256 ГБ, черный')['key'] === 'samsung-galaxy-s26-ultra-256', 'key: part number dropped');
-check(Shop::phoneKey('Xiaomi 18 Pro Max, Galaxy Blue, 12/512 GB')['key'] === 'xiaomi-18-pro-max-512', 'key: colour between commas dropped');
-check(Shop::phoneKey('Смартфон POCO С95 Pro 8/256GB Black (Черный)')['key'] === 'poco-c95-pro-256', 'key: Cyrillic С in a model code');
-check(Shop::phoneKey('Смартфон Samsung Galaxy A08 4/128GB Green')['key'] === 'samsung-galaxy-a08-128', 'key: Idea title');
+check(Catalog::group([['name' => 'Honor X9d 8/256GB', 'price' => 4000000, 'url' => 'u', 'avail' => true, 'month' => 400000]], 1)['honor-x9d-8-256']['offer']['month'] === 400000, 'group: instalment kept in the offer');
+check(!isset(Catalog::group([['name' => 'Honor X9d 8/256GB', 'price' => 4000000, 'url' => 'u', 'avail' => true, 'month' => 5000000]], 1)['honor-x9d-8-256']['offer']['month']), 'group: instalment above the price ignored');
+check(Shop::phoneKey('Смартфон Samsung Galaxy S26 Ultra SM-S948BZKBSOZ 12/256 ГБ, черный')['key'] === 'samsung-galaxy-s26-ultra-12-256', 'key: part number dropped');
+check(Shop::phoneKey('Xiaomi 18 Pro Max, Galaxy Blue, 12/512 GB')['key'] === 'xiaomi-18-pro-max-12-512', 'key: colour between commas dropped');
+check(Shop::phoneKey('Смартфон POCO С95 Pro 8/256GB Black (Черный)')['key'] === 'poco-c95-pro-8-256', 'key: Cyrillic С in a model code');
+check(Shop::phoneKey('Смартфон Samsung Galaxy A08 4/128GB Green')['key'] === 'samsung-galaxy-a08-4-128', 'key: Idea title');
 check(Shop::phoneKey('Смартфон Apple iPhone 17 256 ГБ (nanoSim+eSim), Lavender')['key'] === 'apple-iphone-17-256', 'key: Alif iPhone title');
-check(Shop::phoneKey('Смартфон Samsung Galaxy A57 5G 8/256 ГБ, Navy')['key'] === 'samsung-galaxy-a57-256', 'key: Alif Samsung title');
+check(Shop::phoneKey('Смартфон Samsung Galaxy A57 5G 8/256 ГБ, Navy')['key'] === 'samsung-galaxy-a57-8-256', 'key: Alif Samsung title');
 $sm = Shop::parseSitemap('<sitemapindex><sitemap><loc>https://a.uz/1.xml</loc></sitemap></sitemapindex>');
 check($sm['sitemaps'] === ['https://a.uz/1.xml'] && $sm['urls'] === [], 'sitemap index');
 check(Shop::number('12 990 000 so‘m') === 12990000, 'number');
 $ld = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Honor X9c 8/256GB","brand":{"@type":"Brand","name":"Honor"},"offers":{"@type":"Offer","price":"3690000","priceCurrency":"UZS","availability":"https://schema.org/OutOfStock"}}</script>';
 $pr = Shop::parseProduct($ld);
 check($pr && $pr['price'] === 3690000 && !$pr['avail'] && $pr['brand'] === 'Honor', 'product JSON-LD');
+
+check(Shop::phoneKey('Xiaomi Redmi 17 8/256GB')['key'] !== Shop::phoneKey('Xiaomi Redmi 17 4/256GB')['key']
+    && Shop::phoneKey('Apple iPhone 18 Pro 12/256GB')['key'] === Shop::phoneKey('Apple iPhone 18 Pro 256GB')['key'], 'key: Android RAM versions apart, iPhone RAM ignored');
+check(Shop::tabletKey('Планшет Samsung SM-X526B Galaxy Tab S10 FE 12/256 ГБ')['key'] === 'samsung-galaxy-tab-s10-fe-lte-12-256', 'tablet key: cellular Samsung code');
+check(Shop::codeKey('Вертикальный пылесос Dreame R10S Aqua', 'vacuum')['key'] !== Shop::codeKey('Пылесос Dreame R10S Lite', 'vacuum')['key'], 'vacuum key: line variants apart');
+check(Shop::laptopKey('Ноутбук Lenovo LOQ 15IRX10, RTX 5050, 16/512 ГБ')['key'] !== Shop::laptopKey('Ноутбук Lenovo LOQ 15IRX10 / 16 GB / SSD 512 GB / RTX 5060')['key'], 'laptop key: graphics card apart');
+$rk = Catalog::rekey(['products' => ['redmi-17-256' => ['offers' => ['a' => ['title' => 'Xiaomi Redmi 17 8/256GB', 'price' => 3, 'avail' => true], 'b' => ['title' => 'Xiaomi Redmi 17 4/256GB', 'price' => 2, 'avail' => true]]]]], 'phones');
+check(array_keys($rk['products']) === ['redmi-17-8-256', 'redmi-17-4-256'], 'rekey: stored offers move to the new model');
 
 // Catalog: grouping colours, merging stores, stale offers, history.
 $now = 1797000000;
@@ -130,31 +138,31 @@ $g = Catalog::group([
     ['name' => 'Honor 600 Pro 12/512GB Black', 'price' => 9000000, 'url' => 'https://s/3', 'avail' => false, 'image' => null],
     ['name' => 'Кабель USB-C 1m', 'price' => 90000, 'url' => 'https://s/4', 'avail' => true, 'image' => null],
 ], $now);
-check(count($g) === 1 && $g['honor-600-pro-512']['offer']['price'] === 10919000 && $g['honor-600-pro-512']['offer']['colors'] === 3, 'group: cheapest in-stock colour, colours counted');
+check(count($g) === 1 && $g['honor-600-pro-12-512']['offer']['price'] === 10919000 && $g['honor-600-pro-12-512']['offer']['colors'] === 3, 'group: cheapest in-stock colour, colours counted');
 $cat = Catalog::merge(['products' => []], 'a', $g, $now);
 $cat = Catalog::merge($cat, 'b', Catalog::group([['name' => 'Honor 600 Pro 12/512GB', 'price' => 10500000, 'url' => 'https://b/1', 'avail' => true, 'image' => null]], $now), $now);
-check(count($cat['products']['honor-600-pro-512']['offers']) === 2 && Catalog::best($cat['products']['honor-600-pro-512'])[0] === 'b', 'merge: two stores, best is the cheaper');
+check(count($cat['products']['honor-600-pro-12-512']['offers']) === 2 && Catalog::best($cat['products']['honor-600-pro-12-512'])[0] === 'b', 'merge: two stores, best is the cheaper');
 $sp = Specs::parse('<div class="list__name f-14"><span class="mr-1.5"> Оперативная память (RAM) </span></div> <div class="list__value x">8 ГБ</div><div class="list__name"><span> Процессор </span></div><div class="list__value">A19</div>');
 check($sp === ['Оперативная память (RAM)' => '8 ГБ', 'Процессор' => 'A19'], 'specs: parse name/value pairs');
 $row = Specs::rows('phones', ['s' => Specs::pick('phones', $sp)], 'uz');
 check($row === [['Protsessor', 'A19'], ['Operativ xotira', '8 GB']], 'specs: key rows in map order, uz units');
 check(Catalog::image(['image' => 'old', 'offers' => ['a' => ['price' => 9, 'avail' => true, 'image' => 'A'], 'b' => ['price' => 5, 'avail' => true, 'image' => 'B'], 'c' => ['price' => 1, 'avail' => false, 'image' => 'C']]]) === 'B' && Catalog::image(['image' => 'old', 'offers' => ['a' => ['price' => 9, 'avail' => true]]]) === 'old', 'image: cheapest in-stock store photo, old one as fallback');
-check($cat['products']['honor-600-pro-512']['image'] === 'https://s/i.jpg', 'merge: image kept');
+check($cat['products']['honor-600-pro-12-512']['image'] === 'https://s/i.jpg', 'merge: image kept');
 $later = Catalog::merge($cat, 'b', [], $now + Catalog::OFFER_TTL + 10);
 check(!$later['products'], 'merge: stale offers and empty products dropped');
 $h = Catalog::addHistory([], $cat, '2026-12-01');
-$cat2 = $cat; $cat2['products']['honor-600-pro-512']['offers']['b']['price'] = 10000000;
+$cat2 = $cat; $cat2['products']['honor-600-pro-12-512']['offers']['b']['price'] = 10000000;
 $h = Catalog::addHistory($h, $cat2, '2026-12-08');
-check($h['honor-600-pro-512'] === ['2026-12-01' => 10500000, '2026-12-08' => 10000000], 'history: lowest price per day');
-check(Catalog::change($h, 'honor-600-pro-512', '2026-12-08', 7) === [10500000, 10000000, -500000], 'history: weekly change');
+check($h['honor-600-pro-12-512'] === ['2026-12-01' => 10500000, '2026-12-08' => 10000000], 'history: lowest price per day');
+check(Catalog::change($h, 'honor-600-pro-12-512', '2026-12-08', 7) === [10500000, 10000000, -500000], 'history: weekly change');
 
 // Pages render from a catalog; outbound links go through /go/; JSON-LD parses.
 $config = require __DIR__ . '/../app/config.php';
 $config['storage'] = sys_get_temp_dir() . '/arzonbek-test-' . getmypid();
 $st = new Store($config['storage']);
-$cat['products']['honor-600-pro-512']['offers'] = ['texnomart' => $cat['products']['honor-600-pro-512']['offers']['b']];
-$cat['products']['honor-600-pro-512']['offers']['texnomart']['seen'] = time();
-$cat['products']['honor-600-pro-512']['offers']['texnomart']['month'] = 990000;
+$cat['products']['honor-600-pro-12-512']['offers'] = ['texnomart' => $cat['products']['honor-600-pro-12-512']['offers']['b']];
+$cat['products']['honor-600-pro-12-512']['offers']['texnomart']['seen'] = time();
+$cat['products']['honor-600-pro-12-512']['offers']['texnomart']['month'] = 990000;
 foreach (['honor-500-pro-512' => ['Honor 500 Pro', '500 Pro', 9000000], 'honor-400-256' => ['Honor 400', '400', 5000000]] as $kk => [$nm, $md, $pr]) {
     $cat['products'][$kk] = ['name' => $nm, 'brand' => 'Honor', 'model' => $md, 'rom' => (int) substr($kk, -3), 'ram' => 12, 'image' => null, 'first' => 1,
         'offers' => ['texnomart' => ['price' => $pr, 'url' => 'https://texnomart.uz/p/' . $kk, 'title' => $nm, 'avail' => true, 'seen' => time(), 'colors' => 1]]];
@@ -163,19 +171,19 @@ $st->save($cat, 'phones');
 $st->save($h, 'history');
 foreach (['uz', 'ru'] as $lang) {
     W::boot($config, $lang);
-    $pages = ['home' => ['', v_home()], 'category' => ['telefonlar/', v_category()], 'product' => ['telefon/honor-600-pro-512/', v_product('honor-600-pro-512')],
-        'compare' => ['solishtirish/', v_compare(['honor-600-pro-512'])], 'stores' => ['dokonlar/', v_stores()], 'about' => ['haqida/', v_info('about')], 'privacy' => ['maxfiylik/', v_info('privacy')], 'partners' => ['dokonlarga/', v_partners()]];
+    $pages = ['home' => ['', v_home()], 'category' => ['telefonlar/', v_category()], 'product' => ['telefon/honor-600-pro-12-512/', v_product('honor-600-pro-12-512')],
+        'compare' => ['solishtirish/', v_compare(['honor-600-pro-12-512'])], 'stores' => ['dokonlar/', v_stores()], 'about' => ['haqida/', v_info('about')], 'privacy' => ['maxfiylik/', v_info('privacy')], 'partners' => ['dokonlarga/', v_partners()]];
     foreach ($pages as $name => [$sub, $body]) {
         $html = v_page($name, 'T', 'D', $sub, $body, [], $name !== 'compare');
         preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
         check(is_array(json_decode($m[1] ?? '', true)) && substr_count($html, '<h1') === 1, "$lang $name: renders, one h1, JSON-LD parses");
         if ($name !== 'compare') check(str_contains($html, '<link rel="canonical" href="https://arzonbek.uz' . ($lang === 'ru' ? '/ru/' : '/') . $sub . '">') && substr_count($html, 'hreflang=') >= 3, "$lang $name: canonical + hreflang");
     }
-    $pp = v_product('honor-600-pro-512');
-    check(str_contains($pp, 'href="/go/texnomart/honor-600-pro-512/"') && !str_contains($pp, 'https://b/1'), "$lang product: store link via /go/");
+    $pp = v_product('honor-600-pro-12-512');
+    check(str_contains($pp, 'href="/go/texnomart/honor-600-pro-12-512/"') && !str_contains($pp, 'https://b/1'), "$lang product: store link via /go/");
     check(str_contains($pp, '10' . "\u{00A0}" . '500' . "\u{00A0}" . '000'), "$lang product: price formatted");
     check(str_contains($pp, 'class="series"') && str_contains($pp, 'class="specs2"') && !str_contains($pp, 'best__mo'), "$lang product: series, specs, no instalment");
-    check((W::previous(W::product('honor-600-pro-512'))['model'] ?? '') === '500 Pro' && count(v_product_faq('honor-600-pro-512')) === 3, "$lang product: previous model and data FAQ");
+    check((W::previous(W::product('honor-600-pro-12-512'))['model'] ?? '') === '500 Pro' && count(v_product_faq('honor-600-pro-12-512')) === 3, "$lang product: previous model and data FAQ");
     check(str_contains($pp, 'action="' . W::url('xato/') . '"') , "$lang product: error report form");
     check(str_contains(v_partners('bad', ['shop' => '<b>']), '&lt;b&gt;'), "$lang partners: old input escaped");
     $fq = W::filterFromQuery(['sort' => 'evil', 'page' => '-3', 'brand' => '<x>', 'price' => '1-2', 'all' => 'yes']);
@@ -226,7 +234,7 @@ check(Insights::median([3, 1, 2]) == 2 && Insights::median([1, 2, 3, 4]) == 2.5,
 // Assistant (no network): settings, limits, history, tools, cards. Own catalog in its own folder.
 $config['storage'] = sys_get_temp_dir() . '/arzonbek-ai-test-' . getmypid();
 $aiCat = ['products' => []];
-foreach (['honor-600-pro-512' => ['Honor 600 Pro', 512, [['texnomart', 11000000, 990000], ['idea', 10500000, null]]], 'honor-400-256' => ['Honor 400', 256, [['texnomart', 5000000, null]]],
+foreach (['honor-600-pro-12-512' => ['Honor 600 Pro', 512, [['texnomart', 11000000, 990000], ['idea', 10500000, null]]], 'honor-400-256' => ['Honor 400', 256, [['texnomart', 5000000, null]]],
     'honor-500-pro-512' => ['Honor 500 Pro', 512, [['texnomart', 9000000, null]]]] as $kk => [$nm, $rom, $offs]) {
     $o = [];
     foreach ($offs as [$sid, $pr, $mo]) $o[$sid] = ['price' => $pr, 'url' => "https://$sid.uz/p/$kk", 'title' => $nm, 'avail' => true, 'seen' => time(), 'colors' => 1] + ($mo ? ['month' => $mo] : []);
@@ -244,10 +252,10 @@ check(count($hh) === 2 && $hh[0] === ['role' => 'user', 'content' => 'q1'] && $h
 $tj = json_encode(Assistant::tools($config));
 check(str_contains($tj, 'find_models') && str_contains($tj, 'inputSchema') && !str_contains(Assistant::system($config), '{KINDS}'), 'assistant tools and prompt');
 $fm = json_decode(Assistant::run('find_models', ['section' => 'phones', 'max_price' => 9500000, 'sort' => 'cheapest'], $config), true);
-check(($fm['models'][0]['key'] ?? '') === 'honor-400-256' && !in_array('honor-600-pro-512', array_column($fm['models'], 'key'), true) || ($fm['models'][0]['price'] ?? 0) <= 9500000, 'assistant find_models: budget filter, cheapest first');
+check(($fm['models'][0]['key'] ?? '') === 'honor-400-256' && !in_array('honor-600-pro-12-512', array_column($fm['models'], 'key'), true) || ($fm['models'][0]['price'] ?? 0) <= 9500000, 'assistant find_models: budget filter, cheapest first');
 $fq = json_decode(Assistant::run('find_models', ['query' => 'honor 400'], $config), true);
 check(($fq['models'][0]['key'] ?? '') === 'honor-400-256', 'assistant find_models: text query');
-$md = json_decode(Assistant::run('model_details', ['key' => 'honor-600-pro-512'], $config), true);
+$md = json_decode(Assistant::run('model_details', ['key' => 'honor-600-pro-12-512'], $config), true);
 $pp = array_column($md['offers'] ?? [], 'price'); $ps = $pp; sort($ps);
 check(count($pp) >= 1 && $pp === $ps && $md['price'] === $pp[0] && ($md['month_from'] === null || $md['month_from'] > 0), 'assistant model_details: offers cheapest first, instalment');
 check(isset(json_decode(Assistant::run('model_details', ['key' => 'nope'], $config), true)['error']), 'assistant model_details: unknown key is an error, not a crash');

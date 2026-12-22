@@ -86,7 +86,7 @@ final class W
     {
         $r = (int) ($p['rom'] ?? 0);
         return match (self::dim($p['kind'] ?? 'phones')) {
-            'inch' => $r . '″', 'btu' => $r ? number_format($r * 1000, 0, '', ' ') . ' BTU' : '', 'kg' => $r ? str_replace('.', ',', (string) ($r / 10)) . ' ' . self::t('kg', 'кг') : '', 'none' => '', default => self::mem($r),
+            'inch' => $r . '″', 'btu' => $r ? number_format($r * 1000, 0, '', ' ') . ' BTU' : '', 'kg' => $r ? str_replace('.', ',', (string) ($r / 10)) . ' ' . self::t('kg', 'кг') : '', 'none' => '', default => self::ram(($p['brand'] ?? 'Apple') === 'Apple' ? null : ($p['ram'] ?? null), $r),
         };
     }
     public static function spec(array $p): string { return self::dim($p['kind'] ?? 'phones') === 'mem' ? self::ram($p['ram'] ?? null, (int) $p['rom']) : self::size($p); }
@@ -208,7 +208,7 @@ final class W
     {
         $out = [];
         foreach (self::$cat['products'] as $k => $q) if ($q['brand'] === $p['brand'] && $q['model'] === $p['model']) $out[$k] = $q;
-        uasort($out, fn($a, $b) => $a['rom'] <=> $b['rom']);
+        uasort($out, fn($a, $b) => [$a['rom'], $a['ram'] ?? 0] <=> [$b['rom'], $b['ram'] ?? 0]);
         return $out;
     }
 

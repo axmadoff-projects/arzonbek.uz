@@ -19,7 +19,7 @@ final class Catalog
     {
         $out = []; $seen = [];
         foreach ($items as $it) {
-            $k = match ($kind) { 'tv' => Shop::tvKey($it['name']), 'tablets' => Shop::tabletKey($it['name']), 'ac', 'washer', 'fridge', 'vacuum', 'microwave', 'dishwasher', 'stove', 'heater', 'iron', 'hairdryer', 'kettle', 'blender', 'hob', 'oven' => Shop::codeKey($it['name'], $kind), 'audio', 'speaker', 'watch' => Shop::audioKey($it['name'], $kind), 'laptops' => Shop::laptopKey($it['name']), default => Shop::phoneKey($it['name']) };
+            $k = self::key($it['name'], $kind);
             if ($k === null || $it['price'] < (in_array($kind, ['audio', 'speaker', 'watch', 'iron', 'hairdryer', 'kettle', 'blender', 'heater'], true) ? 50000 : 300000) || $it['price'] > ($kind === 'tv' ? 400000000 : 100000000)) continue; // a price in UZS, not a typo
             $offer = ['price' => $it['price'], 'url' => $it['url'], 'title' => $it['name'], 'avail' => $it['avail'], 'seen' => $now, 'colors' => 1, 'image' => $it['image'] ?? null];
             if (!empty($it['month']) && $it['month'] < $it['price']) $offer['month'] = (int) $it['month'];
@@ -39,6 +39,30 @@ final class Catalog
             }
         }
         return $out;
+    }
+
+    public static function key(string $title, string $kind): ?array
+    {
+        return match ($kind) { 'tv' => Shop::tvKey($title), 'tablets' => Shop::tabletKey($title), 'ac', 'washer', 'fridge', 'vacuum', 'microwave', 'dishwasher', 'stove', 'heater', 'iron', 'hairdryer', 'kettle', 'blender', 'hob', 'oven' => Shop::codeKey($title, $kind), 'audio', 'speaker', 'watch' => Shop::audioKey($title, $kind), 'laptops' => Shop::laptopKey($title), default => Shop::phoneKey($title) };
+    }
+
+    /** After a change of the matching rules: moves stored offers to the model their title belongs to now. */
+    public static function rekey(array $cat, string $kind): array
+    {
+        foreach ($cat['products'] ?? [] as $key => $p) {
+            foreach ($p['offers'] as $s => $o) {
+                $k = self::key((string) ($o['title'] ?? ''), $kind);
+                if (!$k || $k['key'] === $key) continue;
+                unset($cat['products'][$key]['offers'][$s]);
+                $cat['products'][$k['key']] ??= ['name' => $k['name'], 'brand' => $k['brand'], 'model' => $k['model'], 'rom' => $k['rom'], 'ram' => $k['ram'], 'image' => null, 'first' => $p['first'] ?? 0, 'offers' => []];
+                $cur = $cat['products'][$k['key']]['offers'][$s] ?? null;
+                if (!$cur || $o['price'] < $cur['price']) $cat['products'][$k['key']]['offers'][$s] = $o;
+            }
+        }
+        foreach ($cat['products'] ?? [] as $key => $p) {
+            if ($p['offers']) $cat['products'][$key]['image'] = self::image($p); else unset($cat['products'][$key]);
+        }
+        return $cat;
     }
 
     /** Puts one store's fresh offers into the catalog, drops stale offers and empty products. */
