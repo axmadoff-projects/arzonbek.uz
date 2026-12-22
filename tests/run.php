@@ -135,6 +135,10 @@ preg_match_all("~^require __DIR__ \. '/\.\./(app/\w+\.php)';~m", file_get_conten
 $boot = implode('', array_map(fn($f) => 'require ' . var_export(__DIR__ . '/../' . $f, true) . ';', $am[1])) . 'W::boot(require ' . var_export(__DIR__ . '/../app/config.php', true) . ', "ru"); echo "booted";';
 check(count($am[1]) > 5 && shell_exec(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($boot) . ' 2>&1') === 'booted', 'admin: its file list is enough to boot the catalog');
 
+require __DIR__ . '/../app/IndexNow.php';
+$in = json_decode(IndexNow::body(require __DIR__ . '/../app/config.php'), true);
+check(is_file(__DIR__ . '/../' . IndexNow::KEY . '.txt') && trim(file_get_contents(__DIR__ . '/../' . IndexNow::KEY . '.txt')) === IndexNow::KEY && in_array('https://arzonbek.uz/ru/telefonlar/', $in['urlList'], true) && $in['host'] === 'arzonbek.uz', 'indexnow: key file and urls');
+
 // Catalog: grouping colours, merging stores, stale offers, history.
 $now = 1797000000;
 $g = Catalog::group([

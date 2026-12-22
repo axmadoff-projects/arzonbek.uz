@@ -1,8 +1,32 @@
 # Arzonbek
 
-> Arzonbek (arzonbek.uz) compares phone prices in online stores of Uzbekistan and shows the cheapest offer. Nothing is sold on the site: every offer links to the store's own page. Prices are read from the stores' public pages every 3 hours; each price shows when it was checked. Languages: Uzbek (/) and Russian (/ru/).
+> Arzonbek (arzonbek.uz) compares prices of electronics and home appliances in online stores of Uzbekistan and shows the cheapest offer. Nothing is sold on the site: every offer links to the store's own page. Prices are read from the stores' public pages every 3 hours; each price shows when it was checked. Languages: Uzbek (/) and Russian (/ru/).
 
-- [Telefonlar (uz)](https://arzonbek.uz/telefonlar/): all phone models with the lowest price
-- [Телефоны (ru)](https://arzonbek.uz/ru/telefonlar/)
-- [Do‘konlar / Магазины](https://arzonbek.uz/dokonlar/): which stores are connected and how prices are collected
+## Sections (add /ru before the path for Russian)
+
+- [Telefonlar / Телефоны](https://arzonbek.uz/telefonlar/)
+- [Noutbuklar / Ноутбуки](https://arzonbek.uz/noutbuklar/)
+- [Televizorlar / Телевизоры](https://arzonbek.uz/televizorlar/)
+- [Planshetlar / Планшеты](https://arzonbek.uz/planshetlar/)
+- [Quloqchinlar / Наушники](https://arzonbek.uz/quloqchinlar/)
+- [Konditsionerlar / Кондиционеры](https://arzonbek.uz/konditsionerlar/)
+- [Kir yuvish mashinalari / Стиральные машины](https://arzonbek.uz/kir-yuvish-mashinalari/)
+- [Muzlatgichlar / Холодильники](https://arzonbek.uz/muzlatgichlar/)
+- [Smart soatlar / Смарт-часы](https://arzonbek.uz/smart-soatlar/)
+- [Kolonkalar / Колонки](https://arzonbek.uz/kolonkalar/)
+- [Changyutgichlar / Пылесосы](https://arzonbek.uz/changyutgichlar/)
+- [Idish yuvish mashinalari / Посудомоечные машины](https://arzonbek.uz/idish-yuvish-mashinalari/)
+- [Mikroto‘lqinli pechlar / Микроволновые печи](https://arzonbek.uz/mikrotolqinli-pechlar/)
+- [Gaz plitalar / Газовые плиты](https://arzonbek.uz/gaz-plitalar/)
+- [Isitgichlar / Обогреватели](https://arzonbek.uz/isitgichlar/)
+- [Dazmollar / Утюги](https://arzonbek.uz/dazmollar/)
+- [Fenlar / Фены](https://arzonbek.uz/fenlar/)
+- [Elektr choynaklar / Электрочайники](https://arzonbek.uz/elektr-choynaklar/)
+- [Blenderlar / Блендеры](https://arzonbek.uz/blenderlar/)
+- [Pishirish panellari / Варочные панели](https://arzonbek.uz/pishirish-panellari/)
+- [Duxovkalar / Духовые шкафы](https://arzonbek.uz/duxovkalar/)
+
+## About
+
+- [Do‘konlar / Магазины](https://arzonbek.uz/dokonlar/): connected stores and how prices are collected
 - [Arzonbek haqida](https://arzonbek.uz/haqida/)

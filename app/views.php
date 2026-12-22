@@ -387,7 +387,7 @@ function v_category(array $f = [], bool $brandPage = false): string
     }
     $h .= '</section>';
 
-    $h .= '<section class="wrap"><div class="grid" id="list">' . v_cards($list, $f['page'], $per) . '</div>';
+    $h .= '<section class="wrap"><h2 class="sr">' . e(W::t('Modellar ro‘yxati', 'Список моделей')) . '</h2><div class="grid" id="list">' . v_cards($list, $f['page'], $per) . '</div>';
     if ($count === 0) {
         $h .= '<div class="empty">' . v_mascot(120, 155) . '<p>' . e(W::t('Bunday model topilmadi. Filtrlarni o‘zgartirib ko‘ring.', 'Таких моделей не нашлось. Попробуйте изменить фильтры.')) . '</p><a class="pill" href="' . W::list() . '">' . e(W::t('Filtrlarni tozalash', 'Сбросить фильтры')) . '</a></div>';
     }
@@ -520,7 +520,7 @@ function v_favbtn(string $key, array $p, bool $big = false): string
 }
 function v_cmpbtn(string $key, array $p, bool $big = false): string
 {
-    return '<button type="button" class="addcmp' . ($big ? ' addcmp--big' : '') . '" data-cmp="' . e($key) . '" data-n="' . e($p['name'] . ' ' . W::size($p)) . '" data-p="' . e(W::price(W::low($p))) . '" data-i="' . e(W::src($p)) . '" data-u="' . e(W::item($key)) . '" aria-pressed="false">'
+    return '<button type="button" class="addcmp' . ($big ? ' addcmp--big' : '') . '" data-cmp="' . e($key) . '" data-n="' . e($p['name'] . ' ' . W::size($p)) . '" data-p="' . e(W::price(W::low($p))) . '" data-i="' . e(W::src($p)) . '" data-u="' . e(W::item($key)) . '" aria-pressed="false" aria-label="' . e(W::t('Solishtirish', 'Сравнить')) . '">'
         . '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14M12 4l-1 3M5 7l-3 6.5a3 3 0 0 0 6 0zM19 7l-3 6.5a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
         . '<span class="addcmp__off">' . e(W::t('Solishtirish', 'Сравнить')) . '</span><span class="addcmp__on">' . e(W::t('Ro‘yxatda', 'В сравнении')) . '</span></button>';
 }

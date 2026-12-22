@@ -14,6 +14,7 @@ require __DIR__ . '/../app/Catalog.php';
 require __DIR__ . '/../app/Search.php';
 require __DIR__ . '/../app/Db.php';
 require __DIR__ . '/../app/Specs.php';
+require __DIR__ . '/../app/IndexNow.php';
 $config = require __DIR__ . '/../app/config.php';
 date_default_timezone_set('Asia/Tashkent');
 
@@ -163,4 +164,11 @@ $store->save($status, $kc['status']);
 // Key specs of models that have none yet (texnomart pages), a batch per run; only on full runs.
 if (!isset($opt['kind']) && !isset($opt['store']) && !isset($opt['no-specs'])) {
     echo date('c') . ' specs: ' . Specs::refresh($config, $store, 90) . " models read\n";
+}
+
+// Once a day, after a full run on an open site, tell the search engines that prices changed.
+if (!isset($opt['kind']) && !isset($opt['store']) && !empty($store->load('site')['open']) && ($store->load('indexnow')['day'] ?? '') !== date('Y-m-d')) {
+    $code = IndexNow::submit($config);
+    echo date('c') . " indexnow: HTTP $code\n";
+    if ($code === 200 || $code === 202) $store->save(['day' => date('Y-m-d')], 'indexnow');
 }
