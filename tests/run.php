@@ -179,7 +179,7 @@ foreach (['uz', 'ru'] as $lang) {
     check(str_contains($pp, 'action="' . W::url('xato/') . '"') , "$lang product: error report form");
     check(str_contains(v_partners('bad', ['shop' => '<b>']), '&lt;b&gt;'), "$lang partners: old input escaped");
     $fq = W::filterFromQuery(['sort' => 'evil', 'page' => '-3', 'brand' => '<x>', 'price' => '1-2', 'all' => 'yes']);
-    check($fq['sort'] === 'price' && $fq['page'] === 1 && $fq['brand'] === '' && $fq['price'] === '1-2' && $fq['all'] === '', "$lang filters: query cleaned");
+    check($fq['sort'] === 'best' && $fq['page'] === 1 && $fq['brand'] === '' && $fq['price'] === '1-2' && $fq['all'] === '', "$lang filters: query cleaned");
     $fb = array_key_first(array_count_values(array_column(W::$cat['products'], 'brand')));
     $fl = W::filtered(['brand' => $fb] + W::filterFromQuery(['all' => '1']));
     check($fl && count(array_filter($fl, fn($p) => $p['brand'] !== $fb)) === 0 && str_contains(W::listUrl(W::filterFromQuery([]), ['price' => '0-2000000', 'page' => 2]), '?price=0-2000000&page=2'), "$lang filters: brand filter and URL");

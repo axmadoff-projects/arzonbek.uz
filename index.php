@@ -247,7 +247,7 @@ switch ($page) {
             exit;
         }
         // Any filter, sort or page 2+ is noindex; the clean section and brand pages are the indexable ones.
-        $filtered = $f['price'] !== '' || $f['rom'] !== '' || $f['all'] !== '' || $f['mo'] !== '' || $f['sort'] !== 'price' || $f['page'] > 1 || ($brandPage === null && $f['brand'] !== '');
+        $filtered = $f['price'] !== '' || $f['rom'] !== '' || $f['all'] !== '' || $f['mo'] !== '' || $f['sort'] !== 'best' || $f['page'] > 1 || ($brandPage === null && $f['brand'] !== '');
         $sec = W::kindName(W::$kind); $secL = mb_strtolower($sec);
         $count = count(W::filtered(['page' => 1] + $f));
         if ($brandPage !== null) {

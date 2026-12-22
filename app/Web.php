@@ -108,6 +108,7 @@ final class W
     }
     public static function inStores(int $n): string
     {
+        if ($n === 1) return self::t('hozircha bitta do‘konda', 'пока в одном магазине');
         return self::t("$n ta do‘konda", 'в ' . $n . ($n % 10 === 1 && $n % 100 !== 11 ? ' магазине' : ' магазинах'));
     }
     public static function mem(int $gb): string { return $gb >= 1024 ? ($gb / 1024) . ' TB' : $gb . ' GB'; }
@@ -400,7 +401,7 @@ final class W
     {
         $str = fn($k, $re) => is_string($q[$k] ?? null) && preg_match($re, $q[$k]) ? $q[$k] : '';
         return ['brand' => mb_substr($str('brand', '~^[\p{L}\p{N} .&+-]{1,40}$~u'), 0, 40), 'price' => $str('price', '~^\d{1,9}-\d{1,9}$~'), 'rom' => $str('rom', '~^\d{1,5}$~'),
-            'all' => ($q['all'] ?? '') === '1' ? '1' : '', 'mo' => '', 'sort' => in_array($q['sort'] ?? '', ['-price', 'new', 'gap'], true) ? $q['sort'] : 'price',
+            'all' => ($q['all'] ?? '') === '1' ? '1' : '', 'mo' => '', 'sort' => in_array($q['sort'] ?? '', ['price', '-price', 'new', 'gap'], true) ? $q['sort'] : 'best',
             'page' => max(1, min(500, (int) ($q['page'] ?? 1)))];
     }
 
@@ -426,6 +427,8 @@ final class W
     {
         $list = self::matching($f);
         $key = match ($f['sort']) {
+            // Default: models sold in 2+ stores first (there is something to compare), biggest saving first; then the rest by price.
+            'best' => fn($p) => [!self::best($p)[1]['avail'], count(self::live($p)) < 2, -self::spread($p)[2], self::low($p)],
             '-price' => fn($p) => [-self::low($p)],
             'new' => fn($p) => [-(int) ($p['first'] ?? 0), self::low($p)],
             'gap' => fn($p) => [-self::spread($p)[2], self::low($p)],
@@ -444,7 +447,7 @@ final class W
         $q = [];
         foreach (['brand', 'price', 'rom', 'all', 'mo', 'sort', 'page'] as $k) {
             $v = (string) ($f[$k] ?? '');
-            if ($v === '' || ($k === 'sort' && $v === 'price') || ($k === 'page' && $v === '1') || ($k === 'brand' && $own)) continue;
+            if ($v === '' || ($k === 'sort' && $v === 'best') || ($k === 'page' && $v === '1') || ($k === 'brand' && $own)) continue;
             $q[$k] = $v;
         }
         return $base . ($q ? '?' . http_build_query($q) : '');

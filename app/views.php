@@ -212,7 +212,7 @@ function v_sections(): string
 function v_home(): string
 {
     $secs = W::sections();
-    $count = array_sum(array_column($secs, 'count'));
+    $shared = array_sum(array_column($secs, 'shared')); // sold in 2+ stores: what can really be compared
     $stores = count(array_filter(W::$config['stores'], fn($s, $id) => array_filter(W::$statuses, fn($st) => !empty($st[$id]['ok'])), ARRAY_FILTER_USE_BOTH)) ?: count(W::$config['stores']);
     $upd = max(array_map(fn($c) => (int) ($c['updated'] ?? 0), W::$cats ?: [[]]));
 
@@ -220,7 +220,7 @@ function v_home(): string
         . '<div class="hero__text"><p class="chip"><span class="chip__dot" aria-hidden="true"></span>' . e(W::t('Narxlar ' . W::ago($upd) . ' yangilandi', 'Цены обновлены ' . W::ago($upd))) . '</p>'
         . '<h1>' . W::t('Salom, men <em>Arzonbek</em>! Do‘konlardagi eng arzon narxni topaman.', 'Привет, я <em>Arzonbek</em>! Найду самую низкую цену в магазинах.') . '</h1>'
         . (W::$ai ? '<button type="button" class="askhint" data-ask-open data-ask-q="' . e(W::t('5 mln gacha yaxshi kamerali telefon kerak', 'Нужен телефон с хорошей камерой до 5 млн')) . '"><img src="' . W::asset('img/mark.svg') . '" width="28" height="28" alt=""><span>' . W::t('Yoki <b>Arzonbekdan so‘rang</b>: «5 mln gacha yaxshi kamerali telefon kerak»', 'Или <b>спросите Arzonbek</b>: «Нужен телефон с хорошей камерой до 5 млн»') . '</span></button>' : '')
-        . '<ul class="facts"><li><b data-count="' . $count . '">' . $count . '</b>' . e(W::t('ta model', W::plural($count, 'модель', 'модели', 'моделей'))) . '</li>'
+        . '<ul class="facts"><li><b data-count="' . $shared . '">' . $shared . '</b>' . e(W::t('ta model solishtiriladi', W::plural($shared, 'модель сравнивается', 'модели сравниваются', 'моделей сравниваются'))) . '</li>'
         . '<li><b data-count="' . count($secs) . '">' . count($secs) . '</b>' . e(W::t('ta bo‘lim', W::plural(count($secs), 'раздел', 'раздела', 'разделов'))) . '</li>'
         . '<li><b data-count="' . $stores . '">' . $stores . '</b>' . e(W::t('ta do‘kon', W::plural($stores, 'магазин', 'магазина', 'магазинов'))) . '</li></ul></div>'
         . '<div class="hero__m" aria-hidden="true">' . v_mascot(220, 284) . '</div></section>';
@@ -324,7 +324,7 @@ function v_category(array $f = [], bool $brandPage = false): string
     $f['page'] = min($f['page'], $pages);
     $total = count(W::$cat['products']);
     $secName = W::kindName(W::$kind);
-    $clean = $f['brand'] === '' && $f['price'] === '' && $f['rom'] === '' && $f['all'] === '' && $f['mo'] === '' && $f['sort'] === 'price' && $f['page'] === 1;
+    $clean = $f['brand'] === '' && $f['price'] === '' && $f['rom'] === '' && $f['all'] === '' && $f['mo'] === '' && $f['sort'] === 'best' && $f['page'] === 1;
 
     // Facet counts: each filter counts with the other filters applied; empty values are hidden.
     $brandN = array_count_values(array_column(W::matching($f, 'brand'), 'brand'));
@@ -349,8 +349,8 @@ function v_category(array $f = [], bool $brandPage = false): string
     $active = ($f['price'] !== '') + ($f['rom'] !== '') + ($f['mo'] === '1') + ($f['all'] === '1');
     $h .= '<button type="button" class="fbtn" data-fsheet aria-expanded="false" aria-controls="filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' . e(W::t('Filtrlar', 'Фильтры')) . ($active ? ' <b>' . $active . '</b>' : '') . '</button>'
         . '<nav class="qsort" aria-label="' . e(W::t('Saralash', 'Сортировка')) . '">'
-        . '<a href="' . e(W::listUrl($f, ['sort' => 'price', 'page' => 1])) . '"' . ($f['sort'] === 'price' ? ' aria-current="true"' : '') . '>' . e(W::t('Avval arzoni', 'Дешёвые')) . '</a>'
-        . '<a href="' . e(W::listUrl($f, ['sort' => 'gap', 'page' => 1])) . '"' . ($f['sort'] === 'gap' ? ' aria-current="true"' : '') . '>' . e(W::t('Farqi katta', 'Больше выгода')) . '</a></nav>'
+        . '<a href="' . e(W::listUrl($f, ['sort' => 'best', 'page' => 1])) . '"' . ($f['sort'] === 'best' ? ' aria-current="true"' : '') . '>' . e(W::t('Foydalisi', 'Выгодные')) . '</a>'
+        . '<a href="' . e(W::listUrl($f, ['sort' => 'price', 'page' => 1])) . '"' . ($f['sort'] === 'price' ? ' aria-current="true"' : '') . '>' . e(W::t('Avval arzoni', 'Дешёвые')) . '</a></nav>'
         . '<form class="filters" id="filters" method="get" action="' . ($brandPage ? W::list() . W::slug($f['brand']) . '/' : W::list()) . '">';
     if ($f['brand'] !== '' && !$brandPage) $h .= '<input type="hidden" name="brand" value="' . e($f['brand']) . '">';
     $h .= '<label>' . e(W::t('Narx', 'Цена')) . ' <select name="price"><option value="">' . e(W::t('Istalgan', 'Любая')) . '</option>';
@@ -369,7 +369,7 @@ function v_category(array $f = [], bool $brandPage = false): string
     $h .= ''
         . '<label class="cmp"><input type="checkbox" name="all" value="1"' . ($f['all'] === '1' ? ' checked' : '') . '>' . e(W::t('Sotuvda yo‘qlari ham', 'И нет в наличии')) . '</label>'
         . '<label>' . e(W::t('Saralash', 'Сортировка')) . ' <select name="sort">';
-    foreach (['price' => W::t('Avval arzoni', 'Сначала дешёвые'), '-price' => W::t('Avval qimmati', 'Сначала дорогие'), 'gap' => W::t('Farqi katta', 'Большая разница'), 'new' => W::t('Yangi qo‘shilganlar', 'Новые на сайте')] as $v => $l) {
+    foreach (['best' => W::t('Avval foydalisi', 'Сначала выгодные'), 'price' => W::t('Avval arzoni', 'Сначала дешёвые'), '-price' => W::t('Avval qimmati', 'Сначала дорогие'), 'gap' => W::t('Farqi katta', 'Большая разница'), 'new' => W::t('Yangi qo‘shilganlar', 'Новые на сайте')] as $v => $l) {
         $h .= '<option value="' . $v . '"' . ($f['sort'] === $v ? ' selected' : '') . '>' . e($l) . '</option>';
     }
     $h .= '</select></label><button class="pill pill--sm pill--blue fapply">' . e(W::t('Ko‘rsatish', 'Показать')) . '</button></form>';
@@ -448,6 +448,7 @@ function v_product(string $key): string
         . '<p class="best__p">' . W::price($best['price']) . '</p>'
         . '<p class="best__s">' . W::av($sid) . '<b>' . e(W::store($sid)['name']) . '</b></p>';
     if ($n > 1 && ($save = end($offers)['price'] - $best['price']) > 0) $h .= '<p class="best__save">' . e(W::t('Eng qimmatidan ' . W::price($save) . ' arzon', 'Дешевле самой дорогой на ' . W::price($save))) . '</p>';
+    $h .= '<p class="best__trust">' . e(W::t('Narx ' . W::ago((int) $best['seen']) . ' tekshirildi · xarid do‘kon saytida', 'Цена проверена ' . W::ago((int) $best['seen']) . ' · покупка на сайте магазина')) . '</p>';
     $h .= '</div><a class="pill pill--blue best__go" href="' . W::go($sid, $key) . '" rel="nofollow noopener" target="_blank">' . e(W::t('Do‘konga o‘tish ↗', 'Перейти в магазин ↗')) . '</a></div>';
     if ($n > 1) {
         $h .= '<div class="offs"><p class="offs__h">' . e(W::t('Narxlarni solishtiring', 'Сравните цены')) . ' · ' . e(W::inStores($n)) . '</p>';
