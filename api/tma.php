@@ -27,13 +27,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $uid = $set['enabled'] && is_array($in) ? Tma::userId((string) ($in['initData'] ?? ''), $set['token'], time()) : 0;
     $pdo = Db::get($config);
     if (!$uid || !$pdo) $out(['error' => 'auth'], 401);
-    $bot = new Bot($pdo, fn(string $m, array $p) => Bot::api($set['token'], $m, $p));
+    $bot = new Bot($pdo, fn(string $m, array $p) => Bot::api($set['token'], $m, $p), Bot::ui($config['storage']));
     $key = (string) ($in['key'] ?? '');
     $act = (string) ($in['act'] ?? '');
     if ($act === 'watch') {
         $why = $bot->watch($uid, $key, (int) ($in['target'] ?? 0), $lang);
         if ($why !== '') $out(['error' => $why], 422);
     } elseif ($act === 'unwatch') $bot->unwatch($uid, $key);
+    elseif ($act === 'open') $bot->log('app', $uid);
     $out(['subs' => $bot->watched($uid)]);
 }
 

@@ -13,7 +13,9 @@
   const saved = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || '[]'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: nothing is remembered */ } return []; };
   let cmp = saved('cmp');
   let subs = [];
-  let tab = ['catalog', 'compare', 'watch'].includes(q.get('tab')) ? q.get('tab') : 'deals';
+  let tab = q.get('tab') || document.body.dataset.tab;
+  if (!['catalog', 'compare', 'watch'].includes(tab)) tab = 'deals';
+  const title = document.body.dataset[lang === 'ru' ? 'titleRu' : 'titleUz'];
   let openKey = q.get('p') || '';
   let band = '', kind = '', brand = '', query = '', seq = 0;
 
@@ -83,7 +85,7 @@
     const chips = h('div.chips', {}, [['', t('Hammasi', 'Все')], ['a', t('5 mln gacha', 'до 5 млн')], ['b', '5–10 ' + t('mln', 'млн')], ['c', t('10 mln dan', 'от 10 млн')]]
       .map(([v, name]) => chip(name, band === v, () => { band = v; query = ''; render(); })));
     const follow = subs[0] ? h('div.sec', {}, watchCard(subs[0])) : false;
-    view.replaceChildren(h('header.hero', {}, h('h1', {}, t('Hozir eng katta narx farqi', 'Где сейчас самая большая разница')), h('p', {}, t('Bitta model, do‘konlarda turli narx', 'Одна модель, разные цены в магазинах')), searchBox(box, load)),
+    view.replaceChildren(h('header.hero', {}, h('h1', {}, title || t('Hozir eng katta narx farqi', 'Где сейчас самая большая разница')), h('p', {}, t('Bitta model, do‘konlarda turli narx', 'Одна модель, разные цены в магазинах')), searchBox(box, load)),
       h('div.sec', {}, chips), follow || '', h('div.sec', {}, box));
     load();
   }
@@ -217,5 +219,5 @@
   tg.ready?.();
   tg.expand?.();
   render();
-  if (tg.initData) post({ act: 'list' }).then(() => { if (!openKey && tab === 'deals' && !query && subs.length) render(); }).catch(() => {});
+  if (tg.initData) post({ act: 'open' }).then(() => { if (!openKey && tab === 'deals' && !query && subs.length) render(); }).catch(() => {});
 })();

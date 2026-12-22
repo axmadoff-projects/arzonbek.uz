@@ -16,7 +16,7 @@ $up = json_decode((string) file_get_contents('php://input', false, null, 0, 1000
 try {
     if ($set['enabled'] && is_array($up) && ($pdo = Db::get($config))) {
         W::boot($config, 'uz');
-        (new Bot($pdo, fn(string $m, array $p) => Bot::api($set['token'], $m, $p)))->handle($up);
+        (new Bot($pdo, fn(string $m, array $p) => Bot::api($set['token'], $m, $p), Bot::ui($config['storage'])))->handle($up);
     }
 } catch (Throwable $e) {
     error_log('tg bot: ' . get_class($e) . ' ' . basename($e->getFile()) . ':' . $e->getLine());

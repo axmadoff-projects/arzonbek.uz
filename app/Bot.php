@@ -13,10 +13,47 @@ final class Bot
     private const MIN_DROP = 10000; // so'm: smaller moves are not worth a message
 
     /** @param callable(string,array):array $send method, params -> Telegram's answer */
-    private bool $isNew = false;
+    public const DESIGNS = [
+        'app' => ['С мини-приложением', 'Баннер, цветные кнопки, «Открыть Arzonbek» внутри Telegram.'],
+        'list' => ['Крупные кнопки', 'Баннер и кнопки в столбик, каждая на всю ширину, как у крупных ботов.'],
+        'classic' => ['Обычный бот на кнопках', 'Меню внизу экрана, всё в чате, без мини-приложения и картинки.'],
+    ];
+    public const BUTTONS = ['open' => 'Открыть приложение', 'deals' => 'Выгодные цены', 'catalog' => 'Каталог', 'my' => 'Мои подписки', 'site' => 'Наш сайт'];
+    public const COLORS = ['indigo' => ['Фиолетовый', '#4335d6'], 'green' => ['Зелёный', '#0a783c'], 'orange' => ['Оранжевый', '#b45309'], 'black' => ['Чёрный', '#1d1d1f']];
+    /** What the admin page can change; an empty text means the built-in one. */
+    private const UI = ['design' => 'app', 'welcome_uz' => '', 'welcome_ru' => '', 'about' => '', 'short' => '', 'buttons' => ['open', 'deals', 'catalog', 'my'],
+        'photo' => true, 'colors' => true, 'min_drop' => self::MIN_DROP, 'color' => 'indigo', 'tab' => 'deals', 'title_uz' => '', 'title_ru' => ''];
 
-    public function __construct(private PDO $db, private $send)
+    private bool $isNew = false;
+    private array $ui;
+
+    public function __construct(private PDO $db, private $send, array $ui = [])
     {
+        $this->ui = $ui + self::UI;
+    }
+
+    public static function ui(string $storage): array
+    {
+        $f = "$storage/tgui.json";
+        $d = is_file($f) ? json_decode((string) file_get_contents($f), true) : null;
+        $ui = (is_array($d) ? $d : []) + self::UI;
+        if (!isset(self::DESIGNS[$ui['design']])) $ui['design'] = 'app';
+        if (!isset(self::COLORS[$ui['color']])) $ui['color'] = 'indigo';
+        return $ui;
+    }
+
+    /** The welcome picture: the admin's upload, else the built-in one. [file on disk, path on the site] */
+    public static function banner(): array
+    {
+        foreach (['png', 'jpg'] as $x) if (is_file($f = __DIR__ . "/../media/tg/banner.$x")) return [$f, "/media/tg/banner.$x"];
+        return [__DIR__ . '/../assets/tg-banner.png', '/assets/tg-banner.png'];
+    }
+
+    /** One line of bot statistics: what happened, to whom (chat id), about which model or words. */
+    public function log(string $type, int $chat, string $key = '', string $q = ''): void
+    {
+        $day = (new DateTimeImmutable('now', new DateTimeZone('Asia/Tashkent')))->format('Y-m-d');
+        $this->q('INSERT INTO tg_events (day, ts, type, chat, pkey, q) VALUES (?,?,?,?,?,?)', [$day, time(), $type, $chat, mb_substr($key, 0, 100), mb_substr($q, 0, 80)]);
     }
 
     public static function settings(string $storage): array
@@ -43,8 +80,9 @@ final class Bot
     }
 
     /** Everything Telegram must know about the bot: webhook, commands, description, the menu button that opens the app. */
-    public static function setup(string $token, string $siteUrl, string $secret): array
+    public static function setup(string $token, string $siteUrl, string $secret, array $ui = []): array
     {
+        $ui += self::UI;
         $url = rtrim($siteUrl, '/');
         $r = self::api($token, 'setWebhook', ['url' => "$url/api/tg.php", 'secret_token' => $secret, 'allowed_updates' => ['message', 'callback_query']]);
         if (empty($r['ok'])) return $r;
@@ -52,13 +90,15 @@ final class Bot
             '' => [['Boshlash', 'Katalog', 'Kuzatayotganlarim'], "Qimmatga olmang! 🤝\nBir xil tovar do‘konlarda turli narxda turadi, farq ba’zan millionlab so‘m.\n\n🔍 Model nomi yoki havolani yuboring, eng arzonini topaman\n🔥 Eng foydali takliflarni ko‘rsataman\n🔔 Narx tushsa, darhol xabar beraman\n\nBepul, ro‘yxatdan o‘tishsiz. Boshlash tugmasini bosing 👇", 'Eng arzon narxni topaman va narx tushsa xabar beraman. Bepul.'],
             'ru' => [['Начало', 'Каталог', 'Мои подписки'], '', ''],
         ];
+        if ($ui['about'] !== '') $texts[''][1] = mb_substr($ui['about'], 0, 512);
+        if ($ui['short'] !== '') $texts[''][2] = mb_substr($ui['short'], 0, 120);
         foreach ($texts as $lc => [$c, $long, $short]) {
             self::api($token, 'setMyCommands', ['language_code' => $lc, 'commands' => [['command' => 'start', 'description' => $c[0]], ['command' => 'catalog', 'description' => $c[1]], ['command' => 'my', 'description' => $c[2]]]]);
             // The first screen is Uzbek for everybody: an empty text removes the Russian one, Telegram then shows the default.
             self::api($token, 'setMyDescription', ['language_code' => $lc, 'description' => $lc === '' ? $long : '']);
             self::api($token, 'setMyShortDescription', ['language_code' => $lc, 'short_description' => $lc === '' ? $short : '']);
         }
-        return self::api($token, 'setChatMenuButton', ['menu_button' => ['type' => 'web_app', 'text' => 'Arzonbek', 'web_app' => ['url' => "$url/tg/"]]]);
+        return self::api($token, 'setChatMenuButton', ['menu_button' => $ui['design'] === 'classic' ? ['type' => 'commands'] : ['type' => 'web_app', 'text' => 'Arzonbek', 'web_app' => ['url' => "$url/tg/"]]]);
     }
 
     public static function id(string $key): string { return substr(md5($key), 0, 12); }
@@ -83,6 +123,10 @@ final class Bot
     /** Sends; if Telegram refuses the message with coloured buttons, sends it again with plain ones. */
     private function post(string $method, array $params): array
     {
+        if (!$this->ui['colors'] && isset($params['reply_markup']['inline_keyboard'])) {
+            foreach ($params['reply_markup']['inline_keyboard'] as &$row) foreach ($row as &$b) unset($b['style']);
+            unset($row, $b);
+        }
         $r = ($this->send)($method, $params);
         if (($r['ok'] ?? false) || ($r['error_code'] ?? 0) !== 400 || !isset($params['reply_markup'])) return $r;
         foreach ($params['reply_markup']['inline_keyboard'] as &$row) foreach ($row as &$b) unset($b['style']);
@@ -129,7 +173,14 @@ final class Bot
             return;
         }
         $text = trim((string) ($msg['text'] ?? ''));
+        foreach (self::KEYS as $k => $labels) if (in_array($text, $labels, true)) {
+            // A keyboard left over from the classic design is taken away.
+            if ($this->ui['design'] !== 'classic') $this->post('sendMessage', ['chat_id' => $chat, 'text' => '👌', 'reply_markup' => ['remove_keyboard' => true]]);
+            match ($k) { 'deals' => $this->deals($chat), 'catalog' => $this->sections($chat), 'my' => $this->mine($chat), 'lang' => $this->lang($chat, W::$lang === 'uz' ? 'ru' : 'uz') };
+            return;
+        }
         if (preg_match('~^/start(?:\s+p_([a-f0-9]{12}))?~', $text, $m)) {
+            $this->log('start', $chat);
             if (isset($m[1])) $this->card($chat, $m[1]);
             else $this->isNew ? $this->chooseLang($chat) : $this->menu($chat);
             return;
@@ -152,6 +203,7 @@ final class Bot
             't' => $this->askTarget($chat, $x),
             'u' => $this->unsubscribe($chat, $x),
             'my' => $this->mine($chat),
+            'deals' => $this->deals($chat),
             'cat' => $this->sections($chat),
             'k' => $this->brands($chat, $x),
             'b' => $this->models($chat, $x, $y, (int) $z),
@@ -166,18 +218,56 @@ final class Bot
             [[self::btn('🇺🇿 O‘zbekcha', 'lang:uz')], [self::btn('🇷🇺 Русский', 'lang:ru')]]);
     }
 
+    private const KEYS = ['deals' => ['🔥 Eng foydali', '🔥 Выгодные'], 'catalog' => ['🗂 Katalog', '🗂 Каталог'], 'my' => ['🔔 Kuzatuvlarim', '🔔 Подписки'], 'lang' => ['🌐 Русский', '🌐 O‘zbekcha']];
+
     private function menu(int $chat): void
     {
-        $text = W::t("<b>Men Arzonbek!</b> 👋\n\n" . W::liveStores() . " ta do‘kondagi narxlarni solishtirib, eng arzonini topaman. Narx tushsa xabar beraman.\n\nModel nomini yozing, masalan <i>iPhone 17 256</i>, yoki do‘kon havolasini yuboring.",
-            "<b>Я Arzonbek!</b> 👋\n\nСравниваю цены в магазинах (" . W::liveStores() . ") и нахожу самую низкую. Когда цена упадёт, сообщу.\n\nНапишите модель, например <i>iPhone 17 256</i>, или пришлите ссылку из магазина.");
-        $rows = [
-            [$this->app(W::t('🚀 Arzonbek’ni ochish', '🚀 Открыть Arzonbek'))],
-            [$this->app(W::t('🔥 Eng foydali narxlar', '🔥 Самые выгодные цены'), ['tab' => 'deals'], 'success')],
-            [self::btn(W::t('🗂 Katalog', '🗂 Каталог'), 'cat'), self::btn(W::t('🔔 Kuzatuvlarim', '🔔 Мои подписки'), 'my')],
-            [self::btn(W::$lang === 'uz' ? '🇷🇺 Русский' : '🇺🇿 O‘zbekcha', 'lang:' . (W::$lang === 'uz' ? 'ru' : 'uz'))],
+        $stores = (string) W::liveStores();
+        $own = trim((string) $this->ui['welcome_' . W::$lang]);
+        $text = $own !== '' ? e(str_replace('{stores}', $stores, $own)) : W::t("<b>Men Arzonbek!</b> 👋\n\n$stores ta do‘kondagi narxlarni solishtirib, eng arzonini topaman. Narx tushsa xabar beraman.\n\nModel nomini yozing, masalan <i>iPhone 17 256</i>, yoki do‘kon havolasini yuboring.",
+            "<b>Я Arzonbek!</b> 👋\n\nСравниваю цены в магазинах ($stores) и нахожу самую низкую. Когда цена упадёт, сообщу.\n\nНапишите модель, например <i>iPhone 17 256</i>, или пришлите ссылку из магазина.");
+        $on = array_flip($this->ui['buttons']);
+        $langBtn = self::btn(W::$lang === 'uz' ? '🇷🇺 Русский' : '🇺🇿 O‘zbekcha', 'lang:' . (W::$lang === 'uz' ? 'ru' : 'uz'));
+        $site = ['text' => W::t('🌐 Saytga o‘tish', '🌐 Открыть сайт'), 'url' => rtrim(W::$config['site_url'] ?? 'https://arzonbek.uz', '/') . (W::$lang === 'ru' ? '/ru/' : '/')];
+        if ($this->ui['design'] === 'classic') {
+            $i = W::$lang === 'ru' ? 1 : 0;
+            $kb = [];
+            foreach (self::KEYS as $k => $t) if ($k === 'lang' || isset($on[$k])) $kb[] = ['text' => $t[$i]];
+            $this->post('sendMessage', ['chat_id' => $chat, 'text' => $text, 'parse_mode' => 'HTML', 'reply_markup' => ['keyboard' => array_chunk($kb, 2), 'resize_keyboard' => true, 'is_persistent' => true]]);
+            return;
+        }
+        $all = [
+            'open' => $this->app(W::t('🚀 Arzonbek’ni ochish', '🚀 Открыть Arzonbek')),
+            'deals' => $this->app(W::t('🔥 Eng foydali narxlar', '🔥 Самые выгодные цены'), ['tab' => 'deals'], 'success'),
+            'catalog' => self::btn(W::t('🗂 Katalog', '🗂 Каталог'), 'cat'),
+            'my' => self::btn(W::t('🔔 Kuzatuvlarim', '🔔 Мои подписки'), 'my'),
+            'site' => $site,
         ];
-        $r = $this->post('sendPhoto', ['chat_id' => $chat, 'photo' => rtrim(W::$config['site_url'] ?? 'https://arzonbek.uz', '/') . '/assets/tg-banner.png?v=' . filemtime(__DIR__ . '/../assets/tg-banner.png'), 'caption' => $text, 'parse_mode' => 'HTML', 'reply_markup' => ['inline_keyboard' => $rows]]);
-        if (!($r['ok'] ?? false)) $this->say($chat, $text, $rows);
+        $show = array_values(array_intersect_key($all, $on));
+        if ($this->ui['design'] === 'list') $rows = array_map(fn($b) => [$b], $show);
+        else {
+            // The two app buttons take a full row each, the rest sit in pairs.
+            $wide = array_values(array_intersect_key($all, array_intersect_key(['open' => 1, 'deals' => 1], $on)));
+            $rows = array_merge(array_map(fn($b) => [$b], $wide), array_chunk(array_values(array_diff_key(array_intersect_key($all, $on), ['open' => 1, 'deals' => 1])), 2));
+        }
+        $rows[] = [$langBtn];
+        [$file, $path] = self::banner();
+        if ($this->ui['photo']) {
+            $r = $this->post('sendPhoto', ['chat_id' => $chat, 'photo' => rtrim(W::$config['site_url'] ?? 'https://arzonbek.uz', '/') . $path . '?v=' . filemtime($file), 'caption' => $text, 'parse_mode' => 'HTML', 'reply_markup' => ['inline_keyboard' => $rows]]);
+            if ($r['ok'] ?? false) return;
+        }
+        $this->say($chat, $text, $rows);
+    }
+
+    /** The biggest price differences right now, as buttons. */
+    private function deals(int $chat): void
+    {
+        require_once __DIR__ . '/Tma.php';
+        $this->log('deals', $chat);
+        $rows = [];
+        foreach (Tma::deals('', self::PER_PAGE) as $d) $rows[] = [self::btn($d['name'] . ' · −' . W::mln($d['diff']), 'p:' . self::id($d['key']))];
+        $rows ? $this->say($chat, W::t('🔥 Hozir do‘konlar orasida eng katta narx farqi:', '🔥 Сейчас самая большая разница цен между магазинами:'), $rows)
+            : $this->say($chat, W::t('Hozircha farq yo‘q.', 'Пока разницы нет.'));
     }
 
     private function lang(int $chat, string $lang): void
@@ -205,6 +295,7 @@ final class Bot
             if (!($p = W::product($r['key']))) continue;
             $rows[] = [self::btn(self::title($p) . ' · ' . W::mln(W::low($p)), 'p:' . self::id($r['key']))];
         }
+        $this->log($rows ? 'search' : 'miss', $chat, '', $text);
         $rows
             ? $this->say($chat, W::t('Topdim. Modelni tanlang:', 'Нашёл. Выберите модель:'), $rows)
             : $this->say($chat, W::t('Bunday model topilmadi. Nomini boshqacha yozib ko‘ring.', 'Такой модели не нашёл. Попробуйте написать иначе.'), [[self::btn(W::t('Katalog', 'Каталог'), 'cat')]]);
@@ -250,6 +341,7 @@ final class Bot
         $key = self::keyOf($id);
         if ($key === null) { $this->say($chat, W::t('Bu model endi yo‘q.', 'Этой модели больше нет.')); return; }
         $p = W::product($key);
+        $this->log('card', $chat, $key);
         [$bsid, $best] = W::best($p);
         $save = W::spread($p)[2];
         $text = '<b>' . e(self::title($p)) . "</b>\n\n💚 <b>" . W::price($best['price']) . '</b> · ' . e(W::store($bsid)['name'])
@@ -259,11 +351,12 @@ final class Bot
         }
         $text .= "\n\n<i>" . W::t('Narx ' . W::ago((int) $best['seen']) . ' tekshirilgan.', 'Цена проверена ' . W::ago((int) $best['seen']) . '.') . '</i>';
         $site = rtrim(W::$config['site_url'] ?? 'https://arzonbek.uz', '/') . (W::$lang === 'ru' ? '/ru' : '');
-        $rows = [[['text' => W::t('🛒 Do‘konga: ', '🛒 В магазин: ') . W::store($bsid)['name'] . ' ↗', 'url' => $site . W::go($bsid, $key), 'style' => 'success']]];
+        $rows = [[['text' => W::t('🛒 Do‘konga: ', '🛒 В магазин: ') . W::store($bsid)['name'] . ' ↗', 'url' => $site . W::go($bsid, $key) . '?src=tg', 'style' => 'success']]];
         $sub = $this->q('SELECT 1 FROM tg_subs WHERE chat = ? AND pkey = ?', [$chat, $key])->fetchColumn();
         $rows[] = [$sub ? self::btn(W::t('🔕 To‘xtatish', '🔕 Не следить'), "u:$id", 'danger') : self::btn(W::t('🔔 Kuzatish', '🔔 Следить'), "s:$id", 'primary'),
             self::btn(W::t('🎯 O‘z narxim', '🎯 Своя цена'), "t:$id")];
-        $rows[] = [$this->app(W::t('📊 Hamma do‘konlar va xususiyatlar', '📊 Все магазины и характеристики'), ['p' => $key], '')];
+        if ($this->ui['design'] !== 'classic') $rows[] = [$this->app(W::t('📊 Hamma do‘konlar va xususiyatlar', '📊 Все магазины и характеристики'), ['p' => $key], '')];
+        if ($this->ui['design'] === 'list') $rows = array_merge(...array_map(fn($r) => array_map(fn($b) => [$b], $r), $rows));
         // With the store's photo when Telegram can fetch it, otherwise as plain text.
         $photo = (string) ($p['image'] ?? '');
         if (str_starts_with($photo, 'https://')) {
@@ -285,6 +378,7 @@ final class Bot
         if (!$had && (int) $this->q('SELECT COUNT(*) FROM tg_subs WHERE chat = ?', [$chat])->fetchColumn() >= self::MAX_SUBS) return 'limit';
         $this->user($chat, $lang); // someone who came through the app only still gets alerts
         $this->q('REPLACE INTO tg_subs (chat, pkey, base, target, ts) VALUES (?,?,?,?,?)', [$chat, $key, self::price($p) ?: W::low($p), $target, time()]);
+        if (!$had) $this->log('watch', $chat, $key);
         return '';
     }
 
@@ -312,14 +406,15 @@ final class Bot
         $key = self::keyOf($id);
         if ($key === null) return;
         $p = W::product($key);
-        if ($this->watch($chat, $key, $target) === 'limit') {
+        if (($why = $this->watch($chat, $key, $target)) === 'limit') {
             $this->say($chat, W::t('Ko‘pi bilan ' . self::MAX_SUBS . ' ta model kuzatiladi.', 'Можно следить не более чем за ' . self::MAX_SUBS . ' моделями.'));
             return;
         }
+        $classic = $this->ui['design'] === 'classic';
         $this->say($chat, '<b>' . e(self::title($p)) . '</b>: ' . ($target
             ? W::t('narx ' . W::price($target) . ' yoki undan past bo‘lsa yozaman.', 'напишу, когда цена будет ' . W::price($target) . ' или ниже.')
             : W::t('narx tushsa yozaman. Hozir: ' . W::price(W::low($p)) . '.', 'напишу, если подешевеет. Сейчас: ' . W::price(W::low($p)) . '.')),
-            [[$this->app(W::t('Kuzatayotganlarim', 'Мои подписки'), ['tab' => 'watch'])]]);
+            [[$classic ? self::btn(W::t('Kuzatayotganlarim', 'Мои подписки'), 'my') : $this->app(W::t('Kuzatayotganlarim', 'Мои подписки'), ['tab' => 'watch'])]]);
     }
 
     private function askTarget(int $chat, string $id): void
@@ -366,6 +461,29 @@ final class Bot
             : $this->say($chat, W::t('Hozircha hech narsa kuzatilmayapti. Model nomini yozing.', 'Пока ни за чем не следите. Напишите название модели.'), [[self::btn(W::t('Katalog', 'Каталог'), 'cat')]]);
     }
 
+    /** One message from the admin to everybody. $save gets the counters now and then. */
+    public function broadcast(array $msg, callable $save): void
+    {
+        foreach ($this->q('SELECT chat, lang FROM tg_users ORDER BY chat')->fetchAll(PDO::FETCH_ASSOC) as $i => $u) {
+            W::$lang = $u['lang'];
+            $text = e($u['lang'] === 'ru' && $msg['ru'] !== '' ? $msg['ru'] : $msg['uz']);
+            $button = match ($msg['button']) {
+                'deals' => self::btn(W::t('🔥 Eng foydali narxlar', '🔥 Самые выгодные цены'), 'deals', 'success'),
+                'app' => $this->app(W::t('🚀 Arzonbek’ni ochish', '🚀 Открыть Arzonbek')),
+                default => null,
+            };
+            $r = $this->say((int) $u['chat'], $text, $button ? [[$button]] : []);
+            $msg[($r['ok'] ?? false) ? 'sent' : 'failed']++;
+            if (($r['error_code'] ?? 0) === 403) { // blocked: forget the person
+                $this->q('DELETE FROM tg_subs WHERE chat = ?', [$u['chat']]);
+                $this->q('DELETE FROM tg_users WHERE chat = ?', [$u['chat']]);
+            }
+            if ($i % 50 === 49) $save($msg);
+            usleep(50000);
+        }
+        $save(['state' => 'done'] + $msg);
+    }
+
     /** After a price update: tells subscribers about drops. @return int messages sent */
     public function alerts(): int
     {
@@ -374,7 +492,7 @@ final class Bot
             $p = W::product($s['pkey']);
             $now = $p ? self::price($p) : 0;
             if (!$now) continue;
-            $hit = $s['target'] ? $now <= $s['target'] : $s['base'] - $now >= self::MIN_DROP;
+            $hit = $s['target'] ? $now <= $s['target'] : $s['base'] - $now >= max(1000, (int) $this->ui['min_drop']);
             if (!$hit) continue;
             W::$lang = $s['lang'];
             $sid = W::best($p)[0];
@@ -382,6 +500,7 @@ final class Bot
                 . "\n" . W::t('Hozir: ', 'Сейчас: ') . '<b>' . W::price($now) . '</b> (' . e(W::store($sid)['name']) . ')', [[self::btn(W::t('🛒 Narxlarni ko‘rish', '🛒 Смотреть цены'), 'p:' . self::id($s['pkey']), 'success')]]);
             if ($r['ok'] ?? false) {
                 $sent++;
+                $this->log('alert', (int) $s['chat'], $s['pkey']);
                 $this->q('UPDATE tg_subs SET base = ?, target = 0 WHERE chat = ? AND pkey = ?', [$now, $s['chat'], $s['pkey']]);
             } elseif (($r['error_code'] ?? 0) === 403) { // the person blocked the bot
                 $this->q('DELETE FROM tg_subs WHERE chat = ?', [$s['chat']]);

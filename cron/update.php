@@ -181,6 +181,6 @@ if (!isset($opt['kind']) && !isset($opt['store'])) {
     $bot = Bot::settings($dir);
     if ($bot['enabled'] && ($pdo = Db::get($config))) {
         W::boot($config, 'uz');
-        echo date('c') . ' bot alerts: ' . (new Bot($pdo, fn(string $m, array $p) => Bot::api($bot['token'], $m, $p)))->alerts() . " sent\n";
+        echo date('c') . ' bot alerts: ' . (new Bot($pdo, fn(string $m, array $p) => Bot::api($bot['token'], $m, $p), Bot::ui($dir)))->alerts() . " sent\n";
     }
 }

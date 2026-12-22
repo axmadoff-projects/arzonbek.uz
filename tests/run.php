@@ -360,5 +360,19 @@ check(str_contains($last(), 'lang:ru') && str_contains($last(), 'lang:uz'), 'bot
 $n = count($out); $bot->handle(['message' => ['chat' => ['id' => 99, 'type' => 'private'], 'from' => [], 'text' => '/start']]);
 check($out[$n][0] === 'sendPhoto' && str_contains(json_encode($out[$n][1]), 'web_app'), 'bot: the menu opens the app');
 
+// Bot designs from the admin page, statistics, broadcast.
+$mk = function (array $ui) use ($bpdo, &$out) { return new Bot($bpdo, function (string $m, array $p) use (&$out) { $out[] = [$m, $p]; return ['ok' => true]; }, $ui); };
+$start = ['message' => ['chat' => ['id' => 99, 'type' => 'private'], 'from' => [], 'text' => '/start']];
+$mk(['design' => 'classic', 'welcome_uz' => 'Salom {stores} <b>'])->handle($start);
+check(isset(end($out)[1]['reply_markup']['keyboard']) && str_contains(end($out)[1]['text'], '&lt;b&gt;'), 'bot: classic design has a keyboard, own text is escaped');
+$mk(['design' => 'classic'])->handle(['message' => ['chat' => ['id' => 99, 'type' => 'private'], 'from' => [], 'text' => '🔥 Eng foydali']]);
+check(str_contains($last(), "p:$id"), 'bot: keyboard button shows the deals');
+$mk(['design' => 'list', 'buttons' => ['catalog', 'my'], 'colors' => false])->handle($start);
+$kbd = end($out)[1]['reply_markup']['inline_keyboard'];
+check(count($kbd) === 3 && count($kbd[0]) === 1 && !str_contains($last(), 'web_app') && !str_contains($last(), 'style'), 'bot: chosen buttons, one per row, no colours');
+check((int) $bpdo->query("SELECT COUNT(*) FROM tg_events WHERE type IN ('start','search','card','watch','alert','deals')")->fetchColumn() >= 6, 'bot: events are counted');
+$saved = null; $mk([])->broadcast(['uz' => 'a<', 'ru' => '', 'button' => 'deals', 'sent' => 0, 'failed' => 0, 'state' => 'run'], function (array $m) use (&$saved) { $saved = $m; });
+check($saved['state'] === 'done' && $saved['sent'] === (int) $bpdo->query('SELECT COUNT(*) FROM tg_users')->fetchColumn() && end($out)[1]['text'] === 'a&lt;', 'bot: broadcast reaches everybody once');
+
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
 exit($fail ? 1 : 0);

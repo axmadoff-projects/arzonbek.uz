@@ -18,6 +18,7 @@ require __DIR__ . '/../app/Assistant.php';
 require __DIR__ . '/../app/Web.php';
 require __DIR__ . '/../app/Bot.php';
 require __DIR__ . '/ui.php';
+require __DIR__ . '/bot.php';
 $config = require __DIR__ . '/../app/config.php';
 
 header('X-Robots-Tag: noindex, nofollow');
@@ -140,35 +141,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $log('Помощник: модель ' . Assistant::PROVIDERS[$aiProv]['name'] . ' → ' . $m);
             header('Location: ' . $back('assistant', 'model-saved'), true, 303); exit;
         }
-        if ($act === 'bot-token') {
-            $t = trim((string) ($_POST['token'] ?? ''));
-            if (!preg_match('~^\d{5,15}:[A-Za-z0-9_-]{30,60}$~', $t)) { header('Location: ' . $back('bot', 'bot-bad'), true, 303); exit; }
-            $me = Bot::api($t, 'getMe');
-            $secret = bin2hex(random_bytes(24));
-            $r = !empty($me['ok']) ? Bot::setup($t, $config['site_url'], $secret) : $me;
-            if (empty($r['ok'])) { header('Location: ' . $back('bot', 'bot-fail', ['why' => (string) ($r['description'] ?? '')]), true, 303); exit; }
-            $file = $config['storage'] . '/tgbot.json';
-            file_put_contents($file, json_encode(['token' => $t, 'username' => (string) ($me['result']['username'] ?? ''), 'secret' => $secret, 'enabled' => true]), LOCK_EX);
-            @chmod($file, 0600);
-            $log('Бот подключён: @' . ($me['result']['username'] ?? ''));
-            header('Location: ' . $back('bot', 'bot-saved'), true, 303); exit;
-        }
-        if ($act === 'bot-setup') {
-            $set = Bot::settings($config['storage']);
-            $r = $set['token'] !== '' ? Bot::setup($set['token'], $config['site_url'], $set['secret']) : [];
-            if (empty($r['ok'])) { header('Location: ' . $back('bot', 'bot-fail', ['why' => (string) ($r['description'] ?? '')]), true, 303); exit; }
-            $log('Оформление бота обновлено в Telegram');
-            header('Location: ' . $back('bot', 'saved'), true, 303); exit;
-        }
-        if ($act === 'bot-on' || $act === 'bot-off' || $act === 'bot-del') {
-            $file = $config['storage'] . '/tgbot.json';
-            $set = Bot::settings($config['storage']);
-            if ($set['token'] !== '') {
-                if ($act === 'bot-del') { Bot::api($set['token'], 'deleteWebhook'); @unlink($file); }
-                else { $set['enabled'] = $act === 'bot-on'; file_put_contents($file, json_encode($set), LOCK_EX); }
-                $log(['bot-on' => 'Бот включён', 'bot-off' => 'Бот выключен', 'bot-del' => 'Токен бота удалён'][$act]);
-            }
-            header('Location: ' . $back('bot', 'saved'), true, 303); exit;
+        if (str_starts_with($act, 'bot-') && ($done = bot_action($act, $config, $store, $log))) {
+            [$ok, $why] = explode('|', $done[1], 2) + [1 => ''];
+            header('Location: ' . $back('bot', $ok, ['t' => $done[0]] + ($why !== '' ? ['why' => $why] : [])), true, 303); exit;
         }
         if ($act === 'inbox') {
             $id = preg_match('~^[a-f0-9]{12}$~', (string) ($_POST['id'] ?? '')) ? $_POST['id'] : '';
@@ -196,12 +171,13 @@ $okText = ['open' => 'Сайт открыт для всех.', 'close' => 'Са�
     'started' => 'Обновление запущено в фоне, через пару минут оно появится в журнале.', 'run-bad' => 'Сервер не разрешает запуск из админки. Команда: php8.3 cron/update.php --kind=… --store=…',
     'key-saved' => 'Ключ сохранён. Нажмите «Проверить ключ».', 'key-saved-free' => 'Ключ сохранён. Теперь нажмите «Загрузить список моделей» и выберите модель.', 'key-bad' => 'Это не похоже на ключ этого провайдера. Скопируйте его целиком, без пробелов.',
     'models' => 'Список моделей обновлён. Выберите модель и нажмите «Сохранить модель».', 'model-saved' => 'Модель сохранена. Нажмите «Проверить», чтобы убедиться, что она отвечает.', 'model-bad' => 'Неверное имя модели.', 'key-deleted' => 'Ключ удалён, помощник не отвечает.',
-    'bot-saved' => 'Бот подключён и включён. Напишите ему /start.', 'bot-bad' => 'Это не похоже на токен бота. Скопируйте его из @BotFather целиком.', 'bot-fail' => 'Telegram не принял: ',
     'key-ok' => 'Работает: модель ответила.', 'key-fail' => 'Ключ не работает: '];
 if (($_GET['ok'] ?? '') === 'key-fail') $okText['key-fail'] .= mb_substr((string) ($_GET['why'] ?? ''), 0, 160);
 if (isset($okText[$_GET['ok'] ?? ''])) $msg = $okText[$_GET['ok']];
+$okText += BOT_OK;
+if (isset($okText[$_GET['ok'] ?? ''])) $msg = $okText[$_GET['ok']];
 if (($_GET['ok'] ?? '') === 'bot-fail') $msg .= mb_substr((string) ($_GET['why'] ?? ''), 0, 160);
-if (in_array($_GET['ok'] ?? '', ['merge-bad', 'run-bad', 'key-bad', 'key-fail', 'model-bad', 'bot-bad', 'bot-fail'], true)) { $err = $msg; $msg = null; }
+if (in_array($_GET['ok'] ?? '', ['merge-bad', 'run-bad', 'key-bad', 'key-fail', 'model-bad', ...BOT_ERR], true)) { $err = $msg; $msg = null; }
 
 $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 $v = fn(string $f): string => '/assets/' . $f . '?v=' . filemtime(__DIR__ . '/../assets/' . $f);
@@ -585,27 +561,7 @@ if ($in) {
         $body .= '<p class="muted small">Вопросы хранятся без IP-адреса, как и вся статистика.</p></section>';
     }
 
-    if ($page === 'bot') {
-        $set = Bot::settings($config['storage']);
-        $has = $set['token'] !== '';
-        $csrf = '<input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '">';
-        $n = fn(string $sql) => $pdo ? (int) $pdo->query($sql)->fetchColumn() : 0;
-        $body .= $note . '<div class="tiles">'
-            . a_tile('Состояние', $has ? ($set['enabled'] ? 'Включён' : 'Выключен') : 'Не подключён', null, $has ? '@' . $set['username'] : 'нужен токен')
-            . a_tile('Пользователей', a_n($n('SELECT COUNT(*) FROM tg_users')), null, 'за 7 дней: +' . a_n($n('SELECT COUNT(*) FROM tg_users WHERE ts > ' . (time() - 7 * 86400))))
-            . a_tile('Подписок на цену', a_n($n('SELECT COUNT(*) FROM tg_subs')), null, 'людей: ' . a_n($n('SELECT COUNT(DISTINCT chat) FROM tg_subs')))
-            . '</div><div class="cols cols--2"><section class="card"><h2>Подключение</h2>'
-            . '<p class="muted small">1. В Telegram откройте @BotFather, отправьте /newbot и придумайте имя. 2. Скопируйте токен и вставьте сюда. Токен хранится на сервере и обратно не показывается.</p>'
-            . '<form method="post" class="form">' . $csrf . '<input type="hidden" name="act" value="bot-token"><label>' . ($has ? 'Заменить токен' : 'Токен бота') . '<input type="password" name="token" autocomplete="off" spellcheck="false" required></label><p><button class="btn btn--blue">Подключить</button></p></form>'
-            . ($has ? '<form method="post" class="row">' . $csrf . '<a class="btn" href="https://t.me/' . $e($set['username']) . '" target="_blank" rel="noopener">Открыть бота ↗</a>'
-                . ($set['enabled'] ? '<button class="btn" name="act" value="bot-off">Выключить</button>' : '<button class="btn btn--blue" name="act" value="bot-on">Включить</button>')
-                . '<button class="btn" name="act" value="bot-setup">Обновить оформление</button><button class="btn btn--red" name="act" value="bot-del">Удалить токен</button></form>'
-                . '<h3>Осталось сделать в @BotFather</h3><p class="muted small">1. /mybots → ваш бот → Bot Settings → Configure Mini App → Enable, адрес <code>' . $e(rtrim($config['site_url'], '/')) . '/tg/</code>. Появится кнопка «Открыть приложение» в профиле.<br>2. Edit Bot → Edit Description Picture: загрузите <a href="/assets/tg-banner.png" download>эту картинку</a>.<br>3. Edit Bot → Edit Botpic: <a href="/assets/icon-p-512.png" download>аватар</a>.</p>' : '')
-            . '</section><section class="card"><h2>За чем следят чаще всего</h2>';
-        $top = []; $links = [];
-        foreach ($pdo ? $pdo->query('SELECT pkey, COUNT(*) AS n FROM tg_subs GROUP BY pkey ORDER BY n DESC LIMIT 15')->fetchAll(PDO::FETCH_ASSOC) : [] as $r) { $top[$name($r['pkey'])] = (int) $r['n']; $links[$name($r['pkey'])] = $plink($r['pkey']); }
-        $body .= a_hbars($top, $links) . '</section></div>';
-    }
+    if ($page === 'bot') $body .= $note . bot_page($config, $store, $pdo, $auth->csrf(), $name, $plink);
 
     if ($page === 'settings') {
         $body .= '<section class="card"><h2>Доступ к сайту</h2><p class="state' . ($open ? ' is-open' : '') . '"><i></i>' . ($open ? 'Открыт для всех' : 'Закрыт: посетители видят заглушку') . '</p>'

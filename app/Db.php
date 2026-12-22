@@ -102,6 +102,7 @@ final class Db
             tin INT NOT NULL DEFAULT 0, tout INT NOT NULL DEFAULT 0, cost INT NOT NULL DEFAULT 0, ok INT NOT NULL DEFAULT 1, ms INT NOT NULL DEFAULT 0)$tail");
         $pdo->exec("CREATE TABLE IF NOT EXISTS tg_users (chat BIGINT PRIMARY KEY, lang CHAR(2) NOT NULL, wait VARCHAR(100) NOT NULL DEFAULT '', ts INT NOT NULL)$tail");
         $pdo->exec("CREATE TABLE IF NOT EXISTS tg_subs (chat BIGINT NOT NULL, pkey VARCHAR(100) NOT NULL, base BIGINT NOT NULL, target BIGINT NOT NULL DEFAULT 0, ts INT NOT NULL, PRIMARY KEY (chat, pkey))$tail");
+        $pdo->exec("CREATE TABLE IF NOT EXISTS tg_events (id $id, day CHAR(10) NOT NULL, ts INT NOT NULL, type VARCHAR(10) NOT NULL, chat BIGINT NOT NULL DEFAULT 0, pkey VARCHAR(100) NOT NULL DEFAULT '', q VARCHAR(80) NOT NULL DEFAULT '')$tail");
         foreach (['ai_day' => 'ai_log (day, vh)', 'products_low' => 'products (kind, low)', 'products_brand' => 'products (kind, brand)', 'events_day' => 'events (day, type)', 'runs_ts' => 'runs (ts)'] as $ix => $on) {
             try { $pdo->exec(($my ? 'CREATE INDEX ' : 'CREATE INDEX IF NOT EXISTS ') . "$ix ON $on"); } catch (PDOException) { /* already there (MySQL has no IF NOT EXISTS here) */ }
         }
