@@ -52,7 +52,12 @@ final class Catalog
         foreach ($cat['products'] ?? [] as $key => $p) {
             foreach ($p['offers'] as $s => $o) {
                 $k = self::key((string) ($o['title'] ?? ''), $kind);
-                if (!$k || $k['key'] === $key) continue;
+                if (!$k) continue;
+                if ($k['key'] === $key) {
+                    // A new phone key can equal an old one that named the model differently ("15 Pro 8" 256 = "15 Pro" 8/256).
+                    if (in_array($kind, ['phones', 'tablets'], true) && strcasecmp($p['model'], $k['model'] . ' ' . $k['ram']) === 0) foreach (['name', 'model', 'ram'] as $f) $cat['products'][$key][$f] = $k[$f];
+                    continue;
+                }
                 unset($cat['products'][$key]['offers'][$s]);
                 $cat['products'][$k['key']] ??= ['name' => $k['name'], 'brand' => $k['brand'], 'model' => $k['model'], 'rom' => $k['rom'], 'ram' => $k['ram'], 'image' => null, 'first' => $p['first'] ?? 0, 'offers' => []];
                 $cur = $cat['products'][$k['key']]['offers'][$s] ?? null;
