@@ -11,7 +11,7 @@ return [
     'user_agent' => 'Arzonbek/1.0 (+https://arzonbek.uz)',
     'http_timeout' => 30,
     // Search engine verification codes (Sherzod gives them): meta name => content.
-    'verify' => ['google-site-verification' => 'F_7XNbc48ETWPrtjyJgAS5AGvWs1vgVS9p9_S7XgXMI', 'yandex-verification' => '', 'msvalidate.01' => ''],
+    'verify' => ['google-site-verification' => 'F_7XNbc48ETWPrtjyJgAS5AGvWs1vgVS9p9_S7XgXMI', 'yandex-verification' => 'b0fca869ef27fb5c', 'msvalidate.01' => ''],
     // Catalog kinds: storage files and URL paths. Phones read the store's own fields below, TVs its 'tv' sub-array.
     // Catalog groups (menu "Katalog", home, footer). A group shows only when one of its sections has products.
     'groups' => [
