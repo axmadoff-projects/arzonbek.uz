@@ -94,6 +94,13 @@ final class W
     }
     public static function spec(array $p): string { return self::dim($p['kind'] ?? 'phones') === 'mem' ? self::ram($p['ram'] ?? null, (int) $p['rom']) : self::size($p); }
 
+    /** Link to the Telegram bot, '' until the admin connects and enables it. */
+    public static function botUrl(): string
+    {
+        require_once __DIR__ . '/Bot.php';
+        $s = Bot::settings(self::$config['storage'] ?? '');
+        return $s['enabled'] && $s['username'] !== '' ? 'https://t.me/' . $s['username'] : '';
+    }
     public static function t(string $uz, string $ru): string { return self::$lang === 'ru' ? $ru : $uz; }
     public static function url(string $sub = ''): string { return (self::$lang === 'ru' ? '/ru/' : '/') . $sub; }
     public static function abs(string $sub = '', ?string $lang = null): string

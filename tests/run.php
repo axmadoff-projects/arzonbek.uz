@@ -311,5 +311,34 @@ if (is_file(__DIR__ . '/../app/vendor/autoload.php')) {
 }
 foreach (['Realme Note 80 черный, 4 GB' => 'Realme Note 80, 4 GB', 'Xiaomi Pocket Speaker 2 белая' => 'Xiaomi Pocket Speaker 2', 'Remax RM-100H коричневый' => 'Remax RM-100H', 'LG Серия 5 серый' => 'LG Серия 5', 'Samsung Galaxy A16' => 'Samsung Galaxy A16'] as $in => $want) check(Shop::cleanName($in) === $want, "cleanName $in -> " . Shop::cleanName($in));
 @unlink(Assistant::keyFile($config['storage'], 'gemini'));
+// Telegram bot: search, card, subscribe, own price, drop alert. No network: calls are recorded.
+require_once __DIR__ . '/../app/Bot.php';
+Db::use(new PDO('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]));
+$bpdo = Db::get([]);
+$offer = fn($price) => ['price' => $price, 'avail' => true, 'url' => 'https://a.uz/1', 'title' => 't', 'seen' => time()];
+W::$cats = ['phones' => ['products' => ['honor-600-12-256' => ['key' => 'honor-600-12-256', 'kind' => 'phones', 'name' => 'Honor 600', 'brand' => 'Honor', 'model' => '600', 'rom' => 256, 'ram' => 12, 'image' => 'https://a.uz/i.jpg', 'offers' => ['idea' => $offer(5000000)]]]]];
+W::useKind('phones');
+Db::syncKind($bpdo, 'phones', W::$cats['phones']);
+$out = [];
+$bot = new Bot($bpdo, function (string $m, array $p) use (&$out) { $out[] = [$m, $p]; return ['ok' => $m !== 'sendPhoto']; });
+$say = fn(string $t) => $bot->handle(['message' => ['chat' => ['id' => 7, 'type' => 'private'], 'from' => ['language_code' => 'ru'], 'text' => $t]]);
+$tap = fn(string $d) => $bot->handle(['callback_query' => ['id' => '1', 'data' => $d, 'from' => [], 'message' => ['chat' => ['id' => 7, 'type' => 'private']]]]);
+$id = Bot::id('honor-600-12-256');
+$last = function () use (&$out) { return json_encode(end($out)[1], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); };
+$say('honor 600');
+check(str_contains($last(), "p:$id") && str_contains($last(), 'Нашёл'), 'bot: search answers in the Telegram language');
+$say("/start p_$id");
+check(end($out)[0] === 'sendMessage' && str_contains($last(), '/ru/go/idea/honor-600-12-256/') && str_contains($last(), "s:$id"), 'bot: deep link shows the card, text when the photo fails');
+$tap("t:$id"); $say('9 000 000');
+check((int) $bpdo->query('SELECT COUNT(*) FROM tg_subs')->fetchColumn() === 0, 'bot: a target above the price is refused');
+$say('4 500 000');
+check((int) $bpdo->query('SELECT target FROM tg_subs')->fetchColumn() === 4500000 && $bot->alerts() === 0, 'bot: own price saved, no alert yet');
+W::$cats['phones']['products']['honor-600-12-256']['offers']['idea'] = $offer(4400000); W::useKind('phones');
+check($bot->alerts() === 1 && str_contains($last(), 'подешевел') && $bot->alerts() === 0, 'bot: one alert per drop');
+$tap("u:$id");
+check((int) $bpdo->query('SELECT COUNT(*) FROM tg_subs')->fetchColumn() === 0, 'bot: unsubscribe');
+$n = count($out); $bot->handle(['message' => ['chat' => ['id' => -1, 'type' => 'group'], 'text' => 'x']]);
+check(count($out) === $n, 'bot: silent in groups');
+
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
 exit($fail ? 1 : 0);

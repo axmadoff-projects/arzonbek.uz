@@ -1,6 +1,6 @@
 <?php
 /**
- * Arzonbek admin: /admin/?p=dashboard|sections|stores|products|analytics|runs|inbox|settings
+ * Arzonbek admin: /admin/?p=dashboard|sections|stores|products|analytics|runs|inbox|bot|settings
  * Sign-in (password set on the server: php8.3 cron/admin-password.php). Numbers come from our own database only.
  * While the site is closed, everybody sees the placeholder and a signed-in admin sees the real site.
  */
@@ -16,6 +16,7 @@ require __DIR__ . '/../app/Stats.php';
 require __DIR__ . '/../app/Insights.php';
 require __DIR__ . '/../app/Assistant.php';
 require __DIR__ . '/../app/Web.php';
+require __DIR__ . '/../app/Bot.php';
 require __DIR__ . '/ui.php';
 $config = require __DIR__ . '/../app/config.php';
 
@@ -139,6 +140,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $log('Помощник: модель ' . Assistant::PROVIDERS[$aiProv]['name'] . ' → ' . $m);
             header('Location: ' . $back('assistant', 'model-saved'), true, 303); exit;
         }
+        if ($act === 'bot-token') {
+            $t = trim((string) ($_POST['token'] ?? ''));
+            if (!preg_match('~^\d{5,15}:[A-Za-z0-9_-]{30,60}$~', $t)) { header('Location: ' . $back('bot', 'bot-bad'), true, 303); exit; }
+            $me = Bot::api($t, 'getMe');
+            $secret = bin2hex(random_bytes(24));
+            $r = !empty($me['ok']) ? Bot::api($t, 'setWebhook', ['url' => rtrim($config['site_url'], '/') . '/api/tg.php', 'secret_token' => $secret, 'allowed_updates' => ['message', 'callback_query']]) : $me;
+            if (empty($r['ok'])) { header('Location: ' . $back('bot', 'bot-fail', ['why' => (string) ($r['description'] ?? '')]), true, 303); exit; }
+            foreach (['' => ['Boshlash', 'Katalog', 'Kuzatayotganlarim'], 'ru' => ['Начало', 'Каталог', 'Мои подписки']] as $lc => $d) {
+                Bot::api($t, 'setMyCommands', ['language_code' => $lc, 'commands' => [['command' => 'start', 'description' => $d[0]], ['command' => 'catalog', 'description' => $d[1]], ['command' => 'my', 'description' => $d[2]]]]);
+            }
+            $file = $config['storage'] . '/tgbot.json';
+            file_put_contents($file, json_encode(['token' => $t, 'username' => (string) ($me['result']['username'] ?? ''), 'secret' => $secret, 'enabled' => true]), LOCK_EX);
+            @chmod($file, 0600);
+            $log('Бот подключён: @' . ($me['result']['username'] ?? ''));
+            header('Location: ' . $back('bot', 'bot-saved'), true, 303); exit;
+        }
+        if ($act === 'bot-on' || $act === 'bot-off' || $act === 'bot-del') {
+            $file = $config['storage'] . '/tgbot.json';
+            $set = Bot::settings($config['storage']);
+            if ($set['token'] !== '') {
+                if ($act === 'bot-del') { Bot::api($set['token'], 'deleteWebhook'); @unlink($file); }
+                else { $set['enabled'] = $act === 'bot-on'; file_put_contents($file, json_encode($set), LOCK_EX); }
+                $log(['bot-on' => 'Бот включён', 'bot-off' => 'Бот выключен', 'bot-del' => 'Токен бота удалён'][$act]);
+            }
+            header('Location: ' . $back('bot', 'saved'), true, 303); exit;
+        }
         if ($act === 'inbox') {
             $id = preg_match('~^[a-f0-9]{12}$~', (string) ($_POST['id'] ?? '')) ? $_POST['id'] : '';
             $st = in_array($_POST['state'] ?? '', ['new', 'work', 'done'], true) ? $_POST['state'] : 'new';
@@ -165,15 +192,17 @@ $okText = ['open' => 'Сайт открыт для всех.', 'close' => 'Са�
     'started' => 'Обновление запущено в фоне, через пару минут оно появится в журнале.', 'run-bad' => 'Сервер не разрешает запуск из админки. Команда: php8.3 cron/update.php --kind=… --store=…',
     'key-saved' => 'Ключ сохранён. Нажмите «Проверить ключ».', 'key-saved-free' => 'Ключ сохранён. Теперь нажмите «Загрузить список моделей» и выберите модель.', 'key-bad' => 'Это не похоже на ключ этого провайдера. Скопируйте его целиком, без пробелов.',
     'models' => 'Список моделей обновлён. Выберите модель и нажмите «Сохранить модель».', 'model-saved' => 'Модель сохранена. Нажмите «Проверить», чтобы убедиться, что она отвечает.', 'model-bad' => 'Неверное имя модели.', 'key-deleted' => 'Ключ удалён, помощник не отвечает.',
+    'bot-saved' => 'Бот подключён и включён. Напишите ему /start.', 'bot-bad' => 'Это не похоже на токен бота. Скопируйте его из @BotFather целиком.', 'bot-fail' => 'Telegram не принял: ',
     'key-ok' => 'Работает: модель ответила.', 'key-fail' => 'Ключ не работает: '];
 if (($_GET['ok'] ?? '') === 'key-fail') $okText['key-fail'] .= mb_substr((string) ($_GET['why'] ?? ''), 0, 160);
 if (isset($okText[$_GET['ok'] ?? ''])) $msg = $okText[$_GET['ok']];
-if (in_array($_GET['ok'] ?? '', ['merge-bad', 'run-bad', 'key-bad', 'key-fail', 'model-bad'], true)) { $err = $msg; $msg = null; }
+if (($_GET['ok'] ?? '') === 'bot-fail') $msg .= mb_substr((string) ($_GET['why'] ?? ''), 0, 160);
+if (in_array($_GET['ok'] ?? '', ['merge-bad', 'run-bad', 'key-bad', 'key-fail', 'model-bad', 'bot-bad', 'bot-fail'], true)) { $err = $msg; $msg = null; }
 
 $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 $v = fn(string $f): string => '/assets/' . $f . '?v=' . filemtime(__DIR__ . '/../assets/' . $f);
 $in = $auth->loggedIn();
-$nav = ['dashboard' => 'Дашборд', 'analytics' => 'Аналитика', 'sections' => 'Разделы', 'stores' => 'Магазины', 'products' => 'Товары', 'runs' => 'Обновления', 'inbox' => 'Входящие', 'assistant' => 'Помощник', 'settings' => 'Настройки'];
+$nav = ['dashboard' => 'Дашборд', 'analytics' => 'Аналитика', 'sections' => 'Разделы', 'stores' => 'Магазины', 'products' => 'Товары', 'runs' => 'Обновления', 'inbox' => 'Входящие', 'bot' => 'Бот', 'assistant' => 'Помощник', 'settings' => 'Настройки'];
 $icons = [
     'dashboard' => '<rect x="4" y="4" width="7" height="9" rx="2"/><rect x="13" y="4" width="7" height="5" rx="2"/><rect x="13" y="11" width="7" height="9" rx="2"/><rect x="4" y="15" width="7" height="5" rx="2"/>',
     'analytics' => '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
@@ -183,6 +212,7 @@ $icons = [
     'runs' => '<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',
     'inbox' => '<path d="M4 13l2.5-8h11L20 13v6H4zM4 13h5l1 2h4l1-2h5"/>',
     'assistant' => '<path d="M5 18l-1.5 3.5L8 20a9 9 0 1 0-3-2z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>',
+    'bot' => '<path d="M4 12l16-7-3 15-5-4-3 3v-5l8-6-10 5z"/>',
     'settings' => '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
 ];
 if (!isset($nav[$page])) $page = 'dashboard';
@@ -549,6 +579,27 @@ if ($in) {
             $body .= '</table></div>';
         }
         $body .= '<p class="muted small">Вопросы хранятся без IP-адреса, как и вся статистика.</p></section>';
+    }
+
+    if ($page === 'bot') {
+        $set = Bot::settings($config['storage']);
+        $has = $set['token'] !== '';
+        $csrf = '<input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '">';
+        $n = fn(string $sql) => $pdo ? (int) $pdo->query($sql)->fetchColumn() : 0;
+        $body .= $note . '<div class="tiles">'
+            . a_tile('Состояние', $has ? ($set['enabled'] ? 'Включён' : 'Выключен') : 'Не подключён', null, $has ? '@' . $set['username'] : 'нужен токен')
+            . a_tile('Пользователей', a_n($n('SELECT COUNT(*) FROM tg_users')), null, 'за 7 дней: +' . a_n($n('SELECT COUNT(*) FROM tg_users WHERE ts > ' . (time() - 7 * 86400))))
+            . a_tile('Подписок на цену', a_n($n('SELECT COUNT(*) FROM tg_subs')), null, 'людей: ' . a_n($n('SELECT COUNT(DISTINCT chat) FROM tg_subs')))
+            . '</div><div class="cols cols--2"><section class="card"><h2>Подключение</h2>'
+            . '<p class="muted small">1. В Telegram откройте @BotFather, отправьте /newbot и придумайте имя. 2. Скопируйте токен и вставьте сюда. Токен хранится на сервере и обратно не показывается.</p>'
+            . '<form method="post" class="form">' . $csrf . '<input type="hidden" name="act" value="bot-token"><label>' . ($has ? 'Заменить токен' : 'Токен бота') . '<input type="password" name="token" autocomplete="off" spellcheck="false" required></label><p><button class="btn btn--blue">Подключить</button></p></form>'
+            . ($has ? '<form method="post" class="row">' . $csrf . '<a class="btn" href="https://t.me/' . $e($set['username']) . '" target="_blank" rel="noopener">Открыть бота ↗</a>'
+                . ($set['enabled'] ? '<button class="btn" name="act" value="bot-off">Выключить</button>' : '<button class="btn btn--blue" name="act" value="bot-on">Включить</button>')
+                . '<button class="btn btn--red" name="act" value="bot-del">Удалить токен</button></form>' : '')
+            . '</section><section class="card"><h2>За чем следят чаще всего</h2>';
+        $top = []; $links = [];
+        foreach ($pdo ? $pdo->query('SELECT pkey, COUNT(*) AS n FROM tg_subs GROUP BY pkey ORDER BY n DESC LIMIT 15')->fetchAll(PDO::FETCH_ASSOC) : [] as $r) { $top[$name($r['pkey'])] = (int) $r['n']; $links[$name($r['pkey'])] = $plink($r['pkey']); }
+        $body .= a_hbars($top, $links) . '</section></div>';
     }
 
     if ($page === 'settings') {

@@ -172,3 +172,15 @@ if (!isset($opt['kind']) && !isset($opt['store']) && !empty($store->load('site')
     echo date('c') . " indexnow: HTTP $code\n";
     if ($code === 200 || $code === 202) $store->save(['day' => date('Y-m-d')], 'indexnow');
 }
+
+// After a full run: price-drop messages to Telegram subscribers.
+if (!isset($opt['kind']) && !isset($opt['store'])) {
+    require_once __DIR__ . '/../app/Search.php';
+    require_once __DIR__ . '/../app/Web.php';
+    require_once __DIR__ . '/../app/Bot.php';
+    $bot = Bot::settings($dir);
+    if ($bot['enabled'] && ($pdo = Db::get($config))) {
+        W::boot($config, 'uz');
+        echo date('c') . ' bot alerts: ' . (new Bot($pdo, fn(string $m, array $p) => Bot::api($bot['token'], $m, $p)))->alerts() . " sent\n";
+    }
+}

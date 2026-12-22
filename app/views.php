@@ -450,6 +450,7 @@ function v_product(string $key): string
     if ($n > 1 && ($save = end($offers)['price'] - $best['price']) > 0) $h .= '<p class="best__save">' . e(W::t('Eng qimmatidan ' . W::price($save) . ' arzon', 'Дешевле самой дорогой на ' . W::price($save))) . '</p>';
     $h .= '<p class="best__trust">' . e(W::t('Narx ' . W::ago((int) $best['seen']) . ' tekshirildi · xarid do‘kon saytida', 'Цена проверена ' . W::ago((int) $best['seen']) . ' · покупка на сайте магазина')) . '</p>';
     $h .= '</div><a class="pill pill--blue best__go" href="' . W::go($sid, $key) . '" rel="nofollow noopener" target="_blank">' . e(W::t('Do‘konga o‘tish ↗', 'Перейти в магазин ↗')) . '</a></div>';
+    if ($bu = W::botUrl()) $h .= '<a class="best__bot" href="' . e($bu . '?start=p_' . Bot::id($key)) . '" target="_blank" rel="noopener">' . e(W::t('🔔 Narx tushsa Telegramda xabar berish', '🔔 Сообщить в Telegram, если подешевеет')) . '</a>';
     if ($n > 1) {
         $h .= '<div class="offs"><p class="offs__h">' . e(W::t('Narxlarni solishtiring', 'Сравните цены')) . ' · ' . e(W::inStores($n)) . '</p>';
         $i = 0;
@@ -663,6 +664,7 @@ function v_info(string $page): string
         ['M14 4h6v6 M20 4l-9 9 M18 14v6H4V6h6', W::t('Do‘kon saytlari', 'Сайты магазинов'), W::t('«Do‘konga o‘tish» tugmasini bossangiz, do‘kon saytiga o‘tasiz: u yerda do‘konning o‘z maxfiylik qoidalari amal qiladi.', 'Нажав «В магазин», вы переходите на сайт магазина: там действуют его правила конфиденциальности.')],
         ['M4 6h16v12H4z M4 7l8 6 8-6', W::t('Savollar', 'Вопросы'), W::t('Ma’lumotlaringiz bo‘yicha savol bo‘lsa, yozing: info@arzonbek.uz', 'Вопросы о данных пишите на info@arzonbek.uz')],
     ];
+    if (W::botUrl()) array_splice($blocks, -1, 0, [['M4 12l16-7-3 15-5-4-3 3v-5l8-6-10 5z', W::t('Telegram-bot', 'Telegram-бот'), W::t('Botdan foydalansangiz, Telegramdagi chat raqamingiz, tilingiz va kuzatayotgan modellaringizni saqlaymiz: narx tushganda xabar yuborish uchun. Ism va telefon raqami saqlanmaydi. Botni bloklasangiz, keyingi xabar paytida ma’lumotlar o‘chiriladi.', 'Если вы пользуетесь ботом, мы храним номер чата в Telegram, язык и модели, за которыми вы следите, чтобы сообщать о снижении цены. Имя и номер телефона не сохраняются. Если заблокировать бота, данные удалятся при следующем уведомлении.')]]);
     $h = '<section class="wrap pagehead">' . $crumb(W::t('Maxfiylik', 'Конфиденциальность')) . '<h1 class="two">' . e(W::t('Maxfiylik.', 'Конфиденциальность.')) . ' <span>' . e(W::t('Qisqa va tushunarli.', 'Коротко и понятно.')) . '</span></h1></section><section class="wrap"><div class="tiles tiles--3">';
     foreach ($blocks as [$d, $t, $p]) $h .= '<div class="tile reveal">' . $ic($d) . '<h2>' . e($t) . '</h2><p>' . e($p) . '</p></div>';
     return $h . '</div></section>';

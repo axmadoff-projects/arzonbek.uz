@@ -1641,3 +1641,5 @@ html{scroll-padding-top:80px}
 @media (max-width:720px){.pg-home .hero{padding:16px}.pg-home .tile7 img{width:42px;height:42px;padding:5px}.pg-home .deals .card__img{height:120px}.pg-home .deals .card__img img{max-height:104px}}
 .specs2--key{margin-bottom:16px}
 .best__trust{margin:6px 0 0;font-size:12.5px;color:var(--sub)}
+.best__bot{display:flex;justify-content:center;align-items:center;min-height:44px;margin-top:8px;border:1px solid var(--line);border-radius:12px;font-weight:600;color:var(--blue)}
+.best__bot:hover{border-color:var(--blue)}

@@ -162,3 +162,4 @@ td.ans{max-width:420px;color:var(--sub)}
 @media (max-width:1000px){.cols--2{grid-template-columns:1fr}}
 .form fieldset{border:1px solid var(--line,#e3e7ef);border-radius:10px;padding:10px 12px;margin:0;display:grid;gap:8px}
 .form legend{font-weight:700;font-size:13px;padding:0 4px}
+.form+.row{margin-top:12px}
