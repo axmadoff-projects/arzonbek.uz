@@ -496,6 +496,8 @@ check(end($new) === 'slow', 'chat: new conversations per address are limited');
 $api = fn(string $m, array $p) => ['ok' => true, 'result' => match ($m) { 'getMe' => ['id' => 5, 'username' => 'b'], 'getWebhookInfo' => ['url' => 'https://arzonbek.uz/api/tg.php', 'allowed_updates' => ['message_reaction']], 'getChat' => ['title' => 'Ops', 'is_forum' => true], default => ['status' => 'administrator', 'can_manage_topics' => false] }];
 $d = (new Support($cd, $api, 1000000))->diagnose('https://arzonbek.uz');
 check(array_column($d, 0) === [true, true, true, true, true, true, false], 'chat check: names the missing right');
+$calls = [];
+check((new Support($cd, $tg, 1000000))->deleteTopics() === '' && array_unique(array_column($calls, 0)) === ['deleteForumTopic'], 'chat: the topics are deleted on request');
 Support::clear($cd);
 check(Support::on($cd) && !glob("$cd/chat/*.json"), 'chat clear: conversations go, the group stays');
 Support::reset($cd);

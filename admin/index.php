@@ -179,7 +179,7 @@ if (($_GET['ok'] ?? '') === 'key-fail') $okText['key-fail'] .= mb_substr((string
 if (isset($okText[$_GET['ok'] ?? ''])) $msg = $okText[$_GET['ok']];
 $okText += BOT_OK;
 if (isset($okText[$_GET['ok'] ?? ''])) $msg = $okText[$_GET['ok']];
-if (($_GET['ok'] ?? '') === 'bot-fail') $msg .= mb_substr((string) ($_GET['why'] ?? ''), 0, 160);
+if (in_array($_GET['ok'] ?? '', ['bot-fail', 'chat-topics'], true)) $msg .= mb_substr((string) ($_GET['why'] ?? ''), 0, 160);
 if (in_array($_GET['ok'] ?? '', ['merge-bad', 'run-bad', 'key-bad', 'key-fail', 'model-bad', ...BOT_ERR], true)) { $err = $msg; $msg = null; }
 
 $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');

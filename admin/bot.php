@@ -8,9 +8,9 @@ const BOT_OK = ['bot-saved' => 'Бот подключён и включён. Н�
     'send-busy' => 'Предыдущая рассылка ещё идёт.', 'send-off' => 'Сначала подключите и включите бота.', 'send-started' => 'Рассылка запущена, итог появится здесь через пару минут.',
     'ch-saved' => 'Настройки канала сохранены.', 'ch-bad' => 'Имя канала не похоже на настоящее: нужно @имя.', 'ch-sent' => 'Опубликовано в канале.', 'ch-empty' => 'Сейчас нечего публиковать этим типом: нет подходящих товаров.',
     'ch-off' => 'Сначала подключите бота.', 'ch-sure' => 'Отметьте галочку подтверждения рядом с кнопкой.', 'ch-demo' => 'Пробные посты в канале. Посмотрите и при желании удалите их здесь же.', 'ch-cleared' => 'Пробные посты удалены.', 'ch-busy' => 'Канал сейчас занят публикацией, попробуйте через минуту.', 'ch-fail' => 'Telegram не принял (проверьте, что бот назначен администратором канала): ',
-    'chat-saved' => 'Сохранено.', 'chat-cleared' => 'Обращения обнулены, нумерация начнётся с #1. Старые темы в Telegram удалите сами.', 'chat-reset' => 'Чат сброшен. Получите новый код и подключите группу.', 'chat-code' => 'Новый код готов: отправьте команду в группу.',
+    'chat-saved' => 'Сохранено.', 'chat-cleared' => 'Обращения обнулены, нумерация начнётся с #1.', 'chat-topics' => 'Не все темы удалены. Дайте боту право «Удаление сообщений» и повторите. Telegram ответил: ', 'chat-reset' => 'Чат сброшен. Получите новый код и подключите группу.', 'chat-code' => 'Новый код готов: отправьте команду в группу.',
     'post-where' => 'Отметьте, куда отправить.', 'post-sent' => 'Отправлено. Пользователям бота пост уходит в течение пары минут.'];
-const BOT_ERR = ['bot-bad', 'bot-fail', 'img-bad', 'send-bad', 'send-busy', 'send-off', 'ch-bad', 'ch-empty', 'ch-off', 'ch-busy', 'ch-fail', 'post-where', 'ch-sure'];
+const BOT_ERR = ['chat-topics', 'bot-bad', 'bot-fail', 'img-bad', 'send-bad', 'send-busy', 'send-off', 'ch-bad', 'ch-empty', 'ch-off', 'ch-busy', 'ch-fail', 'post-where', 'ch-sure'];
 
 /** A POST of the bot page. @return array{string,string}|null [tab, message key] */
 function bot_action(string $act, array $config, Store $store, callable $log): ?array
@@ -49,8 +49,13 @@ function bot_action(string $act, array $config, Store $store, callable $log): ?a
         }
         if ($act === 'bot-chat-clear') {
             if (empty($_POST['sure'])) return ['chat', 'ch-sure'];
+            if (!empty($_POST['topics']) && $set['token'] !== '') {
+                $why = (new Support($dir, fn(string $m, array $p) => Bot::api($set['token'], $m, $p)))->deleteTopics();
+                // Nothing is forgotten while topics remain, so that the button can be pressed again.
+                if ($why !== '') return ['chat', 'chat-topics|' . mb_substr($why, 0, 160)];
+            }
             Support::clear($dir);
-            $log('Чат с сайта: обращения обнулены');
+            $log('Чат с сайта: обращения обнулены' . (empty($_POST['topics']) ? '' : ', темы удалены'));
             return ['chat', 'chat-cleared'];
         }
         $s = Support::settings($dir);
@@ -253,8 +258,8 @@ function bot_page(array $config, Store $store, ?PDO $pdo, string $csrfToken, cal
             $h .= '<p class="muted">Проверит бота, связь с сайтом, группу, темы и права. Сообщения в группу не отправляются.</p>';
         }
         $h .= ($has ? '<p><a class="btn btn--blue" href="/admin/?p=bot&amp;t=chat&amp;check=1">Проверить соединение</a></p>' : '')
-            . '</section><section class="card"><h2>Сброс</h2><p class="muted">Обнулить: удалит переписку на сайте и начнёт нумерацию с #1, группа останется подключённой. Темы в Telegram удаляются вручную.</p>'
-            . $form('bot-chat-clear', '<label class="chk"><input type="checkbox" name="sure" value="1" required> Да, удалить все обращения</label><p><button class="btn btn--red">Обнулить обращения</button></p>')
+            . '</section><section class="card"><h2>Сброс</h2><p class="muted">Обнулить: удалит переписку на сайте и начнёт нумерацию с #1, группа останется подключённой.</p>'
+            . $form('bot-chat-clear', '<label class="chk"><input type="checkbox" name="sure" value="1" required> Да, удалить все обращения</label><label class="chk"><input type="checkbox" name="topics" value="1"> Удалить и темы в Telegram со всей перепиской (боту нужно право «Удаление сообщений»)</label><p><button class="btn btn--red">Обнулить обращения</button></p>')
             . '<p class="muted">Сбросить полностью: то же самое и ещё отключит группу. Бот останется.</p>'
             . $form('bot-chat-reset', '<label class="chk"><input type="checkbox" name="sure" value="1" required> Да, сбросить чат</label><p><button class="btn btn--red">Сбросить полностью</button></p>')
             . '</section></div>';

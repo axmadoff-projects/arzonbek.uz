@@ -122,6 +122,21 @@ final class Support
         if (!empty($r['ok'])) self::save($this->storage, ['hook' => self::HOOK] + $s);
     }
 
+    /** Deletes the visitors' topics in the group, with everything in them. @return string '' when all are gone, else Telegram's words */
+    public function deleteTopics(): string
+    {
+        $chat = self::settings($this->storage)['chat_id'];
+        $why = '';
+        foreach ($this->index(fn(array &$idx) => array_keys($idx['threads'])) as $tid) {
+            $r = ($this->send)('deleteForumTopic', ['chat_id' => $chat, 'message_thread_id' => (int) $tid]);
+            $said = (string) ($r['description'] ?? 'нет ответа от Telegram');
+            // Already deleted by hand counts as done; anything else stays listed for another try.
+            if (!empty($r['ok']) || str_contains($said, 'TOPIC_ID_INVALID') || str_contains($said, 'not found')) $this->index(function (array &$idx) use ($tid) { unset($idx['threads'][$tid]); });
+            else $why = $said;
+        }
+        return $why;
+    }
+
     /** Forgets the conversations: numbering starts again from #1 and the spam counters are emptied. */
     public static function clear(string $storage): void
     {
