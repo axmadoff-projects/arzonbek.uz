@@ -2,12 +2,13 @@
 /** Admin page "Бот": connection, look, statistics, broadcast. Included by admin/index.php. */
 declare(strict_types=1);
 
-const BOT_TABS = ['setup' => 'Подключение', 'design' => 'Дизайн и тексты', 'stats' => 'Аналитика', 'post' => 'Пост о товаре', 'send' => 'Рассылка', 'channel' => 'Канал'];
+const BOT_TABS = ['setup' => 'Подключение', 'design' => 'Дизайн и тексты', 'stats' => 'Аналитика', 'post' => 'Пост о товаре', 'send' => 'Рассылка', 'channel' => 'Канал', 'chat' => 'Чат с сайта'];
 const BOT_OK = ['bot-saved' => 'Бот подключён и включён. Напишите ему /start.', 'bot-bad' => 'Это не похоже на токен бота. Скопируйте его из @BotFather целиком.', 'bot-fail' => 'Telegram не принял: ',
     'ui-saved' => 'Сохранено. Напишите боту /start, чтобы увидеть.', 'img-bad' => 'Картинка не подошла: нужен PNG или JPG до 2 МБ.', 'send-bad' => 'Напишите текст на узбекском и отметьте, что проверили его.',
     'send-busy' => 'Предыдущая рассылка ещё идёт.', 'send-off' => 'Сначала подключите и включите бота.', 'send-started' => 'Рассылка запущена, итог появится здесь через пару минут.',
     'ch-saved' => 'Настройки канала сохранены.', 'ch-bad' => 'Имя канала не похоже на настоящее: нужно @имя.', 'ch-sent' => 'Опубликовано в канале.', 'ch-empty' => 'Сейчас нечего публиковать этим типом: нет подходящих товаров.',
     'ch-off' => 'Сначала подключите бота.', 'ch-sure' => 'Отметьте галочку подтверждения рядом с кнопкой.', 'ch-demo' => 'Пробные посты в канале. Посмотрите и при желании удалите их здесь же.', 'ch-cleared' => 'Пробные посты удалены.', 'ch-busy' => 'Канал сейчас занят публикацией, попробуйте через минуту.', 'ch-fail' => 'Telegram не принял (проверьте, что бот назначен администратором канала): ',
+    'chat-saved' => 'Сохранено.', 'chat-code' => 'Новый код готов: отправьте команду в группу.',
     'post-where' => 'Отметьте, куда отправить.', 'post-sent' => 'Отправлено. Пользователям бота пост уходит в течение пары минут.'];
 const BOT_ERR = ['bot-bad', 'bot-fail', 'img-bad', 'send-bad', 'send-busy', 'send-off', 'ch-bad', 'ch-empty', 'ch-off', 'ch-busy', 'ch-fail', 'post-where', 'ch-sure'];
 
@@ -37,6 +38,16 @@ function bot_action(string $act, array $config, Store $store, callable $log): ?a
             $log(['bot-on' => 'Бот включён', 'bot-off' => 'Бот выключен', 'bot-del' => 'Токен бота удалён'][$act]);
         }
         return ['setup', 'saved'];
+    }
+    if ($act === 'bot-chat-code' || $act === 'bot-chat-save' || $act === 'bot-chat-off') {
+        require_once __DIR__ . '/../app/Support.php';
+        $s = Support::settings($dir);
+        if ($act === 'bot-chat-code') $s['bind_code'] = strtoupper(bin2hex(random_bytes(4)));
+        if ($act === 'bot-chat-save') $s['on'] = !empty($_POST['on']);
+        if ($act === 'bot-chat-off') $s = ['chat_id' => 0, 'chat_title' => '', 'forum' => false, 'bind_code' => '', 'error' => ''] + $s;
+        Support::save($dir, $s);
+        $log(['bot-chat-code' => 'Чат с сайта: новый код группы', 'bot-chat-save' => 'Чат с сайта: настройки сохранены', 'bot-chat-off' => 'Чат с сайта: группа отключена'][$act]);
+        return ['chat', $act === 'bot-chat-code' ? 'chat-code' : 'chat-saved'];
     }
     if ($act === 'bot-ui') {
         $text = fn(string $f, int $max) => mb_substr(trim(str_replace("\r", '', (string) ($_POST[$f] ?? ''))), 0, $max);
@@ -195,6 +206,31 @@ function bot_page(array $config, Store $store, ?PDO $pdo, string $csrfToken, cal
                 . '<button class="btn btn--red" name="act" value="bot-del">Удалить токен</button></form>'
                 . '<h3>В @BotFather</h3><p class="muted small">1. /mybots → ваш бот → Bot Settings → Configure Mini App → Enable, адрес <code>' . a_e(rtrim($config['site_url'], '/')) . '/tg/</code> (кнопка «Открыть приложение» в профиле).<br>2. Edit Bot → Edit Description Picture: <a href="' . a_e(Bot::banner()[1]) . '" download>картинка</a>.<br>3. Edit Bot → Edit Botpic: <a href="/assets/icon-p-512.png" download>аватар</a>.</p>' : '')
             . '</section>';
+    }
+
+    if ($tab === 'chat') {
+        require_once __DIR__ . '/../app/Support.php';
+        $s = Support::settings($config['storage']);
+        $form = fn(string $act, string $body) => '<form method="post" class="form">' . $csrf . '<input type="hidden" name="act" value="' . $act . '">' . $body . '</form>';
+        $h .= '<div class="tiles">'
+            . a_tile('Группа', $s['chat_id'] ? $s['chat_title'] ?: 'подключена' : 'Не подключена', null, $s['chat_id'] ? 'сообщения приходят туда' : 'подключите по шагам ниже')
+            . a_tile('Темы в группе', !$s['chat_id'] ? '—' : ($s['forum'] ? 'Включены' : 'Выключены'), null, $s['forum'] ? 'каждый посетитель отдельно' : 'нужно включить')
+            . a_tile('Чат на сайте', Support::on($config['storage']) && $has ? 'Работает' : 'Не работает', null, $s['on'] ? 'включён' : 'выключен переключателем')
+            . '</div>'
+            . ($s['error'] !== '' ? '<p class="msg msg--bad">Последнее сообщение не дошло в тему: ' . a_e($s['error']) . '. Проверьте, что бот администратор группы с правом «Управление темами».</p>' : '')
+            . '<div class="cols cols--2"><section class="card"><h2>Комнаты в Telegram</h2>';
+        if (!$has) {
+            $h .= '<p class="muted">Сначала подключите бота на вкладке «Подключение».</p>';
+        } else {
+            $h .= '<ol><li>В Telegram создайте группу только для себя и операторов.</li><li>В настройках группы включите «Темы».</li>'
+                . '<li>Добавьте @' . a_e($set['username']) . ' администратором с правом «Управление темами».</li>'
+                . '<li>' . ($s['bind_code'] !== '' ? 'Отправьте в группу: <code>/bind ' . a_e($s['bind_code']) . '</code>, потом обновите эту страницу.' : 'Нажмите кнопку ниже и отправьте в группу команду, которая появится.') . '</li></ol>'
+                . $form('bot-chat-code', '<p><button class="btn btn--blue">' . ($s['chat_id'] ? 'Подключить другую группу' : 'Получить код') . '</button></p>');
+        }
+        $h .= '</section><section class="card"><h2>Показ на сайте</h2>'
+            . $form('bot-chat-save', '<label class="chk"><input type="checkbox" name="on" value="1"' . ($s['on'] ? ' checked' : '') . '> Отправлять сообщения помощника в группу</label><p><button class="btn btn--blue">Сохранить</button></p>')
+            . ($s['chat_id'] ? $form('bot-chat-off', '<p><button class="btn btn--red">Отключить группу</button></p>') : '')
+            . '</section></div>';
     }
 
     if ($tab === 'design') {

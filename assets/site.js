@@ -508,7 +508,7 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
     const log = $('[data-ask-log]', ask), form = $('[data-ask-form]', ask), ta = $('textarea', form), send = $('button', form);
     const fabs = $$('.askfab');
     const KEY = 'ab_ask';
-    let hist = [], busy = false;
+    let hist = [], busy = false, chip = false;
     try { hist = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) { hist = []; }
     const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(hist.slice(-20))); } catch (e) {} };
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -530,7 +530,8 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
       });
       log.append(w); bottom();
     };
-    hist.forEach((m) => { if (m.r === 'u') bubble('u', esc(m.t)); else { bubble('a', fmt(m.t)); cards(m.c); } });
+    const operator = (t) => bubble('a', '<small class="ask__who">' + esc(ask.dataset.op) + '</small>' + esc(t).replace(/\n/g, '<br>'));
+    hist.forEach((m) => { if (m.r === 'u') bubble('u', esc(m.t)); else if (m.r === 'o') operator(m.t); else { bubble('a', fmt(m.t)); cards(m.c); } });
     const chips = $('[data-ask-chips]', ask);
     if (hist.length && chips) chips.hidden = true;
     const hi = $('[data-ask-hi]');
@@ -541,9 +542,10 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
     const find = async (q, wait) => {
       const res = await fetch(ask.dataset.search + '?f=1&q=' + encodeURIComponent(q.slice(0, 80)));
       const j = await res.json();
+      const sent = await wait.sent;
       drop(wait);
       const items = (j.items || []).slice(0, 5);
-      bubble('a', esc(items.length ? ask.dataset.found : ask.dataset.none));
+      bubble('a', esc(items.length ? ask.dataset.found : sent ? ask.dataset.sent : ask.dataset.none));
       if (!items.length) return;
       const w = document.createElement('div'); w.className = 'ask__cards';
       items.forEach((c) => {
@@ -554,18 +556,53 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
       });
       log.append(w); bottom();
     };
+    // The line to the operator (only when a Telegram group is connected): typed messages go there, answers are polled.
+    const line = ask.dataset.chat;
+    let me = null, timer = 0;
+    try { me = JSON.parse(localStorage.getItem('ab_chat') || 'null'); } catch (e) { me = null; }
+    const keep = () => { try { localStorage.setItem('ab_chat', JSON.stringify(me)); } catch (e) {} };
+    const poll = async () => {
+      clearTimeout(timer);
+      if (!line || !me || Date.now() - me.at > 864e5) return;
+      if (!document.hidden) {
+        try {
+          const j = await (await fetch(line + '?t=' + me.t + '&after=' + me.n)).json();
+          if (j.n !== me.n) {
+            me.n = j.n; keep();
+            (j.msgs || []).forEach((t) => { operator(t); hist.push({ r: 'o', t }); });
+            save();
+            if (j.msgs.length && ask.hidden && hi) { hi.textContent = ask.dataset.answered; hi.hidden = false; }
+          }
+        } catch (e) {}
+      }
+      clearTimeout(timer);
+      timer = setTimeout(poll, ask.hidden ? 30000 : 5000);
+    };
+    const tell = async (x) => {
+      if (!line) return false;
+      if (!me) me = { t: Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join(''), n: 0, at: 0 };
+      me.at = Date.now(); keep();
+      try {
+        const res = await fetch(line, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+          body: JSON.stringify({ t: me.t, x, p: location.pathname, l: document.documentElement.lang, m: matchMedia('(max-width: 760px)').matches }) });
+        poll();
+        return res.ok;
+      } catch (e) { return false; }
+    };
+    poll();
     const open = (q) => {
       if (hi) hi.hidden = true;
       ask.hidden = false; fabs.forEach((f) => f.setAttribute('aria-expanded', 'true')); document.documentElement.classList.add('ask-open');
       if (q) ta.value = q;
       setTimeout(() => { ta.focus(); bottom(); }, 30);
+      poll();
     };
     const close = () => { ask.hidden = true; fabs.forEach((f) => f.setAttribute('aria-expanded', 'false')); document.documentElement.classList.remove('ask-open'); };
     document.addEventListener('click', (ev) => {
       const o = ev.target.closest('[data-ask-open]');
       if (o) { ev.preventDefault(); open(o.dataset.askQ || ''); return; }
       const q = ev.target.closest('[data-ask-q]');
-      if (q && ask.contains(q)) { ev.preventDefault(); ta.value = q.dataset.askQ; form.requestSubmit(); }
+      if (q && ask.contains(q)) { ev.preventDefault(); ta.value = q.dataset.askQ; chip = true; form.requestSubmit(); }
     });
     $('[data-ask-close]', ask).addEventListener('click', close);
     $('[data-ask-new]', ask).addEventListener('click', () => {
@@ -575,7 +612,7 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
       ta.focus();
     });
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !ask.hidden) close(); });
-    const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; };
+    const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, 120) + 'px'; ta.style.overflowY = ta.scrollHeight > 118 ? 'auto' : 'hidden'; };
     ta.addEventListener('input', grow);
     ta.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); form.requestSubmit(); } });
     const errText = (code) => ask.dataset['err' + code.charAt(0).toUpperCase() + code.slice(1)] || ask.dataset.errFail;
@@ -587,8 +624,12 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
       if (chips) chips.hidden = true;
       bubble('u', esc(q)); ta.value = ''; grow();
       const wait = bubble('a', '<span class="ask__dots" aria-label="…"><i></i><i></i><i></i></span>');
-      const prev = hist.map((m) => ({ r: m.r, t: m.t }));
+      const prev = hist.filter((m) => m.r !== 'o').map((m) => ({ r: m.r, t: m.t }));
+      // A tapped suggestion is a search, not a message for a person.
+      wait.sent = chip ? Promise.resolve(false) : tell(q);
+      chip = false;
       if (ask.dataset.ai !== '1') {
+        if (line) { hist.push({ r: 'u', t: q }); save(); }
         try { await find(q, wait); } catch (e) { drop(wait); bubble('err', esc(ask.dataset.errFail)); }
         busy = false; send.disabled = false; ta.focus();
         return;

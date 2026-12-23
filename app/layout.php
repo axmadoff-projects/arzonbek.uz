@@ -109,10 +109,10 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
   </div>
   <div class="foot__bot"><span>© <?= date('Y') ?> Arzonbek. <?= e(W::t('Barcha huquqlar himoyalangan.', 'Все права защищены.')) ?> <a href="<?= W::url('haqida/') ?>#huquq"><?= e(W::t('Savdo belgilari egalariga tegishli', 'Товарные знаки принадлежат владельцам')) ?></a></span><span><?= e(W::t('Narxlar har 3 soatda yangilanadi. Do‘kon saytidagi narx asosiy hisoblanadi.', 'Цены обновляются каждые 3 часа. Основной считается цена на сайте магазина.')) ?></span></div>
 </footer>
-<?php /* The flying Arzonbek: with the AI key he answers questions, without it he looks models up by name. */ $ai = W::$ai; ?>
+<?php /* The flying Arzonbek: with the AI key he answers questions, without it he looks models up by name. */ $ai = W::$ai; require_once __DIR__ . '/Support.php'; $chat = Support::on(W::$config['storage']); ?>
 <button type="button" class="askfab" data-ask-open aria-controls="ask" aria-expanded="false" aria-label="<?= e(W::t('Arzonbek yordamchisi: nima qidiryapsiz?', 'Помощник Arzonbek: что вы ищете?')) ?>"><span class="askfab__hi" data-ask-hi hidden><?= e(W::t('Salom! Sizga qanday yordam beray?', 'Привет! Чем вам помочь?')) ?></span><img src="<?= W::asset('img/arzonbek.svg') ?>" width="72" height="93" alt=""></button>
 <section class="ask" id="ask" role="dialog" aria-modal="false" aria-labelledby="ask-t" hidden
-  data-api="<?= W::url('api/ask') ?>" data-ai="<?= $ai ? 1 : 0 ?>" data-search="<?= W::url('api/search') ?>"
+  data-api="<?= W::url('api/ask') ?>" data-ai="<?= $ai ? 1 : 0 ?>"<?php if ($chat): ?> data-chat="/api/chat.php" data-sent="<?= e(W::t('Xabaringiz operatorga yuborildi, javob shu yerda chiqadi. Model qidirayotgan bo‘lsangiz, nomini yozing, masalan «iPhone 17».', 'Сообщение отправлено оператору, ответ появится здесь. Если ищете модель, напишите её название, например «iPhone 17».')) ?>" data-op="<?= e(W::t('Operator', 'Оператор')) ?>" data-answered="<?= e(W::t('Operator javob berdi', 'Оператор ответил')) ?>"<?php endif ?> data-search="<?= W::url('api/search') ?>"
   data-found="<?= e(W::t('Mana topganlarim. Narxlarni solishtirish uchun modelni bosing:', 'Вот что нашёл. Нажмите на модель, чтобы сравнить цены:')) ?>"
   data-none="<?= e(W::t('Bunday modelni topmadim. Nomini qisqaroq yozib ko‘ring, masalan «iPhone 17» yoki «Artel konditsioner».', 'Такой модели не нашёл. Напишите короче, например «iPhone 17» или «кондиционер Artel».')) ?>"
   data-err-fail="<?= e(W::t('Hozir javob bera olmadim. Birozdan keyin yana urinib ko‘ring.', 'Сейчас не получилось ответить. Попробуйте чуть позже.')) ?>"
@@ -134,7 +134,7 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
     </div>
   </div>
   <form class="ask__f" data-ask-form><label class="sr" for="ask-q"><?= e(W::t('Savolingiz', 'Ваш вопрос')) ?></label><textarea id="ask-q" name="q" rows="1" maxlength="400" placeholder="<?= e(W::t('Savolingizni yozing…', 'Напишите вопрос…')) ?>" required></textarea><button type="submit" aria-label="<?= e(W::t('Yuborish', 'Отправить')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
-  <p class="ask__note"><?= e($ai ? W::t('Arzonbek sun’iy intellekt, xato qilishi mumkin. Narxni do‘konda tekshiring.', 'Arzonbek — ИИ и может ошибаться. Цену проверяйте в магазине.') : W::t('Narxni xariddan oldin do‘konda tekshiring.', 'Перед покупкой проверьте цену в магазине.')) ?></p>
+  <p class="ask__note"><?php if ($chat): ?><?= e(W::t('Yozganlaringizni operator ham ko‘radi.', 'Ваши сообщения видит и оператор.')) ?> <?php endif ?><?= e($ai ? W::t('Arzonbek sun’iy intellekt, xato qilishi mumkin. Narxni do‘konda tekshiring.', 'Arzonbek — ИИ и может ошибаться. Цену проверяйте в магазине.') : W::t('Narxni xariddan oldin do‘konda tekshiring.', 'Перед покупкой проверьте цену в магазине.')) ?></p>
 </section>
 <div class="fly" data-fly>
   <div class="fly__panel" id="flypanel" role="dialog" aria-modal="false" hidden data-remove="<?= e(W::t('Olib tashlash', 'Убрать')) ?>">

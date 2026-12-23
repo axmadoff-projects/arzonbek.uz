@@ -450,5 +450,35 @@ unlink("$tmp/tgchannel.json"); rmdir($tmp);
 check(count(Channel::settings($tmp)['slots']) === 3, 'channel settings: three posts a day by default');
 W::$cats = $keep;
 
+// Site chat: a visitor's message opens a topic, the operator's words in it come back.
+require_once __DIR__ . '/../app/Support.php';
+$cd = sys_get_temp_dir() . '/ab-chat-' . getmypid(); @mkdir($cd);
+$calls = [];
+$tg = function (string $m, array $p) use (&$calls) { $calls[] = [$m, $p]; return ['ok' => true, 'result' => $m === 'createForumTopic' ? ['message_thread_id' => 9] : ['message_id' => 100 + count($calls)]]; };
+$sp = new Support($cd, $tg, 1000000);
+$tok = str_repeat('a', 32);
+check($sp->say($tok, 'Salom', '/', 'uz', false, '1.1.1.1') === 'off', 'chat: no group, nothing sent');
+Support::save($cd, ['bind_code' => 'ABCD1234'] + Support::settings($cd));
+$grp = ['id' => -100, 'type' => 'supergroup', 'title' => 'Ops', 'is_forum' => true];
+$sp->handle(['message' => ['chat' => $grp, 'from' => ['id' => 1], 'text' => '/bind WRONG000']]);
+$unbound = !Support::on($cd);
+$sp->handle(['message' => ['chat' => $grp, 'from' => ['id' => 1], 'text' => '/bind abcd1234']]);
+check($unbound && Support::on($cd) && Support::settings($cd)['forum'], 'chat: the group is bound only by the right code');
+$calls = [];
+check($sp->say($tok, '<b>Salom', '/', 'uz', false, '1.1.1.1') === 'ok' && array_column($calls, 0) === ['createForumTopic', 'sendMessage'] && $calls[1][1]['message_thread_id'] === 9 && str_contains($calls[1][1]['text'], '&lt;b&gt;Salom'), 'chat: first message opens a room, text is escaped');
+$calls = [];
+$sp->say($tok, 'yana', '/', 'uz', false, '1.1.1.1');
+check(array_column($calls, 0) === ['sendMessage'], 'chat: the same visitor stays in one room');
+$msg = ['chat' => $grp, 'is_topic_message' => true, 'message_thread_id' => 9, 'text' => 'Javob'];
+$sp->handle(['message' => $msg + ['from' => ['id' => 2, 'is_bot' => true]]]);
+$sp->handle(['message' => $msg + ['from' => ['id' => 1]]]);
+$sp->handle(['message' => ['chat' => ['id' => -5] + $grp, 'from' => ['id' => 1]] + $msg]);
+check($sp->answers($tok, 0) === ['n' => 3, 'msgs' => ['Javob']] && $sp->answers($tok, 3)['msgs'] === [] && $sp->answers(str_repeat('b', 32), 0)['msgs'] === [], 'chat: only the operator of the bound group reaches that visitor');
+for ($i = 0; $i < 6; $i++) $last = $sp->say($tok, "n$i", '/', 'uz', false, '1.1.1.1');
+check($last === 'ok' && $sp->say($tok, 'more', '/', 'uz', false, '1.1.1.1') === 'slow', 'chat: the ninth message in a minute waits');
+$new = []; for ($i = 1; $i <= 5; $i++) $new[] = $sp->say(str_repeat((string) $i, 32), 'x', '/', 'uz', false, '1.1.1.1');
+check(end($new) === 'slow', 'chat: new conversations per address are limited');
+array_map('unlink', glob("$cd/chat/*")); @rmdir("$cd/chat"); unlink("$cd/chat.json"); rmdir($cd);
+
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
 exit($fail ? 1 : 0);
