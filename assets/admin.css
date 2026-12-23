@@ -187,3 +187,55 @@ td.ans{max-width:420px;color:var(--sub)}
 .tgpost img.tgcard{max-height:none;aspect-ratio:1;background:none}
 .var .tgpost img.tgphoto{max-height:220px}
 #chf .cols{align-items:start}
+/* One rhythm: 16px between blocks, set by the parent only, so gaps never add up. */
+.card,.cols>.card,.tiles,.cols,.note,.msg{margin:0}
+.main>*+*,.main>form>.card,.main>form>.cols,.main>form>p{margin-top:16px}
+.top{align-items:center;margin-bottom:0}
+.card>:last-child,.card>form:last-child>p:last-child{margin-bottom:0}
+.card h2{align-items:center;gap:6px}
+.card h2 small{margin-left:0}
+.card h2 .ibtn,.card h3 .ibtn,legend .ibtn{margin-left:0}
+/* Number tiles: one even row on a wide screen, the "i" in the corner so labels keep one line height. */
+.tile{position:relative;justify-content:flex-start}
+.tile__l{padding-right:24px}
+.tile__l .ibtn{position:absolute;top:12px;right:12px;margin:0}
+.tile__v{font-size:26px;overflow-wrap:anywhere}
+@media (min-width:1281px){.tiles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
+@media (max-width:800px){.tiles>.tile:last-child:nth-child(odd){grid-column:span 2}.tile__v{font-size:22px}}
+/* Page tabs */
+.tabs{display:flex;gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+.tabs a{flex:1 0 auto;display:flex;justify-content:center;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;color:var(--ink);font-weight:800;font-size:13px}
+.tabs a:hover{background:var(--soft);text-decoration:none}
+.tabs a[aria-current]{background:var(--blue);color:#fff}
+/* Update health: a box per section */
+.health{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.health>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;background:var(--soft);border-radius:12px}
+.health .muted{font-size:12px}
+/* Two halves inside a card */
+.split{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px;align-items:start}
+.split .form{margin:0}
+.split>div>*+*{margin-top:12px}
+@media (max-width:1000px){.split{grid-template-columns:1fr}}
+/* Section passports fold away */
+details.card>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"";width:9px;height:9px;margin:0 4px 4px 0;flex:none;border-right:2.5px solid var(--sub);border-bottom:2.5px solid var(--sub);transform:rotate(45deg)}
+details.card[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+details.card>summary h2{margin:0;flex:1}
+/* Channel posts: equal columns, buttons on one line at the bottom */
+#chf .cols{align-items:stretch}
+#chf .var{display:flex;flex-direction:column}
+#chf .var:last-child:nth-child(3n+1){grid-column:1/-1}
+#chf .var>p:last-child{margin:0}
+#chf .var>.chk:nth-last-child(2){margin-top:auto}
+#chf .var>.form,#chf .var{margin-top:0}
+.form label:not(.chk)>.inp{width:100%}
+@media (min-width:1001px){.cols>.form{margin-top:0}}
+.cols>.form{margin-top:0}
+/* Wide tables: headings may wrap, so more columns fit before scrolling. */
+.main th{white-space:normal;vertical-align:bottom;padding-inline:8px}
+.main td{padding-inline:8px}
+.top h1{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.top h1 .ibtn{margin:0}
+.top .muted{text-align:right;font-size:12px}
+.split>div>p+form{margin-top:12px}

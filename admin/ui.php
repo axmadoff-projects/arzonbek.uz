@@ -96,6 +96,10 @@ function a_lines(array $series): string
     // End labels, pushed apart when they would overlap.
     usort($ends, fn($a, $b) => $a[0] <=> $b[0]);
     for ($i = 1; $i < count($ends); $i++) if ($ends[$i][0] - $ends[$i - 1][0] < 16) $ends[$i][0] = $ends[$i - 1][0] + 16;
+    // Lines lying on the baseline must not push their labels down onto the dates.
+    $over = $ends ? end($ends)[0] - ($t + $ph) : 0;
+    if ($over > 0) foreach ($ends as &$end) $end[0] -= $over;
+    unset($end);
     foreach ($ends as [$y, $name, $color, $v]) $svg .= '<circle cx="' . ($w - $r) . '" cy="' . $Y($v) . '" r="4" fill="' . $color . '" stroke="#fff" stroke-width="2"/><text class="lbl" x="' . ($w - $r + 10) . '" y="' . ($y + 4) . '">' . a_e($name) . ' ' . a_n($v) . '</text>';
     // Hover: one hit column per day with every series in the tooltip.
     foreach ($days as $i => $d) {

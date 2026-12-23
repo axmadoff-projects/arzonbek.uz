@@ -232,7 +232,7 @@ if ($in) {
             . a_tile('Просмотры товаров, 7 дней', a_n($vw7), a_delta($vw7, $vw7p))
             . a_tile('Посетители, 7 дней', a_n($uv7), a_delta($uv7, $uv7p), 'уникальные за каждый день')
             . a_tile('Конверсия в переход', $vw7 ? round($go7 / $vw7 * 100, 1) . '%' : '—', null, 'переходы / просмотры товаров')
-            . a_tile('Входящие без ответа', a_n($newIn), null, count($leads) . ' заявок, ' . count($reports) . ' жалоб')
+            . a_tile('Входящие без ответа', a_n($newIn), null, 'заявок: ' . count($leads) . ', жалоб: ' . count($reports))
             . '</div>' . $note;
         $daily = $stats->daily(30);
         $body .= '<div class="cols"><section class="card card--wide"><h2>Просмотры и переходы по дням <small>30 дней</small></h2>'
@@ -311,7 +311,7 @@ if ($in) {
             $f = $facts[$kind];
             W::useKind($kind);
             $wk = $f['changes'] ? ($f['week'] > 0 ? '+' : '') . str_replace('.', ',', (string) round($f['week'], 1)) . '%' : '—';
-            $body .= '<section class="card" id="sec-' . $e($kind) . '"><h2>' . $e(W::kindName($kind)) . ' <small>паспорт раздела</small> <a class="h2link" href="' . W::url($kc['list']) . '" target="_blank" rel="noopener">открыть на сайте ↗</a></h2><div class="minis">'
+            $body .= '<details class="card"><summary><h2>' . $e(W::kindName($kind)) . ' <small>паспорт раздела: ' . a_n($f['n']) . ' моделей</small> <a class="h2link" href="' . W::url($kc['list']) . '" target="_blank" rel="noopener">открыть на сайте ↗</a></h2></summary><div class="minis" id="sec-' . $e($kind) . '">'
                 . a_tile('Моделей', a_n($f['n']), null, 'новых за 7 дней: ' . a_n($f['new7']))
                 . a_tile('Предложений', a_n($f['offers']), null, str_replace('.', ',', (string) round($f['perModel'], 1)) . ' магазина на модель')
                 . a_tile('В 2+ магазинах', $pc($f['pMulti']), null, '3+ магазина: ' . $pc($f['pMulti3']))
@@ -336,7 +336,7 @@ if ($in) {
                 }
                 $body .= '</table></div><p class="muted small">Очень большая разница часто значит, что магазины продают разные версии, а мы склеили их в одну модель. Такую модель стоит проверить на странице «Товары».</p>';
             }
-            $body .= '</section>';
+            $body .= '</details>';
         }
         W::useKind('phones');
     }
@@ -567,11 +567,11 @@ if ($in) {
     if ($page === 'bot') $body .= $note . bot_page($config, $store, $pdo, $auth->csrf(), $name, $plink);
 
     if ($page === 'settings') {
-        $body .= '<section class="card"><h2>Доступ к сайту</h2><p class="state' . ($open ? ' is-open' : '') . '"><i></i>' . ($open ? 'Открыт для всех' : 'Закрыт: посетители видят заглушку') . '</p>'
+        $body .= '<div class="cols cols--2"><section class="card"><h2>Доступ к сайту</h2><p class="state' . ($open ? ' is-open' : '') . '"><i></i>' . ($open ? 'Открыт для всех' : 'Закрыт: посетители видят заглушку') . '</p>'
             . '<p class="muted">Пока вы вошли, вы видите настоящий сайт в этом браузере, даже когда он закрыт.</p>'
             . '<form method="post" class="row"><input type="hidden" name="csrf" value="' . $e($auth->csrf()) . '"><a class="btn" href="/" target="_blank" rel="noopener">Открыть сайт ↗</a>'
             . ($open ? '<button class="btn btn--red" name="act" value="close">Закрыть заглушкой</button>' : '<button class="btn btn--blue" name="act" value="open">Открыть для всех</button>') . '</form></section>';
-        $body .= '<section class="card"><h2>База данных</h2>' . ($pdo ? '<p>' . a_status('good', Db::driver() === 'mysql' ? 'MySQL подключена' : 'SQLite (локальная)') . '</p><p class="muted">Товаров в базе: ' . a_n((int) $pdo->query('SELECT COUNT(*) FROM products')->fetchColumn()) . ', событий всего: ' . a_n((int) $pdo->query('SELECT COUNT(*) FROM events')->fetchColumn()) . '.</p>' : '<p>' . a_status('bad', 'Нет подключения (' . Db::$error . ')') . '</p>') . '</section>';
+        $body .= '<section class="card"><h2>База данных</h2>' . ($pdo ? '<p>' . a_status('good', Db::driver() === 'mysql' ? 'MySQL подключена' : 'SQLite (локальная)') . '</p><p class="muted">Товаров в базе: ' . a_n((int) $pdo->query('SELECT COUNT(*) FROM products')->fetchColumn()) . ', событий всего: ' . a_n((int) $pdo->query('SELECT COUNT(*) FROM events')->fetchColumn()) . '.</p>' : '<p>' . a_status('bad', 'Нет подключения (' . Db::$error . ')') . '</p>') . '</section></div>';
         $alog = $store->load('admin_log') ?? [];
         $body .= '<section class="card"><h2>Журнал действий в админке</h2>' . ($alog ? '<div class="tbl"><table><tr><th>Когда</th><th>Что</th></tr>' . implode('', array_map(fn($r) => '<tr><td>' . date('d.m H:i', (int) $r['at']) . '</td><td>' . $e($r['what']) . '</td></tr>', array_slice($alog, 0, 50))) . '</table></div>' : '<p class="empty">Пока пусто.</p>') . '</section>';
     }

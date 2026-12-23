@@ -186,9 +186,9 @@ function bot_page(array $config, Store $store, ?PDO $pdo, string $csrfToken, cal
     $csrf = '<input type="hidden" name="csrf" value="' . a_e($csrfToken) . '">';
     $rows = fn(string $sql, array $a = []) => $pdo ? (function () use ($pdo, $sql, $a) { $st = $pdo->prepare($sql); $st->execute($a); return $st->fetchAll(PDO::FETCH_ASSOC); })() : [];
     $n = fn(string $sql, array $a = []) => (int) (array_values($rows($sql, $a)[0] ?? [0])[0] ?? 0);
-    $h = '<div class="row small" style="margin-bottom:14px">';
-    foreach (BOT_TABS as $k => $label) $h .= '<a class="btn btn--sm' . ($k === $tab ? ' btn--blue' : '') . '" href="/admin/?p=bot&amp;t=' . $k . '"' . ($k === $tab ? ' aria-current="page"' : '') . '>' . $label . '</a>';
-    $h .= '</div>';
+    $h = '<nav class="tabs" aria-label="Разделы бота">';
+    foreach (BOT_TABS as $k => $label) $h .= '<a href="/admin/?p=bot&amp;t=' . $k . '"' . ($k === $tab ? ' aria-current="page"' : '') . '>' . $label . '</a>';
+    $h .= '</nav>';
     $day = fn(int $back) => (new DateTimeImmutable("-$back days", new DateTimeZone('Asia/Tashkent')))->format('Y-m-d');
 
     if ($tab === 'setup') {
@@ -343,11 +343,12 @@ function bot_page(array $config, Store $store, ?PDO $pdo, string $csrfToken, cal
         $state = $store->load('tgchannel_state') ?? [];
         $types = array_diff_key(Channel::TYPES, ['drop' => 1]);
         $check = fn(string $f, bool $on, string $label) => '<label class="chk"><input type="checkbox" name="' . $f . '" value="1"' . ($on ? ' checked' : '') . '> ' . a_e($label) . '</label>';
-        $h .= '<section class="card"><h2>Оформление канала</h2><div class="tgpost"><p><img class="tgava" src="/assets/tg-channel-avatar.png" alt="Аватар канала" width="56" height="56"> <b>' . a_e(Channel::TITLE) . '</b></p>'
+        $h .= '<section class="card"><h2>Оформление канала</h2><div class="split"><div class="tgpost"><p><img class="tgava" src="/assets/tg-channel-avatar.png" alt="Аватар канала" width="56" height="56"> <b>' . a_e(Channel::TITLE) . '</b></p>'
             . '<p class="muted">' . nl2br(a_e(Channel::ABOUT)) . '</p><img src="/assets/tg-channel.png" alt="Картинка закреплённого поста"><p>' . nl2br(Channel::HELLO) . '</p></div>'
+            . '<div><p class="muted">Так канал будет выглядеть. Перед нажатием бот должен быть администратором канала с правами: изменять информацию, публиковать, редактировать и закреплять.</p>'
             . '<form method="post" class="form">' . $csrf . '<input type="hidden" name="act" value="bot-dress">'
             . '<label class="chk"><input type="checkbox" required> Поменять название, аватар и описание ' . a_e($ch['chat']) . ' и закрепить этот пост</label>'
-            . '<p><button class="btn btn--blue"' . ($has ? '' : ' disabled') . '>Оформить канал</button></p></form></section>';
+            . '<p><button class="btn btn--blue"' . ($has ? '' : ' disabled') . '>Оформить канал</button></p></form></div></div></section>';
         require_once __DIR__ . '/../app/Card.php';
         $pick = function (string $type, string $cur) {
             $o = '<label>Вид поста<select name="style[' . $type . ']">';
