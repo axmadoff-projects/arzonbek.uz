@@ -73,6 +73,8 @@ final class Bot
         $ch = curl_init("https://api.telegram.org/bot$token/$method");
         // A file (the channel photo) can only go as multipart, everything else goes as JSON.
         $file = (bool) array_filter($params, fn($v) => $v instanceof CURLFile);
+        // In multipart the nested fields (keyboard, poll options) go as JSON text.
+        if ($file) $params = array_map(fn($v) => is_array($v) ? json_encode($v) : $v, $params);
         curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $file ? $params : json_encode($params ?: new stdClass()), CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT => 15, CURLOPT_CONNECTTIMEOUT => 8, CURLOPT_HTTPHEADER => $file ? [] : ['Content-Type: application/json']]);
         $r = json_decode((string) curl_exec($ch), true);

@@ -8,7 +8,10 @@ declare(strict_types=1);
 final class Channel
 {
     public const TYPES = ['gap' => 'Разница дня', 'duel' => 'Дуэль двух моделей с опросом', 'top' => 'ТОП-5 до суммы', 'drop' => 'Подешевело'];
-    private const DEFAULTS = ['chat' => '@arzonbek_uz', 'enabled' => false, 'slots' => [['10:00', 'gap'], ['14:00', 'duel'], ['19:00', 'top']], 'drops' => true];
+    public const STYLES = ['card' => 'Карточка синяя', 'light' => 'Карточка светлая', 'photo' => 'Фото и текст', 'text' => 'Только текст'];
+    /** type => [in autoposts, time, second time, style] */
+    private const POSTS = ['gap' => [true, '10:00', '', 'card'], 'duel' => [true, '14:00', '', 'card'], 'top' => [true, '19:00', '', 'card'], 'drop' => [true, '', '', 'card']];
+    private const DEFAULTS = ['chat' => '@arzonbek_uz', 'enabled' => false, 'drops' => true];
     /** Sections and budgets the TOP-5 goes through in turn. */
     private const TOPS = [['phones', 3000000], ['tv', 5000000], ['phones', 5000000], ['washer', 5000000], ['laptops', 8000000], ['fridge', 6000000], ['phones', 2000000], ['ac', 6000000], ['vacuum', 2000000], ['audio', 1000000]];
     private const REPEAT_DAYS = 14;
@@ -23,7 +26,19 @@ final class Channel
     {
         $f = "$storage/tgchannel.json";
         $d = is_file($f) ? json_decode((string) file_get_contents($f), true) : null;
-        return (is_array($d) ? $d : []) + self::DEFAULTS;
+        $d = is_array($d) ? $d : [];
+        // Saved before the per-type form existed: its times are kept.
+        if (!isset($d['posts']) && isset($d['slots'])) {
+            foreach (self::POSTS as $type => $def) {
+                $t = array_column(array_filter($d['slots'], fn($s) => $s[1] === $type), 0);
+                $d['posts'][$type] = $type === 'drop' ? $def : [(bool) $t, $t[0] ?? $def[1], $t[1] ?? '', 'card'];
+            }
+        }
+        $d['posts'] = ($d['posts'] ?? []) + self::POSTS;
+        $d['slots'] = [];
+        foreach ($d['posts'] as $type => [$on, $t1, $t2, $style]) if ($on && $type !== 'drop') foreach (array_unique([$t1, $t2]) as $t) if ($t !== '') $d['slots'][] = [$t, $type, $style];
+        sort($d['slots']);
+        return $d + self::DEFAULTS;
     }
 
     /** Cron and the admin button must not send or write the state at the same time. */
@@ -53,6 +68,11 @@ final class Channel
     private static function link(string $key): string { return rtrim(W::$config['site_url'] ?? 'https://arzonbek.uz', '/') . W::item($key) . '?utm_source=telegram'; }
     private static function store(array $p): string { return W::store(W::best($p)[0])['name']; }
 
+    private static function item(array $p): array
+    {
+        return ['key' => $p['key'], 'name' => self::title($p), 'price' => W::price(W::low($p)), 'store' => self::store($p), 'image' => (string) ($p['image'] ?? '')];
+    }
+
     /** @return array{text:string,photos:string[],rows:array,keys:string[],poll?:array}|null null when there is nothing worth posting */
     public static function compose(string $type, array $state, string $bot, ?string $key = null, int $old = 0, string $note = ''): ?array
     {
@@ -75,6 +95,7 @@ final class Channel
             if ($note !== '') $text .= "\n\n" . e($note);
             $shop = rtrim(W::$config['site_url'] ?? 'https://arzonbek.uz', '/') . (W::$lang === 'ru' ? '/ru' : '') . W::go($sid, $p['key']) . '?src=tg';
             return ['text' => $text, 'photos' => $photos($p), 'keys' => [$p['key']], 'kind' => $p['kind'],
+                'card' => ['label' => 'ENG FOYDALI NARX', 'items' => [self::item($p)], 'boxes' => array_map(fn($s, $o) => [W::store($s)['name'], W::price($o['price'])], array_keys($others), $others)],
                 'rows' => array_merge([[['text' => W::t('🛒 Do‘konga o‘tish: ', '🛒 В магазин: ') . W::store($sid)['name'], 'url' => $shop]], [['text' => W::t('📊 Hamma narxlar va xususiyatlar', '📊 Все цены и характеристики'), 'url' => self::link($p['key'])]]], array_slice($rows($p), 1))];
         }
 
@@ -91,7 +112,9 @@ final class Channel
                 ? '📉 <b>' . W::t('Arzonlashdi!', 'Подешевело!') . "</b>\n\n<b>" . e(self::title($p)) . "</b>\n" . W::t('Edi: ', 'Было: ') . '<s>' . W::price($old) . "</s>\n" . W::t('Hozir: ', 'Сейчас: ') . '<b>' . W::price($lo) . '</b> · ' . e(self::store($p))
                 : '🔥 <b>' . W::t('Kun farqi', 'Разница дня') . "</b>\n\n<b>" . e(self::title($p)) . "</b>\n\n✅ " . W::t('Eng arzon: ', 'Дешевле всего: ') . '<b>' . W::price($lo) . '</b> · ' . e(self::store($p))
                     . "\n▫️ " . W::t('Eng qimmat: ', 'Дороже всего: ') . W::price($hi) . "\n\n💰 " . W::t('Farq: ', 'Разница: ') . '<b>' . W::price($d) . '</b>';
-            return ['text' => $text, 'photos' => $photos($p), 'rows' => $rows($p), 'keys' => [$p['key']], 'kind' => $p['kind']];
+            $card = ['label' => $type === 'drop' ? 'ARZONLASHDI' : 'KUN FARQI', 'items' => [self::item($p)],
+                'boxes' => $type === 'drop' ? [['Edi', W::price($old)], ['Tejaysiz', W::price($old - $lo)]] : [['Eng qimmat', W::price($hi)], ['Farq', W::price($d)]]];
+            return ['text' => $text, 'photos' => $photos($p), 'rows' => $rows($p), 'keys' => [$p['key']], 'kind' => $p['kind'], 'card' => $card];
         }
 
         if ($type === 'duel') {
@@ -109,6 +132,7 @@ final class Channel
                         foreach (array_slice(W::specs($p), 0, 3) as [$label, $v]) $text .= "\n• " . e("$label: $v");
                     }
                     return ['text' => $text, 'photos' => $photos($a, $b), 'rows' => $rows($a), 'keys' => [$a['key'], $b['key']], 'kind' => $kind,
+                        'card' => ['label' => 'DUEL: QAYSI BIRI?', 'items' => [self::item($a), self::item($b)]],
                         'poll' => ['question' => W::t('Qaysi birini tanlardingiz?', 'Что бы вы выбрали?'), 'options' => [mb_substr(self::title($a), 0, 100), mb_substr(self::title($b), 0, 100)]]];
                 }
             }
@@ -128,11 +152,40 @@ final class Channel
                 $n = 0;
                 foreach ($list as $p) $text .= "\n\n" . (++$n) . '. <a href="' . e(self::link($p['key'])) . '">' . e(self::title($p)) . "</a>\n<b>" . W::price(W::low($p)) . '</b> · ' . e(self::store($p));
                 $p = reset($list);
-                return ['text' => $text, 'photos' => $photos($p), 'keys' => [], 'kind' => $kind, 'top' => (($state['top'] ?? 0) + $i + 1) % count(self::TOPS),
+                return ['text' => $text, 'photos' => $photos($p), 'keys' => [], 'kind' => $kind,
+                    'card' => ['label' => 'TOP-5 · ' . mb_strtoupper($name) . ' · ' . mb_strtoupper(W::mln($max)) . ' GACHA', 'items' => array_values(array_map(fn($p) => self::item($p), $list))], 'top' => (($state['top'] ?? 0) + $i + 1) % count(self::TOPS),
                     'rows' => $bot !== '' ? [[['text' => W::t('🤖 Botda qidirish', '🤖 Искать в боте'), 'url' => $bot]]] : []];
             }
         }
         return null;
+    }
+
+    /**
+     * Sends a sample of each type to the channel to see how it looks, in the chosen style or in all of them.
+     * Models are not marked as used. Drops are not sampled: a made-up "cheaper" must never reach the channel.
+     * @return string '' when all went, else the first refusal
+     */
+    public static function demo(array $set, array &$state, string $bot, callable $send, bool $allStyles, int $pause = 1): string
+    {
+        W::$lang = 'uz';
+        $first = '';
+        foreach (['gap', 'duel', 'top'] as $type) {
+            if (!($post = self::compose($type, $state, $bot))) continue;
+            foreach ($allStyles ? array_keys(self::STYLES) : [$set['posts'][$type][3] ?? 'card'] as $style) {
+                $ids = [];
+                $first = $first ?: self::publish($post, $set['chat'], $send, $style, $ids);
+                $state['demo'] = array_merge($state['demo'] ?? [], $ids);
+                sleep($pause); // Telegram slows a bot that floods a channel
+            }
+        }
+        return $first;
+    }
+
+    /** Removes the samples from the channel. */
+    public static function clearDemo(array $set, array &$state, callable $send): void
+    {
+        foreach ($state['demo'] ?? [] as $id) $send('deleteMessage', ['chat_id' => $set['chat'], 'message_id' => $id]);
+        unset($state['demo']);
     }
 
     /**
@@ -158,22 +211,39 @@ final class Channel
         return $why($send('pinChatMessage', ['chat_id' => $chat, 'message_id' => $state['pin'], 'disable_notification' => true]));
     }
 
-    /** @return string '' when sent, else Telegram's words */
-    public static function publish(array $post, string $chat, callable $send): string
+    /** @return string '' when sent, else Telegram's words; $ids gets the message ids */
+    public static function publish(array $post, string $chat, callable $send, string $style = 'photo', array &$ids = []): string
     {
+        $send = function (string $m, array $p) use ($send, &$ids) {
+            $r = $send($m, $p);
+            if (($r['ok'] ?? false) && is_array($r['result'] ?? null)) foreach (isset($r['result']['message_id']) ? [$r['result']] : $r['result'] as $x) if (isset($x['message_id'])) $ids[] = (int) $x['message_id'];
+            return $r;
+        };
         // In a channel (not in a private chat) every post ends with the way to subscribe, for those who get it forwarded.
         if (str_starts_with($chat, '@')) $post['text'] .= "\n\n📢 <b>$chat</b> · obuna bo‘ling";
         $base = ['chat_id' => $chat, 'parse_mode' => 'HTML'];
         $markup = $post['rows'] ? ['reply_markup' => ['inline_keyboard' => $post['rows']]] : [];
         $r = ['ok' => false];
+        $short = mb_strlen(strip_tags($post['text'])) <= 1024;
+        if (($style === 'card' || $style === 'light') && $short && isset($post['card'])) {
+            require_once __DIR__ . '/Card.php';
+            if (($jpg = Card::render($post['card'], $style)) !== null) {
+                $file = tempnam(sys_get_temp_dir(), 'card');
+                file_put_contents($file, $jpg);
+                $r = $send('sendPhoto', $base + ['photo' => new CURLFile($file, 'image/jpeg', 'post.jpg'), 'caption' => $post['text']] + $markup);
+                unlink($file);
+            }
+        }
+        $drawn = $r['ok'] ?? false;
+        if ($style === 'text') $post['photos'] = [];
         if (isset($post['poll'])) {
-            if (count($post['photos']) === 2 && mb_strlen(strip_tags($post['text'])) <= 1024) {
+            if (!$drawn && count($post['photos']) === 2  && $short) {
                 $r = $send('sendMediaGroup', ['chat_id' => $chat, 'media' => [['type' => 'photo', 'media' => $post['photos'][0], 'caption' => $post['text'], 'parse_mode' => 'HTML'], ['type' => 'photo', 'media' => $post['photos'][1]]]]);
             }
             if (!($r['ok'] ?? false)) $r = $send('sendMessage', $base + ['text' => $post['text'], 'link_preview_options' => ['is_disabled' => true]]);
             if ($r['ok'] ?? false) $send('sendPoll', ['chat_id' => $chat, 'question' => $post['poll']['question'], 'options' => array_map(fn($o) => ['text' => $o], $post['poll']['options'])]);
-        } else {
-            if ($post['photos'] && mb_strlen(strip_tags($post['text'])) <= 1024) $r = $send('sendPhoto', $base + ['photo' => $post['photos'][0], 'caption' => $post['text']] + $markup);
+        } elseif (!$drawn) {
+            if ($post['photos'] && $short) $r = $send('sendPhoto', $base + ['photo' => $post['photos'][0], 'caption' => $post['text']] + $markup);
             // A store photo Telegram cannot fetch must not lose the post.
             if (!($r['ok'] ?? false)) $r = $send('sendMessage', $base + ['text' => $post['text'], 'link_preview_options' => ['is_disabled' => true]] + $markup);
         }
@@ -181,12 +251,12 @@ final class Channel
     }
 
     /** Composes, sends and remembers one post. @return string '' when sent, 'empty' or Telegram's words */
-    public static function post(string $type, array $set, array &$state, string $bot, callable $send, ?string $key = null, int $old = 0, string $note = ''): string
+    public static function post(string $type, array $set, array &$state, string $bot, callable $send, ?string $key = null, int $old = 0, string $note = '', string $style = 'photo'): string
     {
         W::$lang = 'uz'; // the channel is Uzbek only
         $post = self::compose($type, $state, $bot, $key, $old, $note);
         if (!$post) return 'empty';
-        $err = self::publish($post, $set['chat'], $send);
+        $err = self::publish($post, $set['chat'], $send, $style);
         if ($err === '') {
             foreach ($post['keys'] as $k) $state['used'][$k] = time();
             $state['used'] = array_filter($state['used'] ?? [], fn($t) => $t > time() - self::REPEAT_DAYS * 86400);
@@ -222,19 +292,20 @@ final class Channel
     {
         $done = [];
         $today = $now->format('Y-m-d');
-        foreach ($set['slots'] as [$time, $type]) {
+        foreach ($set['slots'] as $slot) {
+            [$time, $type] = $slot;
             if (!preg_match('~^\d\d:\d\d$~', (string) $time) || !isset(self::TYPES[$type])) continue;
             $late = $now->getTimestamp() - (new DateTimeImmutable("$today $time", $now->getTimezone()))->getTimestamp();
             // Up to an hour late is still today's post; older is skipped, so switching on never floods the channel.
             if ($late < 0 || $late > 3600 || isset($state['sent']["$today $time $type"])) continue;
             $state['sent'] = array_slice(($state['sent'] ?? []) + ["$today $time $type" => time()], -40, null, true);
-            $done[] = "$type: " . (self::post($type, $set, $state, $bot, $send) ?: 'ok');
+            $done[] = "$type: " . (self::post($type, $set, $state, $bot, $send, null, 0, '', $slot[2] ?? 'photo') ?: 'ok');
         }
         // Drops: at most one a day, only in the daytime.
         $hour = (int) $now->format('G');
         if ($set['drops'] && $hour >= 9 && $hour < 22 && ($state['drop_day'] ?? '') !== $today && ($d = self::drop($state))) {
             $state['drop_day'] = $today;
-            $done[] = 'drop: ' . (self::post('drop', $set, $state, $bot, $send, $d[0], $d[1]) ?: 'ok');
+            $done[] = 'drop: ' . (self::post('drop', $set, $state, $bot, $send, $d[0], $d[1], '', $set['posts']['drop'][3] ?? 'photo') ?: 'ok');
         }
         return $done;
     }

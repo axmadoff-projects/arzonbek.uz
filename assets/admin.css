@@ -181,3 +181,9 @@ td.ans{max-width:420px;color:var(--sub)}
 .tgpost p{font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 .tgpost .tgava{display:inline-block;width:56px;height:56px;border-radius:50%;margin:0 8px 0 0;vertical-align:middle}
 .tgpost__btn{display:block;text-align:center;margin-top:8px;padding:10px;border-radius:10px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:13px}
+.var .tgpost{max-width:none;margin:0}
+.var .pv{display:none}
+.var:has(option[value=card]:checked) .pv--card,.var:has(option[value=light]:checked) .pv--light,.var:has(option[value=photo]:checked) .pv--photo,.var:has(option[value=text]:checked) .pv--text{display:block}
+.tgpost img.tgcard{max-height:none;aspect-ratio:1;background:none}
+.var .tgpost img.tgphoto{max-height:220px}
+#chf .cols{align-items:start}

@@ -136,4 +136,5 @@ jobs:
           LINE="*/5 * * * * $PHP $1/cron/channel.php >> $1/storage/cron.log 2>&1 # arzonbek-channel"
           { $CT -l 2>/dev/null | grep -v '# arzonbek-channel' || true; echo "$LINE"; } | $CT -
           echo "cron:"; $CT -l | grep '# arzonbek-'
+          "$PHP" -r 'echo "gd text: ", (function_exists("imagettftext") ? "yes" : "no"), "\n";'
           REMOTE

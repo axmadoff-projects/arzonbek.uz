@@ -435,6 +435,25 @@ $sent = [];
 Channel::publish(['text' => 'x', 'rows' => [], 'photos' => []], '@c', $ok);
 Channel::publish(['text' => 'x', 'rows' => [], 'photos' => []], '42', $ok);
 check(str_contains($sent[0][1]['text'], 'obuna') && $sent[1][1]['text'] === 'x', 'channel posts are signed, private ones are not');
+// Post pictures and samples.
+require_once __DIR__ . '/../app/Card.php';
+W::$lang = 'uz';
+$gp = Channel::compose('gap', [], '');
+foreach (['card', 'light'] as $th) check(($j = Card::render($gp['card'], $th)) !== null && getimagesizefromstring($j)[0] === 1080, "card: $th gap picture is drawn");
+check(Card::render(['label' => 'TOP-5', 'items' => array_fill(0, 5, $gp['card']['items'][0])], 'card') !== null && Card::render(Channel::compose('duel', [], '')['card'], 'light') !== null, 'card: list and duel layouts');
+foreach (['four', 'five'] as $k) W::$cats['phones']['products'][$k] = $ph('Honor ' . ucfirst($k), 4100000, 4300000);
+$sent = []; $n = 0;
+$num = function (string $m, array $p) use (&$sent, &$n) { $sent[] = [$m, $p]; return ['ok' => true, 'result' => ['message_id' => ++$n]]; };
+$dset = ['chat' => '@c', 'posts' => ['gap' => [true, '10:00', '', 'card'], 'duel' => [true, '', '', 'text'], 'top' => [true, '', '', 'photo']]];
+$st = [];
+check(Channel::demo($dset, $st, '', $num, false, 0) === '' && array_column($sent, 0) === ['sendPhoto', 'sendMessage', 'sendPoll', 'sendPhoto'] && $sent[0][1]['photo'] instanceof CURLFile && count($st['demo']) === 4 && empty($st['used']), 'demo: one sample per type in its style, nothing marked as used');
+Channel::clearDemo($dset, $st, $num);
+check(end($sent)[0] === 'deleteMessage' && empty($st['demo']), 'demo: samples are removed');
+$tmp = sys_get_temp_dir() . '/abch' . getmypid(); @mkdir($tmp);
+file_put_contents("$tmp/tgchannel.json", json_encode(['slots' => [['09:00', 'gap'], ['21:00', 'gap']]]));
+check(Channel::settings($tmp)['slots'] === [['09:00', 'gap', 'card'], ['21:00', 'gap', 'card']], 'channel settings: times saved before are kept');
+unlink("$tmp/tgchannel.json"); rmdir($tmp);
+check(count(Channel::settings($tmp)['slots']) === 3, 'channel settings: three posts a day by default');
 W::$cats = $keep;
 
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
