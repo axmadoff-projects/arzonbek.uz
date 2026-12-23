@@ -71,8 +71,10 @@ final class Bot
     public static function api(string $token, string $method, array $params = []): array
     {
         $ch = curl_init("https://api.telegram.org/bot$token/$method");
-        curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => json_encode($params ?: new stdClass()), CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT => 15, CURLOPT_CONNECTTIMEOUT => 8, CURLOPT_HTTPHEADER => ['Content-Type: application/json']]);
+        // A file (the channel photo) can only go as multipart, everything else goes as JSON.
+        $file = (bool) array_filter($params, fn($v) => $v instanceof CURLFile);
+        curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $file ? $params : json_encode($params ?: new stdClass()), CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 15, CURLOPT_CONNECTTIMEOUT => 8, CURLOPT_HTTPHEADER => $file ? [] : ['Content-Type: application/json']]);
         $r = json_decode((string) curl_exec($ch), true);
         return is_array($r) ? $r : ['ok' => false, 'description' => 'no answer'];
     }

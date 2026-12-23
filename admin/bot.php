@@ -7,7 +7,7 @@ const BOT_OK = ['bot-saved' => 'Бот подключён и включён. Н�
     'ui-saved' => 'Сохранено. Напишите боту /start, чтобы увидеть.', 'img-bad' => 'Картинка не подошла: нужен PNG или JPG до 2 МБ.', 'send-bad' => 'Напишите текст на узбекском и отметьте, что проверили его.',
     'send-busy' => 'Предыдущая рассылка ещё идёт.', 'send-off' => 'Сначала подключите и включите бота.', 'send-started' => 'Рассылка запущена, итог появится здесь через пару минут.',
     'ch-saved' => 'Настройки канала сохранены.', 'ch-bad' => 'Имя канала не похоже на настоящее: нужно @имя.', 'ch-sent' => 'Опубликовано в канале.', 'ch-empty' => 'Сейчас нечего публиковать этим типом: нет подходящих товаров.',
-    'ch-off' => 'Сначала подключите бота.', 'ch-busy' => 'Канал сейчас занят публикацией, попробуйте через минуту.', 'ch-fail' => 'Telegram не принял (проверьте, что бот назначен администратором канала): ',
+    'ch-off' => 'Сначала подключите бота.', 'ch-dressed' => 'Канал оформлен: название, аватар, описание и закреплённый пост.', 'ch-busy' => 'Канал сейчас занят публикацией, попробуйте через минуту.', 'ch-fail' => 'Telegram не принял (проверьте, что бот назначен администратором канала): ',
     'post-where' => 'Отметьте, куда отправить.', 'post-sent' => 'Отправлено. Пользователям бота пост уходит в течение пары минут.'];
 const BOT_ERR = ['bot-bad', 'bot-fail', 'img-bad', 'send-bad', 'send-busy', 'send-off', 'ch-bad', 'ch-empty', 'ch-off', 'ch-busy', 'ch-fail', 'post-where'];
 
@@ -114,9 +114,18 @@ function bot_action(string $act, array $config, Store $store, callable $log): ?a
             if (preg_match('~^([01]\d|2[0-3]):[0-5]\d$~', (string) $t) && isset(Channel::TYPES[$type]) && $type !== 'drop') $slots[] = [$t, $type];
         }
         sort($slots);
-        file_put_contents("$dir/tgchannel.json", json_encode(['chat' => $chat, 'enabled' => !empty($_POST['enabled']), 'lang' => ($_POST['lang'] ?? '') === 'ru' ? 'ru' : 'uz', 'slots' => $slots, 'drops' => !empty($_POST['drops'])]), LOCK_EX);
+        file_put_contents("$dir/tgchannel.json", json_encode(['chat' => $chat, 'enabled' => !empty($_POST['enabled']), 'slots' => $slots, 'drops' => !empty($_POST['drops'])]), LOCK_EX);
         $log('Канал: настройки сохранены, автопосты ' . (!empty($_POST['enabled']) ? 'включены' : 'выключены'));
         return ['channel', 'ch-saved'];
+    }
+    if ($act === 'bot-dress') {
+        if ($set['token'] === '') return ['channel', 'ch-off'];
+        if (!($lock = Channel::lock($dir))) return ['channel', 'ch-busy'];
+        $state = $store->load('tgchannel_state') ?? [];
+        $err = Channel::dress(Channel::settings($dir)['chat'], $config['site_url'], $set['enabled'] && $set['username'] !== '' ? 'https://t.me/' . $set['username'] : '', $state, fn(string $m, array $p) => Bot::api($set['token'], $m, $p));
+        $store->save($state, 'tgchannel_state');
+        if ($err === '') $log('Канал: оформление обновлено');
+        return ['channel', $err === '' ? 'ch-dressed' : 'ch-fail|' . mb_substr($err, 0, 160)];
     }
     if ($act === 'bot-now') {
         $type = (string) ($_POST['post'] ?? '');
@@ -259,7 +268,7 @@ function bot_page(array $config, Store $store, ?PDO $pdo, string $csrfToken, cal
         }
         $h .= '</section>';
         $ch = Channel::settings($config['storage']);
-        W::$lang = $ch['lang'];
+        W::$lang = 'uz';
         $post = $key !== '' ? Channel::compose('product', [], $has ? 'https://t.me/' . $set['username'] : '', $key, 0, $note) : null;
         W::$lang = 'ru';
         if ($post) {
@@ -301,12 +310,16 @@ function bot_page(array $config, Store $store, ?PDO $pdo, string $csrfToken, cal
         $state = $store->load('tgchannel_state') ?? [];
         $types = array_diff_key(Channel::TYPES, ['drop' => 1]);
         $check = fn(string $f, bool $on, string $label) => '<label class="chk"><input type="checkbox" name="' . $f . '" value="1"' . ($on ? ' checked' : '') . '> ' . a_e($label) . '</label>';
+        $h .= '<section class="card"><h2>Оформление канала</h2><div class="tgpost"><p><img class="tgava" src="/assets/tg-channel-avatar.png" alt="Аватар канала" width="56" height="56"> <b>' . a_e(Channel::TITLE) . '</b></p>'
+            . '<p class="muted">' . nl2br(a_e(Channel::ABOUT)) . '</p><img src="/assets/tg-channel.png" alt="Картинка закреплённого поста"><p>' . nl2br(Channel::HELLO) . '</p></div>'
+            . '<form method="post" class="form">' . $csrf . '<input type="hidden" name="act" value="bot-dress">'
+            . '<label class="chk"><input type="checkbox" required> Поменять название, аватар и описание ' . a_e($ch['chat']) . ' и закрепить этот пост</label>'
+            . '<p><button class="btn btn--blue"' . ($has ? '' : ' disabled') . '>Оформить канал</button></p></form></section>';
         $h .= '<div class="cols cols--2"><section class="card"><h2>Автопосты ' . a_status($ch['enabled'] && $has ? 'good' : 'warn', $ch['enabled'] && $has ? 'включены' : 'выключены') . '</h2>'
             . '<p class="muted small">Сначала добавьте ' . ($has ? '@' . a_e($set['username']) : 'бота') . ' администратором канала с правом публиковать. Время ташкентское.</p>'
             . '<form method="post" class="form">' . $csrf . '<input type="hidden" name="act" value="bot-ch">'
             . $check('enabled', (bool) $ch['enabled'], 'Публиковать по расписанию')
             . '<label>Канал<input type="text" name="chat" value="' . a_e($ch['chat']) . '" required></label>'
-            . '<label>Язык постов<select name="lang"><option value="uz">O‘zbekcha</option><option value="ru"' . ($ch['lang'] === 'ru' ? ' selected' : '') . '>Русский</option></select></label>'
             . '<fieldset class="form"><legend>Расписание на каждый день (пустое время: строка не работает)</legend>';
         for ($i = 0, $rowsN = max(5, count($ch['slots']) + 1); $i < $rowsN; $i++) {
             [$t, $type] = $ch['slots'][$i] ?? ['', 'gap'];
@@ -322,7 +335,7 @@ function bot_page(array $config, Store $store, ?PDO $pdo, string $csrfToken, cal
         // What each type would send right now.
         $h .= '<div class="cols cols--2">';
         foreach ($types as $type => $label) {
-            W::$lang = $ch['lang'];
+            W::$lang = 'uz';
             $post = Channel::compose($type, $state, $has ? 'https://t.me/' . $set['username'] : '');
             W::$lang = 'ru';
             $h .= '<section class="card"><h2>' . $label . '</h2>';

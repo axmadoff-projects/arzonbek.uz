@@ -11,7 +11,7 @@ $bot = Bot::settings($config['storage']);
 if (!$set['enabled'] || $bot['token'] === '') exit;
 if (!($lock = Channel::lock($config['storage']))) exit;
 $store = new Store($config['storage']);
-W::boot($config, $set['lang']);
+W::boot($config, 'uz');
 $state = $store->load('tgchannel_state') ?? [];
 $done = Channel::run($set, $state, $bot['enabled'] && $bot['username'] !== '' ? 'https://t.me/' . $bot['username'] : '', fn(string $m, array $p) => Bot::api($bot['token'], $m, $p), new DateTimeImmutable('now'));
 $store->save($state, 'tgchannel_state');

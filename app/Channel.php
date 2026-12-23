@@ -8,10 +8,16 @@ declare(strict_types=1);
 final class Channel
 {
     public const TYPES = ['gap' => 'Разница дня', 'duel' => 'Дуэль двух моделей с опросом', 'top' => 'ТОП-5 до суммы', 'drop' => 'Подешевело'];
-    private const DEFAULTS = ['chat' => '@arzonbek_uz', 'enabled' => false, 'lang' => 'uz', 'slots' => [['10:00', 'gap'], ['14:00', 'duel'], ['19:00', 'top']], 'drops' => true];
+    private const DEFAULTS = ['chat' => '@arzonbek_uz', 'enabled' => false, 'slots' => [['10:00', 'gap'], ['14:00', 'duel'], ['19:00', 'top']], 'drops' => true];
     /** Sections and budgets the TOP-5 goes through in turn. */
     private const TOPS = [['phones', 3000000], ['tv', 5000000], ['phones', 5000000], ['washer', 5000000], ['laptops', 8000000], ['fridge', 6000000], ['phones', 2000000], ['ac', 6000000], ['vacuum', 2000000], ['audio', 1000000]];
     private const REPEAT_DAYS = 14;
+    public const TITLE = 'Arzonbek | Eng arzon narxlar';
+    public const ABOUT = "Do‘konlardagi texnika narxlarini har kuni solishtiramiz: qayerda arzonligini aytamiz.\n\n🌐 arzonbek.uz\n🤖 Narx tushsa xabar: @arzonbek_uzbot";
+    /** The pinned first post of the channel. */
+    public const HELLO = "👋 <b>Arzonbek kanaliga xush kelibsiz!</b>\n\nBir xil tovar do‘konlarda turli narxda turadi. Biz solishtiramiz, siz ortiqcha to‘lamaysiz.\n\n"
+        . "<b>Kanalda har kuni:</b>\n🔥 Kun farqi: do‘konlar orasidagi eng katta farq\n⚔️ Duel: ikki model, qaysi biri yaxshi\n🏆 TOP-5: byudjetingizga mos modellar\n📉 Narxi haqiqatan tushgan tovarlar\n\n"
+        . "Kerakli modelni botdan qidiring va narx tushishini kuting 👇";
 
     public static function settings(string $storage): array
     {
@@ -129,9 +135,34 @@ final class Channel
         return null;
     }
 
+    /**
+     * Gives the channel its name, picture, description and pinned first post; run again it only refreshes them.
+     * @return string '' when done, else Telegram's words
+     */
+    public static function dress(string $chat, string $site, string $bot, array &$state, callable $send): string
+    {
+        $site = rtrim($site, '/');
+        $rows = array_merge($bot !== '' ? [[['text' => '🤖 Botda qidirish va kuzatish', 'url' => $bot]]] : [], [[['text' => '🌐 arzonbek.uz', 'url' => "$site/?utm_source=telegram"]]]);
+        $v = filemtime(__DIR__ . '/../assets/tg-channel.png');
+        $why = fn(array $r) => ($r['ok'] ?? false) || str_contains((string) ($r['description'] ?? ''), 'not modified') ? '' : (string) ($r['description'] ?? 'error');
+        foreach ([['setChatTitle', ['title' => self::TITLE]], ['setChatDescription', ['description' => self::ABOUT]],
+            ['setChatPhoto', ['photo' => new CURLFile(__DIR__ . '/../assets/tg-channel-avatar.png', 'image/png')]]] as [$method, $params]) {
+            if (($err = $why($send($method, ['chat_id' => $chat] + $params))) !== '') return $err;
+        }
+        $post = ['chat_id' => $chat, 'parse_mode' => 'HTML', 'reply_markup' => ['inline_keyboard' => $rows]];
+        // The post that is already pinned is rewritten, so the channel never gets two of them.
+        if (!empty($state['pin']) && $why($send('editMessageCaption', $post + ['message_id' => $state['pin'], 'caption' => self::HELLO])) === '') return '';
+        $r = $send('sendPhoto', $post + ['photo' => "$site/assets/tg-channel.png?v=$v", 'caption' => self::HELLO]);
+        if (($err = $why($r)) !== '') return $err;
+        $state['pin'] = (int) ($r['result']['message_id'] ?? 0);
+        return $why($send('pinChatMessage', ['chat_id' => $chat, 'message_id' => $state['pin'], 'disable_notification' => true]));
+    }
+
     /** @return string '' when sent, else Telegram's words */
     public static function publish(array $post, string $chat, callable $send): string
     {
+        // In a channel (not in a private chat) every post ends with the way to subscribe, for those who get it forwarded.
+        if (str_starts_with($chat, '@')) $post['text'] .= "\n\n📢 <b>$chat</b> · obuna bo‘ling";
         $base = ['chat_id' => $chat, 'parse_mode' => 'HTML'];
         $markup = $post['rows'] ? ['reply_markup' => ['inline_keyboard' => $post['rows']]] : [];
         $r = ['ok' => false];
@@ -152,7 +183,7 @@ final class Channel
     /** Composes, sends and remembers one post. @return string '' when sent, 'empty' or Telegram's words */
     public static function post(string $type, array $set, array &$state, string $bot, callable $send, ?string $key = null, int $old = 0, string $note = ''): string
     {
-        W::$lang = $set['lang'] === 'ru' ? 'ru' : 'uz';
+        W::$lang = 'uz'; // the channel is Uzbek only
         $post = self::compose($type, $state, $bot, $key, $old, $note);
         if (!$post) return 'empty';
         $err = self::publish($post, $set['chat'], $send);
