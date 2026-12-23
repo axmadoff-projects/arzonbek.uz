@@ -122,10 +122,16 @@ final class Support
         if (!empty($r['ok'])) self::save($this->storage, ['hook' => self::HOOK] + $s);
     }
 
+    /** Forgets the conversations: numbering starts again from #1 and the spam counters are emptied. */
+    public static function clear(string $storage): void
+    {
+        array_map('unlink', glob("$storage/chat/*.json") ?: []);
+    }
+
     /** Forgets the group and the conversations. The bot itself (its token) stays. */
     public static function reset(string $storage): void
     {
-        array_map('unlink', glob("$storage/chat/*.json") ?: []);
+        self::clear($storage);
         @unlink("$storage/chat.json");
     }
 

@@ -8,7 +8,7 @@ const BOT_OK = ['bot-saved' => 'Бот подключён и включён. Н�
     'send-busy' => 'Предыдущая рассылка ещё идёт.', 'send-off' => 'Сначала подключите и включите бота.', 'send-started' => 'Рассылка запущена, итог появится здесь через пару минут.',
     'ch-saved' => 'Настройки канала сохранены.', 'ch-bad' => 'Имя канала не похоже на настоящее: нужно @имя.', 'ch-sent' => 'Опубликовано в канале.', 'ch-empty' => 'Сейчас нечего публиковать этим типом: нет подходящих товаров.',
     'ch-off' => 'Сначала подключите бота.', 'ch-sure' => 'Отметьте галочку подтверждения рядом с кнопкой.', 'ch-demo' => 'Пробные посты в канале. Посмотрите и при желании удалите их здесь же.', 'ch-cleared' => 'Пробные посты удалены.', 'ch-busy' => 'Канал сейчас занят публикацией, попробуйте через минуту.', 'ch-fail' => 'Telegram не принял (проверьте, что бот назначен администратором канала): ',
-    'chat-saved' => 'Сохранено.', 'chat-reset' => 'Чат сброшен. Получите новый код и подключите группу.', 'chat-code' => 'Новый код готов: отправьте команду в группу.',
+    'chat-saved' => 'Сохранено.', 'chat-cleared' => 'Обращения обнулены, нумерация начнётся с #1. Старые темы в Telegram удалите сами.', 'chat-reset' => 'Чат сброшен. Получите новый код и подключите группу.', 'chat-code' => 'Новый код готов: отправьте команду в группу.',
     'post-where' => 'Отметьте, куда отправить.', 'post-sent' => 'Отправлено. Пользователям бота пост уходит в течение пары минут.'];
 const BOT_ERR = ['bot-bad', 'bot-fail', 'img-bad', 'send-bad', 'send-busy', 'send-off', 'ch-bad', 'ch-empty', 'ch-off', 'ch-busy', 'ch-fail', 'post-where', 'ch-sure'];
 
@@ -39,13 +39,19 @@ function bot_action(string $act, array $config, Store $store, callable $log): ?a
         }
         return ['setup', 'saved'];
     }
-    if ($act === 'bot-chat-code' || $act === 'bot-chat-save' || $act === 'bot-chat-reset') {
+    if ($act === 'bot-chat-code' || $act === 'bot-chat-save' || $act === 'bot-chat-reset' || $act === 'bot-chat-clear') {
         require_once __DIR__ . '/../app/Support.php';
         if ($act === 'bot-chat-reset') {
             if (empty($_POST['sure'])) return ['chat', 'ch-sure'];
             Support::reset($dir);
             $log('Чат с сайта: сброшен');
             return ['chat', 'chat-reset'];
+        }
+        if ($act === 'bot-chat-clear') {
+            if (empty($_POST['sure'])) return ['chat', 'ch-sure'];
+            Support::clear($dir);
+            $log('Чат с сайта: обращения обнулены');
+            return ['chat', 'chat-cleared'];
         }
         $s = Support::settings($dir);
         if ($act === 'bot-chat-code') $s['bind_code'] = strtoupper(bin2hex(random_bytes(4)));
@@ -247,8 +253,10 @@ function bot_page(array $config, Store $store, ?PDO $pdo, string $csrfToken, cal
             $h .= '<p class="muted">Проверит бота, связь с сайтом, группу, темы и права. Сообщения в группу не отправляются.</p>';
         }
         $h .= ($has ? '<p><a class="btn btn--blue" href="/admin/?p=bot&amp;t=chat&amp;check=1">Проверить соединение</a></p>' : '')
-            . '</section><section class="card"><h2>Сброс</h2><p class="muted">Отключит группу и удалит переписку на сайте. Бот и темы в Telegram останутся.</p>'
-            . $form('bot-chat-reset', '<label class="chk"><input type="checkbox" name="sure" value="1" required> Да, сбросить чат</label><p><button class="btn btn--red">Сбросить</button></p>')
+            . '</section><section class="card"><h2>Сброс</h2><p class="muted">Обнулить: удалит переписку на сайте и начнёт нумерацию с #1, группа останется подключённой. Темы в Telegram удаляются вручную.</p>'
+            . $form('bot-chat-clear', '<label class="chk"><input type="checkbox" name="sure" value="1" required> Да, удалить все обращения</label><p><button class="btn btn--red">Обнулить обращения</button></p>')
+            . '<p class="muted">Сбросить полностью: то же самое и ещё отключит группу. Бот останется.</p>'
+            . $form('bot-chat-reset', '<label class="chk"><input type="checkbox" name="sure" value="1" required> Да, сбросить чат</label><p><button class="btn btn--red">Сбросить полностью</button></p>')
             . '</section></div>';
     }
 
