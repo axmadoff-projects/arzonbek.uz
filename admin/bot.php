@@ -8,7 +8,7 @@ const BOT_OK = ['bot-saved' => 'Бот подключён и включён. Н�
     'send-busy' => 'Предыдущая рассылка ещё идёт.', 'send-off' => 'Сначала подключите и включите бота.', 'send-started' => 'Рассылка запущена, итог появится здесь через пару минут.',
     'ch-saved' => 'Настройки канала сохранены.', 'ch-bad' => 'Имя канала не похоже на настоящее: нужно @имя.', 'ch-sent' => 'Опубликовано в канале.', 'ch-empty' => 'Сейчас нечего публиковать этим типом: нет подходящих товаров.',
     'ch-off' => 'Сначала подключите бота.', 'ch-sure' => 'Отметьте галочку подтверждения рядом с кнопкой.', 'ch-demo' => 'Пробные посты в канале. Посмотрите и при желании удалите их здесь же.', 'ch-cleared' => 'Пробные посты удалены.', 'ch-busy' => 'Канал сейчас занят публикацией, попробуйте через минуту.', 'ch-fail' => 'Telegram не принял (проверьте, что бот назначен администратором канала): ',
-    'chat-saved' => 'Сохранено.', 'chat-code' => 'Новый код готов: отправьте команду в группу.',
+    'chat-saved' => 'Сохранено.', 'chat-reset' => 'Чат сброшен. Получите новый код и подключите группу.', 'chat-code' => 'Новый код готов: отправьте команду в группу.',
     'post-where' => 'Отметьте, куда отправить.', 'post-sent' => 'Отправлено. Пользователям бота пост уходит в течение пары минут.'];
 const BOT_ERR = ['bot-bad', 'bot-fail', 'img-bad', 'send-bad', 'send-busy', 'send-off', 'ch-bad', 'ch-empty', 'ch-off', 'ch-busy', 'ch-fail', 'post-where', 'ch-sure'];
 
@@ -39,14 +39,19 @@ function bot_action(string $act, array $config, Store $store, callable $log): ?a
         }
         return ['setup', 'saved'];
     }
-    if ($act === 'bot-chat-code' || $act === 'bot-chat-save' || $act === 'bot-chat-off') {
+    if ($act === 'bot-chat-code' || $act === 'bot-chat-save' || $act === 'bot-chat-reset') {
         require_once __DIR__ . '/../app/Support.php';
+        if ($act === 'bot-chat-reset') {
+            if (empty($_POST['sure'])) return ['chat', 'ch-sure'];
+            Support::reset($dir);
+            $log('Чат с сайта: сброшен');
+            return ['chat', 'chat-reset'];
+        }
         $s = Support::settings($dir);
         if ($act === 'bot-chat-code') $s['bind_code'] = strtoupper(bin2hex(random_bytes(4)));
         if ($act === 'bot-chat-save') $s['on'] = !empty($_POST['on']);
-        if ($act === 'bot-chat-off') $s = ['chat_id' => 0, 'chat_title' => '', 'forum' => false, 'bind_code' => '', 'error' => ''] + $s;
         Support::save($dir, $s);
-        $log(['bot-chat-code' => 'Чат с сайта: новый код группы', 'bot-chat-save' => 'Чат с сайта: настройки сохранены', 'bot-chat-off' => 'Чат с сайта: группа отключена'][$act]);
+        $log(['bot-chat-code' => 'Чат с сайта: новый код группы', 'bot-chat-save' => 'Чат с сайта: настройки сохранены'][$act]);
         return ['chat', $act === 'bot-chat-code' ? 'chat-code' : 'chat-saved'];
     }
     if ($act === 'bot-ui') {
@@ -229,7 +234,19 @@ function bot_page(array $config, Store $store, ?PDO $pdo, string $csrfToken, cal
         }
         $h .= '</section><section class="card"><h2>Показ на сайте</h2>'
             . $form('bot-chat-save', '<label class="chk"><input type="checkbox" name="on" value="1"' . ($s['on'] ? ' checked' : '') . '> Отправлять сообщения помощника в группу</label><p><button class="btn btn--blue">Сохранить</button></p>')
-            . ($s['chat_id'] ? $form('bot-chat-off', '<p><button class="btn btn--red">Отключить группу</button></p>') : '')
+            . '</section></div>';
+        $h .= '<div class="cols cols--2"><section class="card"><h2>Проверка соединения</h2>';
+        if (!empty($_GET['check']) && $has) {
+            $sup = new Support($config['storage'], fn(string $m, array $p) => Bot::api($set['token'], $m, $p));
+            $h .= '<ul class="checks">';
+            foreach ($sup->diagnose($config['site_url']) as [$ok, $what, $detail]) $h .= '<li>' . a_status($ok ? 'good' : 'bad', $what) . ' <span class="muted">' . a_e($detail) . '</span></li>';
+            $h .= '</ul>';
+        } else {
+            $h .= '<p class="muted">Проверит бота, связь с сайтом, группу, темы и права. Сообщения в группу не отправляются.</p>';
+        }
+        $h .= ($has ? '<p><a class="btn btn--blue" href="/admin/?p=bot&amp;t=chat&amp;check=1">Проверить соединение</a></p>' : '')
+            . '</section><section class="card"><h2>Сброс</h2><p class="muted">Отключит группу и удалит переписку на сайте. Бот и темы в Telegram останутся.</p>'
+            . $form('bot-chat-reset', '<label class="chk"><input type="checkbox" name="sure" value="1" required> Да, сбросить чат</label><p><button class="btn btn--red">Сбросить</button></p>')
             . '</section></div>';
     }
 

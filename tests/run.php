@@ -478,7 +478,12 @@ for ($i = 0; $i < 6; $i++) $last = $sp->say($tok, "n$i", '/', 'uz', false, '1.1.
 check($last === 'ok' && $sp->say($tok, 'more', '/', 'uz', false, '1.1.1.1') === 'slow', 'chat: the ninth message in a minute waits');
 $new = []; for ($i = 1; $i <= 5; $i++) $new[] = $sp->say(str_repeat((string) $i, 32), 'x', '/', 'uz', false, '1.1.1.1');
 check(end($new) === 'slow', 'chat: new conversations per address are limited');
-array_map('unlink', glob("$cd/chat/*")); @rmdir("$cd/chat"); unlink("$cd/chat.json"); rmdir($cd);
+$api = fn(string $m, array $p) => ['ok' => true, 'result' => match ($m) { 'getMe' => ['id' => 5, 'username' => 'b'], 'getWebhookInfo' => ['url' => 'https://arzonbek.uz/api/tg.php'], 'getChat' => ['title' => 'Ops', 'is_forum' => true], default => ['status' => 'administrator', 'can_manage_topics' => false] }];
+$d = (new Support($cd, $api, 1000000))->diagnose('https://arzonbek.uz');
+check(array_column($d, 0) === [true, true, true, true, true, false], 'chat check: names the missing right');
+Support::reset($cd);
+check(!Support::on($cd) && !glob("$cd/chat/*.json"), 'chat reset: group and conversations are forgotten');
+@unlink("$cd/chat/index.json"); @rmdir("$cd/chat"); rmdir($cd);
 
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
 exit($fail ? 1 : 0);

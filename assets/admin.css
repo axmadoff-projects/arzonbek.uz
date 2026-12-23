@@ -239,3 +239,4 @@ details.card>summary h2{margin:0;flex:1}
 .top h1 .ibtn{margin:0}
 .top .muted{text-align:right;font-size:12px}
 .split>div>p+form{margin-top:12px}
+.checks{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}

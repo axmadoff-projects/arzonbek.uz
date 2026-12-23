@@ -75,6 +75,41 @@ final class Support
         return $out;
     }
 
+    /** Checks every link from the site to the group and says what to fix. @return list<array{0:bool,1:string,2:string}> [ok, what, detail] */
+    public function diagnose(string $siteUrl): array
+    {
+        $s = self::settings($this->storage);
+        $why = fn(array $r) => (string) ($r['description'] ?? 'нет ответа от Telegram');
+        $me = ($this->send)('getMe', []);
+        if (empty($me['ok'])) return [[false, 'Бот', $why($me) . '. Вставьте токен заново на вкладке «Подключение».']];
+        $out = [[true, 'Бот', '@' . ($me['result']['username'] ?? '?')]];
+        $w = ($this->send)('getWebhookInfo', []);
+        $info = $w['result'] ?? [];
+        $recent = !empty($info['last_error_message']) && $this->now - (int) ($info['last_error_date'] ?? 0) < 3600;
+        $linked = !empty($w['ok']) && ($info['url'] ?? '') === rtrim($siteUrl, '/') . '/api/tg.php';
+        $out[] = [$linked && !$recent, 'Ответы из Telegram на сайт', !$linked ? 'Связь не установлена. Вставьте токен заново на вкладке «Подключение».' : ($recent ? 'Последняя ошибка: ' . $info['last_error_message'] : 'Связь в норме')];
+        if (!$s['chat_id']) return array_merge($out, [[false, 'Группа', 'Не подключена. Получите код и отправьте его в группу.']]);
+        $chat = ($this->send)('getChat', ['chat_id' => $s['chat_id']]);
+        if (empty($chat['ok'])) return array_merge($out, [[false, 'Группа', $why($chat) . '. Добавьте бота в группу снова и подключите её новым кодом.']]);
+        $forum = !empty($chat['result']['is_forum']);
+        $out[] = [true, 'Группа', (string) ($chat['result']['title'] ?? $s['chat_title'])];
+        $out[] = [$forum, 'Темы в группе', $forum ? 'Включены' : 'Выключены. Включите «Темы» в настройках группы.'];
+        $m = ($this->send)('getChatMember', ['chat_id' => $s['chat_id'], 'user_id' => (int) ($me['result']['id'] ?? 0)]);
+        $admin = ($m['result']['status'] ?? '') === 'administrator';
+        $out[] = [$admin, 'Бот администратор', $admin ? 'Да' : 'Нет. Сделайте бота администратором группы.'];
+        $topics = $admin && !empty($m['result']['can_manage_topics']);
+        $out[] = [$topics, 'Право «Управление темами»', $topics ? 'Есть' : 'Нет. Включите его в правах администратора бота.'];
+        if ($forum !== $s['forum']) self::save($this->storage, ['forum' => $forum] + $s);
+        return $out;
+    }
+
+    /** Forgets the group and the conversations. The bot itself (its token) stays. */
+    public static function reset(string $storage): void
+    {
+        array_map('unlink', glob("$storage/chat/*.json") ?: []);
+        @unlink("$storage/chat.json");
+    }
+
     /** A visitor's message. @return string 'ok', or why not: off, text, slow, fail */
     public function say(string $token, string $text, string $page, string $lang, bool $phone, string $ip): string
     {
