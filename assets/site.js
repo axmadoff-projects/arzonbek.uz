@@ -588,12 +588,19 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
       clearTimeout(timer);
       timer = setTimeout(poll, ask.hidden ? 30000 : 5000);
     };
+    // An optional name, asked only before the first message of a conversation.
+    const nm = $('[data-ask-name]', ask);
+    const askName = () => { if (nm) $('[data-ask-namebox]', ask).hidden = hist.some((m) => m.r === 'u'); };
+    if (nm) { try { nm.value = localStorage.getItem('ab_name') || ''; } catch (e) {} nm.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); ta.focus(); } }); }
+    askName();
     const tell = async (x) => {
+      const n = nm ? nm.value.trim() : '';
+      try { if (n) localStorage.setItem('ab_name', n); } catch (e) {}
       if (!me) me = { t: Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join(''), n: 0, at: 0 };
       me.at = Date.now(); keep();
       try {
         const res = await fetch(line, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
-          body: JSON.stringify({ t: me.t, x, p: location.pathname, l: document.documentElement.lang, m: matchMedia('(max-width: 760px)').matches }) });
+          body: JSON.stringify({ t: me.t, x, n, p: location.pathname, l: document.documentElement.lang, m: matchMedia('(max-width: 760px)').matches }) });
         poll();
         return res.status;
       } catch (e) { return 0; }
@@ -619,6 +626,7 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
       // A new conversation is a new room for the operator.
       me = null; clearTimeout(timer); try { localStorage.removeItem('ab_chat'); } catch (e) {}
       $$('.ask__m, .ask__cards', log).slice(1).forEach(drop);
+      askName();
       if (chips) { chips.hidden = false; log.append(chips); }
       ta.focus();
     });
@@ -637,7 +645,7 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
       if (line) {
         // A person answers here: nothing is said automatically, the message is only marked as sent.
         const status = await tell(q);
-        if (status === 200) { hist.push({ r: 'u', t: q }); save(); mark(mine); }
+        if (status === 200) { hist.push({ r: 'u', t: q }); save(); mark(mine); askName(); }
         else { drop(mine); ta.value = q; grow(); bubble('err', esc(status === 429 ? ask.dataset.errBusy : ask.dataset.errFail)); }
         busy = false; send.disabled = false; ta.focus();
         return;

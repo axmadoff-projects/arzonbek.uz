@@ -137,6 +137,9 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
     </div>
 <?php endif ?>
   </div>
+<?php if ($chat): ?>
+  <label class="ask__name" data-ask-namebox hidden><span class="sr"><?= e(W::t('Ismingiz', 'Ваше имя')) ?></span><input type="text" data-ask-name maxlength="40" autocomplete="given-name" placeholder="<?= e(W::t('Ismingiz (majburiy emas)', 'Как к вам обращаться (не обязательно)')) ?>"></label>
+<?php endif ?>
   <form class="ask__f" data-ask-form><label class="sr" for="ask-q"><?= e(W::t('Savolingiz', 'Ваш вопрос')) ?></label><textarea id="ask-q" name="q" rows="1" maxlength="400" placeholder="<?= e(W::t('Savolingizni yozing…', 'Напишите вопрос…')) ?>" required></textarea><button type="submit" aria-label="<?= e(W::t('Yuborish', 'Отправить')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
   <p class="ask__note"><?= e($chat ? W::t('Javob shu chatda chiqadi. Shaxsiy ma’lumot yozmang.', 'Ответ появится в этом чате. Не пишите личные данные.') : ($ai ? W::t('Arzonbek sun’iy intellekt, xato qilishi mumkin. Narxni do‘konda tekshiring.', 'Arzonbek — ИИ и может ошибаться. Цену проверяйте в магазине.') : W::t('Narxni xariddan oldin do‘konda tekshiring.', 'Перед покупкой проверьте цену в магазине.'))) ?></p>
 </section>

@@ -93,6 +93,8 @@ final class Support
         $recent = !empty($info['last_error_message']) && $this->now - (int) ($info['last_error_date'] ?? 0) < 3600;
         $linked = !empty($w['ok']) && ($info['url'] ?? '') === rtrim($siteUrl, '/') . '/api/tg.php';
         $out[] = [$linked && !$recent, 'Ответы из Telegram на сайт', !$linked ? 'Связь не установлена. Вставьте токен заново на вкладке «Подключение».' : ($recent ? 'Последняя ошибка: ' . $info['last_error_message'] : 'Связь в норме')];
+        $reacts = in_array('message_reaction', $info['allowed_updates'] ?? [], true);
+        $out[] = [$reacts, 'Реакции («прочитано», «печатает»)', $reacts ? 'Приходят на сайт' : 'Не приходят. Нажмите «Проверить соединение» ещё раз.'];
         if (!$s['chat_id']) return array_merge($out, [[false, 'Группа', 'Не подключена. Получите код и отправьте его в группу.']]);
         $chat = ($this->send)('getChat', ['chat_id' => $s['chat_id']]);
         if (empty($chat['ok'])) return array_merge($out, [[false, 'Группа', $why($chat) . '. Добавьте бота в группу снова и подключите её новым кодом.']]);
@@ -125,7 +127,7 @@ final class Support
     }
 
     /** A visitor's message. @return string 'ok', or why not: off, text, slow, fail */
-    public function say(string $token, string $text, string $page, string $lang, bool $phone, string $ip): string
+    public function say(string $token, string $text, string $page, string $lang, bool $phone, string $ip, string $name = ''): string
     {
         $s = self::settings($this->storage);
         if (!$s['on'] || !$s['chat_id']) return 'off';
@@ -151,9 +153,17 @@ final class Support
             $c = ['id' => $id, 'thread' => 0, 'msgs' => []];
         }
         $first = !$c['msgs'];
+        // What to call the visitor, if they said: the topic is named after it.
+        $name = mb_check_encoding($name, 'UTF-8') ? mb_substr(trim((string) preg_replace('~[\x00-\x1F]+~', ' ', $name)), 0, 40) : '';
+        $named = $name !== '' && $name !== ($c['name'] ?? '');
+        if ($named) {
+            $c['name'] = $name;
+            if ($c['thread']) ($this->send)('editForumTopic', ['chat_id' => $s['chat_id'], 'message_thread_id' => $c['thread'], 'name' => '#' . $c['id'] . ' · ' . $name]);
+        }
+        $who = $named ? 'Имя: ' . htmlspecialchars($name, ENT_NOQUOTES) . "\n" : '';
         $c['msgs'][] = ['f' => 'u', 't' => $this->now, 'x' => $text];
-        $head = $first ? '<b>Обращение #' . $c['id'] . "</b>\nСтраница: " . htmlspecialchars($page, ENT_NOQUOTES) . ' · ' . ($lang === 'ru' ? 'RU' : 'UZ') . ' · ' . ($phone ? 'телефон' : 'компьютер') . "\n\n"
-            : ($c['thread'] ? '' : '<b>#' . $c['id'] . '</b> ');
+        $head = $first ? '<b>Обращение #' . $c['id'] . "</b>\nСтраница: " . htmlspecialchars($page, ENT_NOQUOTES) . ' · ' . ($lang === 'ru' ? 'RU' : 'UZ') . ' · ' . ($phone ? 'телефон' : 'компьютер') . "\n" . $who . "\n"
+            : ($c['thread'] ? '' : '<b>#' . $c['id'] . '</b> ') . $who;
         $this->mid = 0;
         $error = $this->forward($key, $c, $head . htmlspecialchars($text, ENT_NOQUOTES), $s);
         $c['msgs'][array_key_last($c['msgs'])]['m'] = $this->mid;
@@ -172,7 +182,7 @@ final class Support
         $this->note = '';
         // Tried even when the group had no Topics at binding time: they may have been switched on since.
         if (!$c['thread']) {
-            $t = ($this->send)('createForumTopic', ['chat_id' => $chat, 'name' => '#' . $c['id'] . ' · Гость']);
+            $t = ($this->send)('createForumTopic', ['chat_id' => $chat, 'name' => '#' . $c['id'] . ' · ' . ($c['name'] ?? 'Гость')]);
             $c['thread'] = (int) ($t['result']['message_thread_id'] ?? 0);
             if ($c['thread']) $this->index(function (array &$idx) use ($c, $key) { $idx['threads'][$c['thread']] = $key; });
             else $this->note = (string) ($t['description'] ?? 'тема не создана'); // still delivered to the common chat below
@@ -256,7 +266,10 @@ final class Support
     {
         $c = $this->conv(self::key($token));
         $new = array_filter(array_slice($c['msgs'] ?? [], max(0, $after)), fn($m) => $m['f'] === 'o');
-        $unread = array_filter(array_slice($c['msgs'] ?? [], $c['read'] ?? 0), fn($m) => $m['f'] === 'u');
+        // Whatever stands above the operator's last answer has been read.
+        $read = $c['read'] ?? 0;
+        foreach ($c['msgs'] ?? [] as $i => $m) if ($m['f'] === 'o') $read = max($read, $i + 1);
+        $unread = array_filter(array_slice($c['msgs'] ?? [], $read), fn($m) => $m['f'] === 'u');
         return ['n' => count($c['msgs'] ?? []), 'msgs' => array_values(array_column($new, 'x')),
             // shortcut: the writing-hand sign fades after 3 minutes, so a forgotten one does not "type" for ever.
             'unread' => count($unread), 'typing' => $this->now - ($c['typing'] ?? 0) < 180];
