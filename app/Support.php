@@ -16,6 +16,9 @@ final class Support
 {
     public const MAX = 1000;
     public const KEEP_DAYS = 90;
+    /** Spam brakes. Generous: mobile operators put many people behind one address. */
+    public const PER_MINUTE = 20;
+    public const ROOMS_PER_HOUR = 30;
     public const HOOK = 2;
     private int $mid = 0;
     private string $dir;
@@ -136,13 +139,13 @@ final class Support
         $key = self::key($token);
         $c = $this->conv($key);
         if ($c) {
-            if (count(array_filter($c['msgs'], fn($m) => $m['f'] === 'u' && $m['t'] > $this->now - 60)) >= 8) return 'slow';
+            if (count(array_filter($c['msgs'], fn($m) => $m['f'] === 'u' && $m['t'] > $this->now - 60)) >= self::PER_MINUTE) return 'slow';
         } else {
             $who = substr(hash('sha256', "ab-ip|$ip"), 0, 16);
             $id = $this->index(function (array &$idx) use ($who) {
                 foreach ($idx['ips'] as $k => $times) if (max($times ?: [0]) < $this->now - 3600) unset($idx['ips'][$k]);
                 $times = array_filter($idx['ips'][$who] ?? [], fn($t) => $t > $this->now - 3600);
-                if (count($times) >= 5) return 0;
+                if (count($times) >= self::ROOMS_PER_HOUR) return 0;
                 $idx['ips'][$who] = array_merge(array_values($times), [$this->now]);
                 return ++$idx['seq'];
             });

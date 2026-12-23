@@ -489,9 +489,9 @@ check($before['unread'] === 1 && !$before['typing'] && $other === 1 && $writing[
 $calls = [];
 $sp->say($tok, 'ism', '/', 'uz', false, '1.1.1.1', "Sher<zod>\n");
 check($calls[0][0] === 'editForumTopic' && str_ends_with($calls[0][1]['name'], '· Sher<zod>') && str_contains($calls[1][1]['text'], 'Имя: Sher&lt;zod&gt;'), 'chat: the name titles the room');
-for ($i = 0; $i < 4; $i++) $last = $sp->say($tok, "n$i", '/', 'uz', false, '1.1.1.1');
-check($last === 'ok' && $sp->say($tok, 'more', '/', 'uz', false, '1.1.1.1') === 'slow', 'chat: the ninth message in a minute waits');
-$new = []; for ($i = 1; $i <= 5; $i++) $new[] = $sp->say(str_repeat((string) $i, 32), 'x', '/', 'uz', false, '1.1.1.1');
+for ($i = 0; $i < Support::PER_MINUTE - 4; $i++) $last = $sp->say($tok, "n$i", '/', 'uz', false, '1.1.1.1');
+check($last === 'ok' && $sp->say($tok, 'more', '/', 'uz', false, '1.1.1.1') === 'slow', 'chat: a flood of messages waits');
+$new = []; for ($i = 1; $i <= Support::ROOMS_PER_HOUR; $i++) $new[] = $sp->say(md5((string) $i), 'x', '/', 'uz', false, '1.1.1.1');
 check(end($new) === 'slow', 'chat: new conversations per address are limited');
 $api = fn(string $m, array $p) => ['ok' => true, 'result' => match ($m) { 'getMe' => ['id' => 5, 'username' => 'b'], 'getWebhookInfo' => ['url' => 'https://arzonbek.uz/api/tg.php', 'allowed_updates' => ['message_reaction']], 'getChat' => ['title' => 'Ops', 'is_forum' => true], default => ['status' => 'administrator', 'can_manage_topics' => false] }];
 $d = (new Support($cd, $api, 1000000))->diagnose('https://arzonbek.uz');

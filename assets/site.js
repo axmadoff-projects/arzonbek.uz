@@ -641,12 +641,13 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
       if (!q || busy) return;
       busy = true; send.disabled = true;
       if (chips) chips.hidden = true;
+      if (line) $$('.ask__m--err', log).forEach(drop);
       const mine = bubble('u', esc(q)); ta.value = ''; grow();
       if (line) {
         // A person answers here: nothing is said automatically, the message is only marked as sent.
         const status = await tell(q);
         if (status === 200) { hist.push({ r: 'u', t: q }); save(); mark(mine); askName(); }
-        else { drop(mine); ta.value = q; grow(); bubble('err', esc(status === 429 ? ask.dataset.errBusy : ask.dataset.errFail)); }
+        else { drop(mine); ta.value = q; grow(); bubble('err', esc(status === 429 ? ask.dataset.errSlow : ask.dataset.errFail)); }
         busy = false; send.disabled = false; ta.focus();
         return;
       }
