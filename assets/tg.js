@@ -28,7 +28,7 @@
       if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
       else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
     }
-    el.append(...kids.flat().filter((x) => x !== false && x != null));
+    el.append(...kids.flat(Infinity).filter((x) => x !== false && x != null));
     return el;
   }
   const get = async (params) => {
