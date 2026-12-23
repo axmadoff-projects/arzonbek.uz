@@ -1656,3 +1656,19 @@ html{scroll-padding-top:80px}
 @media (min-width:761px){.fly{bottom:124px}}
 @media (max-width:760px){.askfab,.askfab:hover{right:8px;bottom:72px}.askfab img{width:52px}.askfab .askfab__hi{right:36px;bottom:58px}.pg-product .askfab{bottom:142px}}
 @media (prefers-reduced-motion:reduce){.askfab{animation:none}}
+
+/* Lists open from the header; the floating bar is gone, so nothing competes with the helper. */
+@media (min-width:761px){.fly{top:92px;right:18px;bottom:auto;transform:none;align-items:flex-start}}
+.iconbtn.is-on{color:var(--blue);background:var(--soft)}
+.iconbtn.is-pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.iconbtn.is-shake{animation:shake .45s}
+@media (hover:hover){
+.iconbtn[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 10px);right:0;z-index:60;width:max-content;max-width:230px;padding:8px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;line-height:1.45;text-align:left;white-space:pre-line;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s}
+.iconbtn[data-tip]:hover::after,.iconbtn[data-tip]:focus-visible::after{opacity:1;visibility:visible}
+.iconbtn.is-on[data-tip]::after{display:none}
+}
+.totop{position:fixed;left:18px;bottom:24px;z-index:44;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:var(--sh);cursor:pointer}
+.totop[hidden]{display:none}
+.totop:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.totop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){.iconbtn--list{display:none}.totop{left:10px;bottom:78px;width:42px;height:42px}.pg-product .totop{bottom:146px}}

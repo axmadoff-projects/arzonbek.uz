@@ -296,7 +296,7 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
     if (ev.key === '/' && input && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { ev.preventDefault(); input.focus(); }
   });
 
-  // Lists kept in the browser: compare (2–4 phones), saved (♡), recently viewed. Floating buttons on the right.
+  // Lists kept in the browser: compare (2–4 phones), saved (♡), recently viewed. Opened from the header (desktop) or the tab bar (phone).
   const MAX = { cmp: 4, fav: 50, seen: 12 };
   const load = (n) => { try { const v = JSON.parse(localStorage.getItem('ab_' + n) || '[]'); return Array.isArray(v) ? v.filter((x) => x && x.k).slice(0, MAX[n]) : []; } catch (e) { return []; } };
   const L = { cmp: load('cmp'), fav: load('fav'), seen: load('seen') };
@@ -351,7 +351,6 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
     ['cmp', 'fav'].forEach((n) => $$(`[data-count="${n}"]`).forEach((el) => { el.textContent = L[n].length; el.hidden = !L[n].length; }));
     $$('[data-cmp]').forEach((b) => b.setAttribute('aria-pressed', String(L.cmp.some((x) => x.k === b.dataset.cmp))));
     $$('[data-fav]').forEach((b) => b.setAttribute('aria-pressed', String(L.fav.some((x) => x.k === b.dataset.fav))));
-    $$('a[data-cmp-open]').forEach((a) => { a.href = L.cmp.length >= 2 ? url() : base; });
     renderPanel();
   };
   const save = (n) => { store(n); render(); };
@@ -403,14 +402,14 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
       if (isCmpPage) location.href = L.cmp.length >= 2 ? url() : base;
       return;
     }
-    if (t.closest('.fly__up')) { ev.preventDefault(); scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); return; }
+    if (t.closest('.totop')) { ev.preventDefault(); scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); return; }
     if (panel && !panel.hidden && !t.closest('.fly')) hide();
   });
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') hide(); });
   addEventListener('storage', (ev) => { const n = (ev.key || '').replace('ab_', ''); if (n in L) { L[n] = load(n); render(); } });
   // Up button shows after some scrolling.
-  const upb = $('.fly__up');
-  if (upb) { const u = () => upb.classList.toggle('is-hidden', scrollY < 600); addEventListener('scroll', u, { passive: true }); u(); }
+  const upb = $('.totop');
+  if (upb) { const u = () => { upb.hidden = scrollY < 600; }; addEventListener('scroll', u, { passive: true }); u(); }
   // Product page: remember it in "recently viewed".
   const me = $('.pdp [data-fav]');
   if (me) { const it = fromBtn(me); L.seen = [it, ...L.seen.filter((x) => x.k !== it.k)].slice(0, MAX.seen); store('seen'); }
