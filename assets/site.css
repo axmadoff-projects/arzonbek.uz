@@ -1256,6 +1256,7 @@ form.lead{max-width:none;margin-top:0;font-size:15px}
 .ask__card .pill{grid-column:2;justify-self:start;min-height:32px;height:32px;padding:0 12px;font-size:12px}
 .ask__f{display:flex;align-items:flex-end;gap:8px;padding:10px;border-top:1px solid var(--line)}
 .ask__f textarea{flex:1;min-height:44px;max-height:120px;padding:11px 14px;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:15px;resize:none;outline:0;overflow-y:hidden}
+.ask__sent{display:block;font-size:11px;opacity:.75;text-align:right;margin-top:2px}
 .ask__who{display:block;font-size:12px;font-weight:600;color:var(--blue);margin-bottom:2px}
 .ask__f textarea:focus{border-color:var(--blue)}
 .ask__f button{width:44px;height:44px;flex:none;border:0;border-radius:14px;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center}

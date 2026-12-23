@@ -2,6 +2,8 @@
 /** Public pages built from storage/phones.json. Markup and classes follow the approved showroom design. */
 declare(strict_types=1);
 
+require_once __DIR__ . '/Support.php';
+
 function v_two(string $a, string $b, string $tag = 'h2', string $id = ''): string
 {
     return "<$tag class=\"two\"" . ($id ? " id=\"$id\"" : '') . '>' . e($a) . ' <span>' . e($b) . "</span></$tag>";
@@ -219,7 +221,7 @@ function v_home(): string
     $h = '<section class="hero">'
         . '<div class="hero__text"><p class="chip"><span class="chip__dot" aria-hidden="true"></span>' . e(W::t('Narxlar ' . W::ago($upd) . ' yangilandi', 'Цены обновлены ' . W::ago($upd))) . '</p>'
         . '<h1>' . W::t('Salom, men <em>Arzonbek</em>! Do‘konlardagi eng arzon narxni topaman.', 'Привет, я <em>Arzonbek</em>! Найду самую низкую цену в магазинах.') . '</h1>'
-        . (W::$ai ? '<button type="button" class="askhint" data-ask-open data-ask-q="' . e(W::t('5 mln gacha yaxshi kamerali telefon kerak', 'Нужен телефон с хорошей камерой до 5 млн')) . '"><img src="' . W::asset('img/mark.svg') . '" width="28" height="28" alt=""><span>' . W::t('Yoki <b>Arzonbekdan so‘rang</b>: «5 mln gacha yaxshi kamerali telefon kerak»', 'Или <b>спросите Arzonbek</b>: «Нужен телефон с хорошей камерой до 5 млн»') . '</span></button>' : '')
+        . (W::$ai && !Support::on(W::$config['storage']) ? '<button type="button" class="askhint" data-ask-open data-ask-q="' . e(W::t('5 mln gacha yaxshi kamerali telefon kerak', 'Нужен телефон с хорошей камерой до 5 млн')) . '"><img src="' . W::asset('img/mark.svg') . '" width="28" height="28" alt=""><span>' . W::t('Yoki <b>Arzonbekdan so‘rang</b>: «5 mln gacha yaxshi kamerali telefon kerak»', 'Или <b>спросите Arzonbek</b>: «Нужен телефон с хорошей камерой до 5 млн»') . '</span></button>' : '')
         . '<ul class="facts"><li><b data-count="' . $total . '">' . $total . '</b>' . e(W::t("ta model, $shared tasi 2+ do‘konda", W::plural($total, 'модель', 'модели', 'моделей') . ", $shared в 2+ магазинах")) . '</li>'
         . '<li><b data-count="' . count($secs) . '">' . count($secs) . '</b>' . e(W::t('ta bo‘lim', W::plural(count($secs), 'раздел', 'раздела', 'разделов'))) . '</li>'
         . '<li><b data-count="' . $stores . '">' . $stores . '</b>' . e(W::t('ta do‘kon', W::plural($stores, 'магазин', 'магазина', 'магазинов'))) . '</li></ul></div>'
@@ -664,7 +666,6 @@ function v_info(string $page): string
         ['M14 4h6v6 M20 4l-9 9 M18 14v6H4V6h6', W::t('Do‘kon saytlari', 'Сайты магазинов'), W::t('«Do‘konga o‘tish» tugmasini bossangiz, do‘kon saytiga o‘tasiz: u yerda do‘konning o‘z maxfiylik qoidalari amal qiladi.', 'Нажав «В магазин», вы переходите на сайт магазина: там действуют его правила конфиденциальности.')],
         ['M4 6h16v12H4z M4 7l8 6 8-6', W::t('Savollar', 'Вопросы'), W::t('Ma’lumotlaringiz bo‘yicha savol bo‘lsa, yozing: info@arzonbek.uz', 'Вопросы о данных пишите на info@arzonbek.uz')],
     ];
-    require_once __DIR__ . '/Support.php';
     if (Support::on(W::$config['storage'])) array_splice($blocks, -1, 0, [['M4 5h16v11H9l-5 4z', W::t('Operator bilan yozishma', 'Переписка с оператором'), W::t('Arzonbek yordamchisiga yozgan xabarlaringiz operatorga Telegram orqali yuboriladi, javobi shu chatda chiqadi. Ism va telefon so‘ralmaydi. Yozishma saytda 90 kungacha saqlanadi. Shaxsiy ma’lumot yozmang.', 'Сообщения помощнику Arzonbek передаются оператору в Telegram, его ответ появляется в этом же чате. Имя и телефон не спрашиваются. Переписка хранится на сайте до 90 дней. Не пишите личные данные.')]]);
     if (W::botUrl()) array_splice($blocks, -1, 0, [['M4 12l16-7-3 15-5-4-3 3v-5l8-6-10 5z', W::t('Telegram-bot', 'Telegram-бот'), W::t('Botdan foydalansangiz, Telegramdagi chat raqamingiz, tilingiz va kuzatayotgan modellaringizni saqlaymiz: narx tushganda xabar yuborish uchun. Ism va telefon raqami saqlanmaydi. Botda nima qidirilgani va ochilgani statistika uchun saqlanadi. Botni bloklasangiz, keyingi xabar paytida ma’lumotlar o‘chiriladi.', 'Если вы пользуетесь ботом, мы храним номер чата в Telegram, язык и модели, за которыми вы следите, чтобы сообщать о снижении цены. Имя и номер телефона не сохраняются. Что искали и открывали в боте, сохраняем для статистики. Если заблокировать бота, данные удалятся при следующем уведомлении.')]]);
     $h = '<section class="wrap pagehead">' . $crumb(W::t('Maxfiylik', 'Конфиденциальность')) . '<h1 class="two">' . e(W::t('Maxfiylik.', 'Конфиденциальность.')) . ' <span>' . e(W::t('Qisqa va tushunarli.', 'Коротко и понятно.')) . '</span></h1></section><section class="wrap"><div class="tiles tiles--3">';

@@ -14,6 +14,7 @@ final class Support
     public const MAX = 1000;
     public const KEEP_DAYS = 90;
     private string $dir;
+    private string $note = '';
 
     /** @param callable(string,array):array $send one Telegram call, answering as the Bot API does */
     public function __construct(private string $storage, private $send, private int $now = 0)
@@ -103,11 +104,13 @@ final class Support
         $first = !$c['msgs'];
         $c['msgs'][] = ['f' => 'u', 't' => $this->now, 'x' => $text];
         $head = $first ? '<b>Обращение #' . $c['id'] . "</b>\nСтраница: " . htmlspecialchars($page, ENT_NOQUOTES) . ' · ' . ($lang === 'ru' ? 'RU' : 'UZ') . ' · ' . ($phone ? 'телефон' : 'компьютер') . "\n\n"
-            : ($s['forum'] ? '' : '<b>#' . $c['id'] . '</b> ');
+            : ($c['thread'] ? '' : '<b>#' . $c['id'] . '</b> ');
         $error = $this->forward($key, $c, $head . htmlspecialchars($text, ENT_NOQUOTES), $s);
         $this->put($key, $c);
         $s = self::settings($this->storage);
-        if ($s['error'] !== $error) self::save($this->storage, ['error' => $error] + $s);
+        // Delivered to the common chat instead of a topic: the visitor is fine, the admin page says why.
+        $note = $error ?: $this->note;
+        if ($s['error'] !== $note || ($c['thread'] && !$s['forum'])) self::save($this->storage, ['error' => $note, 'forum' => $s['forum'] || $c['thread'] > 0] + $s);
         return $error === '' ? 'ok' : 'fail';
     }
 
@@ -115,12 +118,13 @@ final class Support
     private function forward(string $key, array &$c, string $html, array $s, bool $again = false): string
     {
         $chat = $s['chat_id'];
-        $why = '';
-        if ($s['forum'] && !$c['thread']) {
+        $this->note = '';
+        // Tried even when the group had no Topics at binding time: they may have been switched on since.
+        if (!$c['thread']) {
             $t = ($this->send)('createForumTopic', ['chat_id' => $chat, 'name' => '#' . $c['id'] . ' · Гость']);
             $c['thread'] = (int) ($t['result']['message_thread_id'] ?? 0);
             if ($c['thread']) $this->index(function (array &$idx) use ($c, $key) { $idx['threads'][$c['thread']] = $key; });
-            else $why = (string) ($t['description'] ?? 'тема не создана'); // still delivered to the common chat below
+            else $this->note = (string) ($t['description'] ?? 'тема не создана'); // still delivered to the common chat below
         }
         $r = ($this->send)('sendMessage', ['chat_id' => $chat, 'text' => $html, 'parse_mode' => 'HTML', 'link_preview_options' => ['is_disabled' => true]] + ($c['thread'] ? ['message_thread_id' => $c['thread']] : []));
         if (empty($r['ok'])) {
@@ -135,7 +139,7 @@ final class Support
         }
         $mid = (int) ($r['result']['message_id'] ?? 0);
         $this->index(function (array &$idx) use ($mid, $key) { $idx['msgs'][$mid] = $key; $idx['msgs'] = array_slice($idx['msgs'], -2000, null, true); });
-        return $why;
+        return '';
     }
 
     /** A message from a group: /bind CODE from the admin page, or the operator's answer. */

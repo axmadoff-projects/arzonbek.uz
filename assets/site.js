@@ -508,7 +508,7 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
     const log = $('[data-ask-log]', ask), form = $('[data-ask-form]', ask), ta = $('textarea', form), send = $('button', form);
     const fabs = $$('.askfab');
     const KEY = 'ab_ask';
-    let hist = [], busy = false, chip = false;
+    let hist = [], busy = false;
     try { hist = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) { hist = []; }
     const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(hist.slice(-20))); } catch (e) {} };
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -531,7 +531,8 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
       log.append(w); bottom();
     };
     const operator = (t) => bubble('a', '<small class="ask__who">' + esc(ask.dataset.op) + '</small>' + esc(t).replace(/\n/g, '<br>'));
-    hist.forEach((m) => { if (m.r === 'u') bubble('u', esc(m.t)); else if (m.r === 'o') operator(m.t); else { bubble('a', fmt(m.t)); cards(m.c); } });
+    const mark = (b) => { const s = document.createElement('small'); s.className = 'ask__sent'; s.textContent = '✓ ' + ask.dataset.sent; b.append(s); bottom(); };
+    hist.forEach((m) => { if (m.r === 'u') { const b = bubble('u', esc(m.t)); if (ask.dataset.chat) mark(b); } else if (m.r === 'o') operator(m.t); else { bubble('a', fmt(m.t)); cards(m.c); } });
     const chips = $('[data-ask-chips]', ask);
     if (hist.length && chips) chips.hidden = true;
     const hi = $('[data-ask-hi]');
@@ -542,10 +543,9 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
     const find = async (q, wait) => {
       const res = await fetch(ask.dataset.search + '?f=1&q=' + encodeURIComponent(q.slice(0, 80)));
       const j = await res.json();
-      const sent = await wait.sent;
       drop(wait);
       const items = (j.items || []).slice(0, 5);
-      bubble('a', esc(items.length ? ask.dataset.found : sent ? ask.dataset.sent : ask.dataset.none));
+      bubble('a', esc(items.length ? ask.dataset.found : ask.dataset.none));
       if (!items.length) return;
       const w = document.createElement('div'); w.className = 'ask__cards';
       items.forEach((c) => {
@@ -579,15 +579,14 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
       timer = setTimeout(poll, ask.hidden ? 30000 : 5000);
     };
     const tell = async (x) => {
-      if (!line) return false;
       if (!me) me = { t: Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join(''), n: 0, at: 0 };
       me.at = Date.now(); keep();
       try {
         const res = await fetch(line, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
           body: JSON.stringify({ t: me.t, x, p: location.pathname, l: document.documentElement.lang, m: matchMedia('(max-width: 760px)').matches }) });
         poll();
-        return res.ok;
-      } catch (e) { return false; }
+        return res.status;
+      } catch (e) { return 0; }
     };
     poll();
     const open = (q) => {
@@ -602,11 +601,13 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
       const o = ev.target.closest('[data-ask-open]');
       if (o) { ev.preventDefault(); open(o.dataset.askQ || ''); return; }
       const q = ev.target.closest('[data-ask-q]');
-      if (q && ask.contains(q)) { ev.preventDefault(); ta.value = q.dataset.askQ; chip = true; form.requestSubmit(); }
+      if (q && ask.contains(q)) { ev.preventDefault(); ta.value = q.dataset.askQ; form.requestSubmit(); }
     });
     $('[data-ask-close]', ask).addEventListener('click', close);
     $('[data-ask-new]', ask).addEventListener('click', () => {
       hist = []; save();
+      // A new conversation is a new room for the operator.
+      me = null; clearTimeout(timer); try { localStorage.removeItem('ab_chat'); } catch (e) {}
       $$('.ask__m, .ask__cards', log).slice(1).forEach(drop);
       if (chips) { chips.hidden = false; log.append(chips); }
       ta.focus();
@@ -622,14 +623,18 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
       if (!q || busy) return;
       busy = true; send.disabled = true;
       if (chips) chips.hidden = true;
-      bubble('u', esc(q)); ta.value = ''; grow();
+      const mine = bubble('u', esc(q)); ta.value = ''; grow();
+      if (line) {
+        // A person answers here: nothing is said automatically, the message is only marked as sent.
+        const status = await tell(q);
+        if (status === 200) { hist.push({ r: 'u', t: q }); save(); mark(mine); }
+        else { drop(mine); ta.value = q; grow(); bubble('err', esc(status === 429 ? ask.dataset.errBusy : ask.dataset.errFail)); }
+        busy = false; send.disabled = false; ta.focus();
+        return;
+      }
       const wait = bubble('a', '<span class="ask__dots" aria-label="…"><i></i><i></i><i></i></span>');
       const prev = hist.filter((m) => m.r !== 'o').map((m) => ({ r: m.r, t: m.t }));
-      // A tapped suggestion is a search, not a message for a person.
-      wait.sent = chip ? Promise.resolve(false) : tell(q);
-      chip = false;
       if (ask.dataset.ai !== '1') {
-        if (line) { hist.push({ r: 'u', t: q }); save(); }
         try { await find(q, wait); } catch (e) { drop(wait); bubble('err', esc(ask.dataset.errFail)); }
         busy = false; send.disabled = false; ta.focus();
         return;
