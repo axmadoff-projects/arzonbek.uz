@@ -15,7 +15,8 @@ $out = function (array $d, int $code = 200): never {
     echo json_encode($d, JSON_UNESCAPED_UNICODE);
     exit;
 };
-$token = Bot::settings($config['storage'])['token'];
+$bot = Bot::settings($config['storage']);
+$token = $bot['token'];
 $sup = new Support($config['storage'], fn(string $m, array $p) => Bot::api($token, $m, $p));
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
@@ -23,6 +24,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     if (!Inbox::sameSite($_SERVER) || !is_array($in) || !Support::validToken($in['t'] ?? null) || !is_string($in['x'] ?? null)) $out(['error' => 'bad'], 400);
     if ($token === '' || empty((new Store($config['storage']))->load('site')['open'])) $out(['error' => 'off'], 400);
     $page = is_string($in['p'] ?? null) && preg_match('~^/[a-z0-9/_-]{0,120}$~', $in['p']) ? $in['p'] : '/';
+    $sup->hook($config['site_url'], $bot['secret']);
     $r = $sup->say($in['t'], $in['x'], $page, (string) ($in['l'] ?? ''), !empty($in['m']), (string) ($_SERVER['REMOTE_ADDR'] ?? ''));
     $r === 'ok' ? $out(['ok' => true]) : $out(['error' => $r], $r === 'slow' ? 429 : 400);
 }

@@ -6,13 +6,18 @@ declare(strict_types=1);
  * What the operator writes in that topic shows up in the visitor's chat. Same bot as the price bot.
  *
  * storage/chat.json        {on, chat_id, chat_title, forum, bind_code, error}
- * storage/chat/{key}.json  {id, thread, msgs: [{f: u|o, t, x}]}
+ * storage/chat/{key}.json  {id, thread, read, typing, msgs: [{f: u|o, t, x, m: telegram message}]}
+ *
+ * Telegram tells a bot neither who has read nor who is typing. The operator's own signs stand in: any reaction
+ * on a visitor's message means read, the writing hand means "writing an answer", and an answer means read.
  * storage/chat/index.json  {seq, threads: {topic => key}, msgs: {telegram message => key}, ips}
  */
 final class Support
 {
     public const MAX = 1000;
     public const KEEP_DAYS = 90;
+    public const HOOK = 2;
+    private int $mid = 0;
     private string $dir;
     private string $note = '';
 
@@ -103,6 +108,15 @@ final class Support
         return $out;
     }
 
+    /** Once: asks Telegram to send reactions too (a webhook set before the chat existed does not). */
+    public function hook(string $siteUrl, string $secret): void
+    {
+        $s = self::settings($this->storage);
+        if ($secret === '' || ($s['hook'] ?? 0) === self::HOOK) return;
+        $r = ($this->send)('setWebhook', ['url' => rtrim($siteUrl, '/') . '/api/tg.php', 'secret_token' => $secret, 'allowed_updates' => Bot::UPDATES]);
+        if (!empty($r['ok'])) self::save($this->storage, ['hook' => self::HOOK] + $s);
+    }
+
     /** Forgets the group and the conversations. The bot itself (its token) stays. */
     public static function reset(string $storage): void
     {
@@ -140,7 +154,9 @@ final class Support
         $c['msgs'][] = ['f' => 'u', 't' => $this->now, 'x' => $text];
         $head = $first ? '<b>Обращение #' . $c['id'] . "</b>\nСтраница: " . htmlspecialchars($page, ENT_NOQUOTES) . ' · ' . ($lang === 'ru' ? 'RU' : 'UZ') . ' · ' . ($phone ? 'телефон' : 'компьютер') . "\n\n"
             : ($c['thread'] ? '' : '<b>#' . $c['id'] . '</b> ');
+        $this->mid = 0;
         $error = $this->forward($key, $c, $head . htmlspecialchars($text, ENT_NOQUOTES), $s);
+        $c['msgs'][array_key_last($c['msgs'])]['m'] = $this->mid;
         $this->put($key, $c);
         $s = self::settings($this->storage);
         // Delivered to the common chat instead of a topic: the visitor is fine, the admin page says why.
@@ -172,7 +188,7 @@ final class Support
             }
             return (string) ($r['description'] ?? 'нет ответа от Telegram');
         }
-        $mid = (int) ($r['result']['message_id'] ?? 0);
+        $mid = $this->mid = (int) ($r['result']['message_id'] ?? 0);
         $this->index(function (array &$idx) use ($mid, $key) { $idx['msgs'][$mid] = $key; $idx['msgs'] = array_slice($idx['msgs'], -2000, null, true); });
         return '';
     }
@@ -180,6 +196,10 @@ final class Support
     /** A message from a group: /bind CODE from the admin page, or the operator's answer. */
     public function handle(array $u): void
     {
+        if (isset($u['message_reaction'])) {
+            $this->reaction($u['message_reaction']);
+            return;
+        }
         $m = $u['message'] ?? null;
         if (!is_array($m)) return;
         $chat = (int) ($m['chat']['id'] ?? 0);
@@ -213,6 +233,21 @@ final class Support
             return;
         }
         $c['msgs'][] = ['f' => 'o', 't' => $this->now, 'x' => mb_substr($text, 0, 3000)];
+        $c['read'] = count($c['msgs']);
+        $c['typing'] = 0;
+        $this->put($key, $c);
+    }
+
+    private function reaction(array $r): void
+    {
+        if ((int) ($r['chat']['id'] ?? 0) !== self::settings($this->storage)['chat_id']) return;
+        $mid = (int) ($r['message_id'] ?? 0);
+        $key = (string) $this->index(fn(array &$idx) => $idx['msgs'][$mid] ?? '');
+        if (!$mid || !($c = $this->conv($key))) return;
+        $i = array_search($mid, array_map(fn($m) => $m['m'] ?? 0, $c['msgs']), true);
+        $emoji = implode('', array_column($r['new_reaction'] ?? [], 'emoji'));
+        if ($i !== false && !empty($r['new_reaction'])) $c['read'] = max($c['read'] ?? 0, $i + 1);
+        $c['typing'] = str_contains($emoji, "\u{270D}") ? $this->now : 0;
         $this->put($key, $c);
     }
 
@@ -221,6 +256,9 @@ final class Support
     {
         $c = $this->conv(self::key($token));
         $new = array_filter(array_slice($c['msgs'] ?? [], max(0, $after)), fn($m) => $m['f'] === 'o');
-        return ['n' => count($c['msgs'] ?? []), 'msgs' => array_values(array_column($new, 'x'))];
+        $unread = array_filter(array_slice($c['msgs'] ?? [], $c['read'] ?? 0), fn($m) => $m['f'] === 'u');
+        return ['n' => count($c['msgs'] ?? []), 'msgs' => array_values(array_column($new, 'x')),
+            // shortcut: the writing-hand sign fades after 3 minutes, so a forgotten one does not "type" for ever.
+            'unread' => count($unread), 'typing' => $this->now - ($c['typing'] ?? 0) < 180];
     }
 }

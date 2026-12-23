@@ -230,6 +230,7 @@ function bot_page(array $config, Store $store, ?PDO $pdo, string $csrfToken, cal
             $h .= '<ol><li>В Telegram создайте группу только для себя и операторов.</li><li>В настройках группы включите «Темы».</li>'
                 . '<li>Добавьте @' . a_e($set['username']) . ' администратором с правом «Управление темами».</li>'
                 . '<li>' . ($s['bind_code'] !== '' ? 'Отправьте в группу: <code>/bind ' . a_e($s['bind_code']) . '</code>, потом обновите эту страницу.' : 'Нажмите кнопку ниже и отправьте в группу команду, которая появится.') . '</li></ol>'
+                . '<p class="muted">Реакция на сообщение посетителя (👀, 👍) покажет ему «прочитано», реакция ✍ покажет «печатает». Ваш ответ отмечает всё прочитанным.</p>'
                 . $form('bot-chat-code', '<p><button class="btn btn--blue">' . ($s['chat_id'] ? 'Подключить другую группу' : 'Получить код') . '</button></p>');
         }
         $h .= '</section><section class="card"><h2>Показ на сайте</h2>'
@@ -238,6 +239,7 @@ function bot_page(array $config, Store $store, ?PDO $pdo, string $csrfToken, cal
         $h .= '<div class="cols cols--2"><section class="card"><h2>Проверка соединения</h2>';
         if (!empty($_GET['check']) && $has) {
             $sup = new Support($config['storage'], fn(string $m, array $p) => Bot::api($set['token'], $m, $p));
+            $sup->hook($config['site_url'], $set['secret']);
             $h .= '<ul class="checks">';
             foreach ($sup->diagnose($config['site_url']) as [$ok, $what, $detail]) $h .= '<li>' . a_status($ok ? 'good' : 'bad', $what) . ' <span class="muted">' . a_e($detail) . '</span></li>';
             $h .= '</ul>';

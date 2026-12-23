@@ -561,6 +561,15 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
     let me = null, timer = 0;
     try { me = JSON.parse(localStorage.getItem('ab_chat') || 'null'); } catch (e) { me = null; }
     const keep = () => { try { localStorage.setItem('ab_chat', JSON.stringify(me)); } catch (e) {} };
+    // What the operator has seen: all of the visitor's messages but the last `unread`.
+    let typing = null;
+    const seen = (unread, writing) => {
+      const marks = $$('.ask__sent', log);
+      marks.forEach((s, i) => { const read = i < marks.length - unread; s.textContent = read ? '✓✓ ' + ask.dataset.read : '✓ ' + ask.dataset.sent; s.classList.toggle('is-read', read); });
+      if (writing && typing && typing.isConnected) { if (log.lastChild !== typing) log.append(typing); }
+      else if (writing) typing = bubble('a', '<small class="ask__who">' + esc(ask.dataset.typing) + '</small><span class="ask__dots"><i></i><i></i><i></i></span>');
+      else if (typing) { drop(typing); typing = null; }
+    };
     const poll = async () => {
       clearTimeout(timer);
       if (!line || !me || Date.now() - me.at > 864e5) return;
@@ -572,7 +581,9 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
             (j.msgs || []).forEach((t) => { operator(t); hist.push({ r: 'o', t }); });
             save();
             if (j.msgs.length && ask.hidden && hi) { hi.textContent = ask.dataset.answered; hi.hidden = false; }
+            if (j.msgs.length && typing) { drop(typing); typing = null; }
           }
+          seen(j.unread || 0, !!j.typing);
         } catch (e) {}
       }
       clearTimeout(timer);

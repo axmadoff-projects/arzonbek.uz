@@ -15,7 +15,7 @@ $up = json_decode((string) file_get_contents('php://input', false, null, 0, 1000
 // Always 200 from here: a failed update must not be sent again and again.
 try {
     // Groups are the operators' side of the site chat; the price bot itself talks only in private.
-    if (is_array($up) && in_array($up['message']['chat']['type'] ?? '', ['group', 'supergroup'], true)) {
+    if (is_array($up) && in_array(($up['message'] ?? $up['message_reaction'] ?? [])['chat']['type'] ?? '', ['group', 'supergroup'], true)) {
         (new Support($config['storage'], fn(string $m, array $p) => Bot::api($set['token'], $m, $p)))->handle($up);
     } elseif ($set['enabled'] && is_array($up) && ($pdo = Db::get($config))) {
         W::boot($config, 'uz');

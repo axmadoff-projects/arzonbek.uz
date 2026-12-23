@@ -82,6 +82,9 @@ final class Bot
     }
 
     /** Short id of a model: Telegram limits button data and start parameters to 64 bytes. */
+    /** message_reaction: the operator's marks under a visitor's message in the site chat group. */
+    public const UPDATES = ['message', 'callback_query', 'message_reaction'];
+
     /** Address of the Mini App. */
     public static function appUrl(string $lang, array $q = []): string
     {
@@ -93,7 +96,7 @@ final class Bot
     {
         $ui += self::UI;
         $url = rtrim($siteUrl, '/');
-        $r = self::api($token, 'setWebhook', ['url' => "$url/api/tg.php", 'secret_token' => $secret, 'allowed_updates' => ['message', 'callback_query']]);
+        $r = self::api($token, 'setWebhook', ['url' => "$url/api/tg.php", 'secret_token' => $secret, 'allowed_updates' => self::UPDATES]);
         if (empty($r['ok'])) return $r;
         $texts = [
             '' => [['Boshlash', 'Katalog', 'Kuzatayotganlarim'], "Qimmatga olmang! 🤝\nBir xil tovar do‘konlarda turli narxda turadi, farq ba’zan millionlab so‘m.\n\n🔍 Model nomi yoki havolani yuboring, eng arzonini topaman\n🔥 Eng foydali takliflarni ko‘rsataman\n🔔 Narx tushsa, darhol xabar beraman\n\nBepul, ro‘yxatdan o‘tishsiz. Boshlash tugmasini bosing 👇", 'Eng arzon narxni topaman va narx tushsa xabar beraman. Bepul.'],
