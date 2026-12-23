@@ -15,13 +15,6 @@ final class Channel
     /** Sections and budgets the TOP-5 goes through in turn. */
     private const TOPS = [['phones', 3000000], ['tv', 5000000], ['phones', 5000000], ['washer', 5000000], ['laptops', 8000000], ['fridge', 6000000], ['phones', 2000000], ['ac', 6000000], ['vacuum', 2000000], ['audio', 1000000]];
     private const REPEAT_DAYS = 14;
-    public const TITLE = 'Arzonbek | Eng arzon narxlar';
-    public const ABOUT = "Do‘konlardagi texnika narxlarini har kuni solishtiramiz: qayerda arzonligini aytamiz.\n\n🌐 arzonbek.uz\n🤖 Narx tushsa xabar: @arzonbek_uzbot";
-    /** The pinned first post of the channel. */
-    public const HELLO = "👋 <b>Arzonbek kanaliga xush kelibsiz!</b>\n\nBir xil tovar do‘konlarda turli narxda turadi. Biz solishtiramiz, siz ortiqcha to‘lamaysiz.\n\n"
-        . "<b>Kanalda har kuni:</b>\n🔥 Kun farqi: do‘konlar orasidagi eng katta farq\n⚔️ Duel: ikki model, qaysi biri yaxshi\n🏆 TOP-5: byudjetingizga mos modellar\n📉 Narxi haqiqatan tushgan tovarlar\n\n"
-        . "Kerakli modelni botdan qidiring va narx tushishini kuting 👇";
-
     public static function settings(string $storage): array
     {
         $f = "$storage/tgchannel.json";
@@ -186,29 +179,6 @@ final class Channel
     {
         foreach ($state['demo'] ?? [] as $id) $send('deleteMessage', ['chat_id' => $set['chat'], 'message_id' => $id]);
         unset($state['demo']);
-    }
-
-    /**
-     * Gives the channel its name, picture, description and pinned first post; run again it only refreshes them.
-     * @return string '' when done, else Telegram's words
-     */
-    public static function dress(string $chat, string $site, string $bot, array &$state, callable $send): string
-    {
-        $site = rtrim($site, '/');
-        $rows = array_merge($bot !== '' ? [[['text' => '🤖 Botda qidirish va kuzatish', 'url' => $bot]]] : [], [[['text' => '🌐 arzonbek.uz', 'url' => "$site/?utm_source=telegram"]]]);
-        $v = filemtime(__DIR__ . '/../assets/tg-channel.png');
-        $why = fn(array $r) => ($r['ok'] ?? false) || str_contains((string) ($r['description'] ?? ''), 'not modified') ? '' : (string) ($r['description'] ?? 'error');
-        foreach ([['setChatTitle', ['title' => self::TITLE]], ['setChatDescription', ['description' => self::ABOUT]],
-            ['setChatPhoto', ['photo' => new CURLFile(__DIR__ . '/../assets/tg-channel-avatar.png', 'image/png')]]] as [$method, $params]) {
-            if (($err = $why($send($method, ['chat_id' => $chat] + $params))) !== '') return $err;
-        }
-        $post = ['chat_id' => $chat, 'parse_mode' => 'HTML', 'reply_markup' => ['inline_keyboard' => $rows]];
-        // The post that is already pinned is rewritten, so the channel never gets two of them.
-        if (!empty($state['pin']) && $why($send('editMessageCaption', $post + ['message_id' => $state['pin'], 'caption' => self::HELLO])) === '') return '';
-        $r = $send('sendPhoto', $post + ['photo' => "$site/assets/tg-channel.png?v=$v", 'caption' => self::HELLO]);
-        if (($err = $why($r)) !== '') return $err;
-        $state['pin'] = (int) ($r['result']['message_id'] ?? 0);
-        return $why($send('pinChatMessage', ['chat_id' => $chat, 'message_id' => $state['pin'], 'disable_notification' => true]));
     }
 
     /** @return string '' when sent, else Telegram's words; $ids gets the message ids */

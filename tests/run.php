@@ -424,14 +424,8 @@ check($pp && str_contains($pp['text'], W::price(4600000)) && str_contains($pp['t
 $sent = [];
 (new Bot($bpdo, $fake))->broadcast(['product' => 'one', 'note' => '', 'uz' => 'x', 'ru' => '', 'button' => '', 'sent' => 0, 'failed' => 0, 'state' => 'run'], function (array $m) use (&$saved) { $saved = $m; });
 check($saved['sent'] > 0 && $saved['failed'] === 0 && array_unique(array_column($sent, 0)) === ['sendPhoto'], 'post: reaches bot users with the picture');
-// Channel look: name, picture, description, one pinned post that is rewritten next time.
-$sent = []; $st = [];
+$sent = [];
 $ok = function (string $m, array $p) use (&$sent) { $sent[] = [$m, $p]; return ['ok' => true, 'result' => ['message_id' => 7]]; };
-check(Channel::dress('@c', 'https://arzonbek.uz', 'https://t.me/b', $st, $ok) === '' && array_column($sent, 0) === ['setChatTitle', 'setChatDescription', 'setChatPhoto', 'sendPhoto', 'pinChatMessage'] && $st['pin'] === 7 && mb_strlen(Channel::ABOUT) <= 255 && mb_strlen(strip_tags(Channel::HELLO)) <= 1024, 'dress: the channel gets its look and a pinned post');
-$sent = [];
-check(Channel::dress('@c', 'https://arzonbek.uz', '', $st, $ok) === '' && array_column($sent, 0) === ['setChatTitle', 'setChatDescription', 'setChatPhoto', 'editMessageCaption'], 'dress: run again, no second post');
-check(Channel::dress('@c', 'https://arzonbek.uz', '', $st, fn() => ['ok' => false, 'description' => 'not enough rights']) === 'not enough rights', 'dress: Telegram refusal is passed on');
-$sent = [];
 Channel::publish(['text' => 'x', 'rows' => [], 'photos' => []], '@c', $ok);
 Channel::publish(['text' => 'x', 'rows' => [], 'photos' => []], '42', $ok);
 check(str_contains($sent[0][1]['text'], 'obuna') && $sent[1][1]['text'] === 'x', 'channel posts are signed, private ones are not');

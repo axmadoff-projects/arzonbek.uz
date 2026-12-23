@@ -7,7 +7,7 @@ const BOT_OK = ['bot-saved' => 'Бот подключён и включён. Н�
     'ui-saved' => 'Сохранено. Напишите боту /start, чтобы увидеть.', 'img-bad' => 'Картинка не подошла: нужен PNG или JPG до 2 МБ.', 'send-bad' => 'Напишите текст на узбекском и отметьте, что проверили его.',
     'send-busy' => 'Предыдущая рассылка ещё идёт.', 'send-off' => 'Сначала подключите и включите бота.', 'send-started' => 'Рассылка запущена, итог появится здесь через пару минут.',
     'ch-saved' => 'Настройки канала сохранены.', 'ch-bad' => 'Имя канала не похоже на настоящее: нужно @имя.', 'ch-sent' => 'Опубликовано в канале.', 'ch-empty' => 'Сейчас нечего публиковать этим типом: нет подходящих товаров.',
-    'ch-off' => 'Сначала подключите бота.', 'ch-sure' => 'Отметьте галочку подтверждения рядом с кнопкой.', 'ch-demo' => 'Пробные посты в канале. Посмотрите и при желании удалите их здесь же.', 'ch-cleared' => 'Пробные посты удалены.', 'ch-dressed' => 'Канал оформлен: название, аватар, описание и закреплённый пост.', 'ch-busy' => 'Канал сейчас занят публикацией, попробуйте через минуту.', 'ch-fail' => 'Telegram не принял (проверьте, что бот назначен администратором канала): ',
+    'ch-off' => 'Сначала подключите бота.', 'ch-sure' => 'Отметьте галочку подтверждения рядом с кнопкой.', 'ch-demo' => 'Пробные посты в канале. Посмотрите и при желании удалите их здесь же.', 'ch-cleared' => 'Пробные посты удалены.', 'ch-busy' => 'Канал сейчас занят публикацией, попробуйте через минуту.', 'ch-fail' => 'Telegram не принял (проверьте, что бот назначен администратором канала): ',
     'post-where' => 'Отметьте, куда отправить.', 'post-sent' => 'Отправлено. Пользователям бота пост уходит в течение пары минут.'];
 const BOT_ERR = ['bot-bad', 'bot-fail', 'img-bad', 'send-bad', 'send-busy', 'send-off', 'ch-bad', 'ch-empty', 'ch-off', 'ch-busy', 'ch-fail', 'post-where', 'ch-sure'];
 
@@ -145,15 +145,6 @@ function bot_action(string $act, array $config, Store $store, callable $log): ?a
         W::$lang = 'ru';
         $log($act === 'bot-demo' ? 'Канал: пробные посты отправлены' : 'Канал: пробные посты удалены');
         return ['channel', $err !== '' ? 'ch-fail|' . mb_substr($err, 0, 160) : ($act === 'bot-demo' ? 'ch-demo' : 'ch-cleared')];
-    }
-    if ($act === 'bot-dress') {
-        if ($set['token'] === '') return ['channel', 'ch-off'];
-        if (!($lock = Channel::lock($dir))) return ['channel', 'ch-busy'];
-        $state = $store->load('tgchannel_state') ?? [];
-        $err = Channel::dress(Channel::settings($dir)['chat'], $config['site_url'], $set['enabled'] && $set['username'] !== '' ? 'https://t.me/' . $set['username'] : '', $state, fn(string $m, array $p) => Bot::api($set['token'], $m, $p));
-        $store->save($state, 'tgchannel_state');
-        if ($err === '') $log('Канал: оформление обновлено');
-        return ['channel', $err === '' ? 'ch-dressed' : 'ch-fail|' . mb_substr($err, 0, 160)];
     }
     if ($act === 'bot-now') {
         $type = (string) ($_POST['post'] ?? '');
@@ -343,12 +334,6 @@ function bot_page(array $config, Store $store, ?PDO $pdo, string $csrfToken, cal
         $state = $store->load('tgchannel_state') ?? [];
         $types = array_diff_key(Channel::TYPES, ['drop' => 1]);
         $check = fn(string $f, bool $on, string $label) => '<label class="chk"><input type="checkbox" name="' . $f . '" value="1"' . ($on ? ' checked' : '') . '> ' . a_e($label) . '</label>';
-        $h .= '<section class="card"><h2>Оформление канала</h2><div class="split"><div class="tgpost"><p><img class="tgava" src="/assets/tg-channel-avatar.png" alt="Аватар канала" width="56" height="56"> <b>' . a_e(Channel::TITLE) . '</b></p>'
-            . '<p class="muted">' . nl2br(a_e(Channel::ABOUT)) . '</p><img src="/assets/tg-channel.png" alt="Картинка закреплённого поста"><p>' . nl2br(Channel::HELLO) . '</p></div>'
-            . '<div><p class="muted">Так канал будет выглядеть. Перед нажатием бот должен быть администратором канала с правами: изменять информацию, публиковать, редактировать и закреплять.</p>'
-            . '<form method="post" class="form">' . $csrf . '<input type="hidden" name="act" value="bot-dress">'
-            . '<label class="chk"><input type="checkbox" required> Поменять название, аватар и описание ' . a_e($ch['chat']) . ' и закрепить этот пост</label>'
-            . '<p><button class="btn btn--blue"' . ($has ? '' : ' disabled') . '>Оформить канал</button></p></form></div></div></section>';
         require_once __DIR__ . '/../app/Card.php';
         $pick = function (string $type, string $cur) {
             $o = '<label>Вид поста<select name="style[' . $type . ']">';
