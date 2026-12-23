@@ -5,6 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# The workflow token only needs to read the code.
+permissions:
+  contents: read
+
 concurrency:
   group: deploy-production
   cancel-in-progress: false
@@ -108,6 +112,8 @@ jobs:
           set -e
           cd "$1"
           mkdir -p storage
+          # Uploaded by early deploys; they list the libraries and are not needed on the server.
+          rm -f composer.json composer.lock
           [ -f storage/.htaccess ] || printf 'Require all denied\n' > storage/.htaccess
           mkdir -p media/p && touch storage/cron.log
           if [ "$(id -u)" = "0" ]; then chown -R "$2:$2" "$1"; fi
@@ -121,9 +127,9 @@ jobs:
             $RUN nohup "$PHP" cron/update.php >> storage/cron.log 2>&1 < /dev/null &
             echo "first price load started"
           else
-            NEW=$("$PHP" -r '$c = require "app/config.php"; $s = json_decode((string) @file_get_contents("storage/status.json"), true) ?: []; foreach ($c["stores"] as $k => $_) if (empty($s[$k]["ok"])) echo $k, " ";')
+            NEW=$($RUN "$PHP" -r '$c = require "app/config.php"; $s = json_decode((string) @file_get_contents("storage/status.json"), true) ?: []; foreach ($c["stores"] as $k => $_) if (empty($s[$k]["ok"])) echo $k, " ";')
             # A catalog kind that has never loaded (e.g. TVs) gets its first load too, after the stores (one update at a time).
-            KINDS=$("$PHP" -r '$c = require "app/config.php"; foreach ($c["kinds"] as $k => $kc) if ($k !== "phones" && !is_file("storage/" . $kc["file"] . ".json")) echo $k, " ";')
+            KINDS=$($RUN "$PHP" -r '$c = require "app/config.php"; foreach ($c["kinds"] as $k => $kc) if ($k !== "phones" && !is_file("storage/" . $kc["file"] . ".json")) echo $k, " ";')
             if [ -n "$NEW$KINDS" ]; then
               $RUN nohup sh -c "for S in $NEW; do '$PHP' cron/update.php --kind=phones --store=\$S; done; for K in $KINDS; do '$PHP' cron/update.php --kind=\$K; done" >> storage/cron.log 2>&1 < /dev/null &
               echo "first load started: $NEW $KINDS"

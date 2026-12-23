@@ -330,6 +330,9 @@ final class Shop
     /** Resizes an image (any GD format) to fit $max px on a white background and saves WebP. */
     public static function thumb(string $bin, string $file, int $max): bool
     {
+        // Size first: a tiny file can unpack into gigabytes.
+        $dim = @getimagesizefromstring($bin);
+        if (!$dim || $dim[0] > 6000 || $dim[1] > 6000) return false;
         $src = @imagecreatefromstring($bin);
         if (!$src) return false;
         $w = imagesx($src); $h = imagesy($src);

@@ -19,6 +19,9 @@ final class Support
     /** Spam brakes. Generous: mobile operators put many people behind one address. */
     public const PER_MINUTE = 20;
     public const ROOMS_PER_HOUR = 30;
+    public const PER_IP_MINUTE = 100;
+    /** A conversation that long is a flood, and its file is rewritten on every message. */
+    public const MAX_MSGS = 500;
     public const HOOK = 2;
     private int $mid = 0;
     private string $dir;
@@ -157,9 +160,20 @@ final class Support
         if (!$s['on'] || !$s['chat_id']) return 'off';
         $text = trim((string) preg_replace('~[\x00-\x08\x0B-\x1F]~', '', $text));
         if ($text === '' || !mb_check_encoding($text, 'UTF-8') || mb_strlen($text) > self::MAX) return 'text';
+        // One address cannot add up the brakes of many rooms.
+        $from = substr(hash('sha256', "ab-ip|$ip"), 0, 16);
+        $flood = $this->index(function (array &$idx) use ($from) {
+            foreach ($idx['hits'] ?? [] as $k => $times) if (max($times ?: [0]) <= $this->now - 60) unset($idx['hits'][$k]);
+            $times = array_values(array_filter($idx['hits'][$from] ?? [], fn($t) => $t > $this->now - 60));
+            if (count($times) >= self::PER_IP_MINUTE) return true;
+            $idx['hits'][$from] = array_merge($times, [$this->now]);
+            return false;
+        });
+        if ($flood) return 'slow';
         $key = self::key($token);
         $c = $this->conv($key);
         if ($c) {
+            if (count($c['msgs']) >= self::MAX_MSGS) return 'slow';
             if (count(array_filter($c['msgs'], fn($m) => $m['f'] === 'u' && $m['t'] > $this->now - 60)) >= self::PER_MINUTE) return 'slow';
         } else {
             $who = substr(hash('sha256', "ab-ip|$ip"), 0, 16);

@@ -260,7 +260,7 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
   // Catalog: filters live in the URL and are applied on the server. Old links with #brand=… become ?brand=….
   const ff = $('#filters');
   if (ff) {
-    if (/^#(brand|price|rom|all|mo|sort)=/.test(location.hash) && !location.search) location.replace(location.pathname + '?' + location.hash.slice(1));
+    if (/^#(brand|price|rom|all|mo|sort)=/.test(location.hash) && !location.search) location.replace(location.pathname.replace(/^\/+/, '/') + '?' + location.hash.slice(1));
     const submit = () => {
       // Empty fields stay out of the address.
       const q = new URLSearchParams();

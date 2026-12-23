@@ -65,6 +65,9 @@ final class Auth
     /** @return true|string true on success, otherwise an error message */
     public function login(string $password, string $ip): bool|string
     {
+        // One attempt at a time: parallel guesses would otherwise all read the same failure count.
+        $lock = @fopen($this->storage . '/admin_fails.lock', 'c');
+        if ($lock) flock($lock, LOCK_EX);
         $k = substr(hash('sha256', $ip), 0, 16);
         $fails = $this->fails();
         [$n, $since] = $fails[$k] ?? [0, 0];

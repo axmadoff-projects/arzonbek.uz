@@ -502,6 +502,12 @@ Support::clear($cd);
 check(Support::on($cd) && !glob("$cd/chat/*.json"), 'chat clear: conversations go, the group stays');
 Support::reset($cd);
 check(!Support::on($cd) && !glob("$cd/chat/*.json"), 'chat reset: group and conversations are forgotten');
+Support::save($cd, ['chat_id' => -100, 'forum' => true] + Support::settings($cd));
+$sp = new Support($cd, $tg, 2000000);
+$last = '';
+for ($i = 0; $i <= Support::PER_IP_MINUTE; $i++) $last = $sp->say(md5('r' . intdiv($i, 10)), 'x', '/', 'uz', false, '9.9.9.9');
+check($last === 'slow' && $sp->say(md5('other'), 'x', '/', 'uz', false, '8.8.8.8') === 'ok', 'chat: one address cannot flood through many rooms');
+Support::reset($cd);
 @unlink("$cd/chat/index.json"); @rmdir("$cd/chat"); rmdir($cd);
 
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";

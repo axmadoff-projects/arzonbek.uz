@@ -109,7 +109,9 @@ if ($sub === 'api/ask') {
     if (!Assistant::usable($set, $config['storage'])) $set['enabled'] = false;
     $pdo = Db::get($config);
     $day = (new DateTimeImmutable('now', new DateTimeZone('Asia/Tashkent')))->format('Y-m-d');
-    $vh = Db::visitor($config, $_SERVER, $day);
+    if (!$pdo) $set['enabled'] = false; // without the database nothing counts the spending
+    // The limit is by address alone: a script could change its browser name on every request.
+    $vh = Db::visitor($config, ['HTTP_USER_AGENT' => ''] + $_SERVER, $day);
     if ($why = Assistant::blocked($set, Assistant::usage($pdo, $day, $vh))) $reply(['error' => $why]);
     $t0 = microtime(true);
     $msgs = Assistant::history($in['h'] ?? []);
