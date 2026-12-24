@@ -20,7 +20,7 @@ final class Catalog
         $out = []; $seen = [];
         foreach ($items as $it) {
             $k = self::key($it['name'], $kind);
-            if ($k === null || $it['price'] < (in_array($kind, ['audio', 'speaker', 'watch', 'iron', 'hairdryer', 'kettle', 'blender', 'heater'], true) ? 50000 : 300000) || $it['price'] > ($kind === 'tv' ? 400000000 : 100000000)) continue; // a price in UZS, not a typo
+            if ($k === null || $it['price'] < (in_array($kind, ['phones', 'tv', 'tablets', 'laptops', 'ac', 'washer', 'fridge', 'vacuum', 'dishwasher', 'microwave', 'stove', 'hob', 'oven'], true) ? 300000 : 50000) || $it['price'] > ($kind === 'tv' ? 400000000 : 100000000)) continue; // a price in UZS, not a typo
             $offer = ['price' => $it['price'], 'url' => $it['url'], 'title' => $it['name'], 'avail' => $it['avail'], 'seen' => $now, 'colors' => 1, 'image' => $it['image'] ?? null];
             if (!empty($it['month']) && $it['month'] < $it['price']) $offer['month'] = (int) $it['month'];
             $prev = $out[$k['key']] ?? null;
@@ -43,7 +43,7 @@ final class Catalog
 
     public static function key(string $title, string $kind): ?array
     {
-        return match ($kind) { 'tv' => Shop::tvKey($title), 'tablets' => Shop::tabletKey($title), 'ac', 'washer', 'fridge', 'vacuum', 'microwave', 'dishwasher', 'stove', 'heater', 'iron', 'hairdryer', 'kettle', 'blender', 'hob', 'oven' => Shop::codeKey($title, $kind), 'audio', 'speaker', 'watch' => Shop::audioKey($title, $kind), 'laptops' => Shop::laptopKey($title), default => Shop::phoneKey($title) };
+        return match ($kind) { 'tv' => Shop::tvKey($title), 'tablets' => Shop::tabletKey($title), 'phones' => Shop::phoneKey($title), 'audio', 'speaker', 'watch' => Shop::audioKey($title, $kind), 'laptops' => Shop::laptopKey($title), default => Shop::codeKey($title, $kind) };
     }
 
     /** After a change of the matching rules: moves stored offers to the model their title belongs to now. */

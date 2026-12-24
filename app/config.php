@@ -362,7 +362,7 @@ $add = function (string $id, string $parser, string $page, string $base, int $ma
     }
 };
 // Left out after a trial run (no matchable model names there): Radius laptops and built-in appliances, Katta
-// Chegirma hairdryers, OpenShop heaters.
+// Chegirma hairdryers.
 // Radius and Katta Chegirma name goods in Russian, like Idea: the same word filters fit.
 $ru = [];
 foreach ($config['stores']['idea'] as $kind => $v) if (isset($config['kinds'][$kind])) $ru[$kind] = [$v['name_match'], $v['name_skip']];
@@ -382,25 +382,15 @@ $add('kattachegirma', 'parseIdea', '?page=%d', 'https://kattachegirma.uz/categor
 // Diskont: first page only (robots.txt closes "?").
 $add('diskont', 'parseIdea', '', 'https://diskont.uz/categories/%s/', 1,
     ['iron' => '132-utyugi', 'blender' => '148-blendery'], $ru);
-// OpenShop: its broad subcategories hold several sections, the Uzbek name tells them apart.
-$no = 'b/u|refurb|g\'ilof|chexol|ehtiyot qism';
-$uz = fn(string $yes, string $skip = ''): array => ["~$yes~iu", "~$no" . ($skip !== '' ? "|$skip" : '') . '~iu'];
-$big = '163-katta-maishiy-texnika'; $kitchen = '9-oshxona-texnikalari'; $home = '8-uy-uchun';
-$add('openshop', 'parseOpenshop', '&page=%d', 'https://openshop.uz/shop/subcategory/%s?lang=uz', 30, [
-    'tv' => $home, 'vacuum' => $home, 'iron' => [$home], 'washer' => $big, 'fridge' => $big, 'dishwasher' => $big, 'stove' => $big,
-    'hob' => $big, 'oven' => $big, 'ac' => [$big, '183-iqlim-texnikasi'],
-    'microwave' => [$kitchen, $big], 'kettle' => $kitchen, 'blender' => $kitchen, 'hairdryer' => '56-go-zallik-va-sog-lik',
-    'watch' => '187-aqlli-soatlar-va-brasletlar', 'speaker' => '170-naushnik-va-audio-jihozlar',
-], [
-    'tv' => $uz('televizor', 'kronshteyn|pult'), 'vacuum' => $uz('changyutgich|pylesos', 'filtr|qop'), 'iron' => $uz('dazmol|bug.lagich', 'taxta'),
-    'washer' => $uz('kir yuvish'), 'fridge' => $uz('muzlatgich|xolodilnik', 'vitrina'), 'dishwasher' => $uz('idish yuvish', 'vosita|tabletka'),
-    'stove' => $uz('plita', 'panel'), 'hob' => $uz('panel', 'duxovka'), 'oven' => $uz('duxovka|duxovoy|pech.*shkaf', 'mini|mikro|panel|plita'),
-    'ac' => $uz('konditsioner', 'mobil|portativ'),
-    'microwave' => $uz('mikroto|mikrovoln'), 'kettle' => $uz('choynak', 'choy damlash|termos|gaz'), 'blender' => $uz('blender', 'nasadka'),
-    'hairdryer' => $uz('\bfen\b|soch quritgich'), 'watch' => $uz('soat|watch|braslet', 'tasma|bolalar|himoya'),
-    'speaker' => $uz('kolonka|akustik', 'quloqchin|mikrofon'),
-]);
-// Hairdryers live on a category page, not a subcategory.
-$config['stores']['openshop']['hairdryer']['list'] = ['https://openshop.uz/shop/category/56-go-zallik-va-sog-lik?lang=uz'];
+// OpenShop: one narrow category per section (names are Uzbek, the category already says what it is).
+$os = [
+    'tv' => '30-televizorlar', 'ac' => '31-konditsionerlar', 'stove' => '32-elektr-va-gaz-plitalari', 'fridge' => '33-sovutgichlar',
+    'washer' => ['kir-yuvish-mashinalari', '1411-yarim-avtomat-kir-yuvish-mashinalari'], 'vacuum' => ['36-changyutgichlar', '1370-robot-changyutgichlar'],
+    'microwave' => '37-mikrotolqinli-pechlar', 'watch' => '25-aqlli-soatlar', 'speaker' => '1221-kolonkalar', 'dishwasher' => '1394-idish-yuvish-mashinalari',
+    'hob' => '1403-pishirish-panellari', 'oven' => '1215-pechlar', 'heater' => ['1230-isitgichlar', '1556-isitgichlar'],
+    'kettle' => '1289-elektr-choynaklar-va-termopotlar', 'blender' => '1270-blenderlar', 'iron' => '1291-dazmollar', 'hairdryer' => '1345-soch-quritgichlar',
+];
+$add('openshop', 'parseOpenshop', '&page=%d', 'https://openshop.uz/shop/subsubcategory/%s?lang=uz', 20, $os,
+    array_fill_keys(array_keys($os), ['~\d~u', '~b/u|refurb|g\'ilof|chexol|ehtiyot qism|filtr|nasadka|tasma|kronshteyn|pult~iu']));
 
-return $config;
+return (require __DIR__ . '/more_sections.php')($config);
