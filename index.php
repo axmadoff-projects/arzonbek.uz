@@ -256,6 +256,7 @@ switch ($page) {
         $filtered = $f['price'] !== '' || $f['rom'] !== '' || $f['all'] !== '' || $f['mo'] !== '' || $f['sort'] !== 'best' || $f['page'] > 1 || ($brandPage === null && $f['brand'] !== '');
         $sec = W::kindName(W::$kind); $secL = mb_strtolower($sec);
         $count = count(W::filtered(['page' => 1] + $f));
+        if (!W::$cat['products']) $filtered = true; // a section whose first prices are still being collected stays out of the index
         if ($brandPage !== null) {
             $title = W::t("$brandPage " . (W::$config['kinds'][W::$kind]['uz_of'] ?? $secL) . ' narxi | Arzonbek', "$sec $brandPage: цены в магазинах | Arzonbek");
             $desc = W::t("$count ta $brandPage modeli: do‘konlardagi narxlar, eng arzon narx va do‘konga havola.", "$count " . W::plural($count, 'модель', 'модели', 'моделей') . " $brandPage: цены в магазинах, самая низкая цена и ссылка на магазин.");

@@ -1639,7 +1639,7 @@ html{scroll-padding-top:80px}
 .pg-home .hero__m img{width:130px}
 .pg-home .top--home{padding:16px 20px 20px;margin-top:12px}
 .pg-home .top--home .top__head{margin-bottom:12px}
-.pg-home .top--home .top__prod img{height:190px;width:min(200px,100%)}
+@media (min-width:721px){.pg-home .top--home .top__prod img{height:190px;width:min(200px,100%)}}
 .pg-home .top--home .top__panel{gap:14px}
 .pg-home .tile7{padding:12px 8px 10px;gap:6px}.pg-home .tile7 img{width:60px;height:60px;padding:8px}
 .pg-home .tiles7{gap:10px}
@@ -1680,3 +1680,16 @@ html{scroll-padding-top:80px}
 
 /* sections shown by a product photo: photos are on white */
 .tile7 img:not([src$=".svg"]),.gnav__s img:not([src$=".svg"]),.gnav__a img:not([src$=".svg"]),.sec__img img:not([src$=".svg"]){background:#fff;border-radius:12px;padding:3px}
+/* Audit 12-24 */
+.stats--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.histbox .chart--wide{max-width:100%}
+@media (max-width:720px){.chart--wide{display:none}.histbox .chart text{font-size:18px}.histbox .stats--3{gap:6px}.histbox .stats--3 div{padding:8px 7px}.histbox .stats--3 b{font-size:12px;letter-spacing:-.01em}}
+@media (min-width:721px){.histbox .chart:not(.chart--wide){display:none}.histbox .chart--wide text{font-size:13px}}
+@media (min-width:721px) and (max-width:1100px){.tiles7.is-cut .tile7:nth-child(n+13){display:none}.m-more{display:block}}
+@media (min-width:1101px){.tiles7.is-cut .tile7:nth-child(n+22){display:none}.m-more:not(.m-more--sm){display:block}}
+@media (min-width:721px){.m-more{width:max-content;margin:14px auto 0;padding:0 28px;min-height:46px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font:inherit;font-weight:700;color:var(--blue-d);cursor:pointer}.m-more:hover{border-color:var(--blue)}}
+@media (max-width:720px){.hero .facts{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}.hero .facts li:nth-child(3){display:flex}.top--home .top__text{min-width:0}.top--home .top__name{font-size:20px}}
+.foot__col .foot__all{color:var(--blue-d)}
+/* the store badge inside an offer row is not a price */
+.off span.av{flex-direction:row;align-items:center;color:#fff}
+@media (min-width:761px) and (max-width:1560px){.foot__bot{padding-right:96px}}

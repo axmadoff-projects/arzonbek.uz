@@ -43,7 +43,7 @@ function v_dots(array $p): string
 }
 
 /** Lowest-price history chart (SVG), or null when there are fewer than 2 days. */
-function v_chart(string $key): ?string
+function v_chart(string $key, int $W = 640): ?string
 {
     $h = W::$hist[$key] ?? [];
     if (count($h) < 5) return null; // a line needs a few days to mean something
@@ -52,7 +52,7 @@ function v_chart(string $key): ?string
     $lo = min($vals); $hi = max($vals);
     if ($hi === $lo) { $lo = (int) ($lo * 0.97); $hi = (int) ($hi * 1.03); }
     $pad = ($hi - $lo) * 0.12; $lo -= $pad; $hi += $pad;
-    $W = 640; $H = 240; $L = 70; $R = 14; $T = 10; $B = 28;
+    $H = 240; $L = 84; $R = 14; $T = 10; $B = 28;
     $x = fn(int $i) => round($L + ($n === 1 ? 0 : $i * ($W - $L - $R) / ($n - 1)), 1);
     $y = fn(float $v) => round($T + ($hi - $v) * ($H - $T - $B) / ($hi - $lo), 1);
     $s = '';
@@ -67,7 +67,7 @@ function v_chart(string $key): ?string
     $pts = [];
     foreach ($vals as $i => $v) $pts[] = $x($i) . ' ' . $y($v);
     $s .= '<path class="min" pathLength="1" d="M' . implode(' L', $pts) . '"/><circle cx="' . $x($n - 1) . '" cy="' . $y($vals[$n - 1]) . '" r="6"/>';
-    return '<svg class="chart" viewBox="0 0 ' . $W . ' ' . $H . '" role="img" aria-label="' . e(W::t('Eng arzon narx tarixi', 'История минимальной цены')) . '">' . $s . '</svg>';
+    return '<svg class="chart' . ($W > 640 ? ' chart--wide' : '') . '" viewBox="0 0 ' . $W . ' ' . $H . '" role="img" aria-label="' . e(W::t('Eng arzon narx tarixi', 'История минимальной цены')) . '">' . $s . '</svg>';
 }
 
 /** Store price bars: one bar per store, the cheapest is green. Width is relative to the highest price. */
@@ -230,7 +230,7 @@ function v_home(): string
     if ($picks = v_home_picks()) $h .= '<section class="top top--home" aria-label="' . e(W::t('Bo‘limlar bo‘yicha tanlov', 'Выбор по разделам')) . '">' . v_showcase($picks) . '</section>';
 
     // Sections.
-    $h .= '<section class="wrap reveal sects" id="bolimlar">' . v_two(W::t('Bo‘limlar.', 'Разделы.'), W::t('Nima qidiryapsiz?', 'Что ищете?')) . '<div class="tiles7 is-cut">' . v_sections() . '</div><button type="button" class="m-more" data-more="#bolimlar .tiles7">' . e(W::t('Barcha bo‘limlar', 'Все разделы')) . '</button></section>';
+    $h .= '<section class="wrap reveal sects" id="bolimlar">' . v_two(W::t('Bo‘limlar.', 'Разделы.'), W::t('Nima qidiryapsiz?', 'Что ищете?')) . '<div class="tiles7 is-cut">' . v_sections() . '</div>' . (count($secs) > 8 ? '<button type="button" class="m-more' . (count($secs) <= 21 ? ' m-more--sm' : '') . '" data-more="#bolimlar .tiles7">' . e(W::t('Barcha bo‘limlar (' . count($secs) . ')', 'Все разделы (' . count($secs) . ')')) . '</button>' : '') . '</section>';
     $h .= v_ticker();
 
     // Where stores differ the most, a tab per section.
@@ -326,6 +326,9 @@ function v_category(array $f = [], bool $brandPage = false): string
     $f['page'] = min($f['page'], $pages);
     $total = count(W::$cat['products']);
     $secName = W::kindName(W::$kind);
+    if (!$total) return '<section class="wrap cathead"><h1 class="two">' . e($secName . '.') . ' <span>' . e(W::t('Narxlar yig‘ilmoqda.', 'Собираем цены.')) . '</span></h1>'
+        . '<p class="muted">' . e(W::t('Do‘konlardagi narxlar bir necha soatda shu yerda chiqadi.', 'Цены из магазинов появятся здесь через несколько часов.')) . '</p>'
+        . '<p><a class="pill pill--blue" href="' . W::url() . '#bolimlar">' . e(W::t('Boshqa bo‘limlar', 'Другие разделы')) . '</a></p></section>';
     $clean = $f['brand'] === '' && $f['price'] === '' && $f['rom'] === '' && $f['all'] === '' && $f['mo'] === '' && $f['sort'] === 'best' && $f['page'] === 1;
 
     // Facet counts: each filter counts with the other filters applied; empty values are hidden.
@@ -475,7 +478,7 @@ function v_product(string $key): string
     foreach ($rows as [$k, $v]) $h .= '<div><dt>' . e($k) . '</dt><dd>' . e((string) $v) . '</dd></div>';
     $h .= '</dl></aside></div></section>';
 
-    $chart = v_chart($key);
+    if ($chart = v_chart($key)) $chart .= v_chart($key, 1200);
     $hh = W::$hist[$key] ?? [];
     $h .= '<section class="wrap" id="tarix"><div>' . v_two(W::t('Narx tarixi.', 'История цены.'), W::t('Kunlar bo‘yicha.', 'По дням.')) . '<div class="histbox">';
     if ($chart) {
@@ -610,7 +613,7 @@ function v_stores(): string
     }
     uasort($rows, fn($a, $b) => $b[2] <=> $a[2]);
     $live = count(array_filter($rows, fn($r) => $r[2] > 0));
-    $nsec = count(W::$cats);
+    $nsec = count(W::sections());
     $h = '<section class="wrap pagehead"><nav class="crumbs"><a href="' . W::url() . '">' . e(W::t('Bosh sahifa', 'Главная')) . '</a> / ' . e(W::t('Do‘konlar', 'Магазины')) . '</nav>'
         . '<h1 class="two">' . e(W::t('Do‘konlar.', 'Магазины.')) . ' <span>' . e(W::t('Narxlar qayerdan olinadi.', 'Откуда берутся цены.')) . '</span></h1>'
         . '<div class="kpis"><div><b data-count="' . $live . '">' . $live . '</b><small>' . e(W::t('do‘kon ishlayapti', W::plural($live, 'магазин работает', 'магазина работают', 'магазинов работают'))) . '</small></div><div><b data-count="' . $nsec . '">' . $nsec . '</b><small>' . e(W::t('bo‘lim', W::plural($nsec, 'раздел', 'раздела', 'разделов'))) . '</small></div><div><b data-count="' . $total . '">' . $total . '</b><small>' . e(W::t('model', W::plural($total, 'модель', 'модели', 'моделей'))) . '</small></div><div><b>3 ' . e(W::t('soat', 'ч')) . '</b><small>' . e(W::t('yangilanish oralig‘i', 'интервал обновления')) . '</small></div></div></section>';
