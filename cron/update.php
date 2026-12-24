@@ -30,6 +30,7 @@ $lock = fopen($dir . '/update.lock', 'c');
 if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) { echo date('c') . " another update is running\n"; exit(0); }
 
 $store = new Store($dir);
+$seen = [];
 foreach ($config['kinds'] as $kind => $kc) {
 if (isset($opt['kind']) && $opt['kind'] !== $kind) continue;
 // Stores that sell this kind: phones use the store's own fields, other kinds a sub-array ('tv' => [...]).
@@ -65,11 +66,16 @@ foreach ($sources as $id => $s) {
             // Paged listing(s): read pages until one comes back empty.
             foreach ((array) $s['list'] as $li => $list) {
             if ($li) usleep($s['pause_ms'] * 1000);
-            $lastSig = null; $fails = 0;
+            $lastSig = null; $fails = 0; $cached = false;
             for ($n = 1; $n <= min($s['max_pages'], $limit); $n++) {
-                if ($n > 1) usleep($s['pause_ms'] * 1000);
+                if ($n > 1 && !$cached) usleep($s['pause_ms'] * 1000);
+                $cached = false;
                 try {
-                    $found = Shop::{$s['parser']}(Http::get($list . ($n > 1 ? sprintf($s['page'], $n) : ''), $config), $s['site']);
+                    $url = $list . ($n > 1 ? sprintf($s['page'], $n) : '');
+                    // Sections that share a listing read it once.
+                    if (!isset($seen[$url])) $seen[$url] = Shop::{$s['parser']}(Http::get($url, $config), $s['site']);
+                    else $cached = true;
+                    $found = $seen[$url];
                     // Some stores answer a page past the end with the last page again.
                     $sig = md5(implode('|', array_column($found, 'url')));
                     if ($sig === $lastSig) break;
