@@ -361,21 +361,22 @@ $add = function (string $id, string $parser, string $page, string $base, int $ma
             'name_match' => $match[$kind][0], 'name_skip' => $match[$kind][1], 'max_pages' => $max];
     }
 };
+// Left out after a trial run (no matchable model names there): Radius laptops and built-in appliances, Katta
+// Chegirma hairdryers, OpenShop heaters.
 // Radius and Katta Chegirma name goods in Russian, like Idea: the same word filters fit.
 $ru = [];
 foreach ($config['stores']['idea'] as $kind => $v) if (isset($config['kinds'][$kind])) $ru[$kind] = [$v['name_match'], $v['name_skip']];
 $add('radius', 'parseRadius', '?page=%d', 'https://radius.uz/ru/category/%s', 20, [
-    'laptops' => '2230-noutbuki', 'tablets' => '2268-planshety', 'audio' => '2275-naushniki', 'ac' => '1838-konditsionery',
+    'tablets' => '2268-planshety', 'audio' => '2275-naushniki', 'ac' => '1838-konditsionery',
     'washer' => '1843-stiralnye-mashiny', 'fridge' => '1847-kholodilniki', 'watch' => ['2258-smart-chasy', '2282-smart-chasy-apple-watch'],
-    'speaker' => '1807-besprovodnye-kolonki', 'vacuum' => '1844-pylesosy', 'dishwasher' => '1888-vstraivaemaia-tekhnika',
+    'speaker' => '1807-besprovodnye-kolonki', 'vacuum' => '1844-pylesosy',
     'microwave' => '1851-mikrovolnovye-pechi', 'stove' => '1849-gazovye-plity', 'heater' => '1846-obogrevateli', 'iron' => '1901-utiugi',
     'hairdryer' => '1933-feny', 'kettle' => '1975-elektrochainiki', 'blender' => '1782-blendery',
-    'hob' => '1888-vstraivaemaia-tekhnika', 'oven' => '1888-vstraivaemaia-tekhnika',
 ], $ru);
 $add('kattachegirma', 'parseIdea', '?page=%d', 'https://kattachegirma.uz/category/%s', 20, [
     'ac' => 'konder', 'washer' => 'kir-yuvish-mashinalari', 'fridge' => 'muzlatgich', 'vacuum' => 'changyutgichlar',
     'dishwasher' => 'idish-yuvish-mashinasi', 'microwave' => 'mikrotoqinli-pechlar', 'heater' => ['obogrevatel-maslyanyy', 'konvektor', 'isitgich'],
-    'iron' => 'dazmollar', 'hairdryer' => 'soch-quritgich', 'kettle' => 'elektr-choynaklar', 'blender' => 'blender',
+    'iron' => 'dazmollar', 'kettle' => 'elektr-choynaklar', 'blender' => 'blender',
     'hob' => 'varochnaya-panel', 'oven' => ['duxovka', 'vstraivaemaya-dukhovka'],
 ], ['microwave' => ['~микроволн|свч~iu', '~б/у|восстановл|уценк|встраив~iu']] + $ru);
 // Diskont: first page only (robots.txt closes "?").
@@ -387,14 +388,14 @@ $uz = fn(string $yes, string $skip = ''): array => ["~$yes~iu", "~$no" . ($skip 
 $big = '163-katta-maishiy-texnika'; $kitchen = '9-oshxona-texnikalari'; $home = '8-uy-uchun';
 $add('openshop', 'parseOpenshop', '&page=%d', 'https://openshop.uz/shop/subcategory/%s?lang=uz', 30, [
     'tv' => $home, 'vacuum' => $home, 'iron' => [$home], 'washer' => $big, 'fridge' => $big, 'dishwasher' => $big, 'stove' => $big,
-    'hob' => $big, 'oven' => $big, 'ac' => [$big, '183-iqlim-texnikasi'], 'heater' => '183-iqlim-texnikasi',
+    'hob' => $big, 'oven' => $big, 'ac' => [$big, '183-iqlim-texnikasi'],
     'microwave' => [$kitchen, $big], 'kettle' => $kitchen, 'blender' => $kitchen, 'hairdryer' => '56-go-zallik-va-sog-lik',
     'watch' => '187-aqlli-soatlar-va-brasletlar', 'speaker' => '170-naushnik-va-audio-jihozlar',
 ], [
     'tv' => $uz('televizor', 'kronshteyn|pult'), 'vacuum' => $uz('changyutgich|pylesos', 'filtr|qop'), 'iron' => $uz('dazmol|bug.lagich', 'taxta'),
     'washer' => $uz('kir yuvish'), 'fridge' => $uz('muzlatgich|xolodilnik', 'vitrina'), 'dishwasher' => $uz('idish yuvish', 'vosita|tabletka'),
     'stove' => $uz('plita', 'panel'), 'hob' => $uz('panel', 'duxovka'), 'oven' => $uz('duxovka|duxovoy|pech.*shkaf', 'mini|mikro|panel|plita'),
-    'ac' => $uz('konditsioner', 'mobil|portativ'), 'heater' => $uz('isitgich|obogrevatel|konvektor|radiator', 'suv|konditsioner'),
+    'ac' => $uz('konditsioner', 'mobil|portativ'),
     'microwave' => $uz('mikroto|mikrovoln'), 'kettle' => $uz('choynak', 'choy damlash|termos|gaz'), 'blender' => $uz('blender', 'nasadka'),
     'hairdryer' => $uz('\bfen\b|soch quritgich'), 'watch' => $uz('soat|watch|braslet', 'tasma|bolalar|himoya'),
     'speaker' => $uz('kolonka|akustik', 'quloqchin|mikrofon'),
