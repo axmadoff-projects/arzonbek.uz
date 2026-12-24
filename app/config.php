@@ -19,8 +19,8 @@ $config = [
         'tv-audio' => ['uz' => 'TV va audio', 'ru' => 'ТВ и аудио'],
         'kompyuter' => ['uz' => 'Kompyuterlar', 'ru' => 'Компьютеры'],
         'maishiy' => ['uz' => 'Maishiy texnika', 'ru' => 'Бытовая техника'],
-        'iqlim' => ['uz' => 'Iqlim texnikasi', 'ru' => 'Климат'],
-        'oshxona' => ['uz' => 'Oshxona texnikasi', 'ru' => 'Для кухни'],
+        'iqlim' => ['uz' => 'Iqlim', 'ru' => 'Климат'],
+        'oshxona' => ['uz' => 'Oshxona', 'ru' => 'Для кухни'],
     ],
     'kinds' => [
         // dim: what tells variants apart (mem = built-in memory, inch = screen size). word: search word for the section.

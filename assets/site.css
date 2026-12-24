@@ -1355,8 +1355,8 @@ a.soc__a:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(20,20,43,.
   .gnav__p{display:none}
 }
 @media (prefers-reduced-motion:reduce){.subnav__in::before{transition:none}.gnav__dd{animation:none!important}}
-@media (min-width:721px) and (max-width:1365px){.subnav .live{display:none}}
-@media (min-width:721px) and (max-width:1240px){.subnav__in{flex-wrap:wrap;justify-content:center}}
+@media (min-width:721px) and (max-width:1599px){.subnav .live{display:none}}
+@media (min-width:721px){.subnav__in{flex-wrap:wrap;justify-content:center}}
 @media (min-width:721px) and (max-width:1100px){.gnav__a img{display:none}.gnav__a{padding:0 10px;font-size:13px}}
 .gnav__p{font-style:normal}
 @media (min-width:721px){.gnav__dd:has(> :nth-child(5)){grid-template-columns:repeat(2,minmax(240px,max-content))}} /* big groups become a two-column panel */
@@ -1677,3 +1677,6 @@ html{scroll-padding-top:80px}
 .totop:hover{background:var(--blue);border-color:var(--blue);color:#fff}
 .totop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:760px){.iconbtn--list{display:none}.totop{left:10px;bottom:78px;width:42px;height:42px}.pg-product .totop{bottom:146px}}
+
+/* sections shown by a product photo: photos are on white */
+.tile7 img:not([src$=".svg"]),.gnav__s img:not([src$=".svg"]),.gnav__a img:not([src$=".svg"]),.sec__img img:not([src$=".svg"]){background:#fff;border-radius:12px;padding:3px}

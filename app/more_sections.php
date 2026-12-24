@@ -8,8 +8,8 @@ declare(strict_types=1);
 
 return static function (array $config): array {
     $config['groups'] += [
-        'gozallik' => ['uz' => 'Go‘zallik texnikasi', 'ru' => 'Красота и уход'],
-        'asboblar' => ['uz' => 'Asbob va avto', 'ru' => 'Инструменты и авто'],
+        'gozallik' => ['uz' => 'Go‘zallik', 'ru' => 'Красота'],
+        'asboblar' => ['uz' => 'Asboblar', 'ru' => 'Инструменты'],
     ];
     // Where each store keeps a section. t: word in Texnomart's category address (sitemap), a: Alif category,
     // i: Idea id, r: Radius id, k: Katta Chegirma slug, o: OpenShop id, d: Diskont id, w: Russian word that picks
@@ -24,13 +24,11 @@ return static function (array $config): array {
         'webcam' => ['kompyuter', 'Veb-kameralar', 'Веб-камеры', 'veb-kamera', 'веб-камера', ['t' => 'veb-kamery', 'i' => '230-veb-kamery', 'r' => '2228-veb-kamery-2', 'k' => 'veb-kamery', 'o' => '1273-veb-kameralar']],
         'powerbank' => ['gadjetlar', 'Powerbanklar', 'Внешние аккумуляторы', 'powerbank', 'внешний аккумулятор', ['t' => 'vneshnie-akkumulyatory', 'i' => '113-powerbank', 'r' => '2260-vneshnie-akkumuliatory', 'o' => '1-tashqi-akkumulyatorlar-power-banklar']],
         'soundbar' => ['tv-audio', 'Saundbarlar', 'Саундбары', 'saundbar', 'саундбар', ['t' => 'saundbar', 'o' => '1501-soundbarlar']],
-        'projector' => ['tv-audio', 'Proyektorlar', 'Проекторы', 'proyektor', 'проектор', ['t' => 'proektor', 'o' => '1227-proektorlar']],
         'freezer' => ['maishiy', 'Muzlatish kameralari', 'Морозильники', 'muzlatish kamerasi', 'морозильник', ['t' => 'morozilni|morozilnye-kamery', 'i' => '216-morozilniki', 'k' => 'morozilnik', 'o' => '34-muzlatgichlar', 'd' => '127-morozilnik']],
         'dryer' => ['maishiy', 'Kir quritish mashinalari', 'Сушильные машины', 'kir quritish mashinasi', 'сушильная машина', ['t' => 'sushilnye-mashiny', 'i' => '164-sushilki', 'k' => 'kir-quritish-mashinasi', 'o' => '1567-kir-quritish-mashinalari']],
         'steamer' => ['maishiy', 'Bug‘ dazmollari', 'Отпариватели', 'bug‘ dazmoli', 'отпариватель', ['t' => 'otparivatel|parogenerator', 'i' => ['125-otparivatel', '235-parogeneratory'], 'r' => '1989-otparivatel', 'k' => 'buglagich-otparivatel', 'o' => '1288-bug-dazmol-va-bug-generatorlar', 'd' => '133-otparivateli']],
         'sewing' => ['maishiy', 'Tikuv mashinalari', 'Швейные машины', 'tikuv mashinasi', 'швейная машина', ['t' => 'shvejn', 'i' => '101-shvejnaya-mashina', 'r' => '1987-shveinaia-mashinka', 'o' => '1443-tikuvchilik-uskunalari']],
         'waterheater' => ['iqlim', 'Suv isitgichlar', 'Водонагреватели', 'suv isitgich', 'водонагреватель', ['t' => 'vodonagrevatel', 'i' => '13-vodonagrevateli', 'k' => 'suv-isitgichlar', 'o' => '1377-suv-isitgichlari']],
-        'fan' => ['iqlim', 'Ventilyatorlar', 'Вентиляторы', 'ventilyator', 'вентилятор', ['t' => 'ventilyator', 'i' => '120-ventilyatory', 'k' => 'ventilyator', 'o' => '1295-ventilyatorlar']],
         'humidifier' => ['iqlim', 'Havo namlagichlar', 'Увлажнители воздуха', 'havo namlagich', 'увлажнитель', ['t' => 'uvlazhnitel', 'i' => '16-uvlazhnitel-vozduha', 'r' => '1845-uvlazhniteli-vozdukha', 'k' => 'havo-namlagich', 'o' => '1349-havo-namlantirgichlar']],
         'purifier' => ['iqlim', 'Havo tozalagichlar', 'Очистители воздуха', 'havo tozalagich', 'очиститель воздуха', ['t' => 'ochistitel', 'a' => 'ochistiteli-vozduha', 'i' => '211-ochistiteli-vozduha', 'r' => '2030-ochistiteli-vozdukha', 'k' => 'xavo-tozalagich', 'o' => '1371-havo-tozalagichlar']],
         'cooler' => ['oshxona', 'Suv kulerlari', 'Кулеры для воды', 'suv kuleri', 'кулер', ['t' => 'kulery-dlya-vody', 'i' => '171-kulery', 'r' => '1855-kulery-dlia-vody', 'k' => 'kuller', 'o' => '35-suv-uchun-kulerlar', 'd' => '135-kulery']],
@@ -52,7 +50,6 @@ return static function (array $config): array {
         'drill' => ['asboblar', 'Drel va shurupovertlar', 'Дрели и шуруповёрты', 'drel', 'дрель', ['t' => 'drel|shurupovert', 'i' => ['167-drel', '192-shurupoverty'], 'o' => ['1355-drellar', '1358-simsiz-tornavidalar']]],
         'grinder' => ['asboblar', 'Bolgarkalar', 'Болгарки', 'bolgarka', 'болгарка', ['t' => 'bolgark', 'i' => '168-bolgarka', 'o' => '1357-bolgarkalar-burchakli-silliqlash-mashinalari']],
         'perforator' => ['asboblar', 'Perforatorlar', 'Перфораторы', 'perforator', 'перфоратор', ['t' => 'perforator', 'i' => '166-pervorator', 'o' => '1359-perforatorlar']],
-        'dashcam' => ['asboblar', 'Videoregistratorlar', 'Видеорегистраторы', 'videoregistrator', 'видеорегистратор', ['t' => 'videoregistrator', 'i' => '176-videoregistratory', 'o' => '1498-videoregistratorlar']],
     ];
     $skip = '~б/у|восстановл|уценк|b/u|refurb|чехол|g\'ilof|chexol|сумк|картридж|запчаст|насадк|мешк|кронштейн|пульт~iu';
     // [store key, store id, listing address, parser, page suffix, max pages]
@@ -77,5 +74,11 @@ return static function (array $config): array {
                 'name_match' => $s === 'a' && isset($at['w']) ? '~' . $at['w'] . '~iu' : '~\d~u', 'name_skip' => $skip, 'max_pages' => $max];
         }
     }
+    // Trial run of 12-24: these listings have no model codes at all, so they would only show as errors in the admin.
+    foreach (['router' => ['kattachegirma'], 'webcam' => ['radius'], 'powerbank' => ['openshop'], 'dryer' => ['idea'], 'sewing' => ['radius'],
+        'humidifier' => ['kattachegirma'], 'purifier' => ['radius'], 'cooler' => ['radius'], 'meatgrinder' => ['alifshop'], 'multicooker' => ['kattachegirma'],
+        'mixer' => ['alifshop'], 'minioven' => ['radius', 'diskont'], 'epilator' => ['kattachegirma'], 'scales' => ['kattachegirma'], 'drill' => ['idea'],
+        'grinder' => ['texnomart', 'idea'], 'perforator' => ['idea'], 'heater' => ['openshop']] as $kind => $ids)
+        foreach ($ids as $id) unset($config['stores'][$id][$kind]);
     return $config;
 };

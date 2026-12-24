@@ -334,7 +334,15 @@ final class W
                 $b = Catalog::best($p);
                 if ($b && $b[1]['avail'] && ($from === 0 || $b[1]['price'] < $from)) $from = $b[1]['price'];
             }
-            $out[$kind] = ['name' => self::kindName($kind), 'url' => self::url($kc['list']), 'ph' => self::asset($kc['ph']), 'group' => $kc['group'],
+            // Sections without a drawing show their most widely sold product (not the text-filled photos of some stores).
+            $pic = self::asset($kc['ph']);
+            if ($kc['ph'] === 'img/box.svg') {
+                $best = -1;
+                foreach ($prods as $p) if (count($p['offers']) > $best && ($b = Catalog::best($p)) && !in_array($b[0], self::$config['home_photo_skip'] ?? [], true) && !empty($p['image'])) {
+                    if (str_starts_with($src = self::src($p), '/media/')) { $best = count($p['offers']); $pic = $src; } // our own thumbnails only
+                }
+            }
+            $out[$kind] = ['name' => self::kindName($kind), 'url' => self::url($kc['list']), 'ph' => $pic, 'group' => $kc['group'],
                 'count' => count($prods), 'shared' => $shared, 'from' => $from, 'stores' => count($stores), 'brands' => $brands];
         }
         $pos = array_flip(array_keys(self::$config['kinds'])); // without an admin order: the order of the config
