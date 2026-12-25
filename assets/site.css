@@ -1353,9 +1353,11 @@ a.soc__a:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(20,20,43,.
   .gnav__p{display:none}
 }
 @media (prefers-reduced-motion:reduce){.subnav__in::before{transition:none}.gnav__dd{animation:none!important}}
-@media (min-width:721px) and (max-width:1599px){.subnav .live{display:none}}
-@media (min-width:721px){.subnav__in{flex-wrap:wrap;justify-content:center}}
-@media (min-width:721px) and (max-width:1100px){.gnav__a img{display:none}.gnav__a{padding:0 10px;font-size:13px}}
+/* the section menu is always one row: parts of each item give way as the screen narrows */
+@media (min-width:721px){.subnav__in{flex-wrap:nowrap;justify-content:center}.subnav .live{display:none}}
+@media (min-width:721px) and (max-width:1279px){.gnav__a img{display:none}.gnav__a{padding:0 10px}}
+@media (min-width:721px) and (max-width:1100px){.gnav__a{font-size:13px}}
+@media (min-width:721px) and (max-width:939px){.subnav__in{gap:0;justify-content:space-between}.gnav__a{padding:0 4px;font-size:12px}.gnav__a svg{display:none}}
 .gnav__p{font-style:normal}
 @media (min-width:721px){.gnav__dd:has(> :nth-child(5)){grid-template-columns:repeat(2,minmax(240px,max-content))}} /* big groups become a two-column panel */
 /* phones: compact list rows instead of tall cards, tighter headings and spacing */
@@ -1719,3 +1721,4 @@ html{scroll-padding-top:80px}
 #list .dots{display:none}
 }
 @media (max-width:720px){#list .card{min-height:100px;grid-template-columns:80px minmax(0,1fr)}#list .card__img{height:80px}#list .card__img img{max-height:70px}#list .dots{display:none}}
+#main.is-loading{opacity:.55;transition:opacity .15s .1s;cursor:progress}

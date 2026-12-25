@@ -257,39 +257,75 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
     if (img.tagName === 'IMG' && img.dataset.ph && img.src.indexOf(img.dataset.ph) < 0) img.src = img.dataset.ph;
   }, true);
 
-  // Catalog: filters live in the URL and are applied on the server. Old links with #brand=… become ?brand=….
-  const ff = $('#filters');
-  if (ff) {
+  // Catalog: filters live in the URL and are applied on the server; the page body is swapped in without a reload.
+  // Without JS (or if the request fails) the same links and form load the page as usual. Old links with #brand=… become ?brand=….
+  const main = $('#main');
+  if ($('#filters')) {
     if (/^#(brand|price|rom|all|mo|sort)=/.test(location.hash) && !location.search) location.replace(location.pathname.replace(/^\/+/, '/') + '?' + location.hash.slice(1));
-    const submit = () => {
-      // Empty fields stay out of the address.
-      const q = new URLSearchParams();
-      new FormData(ff).forEach((v, k) => { if (v !== '' && !(k === 'sort' && v === 'price')) q.set(k, v); });
-      location.href = ff.getAttribute('action') + (q.toString() ? '?' + q : '');
+    const ready = () => {
+      const f = $('#filters');
+      if (f) f.classList.add('is-auto');
+      const a = $('.chips--nav [aria-current=true]');
+      if (a && a.previousElementSibling) a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 16;
     };
-    ff.addEventListener('change', submit);
-    ff.addEventListener('submit', (ev) => { ev.preventDefault(); submit(); });
-    ff.classList.add('is-auto');
-    const fb = $('[data-fsheet]');
-    if (fb) fb.addEventListener('click', () => { const open = ff.classList.toggle('is-open'); fb.setAttribute('aria-expanded', String(open)); });
+    let turn = 0, shown = location.pathname + location.search;
+    const go = (url, push) => {
+      const mine = ++turn;
+      const open = !!$('#filters.is-open');
+      main.classList.add('is-loading');
+      fetch(url).then((r) => { if (!r.ok) throw new Error(); return r.text(); }).then((html) => {
+        if (mine !== turn) return; // a newer choice is on its way
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        main.innerHTML = doc.getElementById('main').innerHTML;
+        document.title = doc.title;
+        if (push) history.pushState(null, '', url);
+        shown = location.pathname + location.search;
+        $$('.reveal', main).forEach((el) => el.classList.add('in'));
+        dropdowns(main);
+        ready();
+        if (open && $('#filters')) { $('#filters').classList.add('is-open'); $('[data-fsheet]').setAttribute('aria-expanded', 'true'); }
+        render();
+        const list = $('#list');
+        if (list && list.getBoundingClientRect().top < 0) list.scrollIntoView();
+        main.classList.remove('is-loading');
+      }).catch(() => { location.href = url; });
+    };
+    const submit = (ff) => {
+      // Empty fields and the default order stay out of the address.
+      const q = new URLSearchParams();
+      new FormData(ff).forEach((v, k) => { if (v !== '' && !(k === 'sort' && v === 'best')) q.set(k, v); });
+      go(ff.getAttribute('action') + (q.toString() ? '?' + q : ''), true);
+    };
+    main.addEventListener('change', (ev) => { const f = ev.target.closest('#filters'); if (f) submit(f); });
+    main.addEventListener('submit', (ev) => { if (ev.target.id === 'filters') { ev.preventDefault(); submit(ev.target); } });
+    main.addEventListener('click', (ev) => {
+      if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      const sheet = ev.target.closest('[data-fsheet]');
+      if (sheet) { sheet.setAttribute('aria-expanded', String($('#filters').classList.toggle('is-open'))); return; }
+      const more = ev.target.closest('#more');
+      if (!more) {
+        const a = ev.target.closest('.chips--nav a, .chips--links a, .qsort a, .fsel a, .pager a');
+        if (a) { ev.preventDefault(); go(a.getAttribute('href'), true); }
+        return;
+      }
+      ev.preventDefault();
+      if (more.classList.contains('is-busy')) return;
+      more.classList.add('is-busy');
+      const u = new URL(more.href, location.href);
+      u.searchParams.set('part', '1');
+      fetch(u, { headers: { Accept: 'application/json' } }).then((r) => r.json()).then((d) => {
+        if (!more.isConnected) return; // the filters changed meanwhile
+        $('#list').insertAdjacentHTML('beforeend', d.html);
+        render();
+        history.replaceState(null, '', more.getAttribute('href'));
+        shown = location.pathname + location.search;
+        if (d.next) { more.href = d.next; $('span', more).textContent = `${Math.min(24, d.left)} / ${d.left}`; more.classList.remove('is-busy'); } else more.parentNode.remove();
+        const pg = $('.pager'); if (pg) pg.hidden = true;
+      }).catch(() => { location.href = more.href; });
+    });
+    addEventListener('popstate', () => { if (location.pathname + location.search !== shown) go(location.pathname + location.search, false); });
+    ready();
   }
-  const acb = $('.chips--nav [aria-current=true]');
-  if (acb && acb.previousElementSibling) acb.parentNode.scrollLeft = acb.offsetLeft - acb.parentNode.offsetLeft - 16;
-  const more = $('#more');
-  if (more) more.addEventListener('click', (ev) => {
-    ev.preventDefault();
-    if (more.classList.contains('is-busy')) return;
-    more.classList.add('is-busy');
-    const u = new URL(more.href, location.href);
-    u.searchParams.set('part', '1');
-    fetch(u, { headers: { Accept: 'application/json' } }).then((r) => r.json()).then((d) => {
-      $('#list').insertAdjacentHTML('beforeend', d.html);
-      render();
-      history.replaceState(null, '', more.getAttribute('href'));
-      if (d.next) { more.href = d.next; $('span', more).textContent = `${Math.min(24, d.left)} / ${d.left}`; more.classList.remove('is-busy'); } else more.parentNode.remove();
-      const pg = $('.pager'); if (pg) pg.hidden = true;
-    }).catch(() => { location.href = more.href; });
-  });
 
   // "/" focuses the search from anywhere.
   document.addEventListener('keydown', (ev) => {
@@ -443,7 +479,7 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
 
   // Dropdowns: the native <select> stays (forms, no-JS), a styled list is drawn over it.
   const closeAll = () => $$('.dd.is-open').forEach((d) => { $('.dd__list', d).hidden = true; d.classList.remove('is-open'); $('.dd__btn', d).setAttribute('aria-expanded', 'false'); });
-  $$('select').forEach((sel) => {
+  const dropdowns = (root) => $$('select', root).forEach((sel) => {
     const wrap = document.createElement('div');
     wrap.className = 'dd';
     const btn = document.createElement('button');
@@ -495,6 +531,7 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
     wrap.append(sel, btn, ul);
     sync();
   });
+  dropdowns(document);
   document.addEventListener('click', (ev) => { if (!ev.target.closest('.dd')) closeAll(); });
 
   // Compare: only differences.

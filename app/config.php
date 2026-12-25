@@ -15,10 +15,10 @@ $config = [
     // Catalog kinds: storage files and URL paths. Phones read the store's own fields below, TVs its 'tv' sub-array.
     // Catalog groups (menu "Katalog", home, footer). A group shows only when one of its sections has products.
     'groups' => [
-        'gadjetlar' => ['uz' => 'Smartfon va gadjetlar', 'ru' => 'Смартфоны и гаджеты'],
+        'gadjetlar' => ['uz' => 'Smartfonlar', 'ru' => 'Смартфоны'],
         'tv-audio' => ['uz' => 'TV va audio', 'ru' => 'ТВ и аудио'],
         'kompyuter' => ['uz' => 'Kompyuterlar', 'ru' => 'Компьютеры'],
-        'maishiy' => ['uz' => 'Maishiy texnika', 'ru' => 'Бытовая техника'],
+        'maishiy' => ['uz' => 'Uy uchun', 'ru' => 'Для дома'],
         'iqlim' => ['uz' => 'Iqlim', 'ru' => 'Климат'],
         'oshxona' => ['uz' => 'Oshxona', 'ru' => 'Для кухни'],
     ],
