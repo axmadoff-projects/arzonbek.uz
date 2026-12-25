@@ -8,7 +8,7 @@ Plain PHP 8.3, no framework, no build. Same layout as kurstoday.uz.
 - `app/Shop.php`: parsers (sitemap, schema.org ItemList/Product) and phone model keys; `app/Catalog.php`: merging stores, best offer, price history
 - `app/Web.php`, `app/views.php`, `app/layout.php`: pages; `assets/site.css`, `assets/site.js`
 - `cron/update.php`: reads stores from `app/config.php` (robots.txt respected, plain User-Agent, pauses), writes `storage/phones.json`, `storage/history.json`, thumbnails in `media/p/`
-- Deploy: push to `main` -> `.github/workflows/deploy.yml` (tests, rsync, cron `# arzonbek-prices` every 3 hours)
+- Deploy: push to `main` -> `.github/workflows/deploy.yml` (tests, rsync, cron `# arzonbek-prices` every hour)
 
 Stores: Texnomart (category pages, JSON-LD). Asaxiy, Mediapark, Olcha, Uzum answer with a Cloudflare challenge: not read, a partner feed is needed.
 

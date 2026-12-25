@@ -2,7 +2,7 @@
 /**
  * Reads prices of every catalog kind (phones, TVs) from the stores in app/config.php and updates storage/<kind file>.json + its history.
  * A full run reads all stores at once (one --child process per store, each keeping its own pause between pages), then does
- * thumbnails, history and the database. Cron (installed by deploy): every 3 hours. Usage: php8.3 cron/update.php [--kind=phones|tv] [--store=texnomart] [--limit=N] [--no-thumbs]
+ * thumbnails, history and the database. Cron (installed by deploy): every hour. Usage: php8.3 cron/update.php [--kind=phones|tv] [--store=texnomart] [--limit=N] [--no-thumbs]
  */
 declare(strict_types=1);
 

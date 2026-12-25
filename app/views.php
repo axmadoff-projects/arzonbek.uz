@@ -281,7 +281,7 @@ function v_home(): string
         $h .= '<a href="' . W::url('dokonlar/') . '#' . e($sid) . '">' . W::av($sid) . '<span><b>' . e($st['name']) . '</b><small>' . e(W::t($n . ' ta model', $n . ' ' . W::plural($n, 'модель', 'модели', 'моделей'))) . '</small></span></a>';
     }
     $h .= '</div><ul class="trust__facts">'
-        . '<li><b>' . e(W::t('Har 3 soatda', 'Каждые 3 часа')) . '</b>' . e(W::t('narxlar qayta tekshiriladi, har bir narx yonida vaqti yozilgan.', 'цены проверяются заново, у каждой цены указано время.')) . '</li>'
+        . '<li><b>' . e(W::t('Har soatda', 'Каждый час')) . '</b>' . e(W::t('narxlar qayta tekshiriladi, har bir narx yonida vaqti yozilgan.', 'цены проверяются заново, у каждой цены указано время.')) . '</li>'
         . '<li><b>' . e(W::t('Hech narsa sotmaymiz', 'Ничего не продаём')) . '</b>' . e(W::t('xarid do‘kon saytida bo‘ladi, biz faqat solishtiramiz.', 'покупка на сайте магазина, мы только сравниваем.')) . '</li>'
         . '<li><b>' . e(W::t('Bepul', 'Бесплатно')) . '</b>' . e(W::t('ro‘yxatdan o‘tish va reklama to‘lovlarisiz.', 'без регистрации и платных мест в выдаче.')) . '</li></ul></div></section>';
 
@@ -294,7 +294,7 @@ function v_faq_items(): array
     $stores = implode(', ', array_map(fn($s) => $s['name'], W::$config['stores']));
     return [
         [W::t('Arzonbekda telefon sotib olsa bo‘ladimi?', 'Можно ли купить телефон на Arzonbek?'), W::t('Yo‘q. Arzonbek faqat narxlarni solishtiradi. «Do‘konga o‘tish» tugmasi sizni do‘kon saytiga olib boradi, xarid o‘sha yerda bo‘ladi.', 'Нет. Arzonbek только сравнивает цены. Кнопка «В магазин» ведёт на сайт магазина, покупка оформляется там.')],
-        [W::t('Narxlar qayerdan olinadi?', 'Откуда берутся цены?'), W::t("Do‘konlarning ochiq sahifalaridan: hozir $stores. Narxlar har 3 soatda yangilanadi, har bir narx yonida tekshirilgan vaqti yozilgan.", "С открытых страниц магазинов: сейчас это $stores. Цены обновляются каждые 3 часа, у каждой цены указано время проверки.")],
+        [W::t('Narxlar qayerdan olinadi?', 'Откуда берутся цены?'), W::t("Do‘konlarning ochiq sahifalaridan: hozir $stores. Narxlar har soatda yangilanadi, har bir narx yonida tekshirilgan vaqti yozilgan.", "С открытых страниц магазинов: сейчас это $stores. Цены обновляются каждый час, у каждой цены указано время проверки.")],
         [W::t('Narx do‘kon saytidagidan farq qilsa-chi?', 'Что если цена отличается от сайта магазина?'), W::t('Do‘kon narxni tekshiruvlar orasida o‘zgartirgan bo‘lishi mumkin. Har doim do‘kon saytidagi narx to‘g‘ri hisoblanadi.', 'Магазин мог изменить цену между проверками. Верной всегда считается цена на сайте магазина.')],
         [W::t('Arzonbek bepulmi?', 'Arzonbek бесплатный?'), W::t('Ha, sayt bepul va ro‘yxatdan o‘tish shart emas.', 'Да, сайт бесплатный и не требует регистрации.')],
     ];
@@ -616,7 +616,7 @@ function v_stores(): string
     $nsec = count(W::sections());
     $h = '<section class="wrap pagehead"><nav class="crumbs"><a href="' . W::url() . '">' . e(W::t('Bosh sahifa', 'Главная')) . '</a> / ' . e(W::t('Do‘konlar', 'Магазины')) . '</nav>'
         . '<h1 class="two">' . e(W::t('Do‘konlar.', 'Магазины.')) . ' <span>' . e(W::t('Narxlar qayerdan olinadi.', 'Откуда берутся цены.')) . '</span></h1>'
-        . '<div class="kpis" data-run="' . e(implode(':', array_map('intval', (array) json_decode((string) @file_get_contents(W::$config['storage'] . '/run.json'), true)))) . '"><div><b data-count="' . $live . '">' . $live . '</b><small>' . e(W::t('do‘kon ishlayapti', W::plural($live, 'магазин работает', 'магазина работают', 'магазинов работают'))) . '</small></div><div><b data-count="' . $nsec . '">' . $nsec . '</b><small>' . e(W::t('bo‘lim', W::plural($nsec, 'раздел', 'раздела', 'разделов'))) . '</small></div><div><b data-count="' . $total . '">' . $total . '</b><small>' . e(W::t('model', W::plural($total, 'модель', 'модели', 'моделей'))) . '</small></div><div><b>3 ' . e(W::t('soat', 'ч')) . '</b><small>' . e(W::t('yangilanish oralig‘i', 'интервал обновления')) . '</small></div></div></section>';
+        . '<div class="kpis" data-run="' . e(implode(':', array_map('intval', (array) json_decode((string) @file_get_contents(W::$config['storage'] . '/run.json'), true)))) . '"><div><b data-count="' . $live . '">' . $live . '</b><small>' . e(W::t('do‘kon ishlayapti', W::plural($live, 'магазин работает', 'магазина работают', 'магазинов работают'))) . '</small></div><div><b data-count="' . $nsec . '">' . $nsec . '</b><small>' . e(W::t('bo‘lim', W::plural($nsec, 'раздел', 'раздела', 'разделов'))) . '</small></div><div><b data-count="' . $total . '">' . $total . '</b><small>' . e(W::t('model', W::plural($total, 'модель', 'модели', 'моделей'))) . '</small></div><div><b>1 ' . e(W::t('soat', 'ч')) . '</b><small>' . e(W::t('yangilanish oralig‘i', 'интервал обновления')) . '</small></div></div></section>';
     $h .= '<section class="wrap"><div class="shops">';
     foreach ($rows as $id => [$s, $st, $n, $cheap, $secs]) {
         $ok = !empty($st['ok']);
@@ -632,7 +632,7 @@ function v_stores(): string
     $h .= '<section class="wrap reveal">' . v_two(W::t('Qanday ishlaydi.', 'Как это работает.'), W::t('Oddiy va ochiq.', 'Просто и открыто.')) . '<div class="steps">'
         . '<div class="step"><span>1</span><h3>' . e(W::t('Ochiq sahifalarni o‘qiymiz', 'Читаем открытые страницы')) . '</h3><p>' . e(W::t('Do‘konning robots.txt qoidalariga amal qilamiz, o‘zimizni «Arzonbek» deb tanishtiramiz va so‘rovlar orasida pauza qilamiz.', 'Соблюдаем robots.txt магазина, представляемся как «Arzonbek» и делаем паузы между запросами.')) . '</p></div>'
         . '<div class="step"><span>2</span><h3>' . e(W::t('Modellarni birlashtiramiz', 'Объединяем модели')) . '</h3><p>' . e(W::t('Bir xil modelni xotira yoki diagonal bo‘yicha birlashtiramiz. Ranglardan eng arzonini ko‘rsatamiz.', 'Одну модель в разных магазинах склеиваем по памяти или диагонали. Из цветов показываем самый дешёвый.')) . '</p></div>'
-        . '<div class="step"><span>3</span><h3>' . e(W::t('Har 3 soatda yangilaymiz', 'Обновляем каждые 3 часа')) . '</h3><p>' . e(W::t('Ro‘yxat faqat narx bo‘yicha: do‘konlar tartibga pul to‘lamaydi.', 'Порядок только по цене: магазины не платят за место в списке.')) . '</p></div></div></section>';
+        . '<div class="step"><span>3</span><h3>' . e(W::t('Har soatda yangilaymiz', 'Обновляем каждый час')) . '</h3><p>' . e(W::t('Ro‘yxat faqat narx bo‘yicha: do‘konlar tartibga pul to‘lamaydi.', 'Порядок только по цене: магазины не платят за место в списке.')) . '</p></div></div></section>';
     $h .= '<section class="wrap reveal"><div class="ctaband"><div><h2>' . e(W::t('Do‘koningiz ro‘yxatda yo‘qmi?', 'Вашего магазина нет в списке?')) . '</h2><p>' . e(W::t('Fid yoki API bering, narxlaringiz bir-ikki kunda saytda chiqadi.', 'Дайте фид или API, и ваши цены появятся на сайте через день-два.')) . '</p></div><a class="pill pill--blue" href="' . W::url('dokonlarga/') . '">' . e(W::t('So‘rov qoldirish', 'Оставить заявку')) . ' →</a></div></section>';
     return $h;
 }
@@ -651,7 +651,7 @@ function v_info(string $page): string
         $cards = [
             ['M3 7h18M6 7l1 13h10l1-13M9 7V4h6v3', W::t('Saytda hech narsa sotilmaydi', 'Ничего не продаём'), W::t('Biz faqat narxni ko‘rsatamiz va do‘kon sahifasiga havola beramiz. Xarid do‘kon saytida bo‘ladi.', 'Показываем цену и даём ссылку на страницу магазина. Покупка — на сайте магазина.')],
             ['M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z M9 12l2 2 4-4', W::t('Tartib faqat narx bo‘yicha', 'Порядок только по цене'), W::t('Do‘konlar bizga pul to‘lamaydi va tartibga ta’sir qilmaydi: ro‘yxat faqat narx bo‘yicha.', 'Магазины нам не платят и не влияют на порядок: список только по цене.')],
-            ['M12 7v5l3 2 M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z', W::t('Har 3 soatda yangi narx', 'Свежие цены каждые 3 часа'), W::t('Narx va mavjudlikni kuniga 8 marta tekshiramiz, narx tarixini saqlaymiz.', 'Проверяем цену и наличие 8 раз в день и храним историю цены.')],
+            ['M12 7v5l3 2 M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z', W::t('Har soatda yangi narx', 'Свежие цены каждый час'), W::t('Narx va mavjudlikni kuniga 24 marta tekshiramiz, narx tarixini saqlaymiz.', 'Проверяем цену и наличие 24 раза в день и храним историю цены.')],
             ['M4 6h16M4 12h10M4 18h7', W::t('Keyin yana ko‘proq', 'Дальше — больше'), W::t('Hozir ', 'Сейчас ') . mb_strtolower(implode(', ', array_column(W::sections(), 'name'))) . W::t('. Yangi bo‘limlar va do‘konlar qo‘shilib boradi.', '. Новые разделы и магазины будут добавляться.')],
         ];
         $h .= '<section class="wrap"><div class="tiles">';
@@ -688,7 +688,7 @@ function v_product_faq(string $key): array
     $out[] = [W::t("$name narxi qancha?", "Сколько стоит $name?"),
         W::t("Bugun ($day) $name " . W::price($best['price']) . "dan, " . W::inStores($n) . '.', "Сегодня ($day) $name стоит от " . W::price($best['price']) . ', ' . W::inStores($n) . '.')];
     $out[] = [W::t("$name qayerda arzon?", "Где купить $name дешевле?"),
-        W::t('Hozir eng arzoni ' . W::store($sid)['name'] . 'da: ' . W::price($best['price']) . '. Barcha do‘konlar narxi yuqorida, har 3 soatda yangilanadi.', 'Сейчас дешевле всего в ' . W::store($sid)['name'] . ': ' . W::price($best['price']) . '. Цены всех магазинов выше, обновляются каждые 3 часа.')];
+        W::t('Hozir eng arzoni ' . W::store($sid)['name'] . 'da: ' . W::price($best['price']) . '. Barcha do‘konlar narxi yuqorida, har soatda yangilanadi.', 'Сейчас дешевле всего в ' . W::store($sid)['name'] . ': ' . W::price($best['price']) . '. Цены всех магазинов выше, обновляются каждый час.')];
     if ($mo = W::month($p)) {
         $out[] = [W::t("$name ni bo‘lib to‘lashga olsa bo‘ladimi?", "Можно ли купить $name в рассрочку?"),
             W::t('Ha. ' . W::store($mo[1])['name'] . 'da ' . W::perMonth($mo[0]) . '. Muddat va shartlar do‘konga bog‘liq.', 'Да. В ' . W::store($mo[1])['name'] . ' ' . W::perMonth($mo[0]) . '. Срок и условия зависят от магазина.')];
@@ -762,7 +762,7 @@ function v_partners(?string $state = null, array $old = []): string
     foreach ([
         ['M12 1v22 M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6', W::t('Bepul joylashuv', 'Бесплатно'), W::t('Ro‘yxatdagi o‘rin pulga sotilmaydi: tartib faqat narx bo‘yicha.', 'Место в списке не продаётся: порядок только по цене.')],
         ['M3 12h4l3 8 4-16 3 8h4', W::t('Qaynoq trafik', 'Тёплый трафик'), W::t('Xaridor narxlarni solishtirib, aynan sizning taklifingizni tanlab keladi.', 'Покупатель уже сравнил цены и выбрал именно ваше предложение.')],
-        ['M12 7v5l3 2 M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z', W::t('Har 3 soatda', 'Каждые 3 часа'), W::t('Narx va mavjudlik avtomatik yangilanadi, bo‘lib to‘lash narxi ham ko‘rinadi.', 'Цена и наличие обновляются сами, видна и цена в рассрочку.')],
+        ['M12 7v5l3 2 M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z', W::t('Har soatda', 'Каждый час'), W::t('Narx va mavjudlik avtomatik yangilanadi, bo‘lib to‘lash narxi ham ko‘rinadi.', 'Цена и наличие обновляются сами, видна и цена в рассрочку.')],
         ['M4 20V10 M10 20V4 M16 20v-7 M22 20H2', W::t('O‘tishlar hisoboti', 'Отчёт по переходам'), W::t('Saytingizga qancha xaridor o‘tganini aytib beramiz.', 'Расскажем, сколько покупателей перешло на ваш сайт.')],
     ] as [$d, $t, $p]) $h .= '<article class="tile">' . $ic($d) . '<h2>' . e($t) . '</h2><p>' . e($p) . '</p></article>';
     $h .= '</div></section>';
@@ -770,7 +770,7 @@ function v_partners(?string $state = null, array $old = []): string
         . '<article class="way"><span class="way__n">1</span><h3>' . e(W::t('Tovarlar fidi', 'Фид товаров')) . '</h3><p>' . e(W::t('YML, XML, CSV yoki JSON havolasi. Eng tez yo‘l.', 'Ссылка на YML, XML, CSV или JSON. Самый быстрый путь.')) . '</p><pre>&lt;offer&gt;&#10;  &lt;name&gt;iPhone 17 256GB&lt;/name&gt;&#10;  &lt;price&gt;12990000&lt;/price&gt;&#10;  &lt;available&gt;true&lt;/available&gt;&#10;&lt;/offer&gt;</pre></article>'
         . '<article class="way"><span class="way__n">2</span><h3>API</h3><p>' . e(W::t('Tovarlar ro‘yxati JSON ko‘rinishida, token bilan.', 'Список товаров в JSON по токену.')) . '</p><pre>GET /api/products&#10;{ "name": "Galaxy A57",&#10;  "price": 5490000,&#10;  "url": "https://…" }</pre></article>'
         . '<article class="way"><span class="way__n">3</span><h3>' . e(W::t('Botga ruxsat', 'Доступ для бота')) . '</h3><p>' . e(W::t('Saytingizda Arzonbek botiga ruxsat bering. robots.txt ga amal qilamiz va sekin o‘qiymiz.', 'Разрешите нашего бота на сайте. Соблюдаем robots.txt и читаем медленно.')) . '</p><pre>User-Agent: Arzonbek/1.0&#10;Allow: /catalog/</pre></article>'
-        . '</div><ol class="flow"><li><b>' . e(W::t('So‘rov', 'Заявка')) . '</b><span>' . e(W::t('2 daqiqa', '2 минуты')) . '</span></li><li><b>' . e(W::t('Ulash', 'Подключение')) . '</b><span>' . e(W::t('1–2 kun', '1–2 дня')) . '</span></li><li><b>' . e(W::t('Narxlar saytda', 'Цены на сайте')) . '</b><span>' . e(W::t('har 3 soatda', 'каждые 3 часа')) . '</span></li></ol></section>';
+        . '</div><ol class="flow"><li><b>' . e(W::t('So‘rov', 'Заявка')) . '</b><span>' . e(W::t('2 daqiqa', '2 минуты')) . '</span></li><li><b>' . e(W::t('Ulash', 'Подключение')) . '</b><span>' . e(W::t('1–2 kun', '1–2 дня')) . '</span></li><li><b>' . e(W::t('Narxlar saytda', 'Цены на сайте')) . '</b><span>' . e(W::t('har soatda', 'каждый час')) . '</span></li></ol></section>';
     $h .= '<section class="wrap reveal"><div class="plogos"><p>' . e(W::t('Allaqachon ulangan', 'Уже подключены')) . '</p><div>';
     foreach (W::$config['stores'] as $sid => $s) $h .= '<span>' . W::av($sid) . e($s['name']) . '</span>';
     $h .= '</div></div></section>';

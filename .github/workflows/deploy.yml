@@ -139,8 +139,8 @@ jobs:
               echo "full run started"
             fi
           fi
-          # Prices every 3 hours (server clock is UTC). Idempotent: the line is replaced by its marker.
-          LINE="0 1-23/3 * * * $PHP $1/cron/update.php >> $1/storage/cron.log 2>&1 # arzonbek-prices"
+          # Prices every hour; a run that is still going makes the next one skip (update.lock). Idempotent: the line is replaced by its marker.
+          LINE="0 * * * * $PHP $1/cron/update.php >> $1/storage/cron.log 2>&1 # arzonbek-prices"
           { $CT -l 2>/dev/null | grep -v '# arzonbek-prices' || true; echo "$LINE"; } | $CT -
           # Telegram channel autoposts: sends what is due, the schedule lives in the admin page (Tashkent time).
           LINE="*/5 * * * * $PHP $1/cron/channel.php >> $1/storage/cron.log 2>&1 # arzonbek-channel"

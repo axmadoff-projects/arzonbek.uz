@@ -452,7 +452,7 @@ if ($in) {
         foreach ($config['stores'] as $sid => $s) $body .= '<option value="' . $e($sid) . '">' . $e($s['name']) . '</option>';
         $body .= '</select><label for="rk">Раздел</label><select id="rk" name="kind" class="inp">';
         foreach ($config['kinds'] as $kind => $kc) $body .= '<option value="' . $e($kind) . '">' . $e(W::kindName($kind)) . '</option>';
-        $body .= '</select><button class="btn btn--blue">Обновить</button></form><p class="muted">Обычное обновление идёт само каждые 3 часа.</p></section>';
+        $body .= '</select><button class="btn btn--blue">Обновить</button></form><p class="muted">Обычное обновление идёт само каждый час.</p></section>';
         $body .= '<section class="card"><h2>Журнал обновлений</h2><form class="row" method="get"><input type="hidden" name="p" value="runs"><label for="fs">Магазин</label><select id="fs" class="inp" name="s" onchange="this.form.submit()"><option value="">Все</option>';
         foreach ($config['stores'] as $sid => $s) $body .= '<option value="' . $e($sid) . '"' . ($sf === $sid ? ' selected' : '') . '>' . $e($s['name']) . '</option>';
         $body .= '</select><noscript><button class="btn">Показать</button></noscript></form>';
