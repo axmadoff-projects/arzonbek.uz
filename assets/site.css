@@ -863,6 +863,7 @@ main{min-height:50vh}
   .filters{padding:10px}
   .dd{min-width:0;width:100%}
   .filters label:not(.cmp){width:calc(50% - 6px)}
+  .filters label:has(select[name=sort]):not(.cmp){width:100%}
   .filters .cmp{flex:1;justify-content:center}
   .pdp__h{flex-direction:column;gap:10px}
   .card__top .addcmp__off,.card__top .addcmp__on{display:none!important}
