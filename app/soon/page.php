@@ -25,10 +25,10 @@ $ld = [
 ];
 $js = ['demo' => $config['demo'], 'T' => ['store' => $T['store'], 'checking' => $T['checking'], 'instock' => $T['instock'], 'best' => $T['best'], 'sum' => $T['sum']]];
 ?><!DOCTYPE html>
-<html lang="<?= $lang ?>">
+<html lang="<?= $lang ?>"<?= $lang === 'uz' ? ' translate="no"' : '' ?>>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<?= $lang === 'uz' ? '<meta name="google" content="notranslate">' . "\n" : '' ?><meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= $e($T['title']) ?></title>
 <meta name="description" content="<?= $e($T['desc']) ?>">
 <link rel="canonical" href="<?= $self ?>">

@@ -18,10 +18,10 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
     ], $ld);
     $nModels = W::total(); $nStores = W::liveStores(); // the same numbers on every page
     ob_start(); ?><!DOCTYPE html>
-<html lang="<?= W::$lang ?>">
+<html lang="<?= W::$lang ?>"<?= W::$lang === 'uz' ? ' translate="no"' : '' ?>>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<?= W::$lang === 'uz' ? '<meta name="google" content="notranslate">' . "\n" : '' ?><meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add('js')</script>
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($desc) ?>">

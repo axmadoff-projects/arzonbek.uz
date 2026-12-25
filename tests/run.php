@@ -525,5 +525,10 @@ $run = json_decode((string) @file_get_contents("$up/storage/run.json"), true);
 check(count($pc['products']['samsung-galaxy-s25-12-256']['offers'] ?? []) === 2 && ($run['readers'] ?? 0) === 2 && is_file("$up/storage/history.json"), 'update: two stores read in parallel into one catalog' . (str_contains($out, 'rror') ? " ($out)" : ''));
 exec('rm -rf ' . escapeshellarg($up));
 
+// Uzbek pages ask the browser not to offer a translation; the Russian ones stay translatable.
+W::boot($config, 'uz'); $hu = v_page('home', 't', 'd', '', '');
+W::boot($config, 'ru'); $hr = v_page('home', 't', 'd', '', '');
+check(str_contains($hu, '<html lang="uz" translate="no">') && str_contains($hu, 'content="notranslate"') && !str_contains($hr, 'notranslate'), 'uz pages: no translation prompt');
+
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
 exit($fail ? 1 : 0);

@@ -5,10 +5,10 @@ $e404 = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 $a404 = fn(string $f): string => '/assets/' . $f . '?v=' . filemtime(__DIR__ . '/../assets/' . $f);
 $home = $lang === 'ru' ? '/ru/' : '/';
 ?><!DOCTYPE html>
-<html lang="<?= $lang ?>">
+<html lang="<?= $lang ?>"<?= $lang === 'uz' ? ' translate="no"' : '' ?>>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<?= $lang === 'uz' ? '<meta name="google" content="notranslate">' . "\n" : '' ?><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title><?= $e404($T['nf_t']) ?> | Arzonbek</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
