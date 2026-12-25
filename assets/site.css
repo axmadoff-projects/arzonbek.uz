@@ -1135,7 +1135,6 @@ form.lead{max-width:none;margin-top:0;font-size:15px}
 .trust__facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .trust__facts li{padding:16px 18px;border-radius:18px;background:var(--green-s);color:#17402c;font-size:14px}
 .trust__facts b{display:block;font-size:16px;color:var(--green-d);margin-bottom:2px}
-.top--cat{margin-top:16px}
 .cathead--f{margin-top:28px}
 .tabbar{display:none}
 @media (max-width:1100px){
@@ -1606,7 +1605,6 @@ html{scroll-padding-top:80px}
 .tile7 small{font-size:12px}
 .brands .brand:nth-child(n+10){display:none}
 /* list: the product list starts right after the title (no big showcase card) */
-.top--cat{display:none}
 .card .muted{font-size:12px}
 /* product: smaller photo, price block first; sticky bar already shows the price */
 .pg-product .gallery{max-height:190px;min-height:0;aspect-ratio:auto}
@@ -1692,3 +1690,32 @@ html{scroll-padding-top:80px}
 /* the store badge inside an offer row is not a price */
 .off span.av{flex-direction:row;align-items:center;color:#fff}
 @media (min-width:761px) and (max-width:1560px){.foot__bot{padding-right:96px}}
+/* Section list 12-25: one model per row, columns line up so prices can be read top to bottom */
+.dots--one{display:none}
+@media (min-width:721px){
+#list{grid-template-columns:minmax(0,1fr);gap:8px}
+#list .card{position:relative;display:grid;grid-template-columns:80px minmax(0,1fr) 190px 200px auto;grid-template-areas:"img h dots price acts" "img meta dots price acts";grid-template-rows:auto auto;align-content:center;align-items:center;gap:2px 20px;min-height:100px;padding:10px 16px 10px 10px;border-radius:14px}
+#list .card:hover{transform:none;box-shadow:var(--sh)}
+#list .card:hover .card__img img{transform:none}
+#list .card__img{grid-area:img;width:80px;height:80px;padding:4px;border-radius:12px}
+#list .card__img img{height:auto;max-width:100%;max-height:72px}
+#list h3{grid-area:h;align-self:end;min-height:0;font-size:16px}
+#list h3 a::after{content:'';position:absolute;inset:0;border-radius:14px} /* the whole row opens the model */
+#list .card>.muted{grid-area:meta;align-self:start;font-size:13px}
+#list .dots{display:flex;grid-area:dots;gap:2px}
+#list .dots span:nth-child(n+4){display:none}
+#list .dots--one b{display:none} /* the price is already in the next column */
+#list .card__price{grid-area:price;text-align:right}
+#list .card__price b{font-size:19px}
+#list .card__top{grid-area:acts;position:relative;z-index:1;justify-content:flex-end;flex-wrap:nowrap}
+#list .badge--plain,#list .addcmp__off,#list .addcmp__on,#list .card>.pill{display:none} /* size is in the name, the row is the link */
+#list .addcmp{padding:0;width:34px;justify-content:center}
+#list .addfav{width:34px;height:34px}
+}
+@media (min-width:721px) and (max-width:900px){
+#list .card{grid-template-columns:72px minmax(0,1fr) auto auto;grid-template-areas:"img h price acts" "img meta price acts";gap:2px 14px}
+#list .card__price b{font-size:17px}
+#list .card__img{width:72px;height:72px}
+#list .dots{display:none}
+}
+@media (max-width:720px){#list .card{min-height:100px;grid-template-columns:80px minmax(0,1fr)}#list .card__img{height:80px}#list .card__img img{max-height:70px}#list .dots{display:none}}

@@ -33,11 +33,10 @@ function v_card(string $key, array $p, bool $compare = false): string
         . '<a class="pill pill--blue" href="' . $href . '">' . e(W::t('Narxlarni ko‘rish', 'Смотреть цены')) . '</a></article>';
 }
 
-/** Small coloured dots of the stores that sell the phone, cheapest first. */
+/** Small coloured dots of the stores that sell the phone, cheapest first. One store: shown only in the section list. */
 function v_dots(array $p): string
 {
-    if (count($p['offers']) < 2) return '';
-    $h = '<p class="dots">';
+    $h = '<p class="dots' . (count($p['offers']) < 2 ? ' dots--one' : '') . '">';
     foreach (Catalog::offers($p) as $s => $o) $h .= '<span style="--c:' . e(W::store($s)['color']) . '"><i></i>' . e(W::store($s)['name']) . ' <b>' . e(W::mln($o['price'])) . '</b></span>';
     return $h . '</p>';
 }
@@ -342,7 +341,6 @@ function v_category(array $f = [], bool $brandPage = false): string
     $h = '<section class="wrap cathead"><nav class="crumbs" aria-label="' . e(W::t('Yo‘l', 'Навигация')) . '"><a href="' . W::url() . '">' . e(W::t('Bosh sahifa', 'Главная')) . '</a> / '
         . ($brandPage ? '<a href="' . W::list() . '">' . e($secName) . '</a> / ' . e($f['brand']) : e($secName)) . '</nav>'
         . '<h1 class="two">' . e($title . '.') . ' <span id="found">' . e(W::t("$count ta model", $count . ' ' . W::plural($count, 'модель', 'модели', 'моделей'))) . '</span></h1>';
-    if (W::$kind === 'phones' && $clean && !$brandPage) $h .= '</section><section class="top top--cat">' . v_showcase() . '</section><section class="wrap cathead cathead--f">';
 
     // Brands: links (brand pages for big brands), with counts.
     $h .= '<nav class="chips chips--nav" id="brands" aria-label="' . e(W::t('Brendlar', 'Бренды')) . '"><a href="' . e(W::listUrl($f, ['brand' => '', 'page' => 1])) . '"' . ($f['brand'] === '' ? ' aria-current="true"' : '') . '>' . e(W::t('Hammasi', 'Все')) . '</a>';
