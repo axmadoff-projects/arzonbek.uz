@@ -1529,10 +1529,10 @@ a.soc__a:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(20,20,43,.
 .pg-product .pdp__h h1{font-size:clamp(22px,2.2vw,30px)}
 .pdp__meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 16px;color:var(--sub);font-size:13px}
 .pdp__meta .is-in{color:var(--green-d);font-weight:600}.pdp__meta .is-out{color:var(--hot);font-weight:600}
-.pdp__row{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr) minmax(0,340px);gap:24px;align-items:start}
-.pg-product .gallery{height:auto;min-height:0;aspect-ratio:1;max-height:420px}
+/* top row: photo, best price and facts are three cards of one height; the store list runs under them */
+.pdp__row{display:grid;gap:16px;align-items:stretch}
+.pg-product .gallery{height:auto;min-height:360px;margin:0;border-radius:18px}
 .pdp__mid,.pdp__side{display:flex;flex-direction:column;gap:10px;min-width:0}
-.pdp__side{position:sticky;top:80px}
 .mini{font-size:13px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;margin:6px 0 0}
 .pdp__mid .mini:first-child{margin-top:0}
 .offs{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
@@ -1548,15 +1548,19 @@ a.soc__a:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(20,20,43,.
 @media (max-width:720px){.pdp__row{grid-template-columns:1fr}.pg-product .gallery{max-height:300px;aspect-ratio:auto;min-height:240px}}
 html{scroll-padding-top:80px}
 /* Price comparison is the focus: gallery | compare card | data */
-.pdp__row{grid-template-columns:minmax(0,340px) minmax(0,1fr) minmax(0,280px)}
-.pg-product .gallery{max-height:340px}
+.pdp__row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pg-product .gallery img{max-height:320px;max-width:100%;width:auto}
 .pdp__main{display:flex;flex-direction:column;gap:12px;min-width:0}
-.pdp__side{position:static}
-.pdp__main .mems{align-items:center}
-.pdp__main .mini{margin:0 4px 0 0}
-.pg-product .best{flex-direction:row;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;border:2px solid var(--green);background:var(--green-s);border-radius:18px}
+.pg-product .pdp>.mems{align-items:center;margin-bottom:12px}
+.pg-product .pdp>.mems .mini{margin:0 4px 0 0}
+.pg-product .pdp__side{gap:0;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pg-product .pdp__side .mini{margin:0;padding:14px 16px 10px}
+.pg-product .pdp .pdp__side .specs2{flex:1;display:flex;flex-direction:column;border:0;border-top:1px solid var(--line);border-radius:0}
+.pdp__side .specs2>div{flex:1;align-items:center}
+.pg-product .pdp>.offs{margin-top:16px}
+.pg-product .best{flex:1;flex-direction:column;align-items:stretch;justify-content:space-between;gap:16px;padding:20px;border:2px solid var(--green);background:var(--green-s);border-radius:18px}
 .pg-product .best__t{color:var(--green-d)}
-.pg-product .best__p{font-size:clamp(32px,3.4vw,44px)}
+.pg-product .best__p{font-size:clamp(30px,2.8vw,40px)}
 .best__l{display:flex;flex-direction:column;gap:4px;min-width:0}
 .pg-product .best__go{min-height:54px;padding:0 28px;border-radius:14px;font-size:16px;white-space:nowrap;flex:none}
 .offs__h{margin:0;padding:10px 14px;font-weight:700;font-size:13px;color:var(--sub);background:var(--soft);border-bottom:1px solid var(--line)}
@@ -1569,8 +1573,8 @@ html{scroll-padding-top:80px}
 .off>i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--blue);font-weight:700}
 .off:hover>i{background:var(--blue);color:#fff}
 .off.is-best>i{background:var(--blue);color:#fff}
-@media (max-width:1100px){.pdp__row{grid-template-columns:minmax(0,300px) minmax(0,1fr)}.pdp__side{grid-column:1/-1}}
-@media (max-width:720px){.pdp__row{grid-template-columns:1fr}.pg-product .best{flex-direction:column;align-items:stretch;padding:16px}.pg-product .best__go{width:100%}}
+@media (max-width:1100px){.pdp__row{grid-template-columns:repeat(2,minmax(0,1fr))}.pdp__side{grid-column:1/-1}}
+@media (max-width:720px){.pdp__row{grid-template-columns:minmax(0,1fr)}.pg-product .best{padding:16px}}
 /* Section icons: draw the circle as a background so the artwork is never clipped by border-radius */
 .tile7 img{border-radius:0;background:radial-gradient(circle closest-side,var(--soft) 98%,transparent 100%);padding:13px;width:88px;height:88px;overflow:visible}
 @media (max-width:720px){.tile7 img{width:60px;height:60px;padding:7px}}
@@ -1610,7 +1614,7 @@ html{scroll-padding-top:80px}
 /* list: the product list starts right after the title (no big showcase card) */
 .card .muted{font-size:12px}
 /* product: smaller photo, price block first; sticky bar already shows the price */
-.pg-product .gallery{max-height:190px;min-height:0;aspect-ratio:auto}
+.pg-product .gallery{max-height:220px;min-height:0;aspect-ratio:auto}
 .pg-product .gallery img{max-height:170px;width:auto;margin:0 auto}
 .pg-product .pdp__meta{display:none}
 .pg-product .pdp__h{flex-direction:row;align-items:center}
@@ -1723,3 +1727,6 @@ html{scroll-padding-top:80px}
 }
 @media (max-width:720px){#list .card{min-height:100px;grid-template-columns:80px minmax(0,1fr)}#list .card__img{height:80px}#list .card__img img{max-height:70px}#list .dots{display:none}}
 #main.is-loading{opacity:.55;transition:opacity .15s .1s;cursor:progress}
+/* phone: the store list comes before the facts, and the title keeps its width */
+@media (max-width:720px){.pg-product .pdp{display:flex;flex-direction:column;gap:12px}.pg-product .pdp>*{margin-top:0;margin-bottom:0}.pg-product .pdp__row{display:contents}.pg-product .pdp__side{order:1}
+.pdp__h h1{flex:1;min-width:0}.pdp__acts .addcmp{width:44px;padding:0;justify-content:center}.pdp__acts .addcmp span{display:none}}
