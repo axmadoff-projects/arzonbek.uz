@@ -66,6 +66,9 @@ final class Channel
         return ['key' => $p['key'], 'name' => self::title($p), 'price' => W::price(W::low($p)), 'store' => self::store($p), 'image' => (string) ($p['image'] ?? '')];
     }
 
+    /** "10,6 mln so‘m" for big sums, the exact figure for small ones. */
+    private static function money(int $n): string { return $n >= 1000000 ? W::mln($n) . W::t(' so‘m', ' сум') : W::price($n); }
+
     /** @return array{text:string,photos:string[],rows:array,keys:string[],poll?:array}|null null when there is nothing worth posting */
     public static function compose(string $type, array $state, string $bot, ?string $key = null, int $old = 0, string $note = ''): ?array
     {
@@ -74,12 +77,16 @@ final class Channel
             $bot !== '' ? [[['text' => W::t('🔔 Narx tushsa xabar ber', '🔔 Сообщить, если подешевеет'), 'url' => "$bot?start=p_" . Bot::id($p['key'])]]] : []);
         $photos = fn(array ...$ps) => array_values(array_filter(array_map(fn($p) => str_starts_with((string) ($p['image'] ?? ''), 'https://') ? $p['image'] : null, $ps)));
         $all = self::all();
+        // Another memory size of a model posted lately reads as the same post twice.
+        $names = [];
+        foreach (array_keys($state['used'] ?? []) as $k) if (!$fresh((string) $k) && isset($all[$k])) $names[$all[$k]['name']] = true;
+        $new = fn(array $p) => $fresh($p['key']) && !isset($names[$p['name']]);
 
         // One model picked in the admin: where it is cheapest today, what the others ask, and the admin's own words.
         if ($type === 'product') {
             if (!($p = $all[$key] ?? null)) return null;
             [$sid, $best] = W::best($p);
-            $text = '💚 <b>' . e(self::title($p)) . "</b>\n\n" . W::t('Bugun eng foydali narx:', 'Сегодня выгоднее всего:') . "\n<b>" . W::price($best['price']) . '</b> · ' . e(W::store($sid)['name']);
+            $text = '💚 <b>' . e(self::title($p)) . W::t(': eng arzoni ', ': дешевле всего ') . e(self::money($best['price'])) . "</b>\n\n" . e(W::store($sid)['name']) . ': <b>' . W::price($best['price']) . '</b>';
             $others = array_diff_key(Catalog::offers($p), [$sid => 1]);
             if ($others) {
                 $text .= "\n\n" . W::t('Boshqa do‘konlarda:', 'В других магазинах:');
@@ -88,25 +95,28 @@ final class Channel
             if ($note !== '') $text .= "\n\n" . e($note);
             $shop = rtrim(W::$config['site_url'] ?? 'https://arzonbek.uz', '/') . (W::$lang === 'ru' ? '/ru' : '') . W::go($sid, $p['key']) . '?src=tg';
             return ['text' => $text, 'photos' => $photos($p), 'keys' => [$p['key']], 'kind' => $p['kind'],
-                'card' => ['label' => 'ENG FOYDALI NARX', 'items' => [self::item($p)], 'boxes' => array_map(fn($s, $o) => [W::store($s)['name'], W::price($o['price'])], array_keys($others), $others)],
+                'card' => ['label' => 'ENG ARZON NARX', 'items' => [self::item($p)], 'boxes' => array_map(fn($s, $o) => [W::store($s)['name'], W::price($o['price'])], array_keys($others), $others)],
                 'rows' => array_merge([[['text' => W::t('🛒 Do‘konga o‘tish: ', '🛒 В магазин: ') . W::store($sid)['name'], 'url' => $shop]], [['text' => W::t('📊 Hamma narxlar va xususiyatlar', '📊 Все цены и характеристики'), 'url' => self::link($p['key'])]]], array_slice($rows($p), 1))];
         }
 
         if ($type === 'gap' || $type === 'drop') {
             if ($type === 'gap') {
-                $list = array_filter($all, fn($p, $k) => self::honest($p) && $fresh((string) $k), ARRAY_FILTER_USE_BOTH);
+                $list = array_filter($all, fn($p) => self::honest($p) && $new($p));
                 uasort($list, fn($a, $b) => W::spread($b)[2] <=> W::spread($a)[2]);
                 // Not the same section twice in a row.
                 $p = current(array_filter($list, fn($p) => $p['kind'] !== ($state['kind'] ?? ''))) ?: current($list);
             } else $p = $all[$key] ?? null;
             if (!$p) return null;
             [$lo, $hi, $d] = W::spread($p);
+            $dear = '';
+            foreach ($p['offers'] as $s => $o) if ($o['price'] === $hi) $dear = W::store($s)['name'];
+            // The headline carries the news itself: which model and how much money.
             $text = $type === 'drop'
-                ? '📉 <b>' . W::t('Arzonlashdi!', 'Подешевело!') . "</b>\n\n<b>" . e(self::title($p)) . "</b>\n" . W::t('Edi: ', 'Было: ') . '<s>' . W::price($old) . "</s>\n" . W::t('Hozir: ', 'Сейчас: ') . '<b>' . W::price($lo) . '</b> · ' . e(self::store($p))
-                : '🔥 <b>' . W::t('Kun farqi', 'Разница дня') . "</b>\n\n<b>" . e(self::title($p)) . "</b>\n\n✅ " . W::t('Eng arzon: ', 'Дешевле всего: ') . '<b>' . W::price($lo) . '</b> · ' . e(self::store($p))
-                    . "\n▫️ " . W::t('Eng qimmat: ', 'Дороже всего: ') . W::price($hi) . "\n\n💰 " . W::t('Farq: ', 'Разница: ') . '<b>' . W::price($d) . '</b>';
-            $card = ['label' => $type === 'drop' ? 'ARZONLASHDI' : 'KUN FARQI', 'items' => [self::item($p)],
-                'boxes' => $type === 'drop' ? [['Edi', W::price($old)], ['Tejaysiz', W::price($old - $lo)]] : [['Eng qimmat', W::price($hi)], ['Farq', W::price($d)]]];
+                ? '📉 <b>' . e(self::title($p)) . ' ' . W::t(self::money($old - $lo) . 'ga arzonladi', 'подешевел на ' . self::money($old - $lo)) . "</b>\n\n" . e(self::store($p)) . "\n" . W::t('Edi: ', 'Было: ') . '<s>' . W::price($old) . "</s>\n" . W::t('Hozir: ', 'Сейчас: ') . '<b>' . W::price($lo) . '</b>'
+                : '💰 <b>' . e(self::title($p)) . ': ' . W::t(self::money($d) . ' tejang', 'экономия ' . self::money($d)) . "</b>\n\n" . W::t('Bitta model, lekin narxi do‘konlarda har xil.', 'Одна модель, а цены в магазинах разные.')
+                    . "\n\n✅ " . e(self::store($p)) . ': <b>' . W::price($lo) . "</b>\n❌ " . e($dear) . ': ' . W::price($hi);
+            $card = ['label' => $type === 'drop' ? 'NARX TUSHDI' : mb_strtoupper(self::money($d)) . ' TEJANG', 'items' => [self::item($p)],
+                'boxes' => $type === 'drop' ? [['Edi', W::price($old)], ['Tejaysiz', W::price($old - $lo)]] : [[$dear . 'da', W::price($hi)], ['Tejaysiz', W::price($d)]]];
             return ['text' => $text, 'photos' => $photos($p), 'rows' => $rows($p), 'keys' => [$p['key']], 'kind' => $p['kind'], 'card' => $card];
         }
 
@@ -114,19 +124,21 @@ final class Channel
             $kinds = ['phones', 'tv', 'laptops', 'tablets', 'watch', 'audio'];
             foreach (array_keys($kinds) as $i) {
                 $kind = $kinds[(($state['duel'] ?? 0) + $i) % count($kinds)];
-                $list = array_values(array_filter($all, fn($p) => $p['kind'] === $kind && self::honest($p) && $fresh($p['key'])));
+                $list = array_values(array_filter($all, fn($p) => $p['kind'] === $kind && self::honest($p) && $new($p)));
                 usort($list, fn($a, $b) => [count($b['offers']), W::low($b)] <=> [count($a['offers']), W::low($a)]);
                 foreach ($list as $a) foreach ($list as $b) {
                     // Two brands at about the same price: a choice a buyer really makes.
                     if ($a['brand'] === $b['brand'] || abs(W::low($a) - W::low($b)) > W::low($a) * 0.1) continue;
-                    $text = '⚔️ <b>' . W::t('Duel: qaysi biri?', 'Дуэль: что выбрать?') . '</b>';
+                    $sum = self::money(max(W::low($a), W::low($b)));
+                    $ask = W::t("$sum atrofida qaysi birini olasiz?", "Около $sum: что взять?");
+                    $text = '⚔️ <b>' . e($ask) . '</b>';
                     foreach ([['1️⃣', $a], ['2️⃣', $b]] as [$n, $p]) {
                         $text .= "\n\n$n <b><a href=\"" . e(self::link($p['key'])) . '">' . e(self::title($p)) . '</a></b>' . "\n" . W::price(W::low($p)) . ' · ' . e(self::store($p));
                         foreach (array_slice(W::specs($p), 0, 3) as [$label, $v]) $text .= "\n• " . e("$label: $v");
                     }
                     return ['text' => $text, 'photos' => $photos($a, $b), 'rows' => $rows($a), 'keys' => [$a['key'], $b['key']], 'kind' => $kind,
-                        'card' => ['label' => 'DUEL: QAYSI BIRI?', 'items' => [self::item($a), self::item($b)]],
-                        'poll' => ['question' => W::t('Qaysi birini tanlardingiz?', 'Что бы вы выбрали?'), 'options' => [mb_substr(self::title($a), 0, 100), mb_substr(self::title($b), 0, 100)]]];
+                        'card' => ['label' => 'QAYSI BIRINI OLASIZ?', 'items' => [self::item($a), self::item($b)]],
+                        'poll' => ['question' => $ask, 'options' => [mb_substr(self::title($a), 0, 100), mb_substr(self::title($b), 0, 100)]]];
                 }
             }
             return null;
@@ -141,12 +153,13 @@ final class Channel
                 uasort($list, fn($a, $b) => [count($b['offers']), W::low($b)] <=> [count($a['offers']), W::low($a)]);
                 $list = array_slice($list, 0, 5);
                 $name = W::sections()[$kind]['name'] ?? $kind;
-                $text = '🏆 <b>TOP-5: ' . e($name) . ', ' . W::t(W::mln($max) . ' gacha', 'до ' . W::mln($max)) . '</b>';
+                $head = W::t(self::money($max) . 'gacha ' . mb_strtolower($name) . ': 5 ta variant', mb_convert_case(mb_substr($name, 0, 1), MB_CASE_UPPER) . mb_substr($name, 1) . ' до ' . self::money($max) . ': 5 вариантов');
+                $text = '🏆 <b>' . e($head) . "</b>\n" . W::t('Har birida eng arzon do‘kon ko‘rsatilgan.', 'У каждого указан самый дешёвый магазин.');
                 $n = 0;
                 foreach ($list as $p) $text .= "\n\n" . (++$n) . '. <a href="' . e(self::link($p['key'])) . '">' . e(self::title($p)) . "</a>\n<b>" . W::price(W::low($p)) . '</b> · ' . e(self::store($p));
                 $p = reset($list);
                 return ['text' => $text, 'photos' => $photos($p), 'keys' => [], 'kind' => $kind,
-                    'card' => ['label' => 'TOP-5 · ' . mb_strtoupper($name) . ' · ' . mb_strtoupper(W::mln($max)) . ' GACHA', 'items' => array_values(array_map(fn($p) => self::item($p), $list))], 'top' => (($state['top'] ?? 0) + $i + 1) % count(self::TOPS),
+                    'card' => ['label' => mb_strtoupper(W::mln($max) . ' so‘mgacha · ' . $name), 'items' => array_values(array_map(fn($p) => self::item($p), $list))], 'top' => (($state['top'] ?? 0) + $i + 1) % count(self::TOPS),
                     'rows' => $bot !== '' ? [[['text' => W::t('🤖 Botda qidirish', '🤖 Искать в боте'), 'url' => $bot]]] : []];
             }
         }
@@ -155,15 +168,17 @@ final class Channel
 
     /**
      * Sends a sample of each type to the channel to see how it looks, in the chosen style or in all of them.
-     * Models are not marked as used. Drops are not sampled: a made-up "cheaper" must never reach the channel.
+     * The models shown count as used, so the schedule does not repeat them. Drops are not sampled: a made-up "cheaper" must never reach the channel.
      * @return string '' when all went, else the first refusal
      */
     public static function demo(array $set, array &$state, string $bot, callable $send, bool $allStyles, int $pause = 1): string
     {
         W::$lang = 'uz';
         $first = '';
+        $shown = [];
         foreach (['gap', 'duel', 'top'] as $type) {
             if (!($post = self::compose($type, $state, $bot))) continue;
+            $shown = array_merge($shown, $post['keys']);
             foreach ($allStyles ? array_keys(self::STYLES) : [$set['posts'][$type][3] ?? 'card'] as $style) {
                 $ids = [];
                 $first = $first ?: self::publish($post, $set['chat'], $send, $style, $ids);
@@ -171,6 +186,7 @@ final class Channel
                 sleep($pause); // Telegram slows a bot that floods a channel
             }
         }
+        foreach ($shown as $k) $state['used'][$k] = time();
         return $first;
     }
 
