@@ -10,6 +10,6 @@ Plain PHP 8.3, no framework, no build. Same layout as kurstoday.uz.
 - `cron/update.php`: reads stores from `app/config.php` (robots.txt respected, plain User-Agent, pauses), writes `storage/phones.json`, `storage/history.json`, thumbnails in `media/p/`
 - Deploy: push to `main` -> `.github/workflows/deploy.yml` (tests, rsync, cron `# arzonbek-prices` every hour)
 
-Stores: Texnomart (category pages, JSON-LD). Asaxiy, Mediapark, Olcha, Uzum answer with a Cloudflare challenge: not read, a partner feed is needed.
+Stores: Texnomart (category pages, JSON-LD). Asaxiy, Mediapark, Olcha, Uzum answer with a Cloudflare challenge: not read, a partner feed is needed. Mediapark phones come from a price file the owner provides (app/feeds/mediapark.json).
 
 Local: `php -S 127.0.0.1:8099 router.php`, `php cron/update.php --limit=5`, tests: `php tests/run.php`.

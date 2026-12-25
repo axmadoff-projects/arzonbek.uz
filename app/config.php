@@ -332,6 +332,16 @@ $config = [
             'microwave' => ['list' => 'https://diskont.uz/categories/102-mikrovolnovye-pechi/', 'page' => '', 'parser' => 'parseIdea',
                 'name_match' => '~микроволн|свч~iu', 'name_skip' => '~б/у~iu', 'max_pages' => 1],
         ],
+        // Mediapark answers bots with a Cloudflare challenge, so it is not read: the owner brings the price file.
+        // A new file replaces app/feeds/mediapark.json; offers older than Catalog::OFFER_TTL leave the site.
+        'mediapark' => [
+            'name' => 'Mediapark',
+            'site' => 'https://mediapark.uz',
+            'color' => '#1f5fd1',
+            'feed_file' => 'app/feeds/mediapark.json',
+            'name_skip' => '~б/у|восстановл|refurb|чехол|стекло~iu',
+            'pause_ms' => 0,
+        ],
         'openshop' => [
             'name' => 'OpenShop',
             'site' => 'https://openshop.uz',

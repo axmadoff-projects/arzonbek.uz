@@ -68,6 +68,7 @@ foreach ($procs ? array_diff_key($sources, $procs) : $sources as $id => $s) { //
     $now = time();
     try {
         $items = []; $pages = 0; $fails = 0;
+        $asOf = $now; // when the prices were true
         $limit = isset($opt['limit']) ? (int) $opt['limit'] : PHP_INT_MAX;
         if (isset($s['feed']) || isset($s['feed_file'])) {
             // The store's own feed. The token (if any) lives in storage/feeds.json: {"asaxiy": "..."}.
@@ -77,6 +78,8 @@ foreach ($procs ? array_diff_key($sources, $procs) : $sources as $id => $s) { //
             } else {
                 $json = (string) file_get_contents(__DIR__ . '/../' . $s['feed_file']);
             }
+            // A file says when it was made: its prices must not look freshly checked on every run.
+            if ($made = strtotime((string) (json_decode($json, true)['generated_at'] ?? ''))) $asOf = min($now, $made);
             foreach (Shop::parseFeed($json, $s['site']) as $it) if (!preg_match($s['name_skip'], $it['name'])) $items[] = $it;
             $pages = 1;
         } elseif (isset($s['list'])) {
@@ -135,9 +138,9 @@ foreach ($procs ? array_diff_key($sources, $procs) : $sources as $id => $s) { //
                 }
             }
         }
-        $grouped = Catalog::group($items, $now, $kind);
+        $grouped = Catalog::group($items, $asOf, $kind);
         if (!$grouped) throw new RuntimeException("no $kind found on $pages pages");
-        $st = ['ok' => $now, 'err' => null, 'pages' => $pages, 'fails' => $fails, 'items' => count($items), 'models' => count($grouped), 'sec' => (int) (microtime(true) - $t0)];
+        $st = ['ok' => $asOf, 'err' => null, 'pages' => $pages, 'fails' => $fails, 'items' => count($items), 'models' => count($grouped), 'sec' => (int) (microtime(true) - $t0)];
         echo date('c') . " $kind $id: $pages pages, " . count($items) . ' items, ' . count($grouped) . " models\n";
     } catch (Throwable $e) {
         $grouped = null;

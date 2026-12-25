@@ -521,13 +521,14 @@ exec('mkdir -p ' . escapeshellarg("$up/storage") . ' && cp -r ' . escapeshellarg
 $st = [];
 foreach (['one' => 100, 'two' => 200] as $sid => $price) {
     $st[$sid] = ['name' => $sid, 'site' => "https://$sid.test", 'feed_file' => "$sid.json", 'name_skip' => '~^$~', 'pause_ms' => 0];
-    file_put_contents("$up/$sid.json", json_encode(['items' => [['name' => 'Samsung Galaxy S25 12/256GB', 'price' => $price * 100000, 'url' => "https://$sid.test/p"]]]));
+    file_put_contents("$up/$sid.json", json_encode(['generated_at' => date('c', $made = time() - 7200), 'items' => [['name' => 'Samsung Galaxy S25 12/256GB', 'price' => $price * 100000, 'url' => "https://$sid.test/p"]]]));
 }
 file_put_contents("$up/app/config.php", '<?php return ' . var_export(['storage' => "$up/storage", 'stores' => $st, 'kinds' => ['phones' => ['file' => 'phones', 'hist' => 'history', 'status' => 'status']]], true) . ';');
 $out = (string) shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg("$up/cron/update.php") . ' --no-thumbs --no-specs 2>&1');
 $pc = json_decode((string) @file_get_contents("$up/storage/phones.json"), true);
 $run = json_decode((string) @file_get_contents("$up/storage/run.json"), true);
 check(count($pc['products']['samsung-galaxy-s25-12-256']['offers'] ?? []) === 2 && ($run['readers'] ?? 0) === 2 && is_file("$up/storage/history.json"), 'update: two stores read in parallel into one catalog' . (str_contains($out, 'rror') ? " ($out)" : ''));
+check(abs(($pc['products']['samsung-galaxy-s25-12-256']['offers']['one']['seen'] ?? 0) - $made) < 5, 'update: a price file keeps the time it was made');
 exec('rm -rf ' . escapeshellarg($up));
 
 // Uzbek pages ask the browser not to offer a translation; the Russian ones stay translatable.

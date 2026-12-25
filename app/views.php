@@ -291,9 +291,13 @@ function v_home(): string
 function v_faq_items(): array
 {
     $stores = implode(', ', array_map(fn($s) => $s['name'], W::$config['stores']));
+    // Stores whose prices come as a file are not checked every hour: say so.
+    $files = implode(', ', array_column(array_filter(W::$config['stores'], fn($s) => isset($s['feed_file'])), 'name'));
+    $fileUz = $files === '' ? '' : " $files narxlari do‘kon ma’lumot fayli yangilanganda o‘zgaradi.";
+    $fileRu = $files === '' ? '' : " Цены $files обновляются, когда приходит новый файл с данными магазина.";
     return [
         [W::t('Arzonbekda telefon sotib olsa bo‘ladimi?', 'Можно ли купить телефон на Arzonbek?'), W::t('Yo‘q. Arzonbek faqat narxlarni solishtiradi. «Do‘konga o‘tish» tugmasi sizni do‘kon saytiga olib boradi, xarid o‘sha yerda bo‘ladi.', 'Нет. Arzonbek только сравнивает цены. Кнопка «В магазин» ведёт на сайт магазина, покупка оформляется там.')],
-        [W::t('Narxlar qayerdan olinadi?', 'Откуда берутся цены?'), W::t("Do‘konlarning ochiq sahifalaridan: hozir $stores. Narxlar har soatda yangilanadi, har bir narx yonida tekshirilgan vaqti yozilgan.", "С открытых страниц магазинов: сейчас это $stores. Цены обновляются каждый час, у каждой цены указано время проверки.")],
+        [W::t('Narxlar qayerdan olinadi?', 'Откуда берутся цены?'), W::t("Do‘konlarning ochiq sahifalaridan: hozir $stores. Narxlar har soatda yangilanadi, har bir narx yonida tekshirilgan vaqti yozilgan.$fileUz", "С открытых страниц магазинов: сейчас это $stores. Цены обновляются каждый час, у каждой цены указано время проверки.$fileRu")],
         [W::t('Narx do‘kon saytidagidan farq qilsa-chi?', 'Что если цена отличается от сайта магазина?'), W::t('Do‘kon narxni tekshiruvlar orasida o‘zgartirgan bo‘lishi mumkin. Har doim do‘kon saytidagi narx to‘g‘ri hisoblanadi.', 'Магазин мог изменить цену между проверками. Верной всегда считается цена на сайте магазина.')],
         [W::t('Arzonbek bepulmi?', 'Arzonbek бесплатный?'), W::t('Ha, sayt bepul va ro‘yxatdan o‘tish shart emas.', 'Да, сайт бесплатный и не требует регистрации.')],
     ];
