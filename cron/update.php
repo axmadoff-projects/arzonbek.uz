@@ -1,7 +1,8 @@
 <?php
 /**
  * Reads prices of every catalog kind (phones, TVs) from the stores in app/config.php and updates storage/<kind file>.json + its history.
- * Cron (installed by deploy): every 3 hours. Usage: php8.3 cron/update.php [--kind=phones|tv] [--store=texnomart] [--limit=N] [--no-thumbs]
+ * A full run reads all stores at once (one --child process per store, each keeping its own pause between pages), then does
+ * thumbnails, history and the database. Cron (installed by deploy): every 3 hours. Usage: php8.3 cron/update.php [--kind=phones|tv] [--store=texnomart] [--limit=N] [--no-thumbs]
  */
 declare(strict_types=1);
 
@@ -18,7 +19,8 @@ require __DIR__ . '/../app/IndexNow.php';
 $config = require __DIR__ . '/../app/config.php';
 date_default_timezone_set('Asia/Tashkent');
 
-$opt = getopt('', ['store::', 'kind::', 'limit::', 'no-thumbs', 'no-specs']);
+$opt = getopt('', ['store::', 'kind::', 'limit::', 'no-thumbs', 'no-specs', 'child']);
+$child = isset($opt['child']) && isset($opt['store']); // started by a full run, which holds the update lock
 $dir = $config['storage'];
 @mkdir($dir, 0775, true);
 $log = $dir . '/cron.log';
@@ -26,8 +28,21 @@ if (is_file($log) && filesize($log) > 1048576) {
     $tail = (string) file_get_contents($log, false, null, filesize($log) - 204800);
     @file_put_contents($log, substr($tail, (int) strpos($tail, "\n") + 1), LOCK_EX);
 }
-$lock = fopen($dir . '/update.lock', 'c');
-if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) { echo date('c') . " another update is running\n"; exit(0); }
+if (!$child) {
+    $lock = fopen($dir . '/update.lock', 'c');
+    if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) { echo date('c') . " another update is running\n"; exit(0); }
+}
+$merge = $child ? fopen($dir . '/merge.lock', 'c') : null; // children share the catalog files
+$started = time();
+$procs = [];
+if (!isset($opt['kind']) && !isset($opt['store']) && function_exists('proc_open')) {
+    foreach (array_keys($config['stores']) as $id) {
+        $args = [PHP_BINARY, __FILE__, '--child', "--store=$id"];
+        if (isset($opt['limit'])) $args[] = '--limit=' . (int) $opt['limit'];
+        if ($p = proc_open($args, [1 => STDOUT, 2 => STDERR], $pipes)) $procs[$id] = $p;
+    }
+    foreach ($procs as $id => $p) if ($code = proc_close($p)) echo date('c') . " $id: reader stopped with code $code\n";
+}
 
 $store = new Store($dir);
 $seen = [];
@@ -39,14 +54,16 @@ foreach ($config['stores'] as $id => $s0) {
     if ($kind === 'phones') $sources[$id] = $s0;
     elseif (isset($s0[$kind])) $sources[$id] = $s0[$kind] + ['site' => $s0['site'], 'pause_ms' => $s0['pause_ms']];
 }
-$cat = $store->load($kc['file']) ?? ['products' => []];
-$status = $store->load($kc['status']) ?? [];
 // A store removed from the config leaves the catalog at once.
-$cat = Catalog::rekey(Catalog::prune($cat, array_keys($sources)), $kind);
-$status = array_intersect_key($status, $sources);
+$load = fn() => [
+    Catalog::rekey(Catalog::prune($store->load($kc['file']) ?? ['products' => []], array_keys($sources)), $kind),
+    array_intersect_key($store->load($kc['status']) ?? [], $sources),
+];
+if (!$child) [$cat, $status] = $load();
 
-foreach ($sources as $id => $s) {
+foreach ($procs ? array_diff_key($sources, $procs) : $sources as $id => $s) { // the children have read their stores
     if (isset($opt['store']) && $opt['store'] !== $id) continue;
+    $grouped = null;
     $t0 = microtime(true);
     $now = time();
     try {
@@ -120,15 +137,25 @@ foreach ($sources as $id => $s) {
         }
         $grouped = Catalog::group($items, $now, $kind);
         if (!$grouped) throw new RuntimeException("no $kind found on $pages pages");
-        $cat = Catalog::merge($cat, $id, $grouped, $now);
-        $status[$id] = ['ok' => $now, 'err' => null, 'pages' => $pages, 'fails' => $fails, 'items' => count($items), 'models' => count($grouped), 'sec' => (int) (microtime(true) - $t0)];
+        $st = ['ok' => $now, 'err' => null, 'pages' => $pages, 'fails' => $fails, 'items' => count($items), 'models' => count($grouped), 'sec' => (int) (microtime(true) - $t0)];
         echo date('c') . " $kind $id: $pages pages, " . count($items) . ' items, ' . count($grouped) . " models\n";
     } catch (Throwable $e) {
-        $status[$id] = ['ok' => $status[$id]['ok'] ?? null, 'err' => $now, 'pages' => 0, 'fails' => 0, 'items' => 0, 'models' => 0, 'sec' => (int) (microtime(true) - $t0)];
+        $grouped = null;
+        $st = ['ok' => null, 'err' => $now, 'pages' => 0, 'fails' => 0, 'items' => 0, 'models' => 0, 'sec' => (int) (microtime(true) - $t0)];
         echo date('c') . " $kind $id FAILED: " . mb_substr($e->getMessage(), 0, 200) . "\n";
     }
-    Db::run($config, $kind, $id, $status[$id]);
+    if ($child) { flock($merge, LOCK_EX); [$cat, $status] = $load(); }
+    if ($grouped) $cat = Catalog::merge($cat, $id, $grouped, $now);
+    else $st['ok'] = $status[$id]['ok'] ?? null;
+    $status[$id] = $st;
+    if ($child) {
+        if ($cat['products']) $store->save($cat, $kc['file']);
+        $store->save($status, $kc['status']);
+        flock($merge, LOCK_UN);
+    }
+    Db::run($config, $kind, $id, $st);
 }
+if ($child) continue;
 
 // Local thumbnails: faster pages and no load on the store's image server for every visitor. A few per run.
 $media = __DIR__ . '/../media/p';
@@ -165,6 +192,12 @@ if ($cat['products']) {
     }
 }
 $store->save($status, $kc['status']);
+}
+
+// How long the last full run took: decides how often cron may start one.
+if (!isset($opt['kind']) && !isset($opt['store'])) {
+    $store->save(['at' => time(), 'sec' => time() - $started, 'readers' => count($procs)], 'run');
+    echo date('c') . ' prices read in ' . (time() - $started) . ' s by ' . max(1, count($procs)) . " readers\n";
 }
 
 // Key specs of models that have none yet (texnomart pages), a batch per run; only on full runs.

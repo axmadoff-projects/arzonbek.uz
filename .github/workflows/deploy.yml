@@ -133,6 +133,10 @@ jobs:
             if [ -n "$NEW$KINDS" ]; then
               $RUN nohup sh -c "for S in $NEW; do '$PHP' cron/update.php --kind=phones --store=\$S; done; for K in $KINDS; do '$PHP' cron/update.php --kind=\$K; done" >> storage/cron.log 2>&1 < /dev/null &
               echo "first load started: $NEW $KINDS"
+            elif [ ! -f storage/run.json ]; then
+              # No full run has been timed yet: start one now instead of waiting for cron.
+              $RUN nohup "$PHP" cron/update.php >> storage/cron.log 2>&1 < /dev/null &
+              echo "full run started"
             fi
           fi
           # Prices every 3 hours (server clock is UTC). Idempotent: the line is replaced by its marker.

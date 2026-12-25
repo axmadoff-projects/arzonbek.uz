@@ -510,5 +510,20 @@ check($last === 'slow' && $sp->say(md5('other'), 'x', '/', 'uz', false, '8.8.8.8
 Support::reset($cd);
 @unlink("$cd/chat/index.json"); @rmdir("$cd/chat"); rmdir($cd);
 
+// Full price run: one reader per store at the same time, both end up in one catalog (copy of the code, local feeds).
+$up = sys_get_temp_dir() . '/ab-up-' . getmypid();
+exec('mkdir -p ' . escapeshellarg("$up/storage") . ' && cp -r ' . escapeshellarg(__DIR__ . '/../app') . ' ' . escapeshellarg(__DIR__ . '/../cron') . ' ' . escapeshellarg($up));
+$st = [];
+foreach (['one' => 100, 'two' => 200] as $sid => $price) {
+    $st[$sid] = ['name' => $sid, 'site' => "https://$sid.test", 'feed_file' => "$sid.json", 'name_skip' => '~^$~', 'pause_ms' => 0];
+    file_put_contents("$up/$sid.json", json_encode(['items' => [['name' => 'Samsung Galaxy S25 12/256GB', 'price' => $price * 100000, 'url' => "https://$sid.test/p"]]]));
+}
+file_put_contents("$up/app/config.php", '<?php return ' . var_export(['storage' => "$up/storage", 'stores' => $st, 'kinds' => ['phones' => ['file' => 'phones', 'hist' => 'history', 'status' => 'status']]], true) . ';');
+$out = (string) shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg("$up/cron/update.php") . ' --no-thumbs --no-specs 2>&1');
+$pc = json_decode((string) @file_get_contents("$up/storage/phones.json"), true);
+$run = json_decode((string) @file_get_contents("$up/storage/run.json"), true);
+check(count($pc['products']['samsung-galaxy-s25-12-256']['offers'] ?? []) === 2 && ($run['readers'] ?? 0) === 2 && is_file("$up/storage/history.json"), 'update: two stores read in parallel into one catalog' . (str_contains($out, 'rror') ? " ($out)" : ''));
+exec('rm -rf ' . escapeshellarg($up));
+
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
 exit($fail ? 1 : 0);
