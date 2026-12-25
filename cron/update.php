@@ -203,9 +203,9 @@ if (!isset($opt['kind']) && !isset($opt['store'])) {
     echo date('c') . ' prices read in ' . (time() - $started) . ' s by ' . max(1, count($procs)) . " readers\n";
 }
 
-// Key specs of models that have none yet (texnomart pages), a batch per run; only on full runs.
+// Key specs of models that have none yet (store product pages), a batch per run; only on full runs.
 if (!isset($opt['kind']) && !isset($opt['store']) && !isset($opt['no-specs'])) {
-    echo date('c') . ' specs: ' . Specs::refresh($config, $store, 90) . " models read\n";
+    echo date('c') . ' specs: ' . Specs::refresh($config, $store, 250) . " models read\n";
 }
 
 // Once a day, after a full run on an open site, tell the search engines that prices changed.

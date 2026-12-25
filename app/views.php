@@ -471,8 +471,13 @@ function v_product(string $key): string
         }
         $list .= '</div>';
     }
-    $sp = W::specs($p) ?: array_values(array_filter($rows, fn($r) => !in_array($r[0], [W::t('Eng arzon', 'Минимум'), W::t('Eng qimmat', 'Максимум'), W::t('Farq', 'Разница')], true)));
-    $h .= '</div><aside class="pdp__side" id="malumot"><h2 class="mini">' . e(W::specs($p) ? W::t('Asosiy xususiyatlar', 'Основные характеристики') : W::t('Qisqacha ma‘lumot', 'Кратко о товаре')) . '</h2><dl class="specs2">';
+    $sp = W::specs($p);
+    $skip = [W::t('Eng arzon', 'Минимум'), W::t('Eng qimmat', 'Максимум'), W::t('Farq', 'Разница')];
+    if ($sp) $skip[] = W::dimLabel();
+    $facts = array_values(array_filter($rows, fn($r) => !in_array($r[0], $skip, true)));
+    $title = $sp ? W::t('Asosiy xususiyatlar', 'Основные характеристики') : W::t('Qisqacha ma‘lumot', 'Кратко о товаре');
+    $sp = array_merge($sp, array_slice($facts, 0, max(0, 6 - count($sp))));
+    $h .= '</div><aside class="pdp__side" id="malumot"><h2 class="mini">' . e($title) . '</h2><dl class="specs2">';
     foreach ($sp as [$k, $v]) $h .= '<div><dt>' . e($k) . '</dt><dd>' . e((string) $v) . '</dd></div>';
     $h .= '</dl></aside></div>';
     $h .= $list . '<p class="muted note">' . e(W::t('Narx va mavjudlik do‘kon saytida tekshirilgan vaqtdagi holatda. Xariddan oldin do‘kon saytida tekshiring.', 'Цена и наличие указаны на момент проверки. Перед покупкой уточните на сайте магазина.')) . '</p>'

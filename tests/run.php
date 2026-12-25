@@ -155,6 +155,9 @@ $sp = Specs::parse('<div class="list__name f-14"><span class="mr-1.5"> Опер�
 check($sp === ['Оперативная память (RAM)' => '8 ГБ', 'Процессор' => 'A19'], 'specs: parse name/value pairs');
 $row = Specs::rows('phones', ['s' => Specs::pick('phones', $sp)], 'uz');
 check($row === [['Protsessor', 'A19'], ['Operativ xotira', '8 GB']], 'specs: key rows in map order, uz units');
+$pg = '<script type="application/ld+json">{"additionalProperty":[{"name":"Диагональ экрана ","value":"16.2\\""}]}</script><dl><dt><span>Оперативная память (RAM), Гб</span></dt><dd>24</dd></dl>'
+    . '<div class="product_typeDetail__a"><h5>Емкость накопителя</h5><span></span></div><div class="product_infoDetail__b">1 ТБ</div>';
+check(Specs::rows('laptops', ['s' => Specs::pick('laptops', Specs::parse($pg))], 'ru') === [['Экран', '16.2"'], ['Оперативная память', '24 ГБ'], ['SSD', '1 ТБ']], 'specs: Alif, Idea and Radius pages, other label names, units');
 check(Catalog::image(['image' => 'old', 'offers' => ['a' => ['price' => 9, 'avail' => true, 'image' => 'A'], 'b' => ['price' => 5, 'avail' => true, 'image' => 'B'], 'c' => ['price' => 1, 'avail' => false, 'image' => 'C']]]) === 'B' && Catalog::image(['image' => 'old', 'offers' => ['a' => ['price' => 9, 'avail' => true]]]) === 'old', 'image: cheapest in-stock store photo, old one as fallback');
 check($cat['products']['honor-600-pro-12-512']['image'] === 'https://s/i.jpg', 'merge: image kept');
 $later = Catalog::merge($cat, 'b', [], $now + Catalog::OFFER_TTL + 10);
