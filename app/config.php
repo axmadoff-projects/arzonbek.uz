@@ -333,12 +333,12 @@ $config = [
                 'name_match' => '~микроволн|свч~iu', 'name_skip' => '~б/у~iu', 'max_pages' => 1],
         ],
         // Mediapark answers bots with a Cloudflare challenge, so it is not read: the owner brings the price file.
-        // A new file replaces app/feeds/mediapark.json; offers older than Catalog::OFFER_TTL leave the site.
+        // One price file per section in mediapark/ (phones.json, tv.json, ...); offers older than Catalog::OFFER_TTL leave the site.
         'mediapark' => [
             'name' => 'Mediapark',
             'site' => 'https://mediapark.uz',
             'color' => '#1f5fd1',
-            'feed_file' => 'app/feeds/mediapark.json',
+            'feed_file' => 'mediapark/phones.json',
             'name_skip' => '~б/у|восстановл|refurb|чехол|стекло~iu',
             'pause_ms' => 0,
         ],
@@ -403,4 +403,11 @@ $os = [
 $add('openshop', 'parseOpenshop', '&page=%d', 'https://openshop.uz/shop/subsubcategory/%s?lang=uz', 20, $os,
     array_fill_keys(array_keys($os), ['~\d~u', '~b/u|refurb|g\'ilof|chexol|ehtiyot qism|filtr|nasadka|tasma|kronshteyn|pult~iu']));
 
-return (require __DIR__ . '/more_sections.php')($config);
+$config = (require __DIR__ . '/more_sections.php')($config);
+// A new section of Mediapark is just a new file mediapark/<kind>.json.
+foreach (array_keys($config['kinds']) as $kind) {
+    if ($kind !== 'phones' && is_file(__DIR__ . "/../mediapark/$kind.json")) {
+        $config['stores']['mediapark'][$kind] = ['feed_file' => "mediapark/$kind.json", 'name_skip' => $config['stores']['mediapark']['name_skip']];
+    }
+}
+return $config;
