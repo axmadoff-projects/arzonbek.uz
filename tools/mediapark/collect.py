@@ -26,6 +26,8 @@ PER_PAGE = 24
 RETRY_ROUNDS = 15
 RETRY_WAIT = 120
 MIN_SHARE = 0.95
+# Опечатки в ценах магазина (id: цена). Как только цену исправят, товар вернётся сам.
+TYPOS = {"10688": 129000, "7463": 223000, "7997": 420000}
 
 GROUPS = {
     "phones": {
@@ -280,6 +282,8 @@ def refusal(raw):
     price = offer.get("price")
     if type(price) is not int or price <= 0 or offer.get("priceCurrency") != "UZS":
         return f"нет цены: {price!r}"
+    if TYPOS.get(str(raw["sku"])) == price:
+        return f"опечатка в цене: {price}"
     return None
 
 
@@ -389,6 +393,15 @@ def known_memory(path):
     return {x["id"]: (x["ram_gb"], x["storage_gb"]) for x in json.loads(path.read_text("utf-8"))["items"]}
 
 
+def keep_sold_out(path, items):
+    """В разделах сайта всё помечено "в наличии", поэтому "нет в наличии" держится до ночного чтения остатков."""
+    if path.exists():
+        sold = {x["id"] for x in json.loads(path.read_text("utf-8"))["items"] if not x["available"]}
+        for item in items:
+            item["available"] = item["available"] and item["id"] not in sold
+    return items
+
+
 def save(path, items):
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5)))
     data = {"shop": "mediapark", "generated_at": now.isoformat(timespec="seconds"), "items": items}
@@ -409,7 +422,7 @@ def main():
                 failed = True
                 print(f"  ОШИБКА, {kind}.json не обновлён: " + "; ".join(problems))
             else:
-                save(out / f"{kind}.json", items)
+                save(out / f"{kind}.json", keep_sold_out(out / f"{kind}.json", items))
     except Blocked as e:
         sys.exit(f"СТОП, сайт не пускает: {e}")
     sys.exit(1 if failed else 0)

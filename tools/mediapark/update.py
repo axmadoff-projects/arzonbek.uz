@@ -1,9 +1,9 @@
 """Обновление цен Mediapark: собрать, проверить, отправить mediapark/*.json в main.
 
-Без аргументов: телефоны, планшеты, ноутбуки (каждый час). С --catalog: весь каталог (раз в сутки).
+Без аргументов: телефоны, планшеты, ноутбуки (каждый час). С --catalog: весь каталог и остатки (раз в сутки).
 Пока идёт один сбор, другой не начинается: часовой запуск пропускается, ночной ждёт.
 
-Запускает Планировщик Windows (задача "Arzonbek Mediapark"). Лог: storage/mediapark-update.log.
+Запускает Планировщик Windows (задачи "Arzonbek Mediapark" и "Arzonbek Mediapark Night"). Лог: storage/mediapark-update.log.
 Часовой сбор: если собраны не все три файла, в main ничего не уходит. Ночной: неполный раздел остаётся прежним.
 """
 import msvcrt
@@ -73,10 +73,9 @@ def main(night):
         # Из прежних файлов сборщик берёт уже известную память и прошлое число товаров.
         for old in (REPO / "mediapark").glob("*.json"):
             shutil.copy(old, tmp)
+        run(PYTHON, TOOLS / "collect.py", tmp, check=not night)
         if night:  # код 1: часть разделов неполная, их файлы остались прежними
             run(PYTHON, TOOLS / "catalog.py", CATALOG, tmp, check=False)
-        else:
-            run(PYTHON, TOOLS / "collect.py", tmp)
         names = [p.name for p in tmp.glob("*.json")] if night else FILES
         for name in names:
             shutil.copy(tmp / name, REPO / "mediapark" / name)

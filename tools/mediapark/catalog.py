@@ -1,7 +1,8 @@
-"""Ночной сбор всего каталога mediapark.uz по страницам разделов.
+"""Ночной сбор всего каталога mediapark.uz по страницам разделов, затем остатков со страниц товаров.
 
 Запуск: python catalog.py <папка_каталога> <папка_разделов_сайта>
 В первую папку пишется каждый раздел Mediapark, во вторую - <ключ>.json для разделов arzonbek.uz.
+Остатки читаются для всех товаров из второй папки, включая файлы collect.py.
 Правила сети те же, что в collect.py. Неполный раздел не перезаписывает старый файл, код выхода 1.
 """
 import collections
@@ -170,6 +171,45 @@ def build(kind, sections):
     return [x for x in items if x], problems
 
 
+def read_stock(client, urls, stock):
+    """Складывает в stock остаток {id: штук}. Что прочитано до блокировки, остаётся в stock."""
+    pending = list(urls)
+    for attempt in range(3):
+        if attempt and pending:
+            print(f"остатки: повтор {len(pending)} страниц через {collect.RETRY_WAIT} с", flush=True)
+            time.sleep(collect.RETRY_WAIT)
+        for sku in pending:
+            try:
+                html = client.get(urls[sku].removeprefix(collect.SITE))
+            except urllib.error.HTTPError as e:
+                if e.code in (404, 410):  # товар убрали с сайта
+                    stock[sku] = 0
+                continue
+            except (OSError, ValueError):
+                continue
+            if m := re.search(r'"available_count":(\d+)', collect.flight(html)):
+                stock[sku] = int(m[1])
+        pending = [sku for sku in pending if sku not in stock]
+
+
+def mark_stock(client, site):
+    """Проставляет available по остатку. False, если остатки прочитаны не у всех."""
+    files = {p: json.loads(p.read_text("utf-8")) for p in sorted(site.glob("*.json"))}
+    urls, stock, blocked = {x["id"]: x["url"] for d in files.values() for x in d["items"]}, {}, None
+    try:
+        read_stock(client, urls, stock)
+    except collect.Blocked as e:
+        blocked = e
+    for path, data in files.items():
+        for item in data["items"]:
+            if item["id"] in stock:
+                item["available"] = stock[item["id"]] > 0
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
+        print(f"{path.stem}: {len(data['items'])}, в наличии {sum(x['available'] for x in data['items'])}")
+    print(f"ОСТАТКИ: прочитано {len(stock)} из {len(urls)}" + (f". СТОП, сайт не пускает: {blocked}" if blocked else ""))
+    return not blocked and len(stock) >= len(urls) * collect.MIN_SHARE
+
+
 def previous_count(path):
     return len(json.loads(path.read_text("utf-8"))["items"]) if path.exists() else 0
 
@@ -201,8 +241,9 @@ def main():
             failed = True
             print(f"ОШИБКА, {kind}.json не обновлён: " + "; ".join(problems))
         elif items:
-            collect.save(path, items)
+            collect.save(path, collect.keep_sold_out(path, items))
         print(f"{kind}: {len(items)}")
+    failed |= not mark_stock(client, site)
     print(f"ИТОГО: разделов {len(sections)}, с товарами {sum(bool(g) for _, g in sections.values())}, "
           f"неполных {len(incomplete)}, уникальных товаров {len(unique)}, минут {(time.monotonic() - started) / 60:.0f}")
     for line in incomplete:

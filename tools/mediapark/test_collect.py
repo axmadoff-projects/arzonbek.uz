@@ -1,5 +1,7 @@
 """Тест разбора товара без сети: python test_collect.py"""
 import json
+import pathlib
+import tempfile
 import unittest
 from unittest import mock
 
@@ -130,6 +132,37 @@ class ParseTest(unittest.TestCase):
         self.assertEqual((got["a"][0], len(got["a"][1]), got["empty"]), (30, 30, (0, {})))
         self.assertEqual(asked.count("/products/category/a"), 1)
         self.assertEqual(asked.count("/products/category/empty"), catalog.EMPTY_ROUNDS)
+
+    def test_stock(self):
+        def item(sku, available):
+            return {"id": sku, "url": f"{collect.SITE}/products/view/x-{sku}", "available": available}
+
+        class Fake:
+            blocked = False
+
+            def get(self, path):
+                sku = path.rpartition("-")[2]
+                if sku == "3" and self.blocked:
+                    raise collect.Blocked("429")
+                text = json.dumps(f'{{"available_count":{sku}}}' if sku != "3" else "")[1:-1]
+                return f'<script>self.__next_f.push([1,"{text}"])</script>'
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("time.sleep"), mock.patch("builtins.print"):
+            path = pathlib.Path(tmp, "tv.json")
+            for Fake.blocked in (False, True):
+                # остаток 0, остаток 5, остаток неизвестен: прежнее значение
+                collect.save(path, [item("0", True), item("5", False), item("3", False)])
+                self.assertFalse(catalog.mark_stock(Fake(), path.parent))
+                self.assertEqual([x["available"] for x in json.loads(path.read_text("utf-8"))["items"]],
+                                 [False, True, False])
+            fresh = collect.keep_sold_out(path, [item("0", True), item("5", True), item("9", True)])
+            self.assertEqual([x["available"] for x in fresh], [False, True, True])
+
+    def test_price_typo(self):
+        self.assertIsNotNone(collect.refusal(row("Мясорубка") | {"sku": 10688, "offers": {
+            "price": 129000, "priceCurrency": "UZS"}}))
+        self.assertIsNone(collect.refusal(row("Мясорубка") | {"sku": 10688, "offers": {
+            "price": 2209000, "priceCurrency": "UZS"}}))
 
     def test_robots(self):
         rules = collect.robots_rules("User-agent: *\nAllow: /_next/\nDisallow: /basket\nDisallow: /*?*&*&*\n"
