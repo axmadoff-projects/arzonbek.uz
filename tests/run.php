@@ -539,5 +539,7 @@ W::boot($config, 'uz'); $hu = v_page('home', 't', 'd', '', '');
 W::boot($config, 'ru'); $hr = v_page('home', 't', 'd', '', '');
 check(str_contains($hu, '<html lang="uz" translate="no">') && str_contains($hu, 'content="notranslate"') && !str_contains($hr, 'notranslate'), 'uz pages: no translation prompt');
 
+foreach ($config['kinds'] as $k => $kc) check(is_file(__DIR__ . '/../assets/' . $kc['ph']), "section drawing exists: $k");
+
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
 exit($fail ? 1 : 0);

@@ -63,7 +63,7 @@ return static function (array $config): array {
     ];
     foreach ($sections as $kind => [$group, $uz, $ru, $oneUz, $oneRu, $at]) {
         $config['kinds'][$kind] = ['file' => $kind, 'hist' => $kind . '_history', 'status' => 'status_' . $kind, 'list' => $kind . '-narxlari/', 'item' => $kind . '-narxi/',
-            'ph' => 'img/box.svg', 'group' => $group, 'uz' => $uz, 'ru' => $ru, 'uz_of' => mb_strtolower($uz), 'dim' => 'none',
+            'ph' => "img/$kind.svg", 'group' => $group, 'uz' => $uz, 'ru' => $ru, 'uz_of' => mb_strtolower($uz), 'dim' => 'none',
             'word' => $oneUz . ' ' . $oneRu, 'one_uz' => $oneUz, 'one_ru' => $oneRu];
         if (isset($at['t'])) $config['stores']['texnomart'][$kind] = ['sitemap' => $config['stores']['texnomart']['sitemap'],
             'cat_match' => '~^https://texnomart\.uz/ru/katalog/(' . $at['t'] . ')~i', 'cat_skip' => '~aksessuar|dlya-planshet|posudomo|chehl~i',
