@@ -1,8 +1,12 @@
-"""Ежечасное обновление цен Mediapark: собрать, проверить, отправить mediapark/*.json в main.
+"""Обновление цен Mediapark: собрать, проверить, отправить mediapark/*.json в main.
+
+Без аргументов: телефоны, планшеты, ноутбуки (каждый час). С --catalog: весь каталог (раз в сутки).
+Пока идёт один сбор, другой не начинается: часовой запуск пропускается, ночной ждёт.
 
 Запускает Планировщик Windows (задача "Arzonbek Mediapark"). Лог: storage/mediapark-update.log.
-Если собраны не все три файла, в main ничего не уходит.
+Часовой сбор: если собраны не все три файла, в main ничего не уходит. Ночной: неполный раздел остаётся прежним.
 """
+import msvcrt
 import os
 import pathlib
 import shutil
@@ -14,6 +18,7 @@ import time
 TOOLS = pathlib.Path(__file__).resolve().parent
 REPO = TOOLS.parents[1]
 LOG = REPO / "storage" / "mediapark-update.log"
+CATALOG = REPO / "storage" / "mediapark-catalog"  # весь каталог, в git не попадает
 FILES = ["phones.json", "tablets.json", "laptops.json"]
 PYTHON = pathlib.Path(sys.executable).with_name("python.exe")
 GIT = shutil.which("git") or r"C:\Program Files\Git\cmd\git.exe"
@@ -46,18 +51,37 @@ def pull():
             raise RuntimeError("не удалось обновить main")
 
 
-def main():
+def lock(wait):
+    """Файл, занятый до конца процесса, или None. Windows сама освободит его и после сбоя."""
+    f = (REPO / "storage" / "mediapark.lock").open("a")
+    while True:
+        try:
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+            return f
+        except OSError:
+            if not wait:
+                return None
+            time.sleep(30)
+
+
+def main(night):
     run(GIT, "switch", "main")
     pull()
     run(PYTHON, TOOLS / "test_collect.py")
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
-        for name in FILES:  # из прежних файлов сборщик берёт уже известную память
-            shutil.copy(REPO / "mediapark" / name, tmp)
-        run(PYTHON, TOOLS / "collect.py", tmp)
-        for name in FILES:
+        # Из прежних файлов сборщик берёт уже известную память и прошлое число товаров.
+        for old in (REPO / "mediapark").glob("*.json"):
+            shutil.copy(old, tmp)
+        if night:  # код 1: часть разделов неполная, их файлы остались прежними
+            run(PYTHON, TOOLS / "catalog.py", CATALOG, tmp, check=False)
+        else:
+            run(PYTHON, TOOLS / "collect.py", tmp)
+        names = [p.name for p in tmp.glob("*.json")] if night else FILES
+        for name in names:
             shutil.copy(tmp / name, REPO / "mediapark" / name)
-    paths = [f"mediapark/{name}" for name in FILES]
+    paths = [f"mediapark/{name}" for name in names]
+    run(GIT, "add", "--", *paths)
     run(GIT, "commit", "-m", f"Mediapark prices {time.strftime('%Y-%m-%d %H:%M')}", "--", *paths)
     if run(GIT, "push", "origin", "main", check=False):
         pull()
@@ -68,9 +92,14 @@ def main():
 if __name__ == "__main__":
     if LOG.exists() and LOG.stat().st_size > 500_000:
         LOG.replace(LOG.with_suffix(".old.log"))
-    log("СТАРТ")
+    night = "--catalog" in sys.argv
+    held = lock(wait=night)
+    if not held:
+        log("ПРОПУСК: идёт сбор всего каталога")
+        sys.exit(0)
+    log("СТАРТ, весь каталог" if night else "СТАРТ")
     try:
-        main()
+        main(night)
     except Exception as e:
         log(f"ОШИБКА, сайт остаётся с прежними ценами: {e}")
         sys.exit(1)

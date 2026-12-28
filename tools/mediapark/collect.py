@@ -270,6 +270,19 @@ def full_name(model, ram, disk):
     return f"{model} {memory}".strip()
 
 
+def refusal(raw):
+    """Почему товар нельзя брать, None если можно."""
+    if re.search(r"\bб/у\b|уцен|refurb|витрин", raw["name"], re.I):
+        return "б/у или уценка"
+    offer, parts = raw.get("offers") or {}, urllib.parse.urlsplit(raw["url"])  # у снятых с продажи цены нет
+    if parts.scheme != "https" or parts.hostname != "mediapark.uz":
+        return f"чужая ссылка {raw['url']}"
+    price = offer.get("price")
+    if type(price) is not int or price <= 0 or offer.get("priceCurrency") != "UZS":
+        return f"нет цены: {price!r}"
+    return None
+
+
 def make_item(raw, kind, load_page=None, known=(None, None)):
     """(товар, None) или (None, причина отказа).
 
@@ -278,15 +291,10 @@ def make_item(raw, kind, load_page=None, known=(None, None)):
     name = raw["name"]
     if not re.match(GROUPS[kind]["kind"], clean(name), re.I):
         return None, "другой тип товара"
-    if re.search(r"\bб/у\b|уцен|refurb|витрин", name, re.I):
-        return None, "б/у или уценка"
-    offer, url = raw.get("offers") or {}, raw["url"]  # у снятых с продажи цены нет
-    parts = urllib.parse.urlsplit(url)
-    if parts.scheme != "https" or parts.hostname != "mediapark.uz":
-        return None, f"чужая ссылка {url}"
-    price = offer.get("price")
-    if type(price) is not int or price <= 0 or offer.get("priceCurrency") != "UZS":
-        return None, f"нет цены: {price!r}"
+    if reason := refusal(raw):
+        return None, reason
+    offer, url = raw["offers"], raw["url"]
+    price, parts = offer["price"], urllib.parse.urlsplit(url)
     model, ram, disk = split_name(name, kind)
     ram, disk = ram or known[0], disk or known[1]
     apple_mobile = kind != "laptops" and model.startswith("Apple ")
