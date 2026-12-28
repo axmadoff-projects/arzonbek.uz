@@ -3,6 +3,7 @@ import json
 import unittest
 from unittest import mock
 
+import catalog
 import collect
 
 
@@ -86,6 +87,49 @@ class ParseTest(unittest.TestCase):
         with mock.patch.object(collect, "RETRY_WAIT", 0):
             self.assertEqual(collect.read_section(Fake(), "x", raw)[:2], (30, 30))
         self.assertEqual(len(raw), 30)
+
+    def test_catalog_kinds(self):
+        for name, kind, want in [
+            ("Холодильник LG GC-B459FNPW", "fridge", True), ("Панель для холодильника LG", "fridge", False),
+            ("Установка кондиционер 9-12-18", "ac", False), ("Кондиционер Artel ART-12", "ac", True),
+            ("Сварочный аппарат Ресанта САИ-190", "hob", False), ("Газовая варочная панель Bosch PCP6", "hob", True),
+            ("Клавиатура и мышь Logitech MK220", "mouse", False), ("Беспроводная мышь Logitech M185", "mouse", True),
+            ("Фен технический Bosch GHG 20", "hairdryer", False), ("Ремешок для Apple Watch", "watch", False),
+            ("Набор Panasonic: электрический термопот + погружной блендер", "blender", False),
+            ("Набор шуруповерт и угловая шлифовальная машина INGCO", "grinder", False),
+        ]:
+            with self.subTest(name):
+                self.assertEqual(catalog.is_kind(name, kind), want)
+
+    def test_catalog_build(self):
+        fridge = row("Холодильник LG  GC-B459FNPW", availability="https://schema.org/OutOfStock") | {
+            "brand": {"name": "LG"}}
+        items, problems = catalog.build("fridge", {
+            "x/holodilniki-62": (1, {"28520": fridge}), "x/pylesosy-71": (9, {})})
+        self.assertEqual((items[0]["name"], items[0]["brand"], items[0]["available"], problems),
+                         ("Холодильник LG GC-B459FNPW", "LG", False, []))
+        self.assertTrue(catalog.build("fridge", {"x/holodilniki-62": (30, {"28520": fridge})})[1])
+
+    def test_catalog_retries_only_missing_pages(self):
+        def page(count, *skus):
+            ld = {"@graph": [{"@type": "ItemList", "numberOfItems": count, "itemListElement": [
+                {"item": {"sku": s}} for s in skus]}]}
+            return f'<script type="application/ld+json">{json.dumps(ld)}</script>'
+
+        asked = []
+
+        class Fake:
+            def get(self, path):
+                asked.append(path)
+                if "empty" in path or asked.count(path) == 1 and "page=2" in path:
+                    return ""
+                return page(30, *range(24, 30)) if "page=2" in path else page(30, *range(24))
+
+        with mock.patch.object(collect, "RETRY_WAIT", 0):
+            got = catalog.read_all(Fake(), ["a", "empty"])
+        self.assertEqual((got["a"][0], len(got["a"][1]), got["empty"]), (30, 30, (0, {})))
+        self.assertEqual(asked.count("/products/category/a"), 1)
+        self.assertEqual(asked.count("/products/category/empty"), catalog.EMPTY_ROUNDS)
 
     def test_robots(self):
         rules = collect.robots_rules("User-agent: *\nAllow: /_next/\nDisallow: /basket\nDisallow: /*?*&*&*\n"

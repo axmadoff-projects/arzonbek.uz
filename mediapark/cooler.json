@@ -1,0 +1,160 @@
+{
+ "shop": "mediapark",
+ "generated_at": "2026-12-28T20:10:26+05:00",
+ "items": [
+  {
+   "id": "29076",
+   "name": "Кулер для воды LAMO LM-2024CT",
+   "brand": "LAMO",
+   "url": "https://mediapark.uz/products/view/kuler-dlya-vody-lamo-lm-2024ct-29076",
+   "price": 1480000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/fcdf5dd9-4e98-4e08-92d8-6cd9f43dbb25_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "59687",
+   "name": "Кулер для воды LAMO LM-D1512CT",
+   "brand": "LAMO",
+   "url": "https://mediapark.uz/products/view/kuler-dlya-vody-lamo-lm-d1512ct-59687",
+   "price": 1360000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/59b0733e-0674-4df6-8b98-e3aa7f8fcfc5_ChatGPT-Image-21-%D1%81%D0%B5%D0%BD%D1%82.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "36873",
+   "name": "Кулер для воды LAMO LM-241TC",
+   "brand": "LAMO",
+   "url": "https://mediapark.uz/products/view/kuler-dlya-vody-lamo-lm-241tc-36873",
+   "price": 1750000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/65f23c00-7539-4e44-b5d0-c8f53bafba3b_9.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "29503",
+   "name": "Кулер для воды LAMO LM-D36CB",
+   "brand": "LAMO",
+   "url": "https://mediapark.uz/products/view/kuler-dlya-vody-lamo-lm-d36cb-29503",
+   "price": 1950000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/13725a61-c640-418e-bce1-370aad309297_%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD-%D0%B1%D0%B5%D0%B7-%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "34870",
+   "name": "Кулер для воды с чайником LAMO LM-TE301",
+   "brand": "LAMO",
+   "url": "https://mediapark.uz/products/view/kuler-dlya-vody-s-chaynikom-lamo-lm-te301-34870",
+   "price": 1650000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/573f6eaa-8b74-4996-9a59-89848a01e2fd_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "34869",
+   "name": "Кулер для воды с чайником LAMO LM-TE302",
+   "brand": "LAMO",
+   "url": "https://mediapark.uz/products/view/kuler-dlya-vody-s-chaynikom-lamo-lm-te302-34869",
+   "price": 1650000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/8737fbc8-8230-40a8-9341-a30aacaf692b_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "34759",
+   "name": "Кулер для воды LAMO LM-D2102CTR",
+   "brand": "LAMO",
+   "url": "https://mediapark.uz/products/view/kuler-dlya-vody-lamo-lm-d2102ctr-34759",
+   "price": 2750000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/af9209cf-a13d-4b71-be57-c372e0c57f18_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "34756",
+   "name": "Кулер для воды LAMO LM-901CB",
+   "brand": "LAMO",
+   "url": "https://mediapark.uz/products/view/kuler-dlya-vody-lamo-lm-901cb-34756",
+   "price": 1985000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/35ce68a8-503e-4e54-b987-68665f98f107_4.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "34754",
+   "name": "Кулер для воды LAMO LM-D1513CT",
+   "brand": "LAMO",
+   "url": "https://mediapark.uz/products/view/kuler-dlya-vody-lamo-lm-d1513ct-34754",
+   "price": 1180000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/fc3ee371-671e-492e-9ae9-2fb59607f31b_4.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "29232",
+   "name": "Кулер для воды LAMO LM-2025CT",
+   "brand": "LAMO",
+   "url": "https://mediapark.uz/products/view/kuler-dlya-vody-lamo-lm-2025ct-29232",
+   "price": 1480000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/51148bd4-7999-433e-824f-3dd786e5bae0_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "34735",
+   "name": "Кулер для воды TCL TY-LWYR 91T",
+   "brand": "TCL",
+   "url": "https://mediapark.uz/products/view/kuler-dlya-vody-tcl-ty-lwyr-91t-34735",
+   "price": 1967000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/cb8bbc6c-6e4d-406c-9295-ea88e68ba1c5_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "27367",
+   "name": "Кулер для воды LAMO LM-D2101CT",
+   "brand": "LAMO",
+   "url": "https://mediapark.uz/products/view/kuler-dlya-vody-lamo-lm-d2101ct-27367",
+   "price": 1780000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/84a49d78-dfa9-46c1-99e6-75f0978c95ef_Artboard-4.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "34732",
+   "name": "Кулер для воды TCL TY-LWYR 71T",
+   "brand": "TCL",
+   "url": "https://mediapark.uz/products/view/kuler-dlya-vody-tcl-ty-lwyr-71t-34732",
+   "price": 1967000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/a77a0f97-bc64-47f4-8b68-6a08b98e4faf_49907e7c-5f9e-4a15-932a-ef732c2a61af.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "38040",
+   "name": "Кулер для воды AZUR AZ-248TC",
+   "brand": "Azur",
+   "url": "https://mediapark.uz/products/view/kuler-dlya-vody-azur-az-248tc-38040",
+   "price": 1643000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/6cd7c617-47d6-4e65-a49f-72b4cbf2933b_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  }
+ ]
+}

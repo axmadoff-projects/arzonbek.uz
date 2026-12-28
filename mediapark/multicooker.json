@@ -1,0 +1,292 @@
+{
+ "shop": "mediapark",
+ "generated_at": "2026-12-28T20:10:26+05:00",
+ "items": [
+  {
+   "id": "31198",
+   "name": "Мультиварка Xiaomi Multifunctional Cooker 1.5L EU",
+   "brand": "Xiaomi",
+   "url": "https://mediapark.uz/products/view/multivarka-xiaomi-multifunctional-cooker-1-5l-eu-31198",
+   "price": 836000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/7e42d8cc-fc08-4392-b916-27ef17b3b912_6375437d2926cf0fe1fbae897de9eef79231dcf9dfd93072ddf582cd50d899d3.png.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "31197",
+   "name": "Мультиварка Xiaomi Electric Pressure Cooker 4.8L EU",
+   "brand": "Xiaomi",
+   "url": "https://mediapark.uz/products/view/multivarka-xiaomi-electric-pressure-cooker-4-8l-eu-31197",
+   "price": 2229000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/199cb76f-ca57-4c69-a73e-221b74bf18b6_Xiaomi-Electric-Pressure-Cooker-4.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "15101",
+   "name": "Мультиварка Polaris PMC 5016ADG",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/multivarka-polaris-pmc-5016adg-15101",
+   "price": 2453000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/d18844ad-9fcb-47a6-8fc6-d76a5f52b4cc_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "14008",
+   "name": "Мультиварка Tefal Turbo Cuisine CY753832",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/multivarka-tefal-cy753832-14008",
+   "price": 3007000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/a3d4a570-0427-40ea-be37-500124e788f0_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "12424",
+   "name": "Мультиварка Polaris PMC 0578AD",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/multivarka-polaris-pmc-0578ad-12424",
+   "price": 1420000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/a835e8ec-19e4-4ea6-9faf-808922e8ab6f_Artboard2-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "12152",
+   "name": "Мультиварка Tefal Multicook&Stir IH RK905A32",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/multivarka-tefal-rk-905-12152",
+   "price": 2699000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/60927a0b-a2e2-474c-9252-09379801298b_30d278ae2c56dfab043bf5e447b88e725c036290022c73d0133c68f44eaeb8f7.jpg.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "31012",
+   "name": "Мультиварка Tefal Multicook&Bake RK908A32",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/multivarka-tefal-multicook-bake-rk908a32-31012",
+   "price": 5204000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/ace9812e-9947-4039-8f0e-b7c7aee860ee_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "2923",
+   "name": "Мультиварка Tefal RK901832",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/multivarka-tefal-rk901832-2923",
+   "price": 3702000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/e43d71ba-59f9-4bf5-9f87-5ca528342fdb_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "2924",
+   "name": "Мультиварка Tefal RK901F32",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/multivarka-tefal-rk901f32-2924",
+   "price": 3340000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/c21c635e-78d0-4242-bcb7-9be408b06dfe_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "2922",
+   "name": "Мультиварка Tefal RK745832",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/multivarka-tefal-rk745832-2922",
+   "price": 2373000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/01ec64bb-36cc-4a21-9c50-e3052cecac9d_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "18716",
+   "name": "Мультиварка Tefal RK812832",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/multivarka-tefal-rk812832-18716",
+   "price": 1999000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/cac3dd03-f24f-4701-be16-1fa984832169_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-11300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "10681",
+   "name": "Мультиварка Moulinex CE430832",
+   "brand": "Moulinex",
+   "url": "https://mediapark.uz/products/view/multivarka-moulinex-ce430832-10681",
+   "price": 3100000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/16ebdd54-372c-4d47-a412-748e8045fd42_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "5272",
+   "name": "Мультиварка Moulinex MK707832",
+   "brand": "Moulinex",
+   "url": "https://mediapark.uz/products/view/multivarka-moulinex-mk707832-5272",
+   "price": 1747000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/645e334f-f5e3-4e0a-a9bc-84098e7a8c8d_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "5152",
+   "name": "Мультиварка Moulinex CE500E32",
+   "brand": "Moulinex",
+   "url": "https://mediapark.uz/products/view/multivarka-moulinex-ce500e32-5152",
+   "price": 2119000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/a184b243-ea1c-4c1d-bc16-2f2e57ed8f86_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "18666",
+   "name": "Мультиварка Moulinex MK622832",
+   "brand": "Moulinex",
+   "url": "https://mediapark.uz/products/view/multivarka-moulinex-mk622832-18666",
+   "price": 1950000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/b5ced5d2-8f1c-4faa-97c9-23b52163fca5_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-11300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "62694",
+   "name": "Мультиварка Moulinex Easy Cook MK736BF2",
+   "brand": "Moulinex",
+   "url": "https://mediapark.uz/products/view/multivarka-moulinex-easy-cook-mk736bf2-62694",
+   "price": 1348000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/d887ed84-fe04-4ba5-b934-4f25e08ef935_2.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "62691",
+   "name": "Мультиварка Moulinex Easy Cook MK623CF2",
+   "brand": "Moulinex",
+   "url": "https://mediapark.uz/products/view/multivarka-moulinex-easy-cook-mk623cf2-62691",
+   "price": 1203000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/fd674c5d-c432-432c-a06c-fc3ec2574768_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "12112",
+   "name": "Мультиварка Polaris PMC 0567AD",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/multivarka-polaris-pmc-0567ad-12112",
+   "price": 1462000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/48a0a26b-9a54-47db-8247-aeb750f8b713_Artboard2-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "11660",
+   "name": "Мультиварка Polaris PMC 0490AD",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/multivarka-polaris-pmc-0490ad-11660",
+   "price": 1577000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/a06c29da-da6e-478f-9f7e-4b6b6c27eba4_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "6130",
+   "name": "Мультиварка Polaris PMC 0521 IQ Home",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/multivarka-polaris-pmc-0521-iq-home-6130",
+   "price": 1110000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/dd16899a-ee46-4e7e-b92a-8a1b30abaefa_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "3471",
+   "name": "Мультиварка Polaris PPC 1305AD",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/multivarka-polaris-ppc-1305ad-3471",
+   "price": 1824000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/2c6f1e6a-ed38-4a13-91ae-572fd633a633_Artboard3-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "2065",
+   "name": "Мультиварка Polaris PMC 0517 Expert",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/multivarka-polaris-pmc-0517-expert-2065",
+   "price": 1890000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/432507c4-d8d0-4195-b5f1-d3eba1cc4590_Artboard2-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "1239",
+   "name": "Мультиварка Polaris PMC 0517AD",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/multivarka-polaris-pmc-0517ad-1239",
+   "price": 1270000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/412023d2-dbb7-4f45-a370-c629d216e6dd_Artboard3-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "18669",
+   "name": "Мультиварка Polaris PMC 0528",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/multivarka-polaris-pmc-0528-18669",
+   "price": 1490000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/979cf1dc-e3de-42a7-8237-01bf22bd76f5_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-11300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "18668",
+   "name": "Мультиварка Polaris PMC 0526 IQ Home",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/multivarka-polaris-pmc-0526-iq-home-18668",
+   "price": 1470000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/7f8f3d4f-1492-4b00-97d6-9689f6ab4bee_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-21300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "7255",
+   "name": "Мультиварка SHIVAKI SH-MC-M25",
+   "brand": "SHIVAKI",
+   "url": "https://mediapark.uz/products/view/multivarka-shivaki-sh-mc-m25-7255",
+   "price": 1122000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/ab29d10f-d2fc-4d0c-a258-fdffbe00b04a_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  }
+ ]
+}

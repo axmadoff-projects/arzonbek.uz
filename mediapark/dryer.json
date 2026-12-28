@@ -1,0 +1,105 @@
+{
+ "shop": "mediapark",
+ "generated_at": "2026-12-28T20:10:25+05:00",
+ "items": [
+  {
+   "id": "29802",
+   "name": "Сушильная машина Bosch WQB245B0ME",
+   "brand": "BOSCH",
+   "url": "https://mediapark.uz/products/view/sushilnaya-mashina-bosch-wqb245b0me-29802",
+   "price": 29987000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/6007e865-521b-4ab5-953b-e29d2355b7a4_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "29800",
+   "name": "Сушильная машина Bosch WTN86202ME",
+   "brand": "BOSCH",
+   "url": "https://mediapark.uz/products/view/sushilnaya-mashina-bosch-wtn86202me-29800",
+   "price": 18235000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/7a353731-715b-4380-b843-527e06859a4d_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "34597",
+   "name": "Сушильная машина Bosch WTN86212ME",
+   "brand": "BOSCH",
+   "url": "https://mediapark.uz/products/view/sushilnaya-mashina-bosch-wtn86212me-34597",
+   "price": 18286000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/53d21a72-cc3f-49c3-ac43-d89a6fb8d4c5_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "31685",
+   "name": "Сушильная машина Haier HD90-A2979S",
+   "brand": "Haier",
+   "url": "https://mediapark.uz/products/view/sushilnaya-mashina-haier-hd90-a2979s-31685",
+   "price": 11267000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/38c9ee5c-0b17-4d81-a59b-51f9678d6273_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "31684",
+   "name": "Сушильная машина Haier HD90-A2979",
+   "brand": "Haier",
+   "url": "https://mediapark.uz/products/view/sushilnaya-mashina-haier-hd90-a2979-31684",
+   "price": 11050000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/0c41dc55-e869-4e0f-b449-56e67225344a_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "31671",
+   "name": "Сушильная машина Haier HD90-A2929AS",
+   "brand": "Haier",
+   "url": "https://mediapark.uz/products/view/sushilnaya-mashina-haier-hd90-a2929as-31671",
+   "price": 9642000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/abf23152-cf7f-465c-939c-fc961342150c_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "36415",
+   "name": "Сушильная машина Haier HD100-A2378S",
+   "brand": "Haier",
+   "url": "https://mediapark.uz/products/view/sushilnaya-mashina-haier-hd100-a2378s-36415",
+   "price": 11143000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/f0b8e1aa-f93d-40e7-b53e-8b34383217b3_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "28539",
+   "name": "Стирально-сушильная машина LG W4W8LVPK2HM",
+   "brand": "LG",
+   "url": "https://mediapark.uz/products/view/stiralno-sushilnaya-mashina-lg-w4w8lvpk2hm-28539",
+   "price": 26000000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/5be1547e-2b95-4976-99ea-365ad12155af_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "26267",
+   "name": "Стирально-сушильная машина LG W1S1CVKK2HM",
+   "brand": "LG",
+   "url": "https://mediapark.uz/products/view/stiralno-sushilnaya-mashina-lg-w1s1cvkk2hm-26267",
+   "price": 35000000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/78031e51-3634-4c66-be2b-dec79109c3fb_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  }
+ ]
+}
