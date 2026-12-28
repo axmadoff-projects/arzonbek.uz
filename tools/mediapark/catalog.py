@@ -49,7 +49,7 @@ KINDS = {
     "sewing": (r"shveyn|overlok", r"швейная|оверлок"),
     "kettle": (r"chaynik", r"электрочайник|электрический чайник"),
     "coffee": (r"kofevar|kofemash|dlya-kofe", r"кофеварк|кофемашин"),
-    "blender": (r"blender", r"блендер"),
+    "blender": (r"blender", r"^(?!.*термопот).*блендер"),
     "mixer": (r"mikser", r"миксер"),
     "chopper": (r"izmelchit|kombayn", r"комбайн|измельчит"),
     "meatgrinder": (r"myasorub", r"мясорубк"),
@@ -70,8 +70,8 @@ KINDS = {
     "mouse": (r"mysh", r"\bмышь\b"),
     "webcam": (r"veb-kamer", r"веб[ -]*камера"),
     "powerbank": (r"vneshnie-akkum", r"внешний аккумулятор|портативный аккумулятор|power ?bank|повербанк"),
-    "drill": (r"dreli|shurupovert", r"дрель|шурупов[её]рт"),
-    "grinder": (r"shlifovalnye|bolgark", r"углошлиф|угловая шлиф|болгарка"),
+    "drill": (r"dreli|shurupovert", r"^(?!набор).*(?:дрель|шурупов[её]рт)"),
+    "grinder": (r"shlifovalnye|bolgark", r"^(?!набор).*(?:углошлиф|угловая шлиф|болгарка)"),
     "perforator": (r"perforator", r"перфоратор"),
 }
 # Слова до первой латинской буквы, по которым видно: это не сам товар, а деталь, услуга или другой класс.

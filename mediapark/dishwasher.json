@@ -1,0 +1,270 @@
+{
+ "shop": "mediapark",
+ "generated_at": "2026-12-28T20:10:26+05:00",
+ "items": [
+  {
+   "id": "14005",
+   "name": "Посудомоечная машина Samsung DW50R4050FW/WT",
+   "brand": "Samsung",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-samsung-dw50r4050fw-wt-14005",
+   "price": 5000000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/f2b9005d-50b8-4abd-b631-9bbf5b95e87b_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "15745",
+   "name": "Посудомоечная машина Bosch SPS2IKW1BR",
+   "brand": "BOSCH",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-bosch-sps2ikw1br-15745",
+   "price": 12633000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/dafc1bd8-badc-4f82-9764-d8e0ba6300cd_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "36418",
+   "name": "Посудомоечная машина Haier HDWE15-58CS2RU",
+   "brand": "Haier",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-haier-hdwe15-58cs2ru-36418",
+   "price": 7429000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/921fd2a1-33b1-49ab-b434-c0f59a5fbb77_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "36419",
+   "name": "Посудомоечная машина Haier HDWE16-594RU",
+   "brand": "Haier",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-haier-hdwe16-594ru-36419",
+   "price": 7429000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/378ffb87-45e4-4024-bef1-caaf7c44d7d9_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "29805",
+   "name": "Посудомоечная машина Bosch SMS4IKI51Q",
+   "brand": "BOSCH",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-bosch-sms4iki51q-29805",
+   "price": 15760000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/19d1c4d0-34e7-4d5a-82f4-507fda5256f7_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "29817",
+   "name": "Посудомоечная машина Bosch SMS6EMI65Q",
+   "brand": "BOSCH",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-bosch-sms6emi65q-29817",
+   "price": 20513000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/4209bc76-7cd4-4d8b-9064-aec5cf811a55_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "29824",
+   "name": "Посудомоечная машина Bosch SMS8ZDW86Q",
+   "brand": "BOSCH",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-bosch-sms8zdw86q-29824",
+   "price": 27098000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/836d8817-d50e-4493-b0f9-4e9346f75ceb_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "29825",
+   "name": "Посудомоечная машина Bosch SPV4HMX55Q",
+   "brand": "BOSCH",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-bosch-spv4hmx55q-29825",
+   "price": 19457000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/375f04eb-6f3c-43a0-a796-d1e27de2238d_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "29829",
+   "name": "Посудомоечная машина Bosch SMP6ZCC80S",
+   "brand": "BOSCH",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-bosch-smp6zcc80s-29829",
+   "price": 27856000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/1624c3d0-c557-47e6-b0eb-9784d7375121_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "29830",
+   "name": "Посудомоечная машина Bosch SMD8TCX04E",
+   "brand": "BOSCH",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-bosch-smd8tcx04e-29830",
+   "price": 29989000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/ae1df5a5-22d0-42b1-b9c9-76fe2ba942ec_Artboard-11300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "30932",
+   "name": "Посудомоечная машина Beko BDFS15020S",
+   "brand": "BEKO",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-beko-bdfs15020s-30932",
+   "price": 7556000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/851d5ab5-8721-4206-a55b-92820b8468a2_%D0%9F%D0%BE%D1%81%D1%83%D0%B4%D0%BE%D0%BC%D0%BE%D0%B5%D1%87%D0%BD%D0%B0%D1%8F-%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%B0-BDFS15020S.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "30937",
+   "name": "Встраиваемая посудомоечная машина Beko BDFS15020W",
+   "brand": "BEKO",
+   "url": "https://mediapark.uz/products/view/vstraivaemaya-posudomoechnaya-mashina-beko-bdfs15020w-30937",
+   "price": 7380000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/300cbd60-b1ab-42c3-82c0-d09fea6ebb19_%D0%92%D1%81%D1%82%D1%80%D0%B0%D0%B8%D0%B2%D0%B0%D0%B5%D0%BC%D0%B0%D1%8F-%D0%BF%D0%BE%D1%81%D1%83%D0%B4%D0%BE%D0%BC%D0%BE%D0%B5%D1%87%D0%BD%D0%B0%D1%8F-%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%B0-BDFS15020W.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "34598",
+   "name": "Встраиваемая посудомоечная машина Bosch SMV26DX00T",
+   "brand": "BOSCH",
+   "url": "https://mediapark.uz/products/view/vstraivaemaya-posudomoechnaya-mashina-bosch-smv26dx00t-34598",
+   "price": 16699000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/12c76f4d-d8e3-4544-87cb-cfdbd8610cea_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "34599",
+   "name": "Посудомоечная машина Bosch SMS26DI00T",
+   "brand": "BOSCH",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-bosch-sms26di00t-34599",
+   "price": 14651000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/8de03282-7f8a-4e73-8ee3-8a18019a6329_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "34600",
+   "name": "Посудомоечная машина Bosch SMS46NI01Q",
+   "brand": "BOSCH",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-bosch-sms46ni01q-34600",
+   "price": 17730000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/34e002df-ad93-4236-a45f-57fdc5847e95_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "34601",
+   "name": "Посудомоечная машина Bosch SMS6EMW65Q",
+   "brand": "BOSCH",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-bosch-sms6emw65q-34601",
+   "price": 20240000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/bee6451f-cf23-4dd3-ab68-b742364ee8e5_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "39617",
+   "name": "Посудомоечная машина AVALON AVL-DW1108BI",
+   "brand": "AVALON",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-avalon-avl-dw1108bi-39617",
+   "price": 5814000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/93a7a324-b68d-47c0-bd6f-c85bc54a2996_dc088459-6c21-4d21-bb25-2002e2ffb356.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "39618",
+   "name": "Посудомоечная машина AVALON AVL-DW1608BI",
+   "brand": "AVALON",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-avalon-avl-dw1608bi-39618",
+   "price": 6549000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/b266cebf-bea8-4aa2-bcb7-cd2e97982aee_710417c9-00da-4dce-a402-d24298a8f025.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "60778",
+   "name": "Посудомоечная машина Hofmann DBS148FMT/HF",
+   "brand": "Hofmann",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-hofmann-dbs148fmt-hf-60778",
+   "price": 7450000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/fef8e9bd-97b2-4957-8fc5-019d53a2fa8c_3.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "60779",
+   "name": "Посудомоечная машина Hofmann DBS145ECA/HF",
+   "brand": "Hofmann",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-hofmann-dbs145eca-hf-60779",
+   "price": 5750000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/03b68437-786c-4b0f-be25-5a2557d042a1_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "60780",
+   "name": "Посудомоечная машина Hofmann DBS148TCAL/HF",
+   "brand": "Hofmann",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-hofmann-dbs148tcal-hf-60780",
+   "price": 8700000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/acb54da7-025d-4657-814f-c88fec2cc8cb_%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-ChatGPT-29-%D1%81%D0%B5%D0%BD%D1%82.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "60833",
+   "name": "Посудомоечная машина Midea MID60S350i",
+   "brand": "Midea",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-midea-mid60s350i-60833",
+   "price": 5950000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/8198235a-60ef-4048-be11-b82f77ba7f84_2.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "60834",
+   "name": "Посудомоечная машина Midea 6029TQ",
+   "brand": "Midea",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-midea-6029tq-60834",
+   "price": 7100000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/ff2a1783-c609-4919-b5a9-f674e0ba5411_%D0%A2%D0%BE%D0%B2%D0%B0%D1%80-(1).webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "62797",
+   "name": "Посудомоечная машина Бирюса DWF-410/5 W",
+   "brand": "Бирюса",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-biryusa-dwf-410-5-w-62797",
+   "price": 4575000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/910f9aab-848f-43c1-9f5b-4f9de88e1823_01_front.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  }
+ ]
+}

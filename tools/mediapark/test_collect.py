@@ -95,6 +95,8 @@ class ParseTest(unittest.TestCase):
             ("Сварочный аппарат Ресанта САИ-190", "hob", False), ("Газовая варочная панель Bosch PCP6", "hob", True),
             ("Клавиатура и мышь Logitech MK220", "mouse", False), ("Беспроводная мышь Logitech M185", "mouse", True),
             ("Фен технический Bosch GHG 20", "hairdryer", False), ("Ремешок для Apple Watch", "watch", False),
+            ("Набор Panasonic: электрический термопот + погружной блендер", "blender", False),
+            ("Набор шуруповерт и угловая шлифовальная машина INGCO", "grinder", False),
         ]:
             with self.subTest(name):
                 self.assertEqual(catalog.is_kind(name, kind), want)
