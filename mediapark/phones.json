@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T22:00:40+05:00",
+ "generated_at": "2026-12-29T23:00:41+05:00",
  "items": [
   {
    "id": "32417",
@@ -2254,17 +2254,6 @@
    "price": 4249000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/fd5961f3-c009-4ebb-9cee-80ceb9d7183c_1.webp",
-   "ram_gb": 6,
-   "storage_gb": 128
-  },
-  {
-   "id": "37774",
-   "name": "Samsung Galaxy A27 6/128GB",
-   "brand": "Samsung",
-   "url": "https://mediapark.uz/products/view/smartfon-samsung-galaxy-a27-sm-a276-6-128gb-blue-37774",
-   "price": 4249000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/c63795f1-00f8-4a29-83fe-a8dbcd270b96_1.webp",
    "ram_gb": 6,
    "storage_gb": 128
   },
