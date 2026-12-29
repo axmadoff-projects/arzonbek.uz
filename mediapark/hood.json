@@ -1,7 +1,18 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-28T20:10:26+05:00",
+ "generated_at": "2026-12-29T05:22:41+05:00",
  "items": [
+  {
+   "id": "4660",
+   "name": "Вытяжка Artel Art-1160-BL L Rapido Touch Черный",
+   "brand": "ARTEL",
+   "url": "https://mediapark.uz/products/view/vytyazhka-artel-art-1160-bl-l-rapido-touch-4660",
+   "price": 1246000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/1c7ce3e3-bcb5-4a96-98be-1a9a5495c248_test.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
   {
    "id": "4659",
    "name": "Вытяжка Artel Art-1160-WH L Rapido Touch Белый",
@@ -137,7 +148,7 @@
   {
    "id": "4633",
    "name": "Вытяжка Artel Art-0760-WH Prima",
-   "brand": "",
+   "brand": "ARTEL",
    "url": "https://mediapark.uz/products/view/vytyazhka-artel-art-0760-wh-prima-4633",
    "price": 822000,
    "available": true,
@@ -170,7 +181,7 @@
   {
    "id": "4655",
    "name": "Вытяжка Artel Art-0960-IN L Punto Серый",
-   "brand": "ARTEL",
+   "brand": "",
    "url": "https://mediapark.uz/products/view/vytyazhka-artel-art-0960-in-l-punto-4655",
    "price": 1013000,
    "available": true,

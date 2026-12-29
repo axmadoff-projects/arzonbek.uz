@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-28T20:10:26+05:00",
+ "generated_at": "2026-12-29T05:22:41+05:00",
  "items": [
   {
    "id": "4148",
@@ -14,6 +14,17 @@
    "storage_gb": null
   },
   {
+   "id": "9626",
+   "name": "Мини печь Artel ART-MD 4212 Lux",
+   "brand": "ARTEL",
+   "url": "https://mediapark.uz/products/view/mini-pech-artel-art-md-4212-lux-9626",
+   "price": 1150000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/9861d76d-8394-4797-b777-036d6176886c_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "8306",
    "name": "Мини печь Artel ART-MD-3216",
    "brand": "ARTEL",
@@ -21,6 +32,17 @@
    "price": 575000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/38464ec4-e733-4e4f-b7cf-65dfa9859dac_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "3209",
+   "name": "Мини-печь Artel MD 3618 E Black",
+   "brand": "ARTEL",
+   "url": "https://mediapark.uz/products/view/mini-pech-artel-md-3618-e-black-3209",
+   "price": 700000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/b579e6eb-9f0e-4e12-99c0-5388ae7590a1_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -98,17 +120,6 @@
    "price": 750000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/b9d07998-16f5-4e5c-802e-e4a125aaa7b6_mMTwlSNq1iWXc1jYpI4ZC5f1KyUoPHmGNOyFXaTd.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "9626",
-   "name": "Мини печь Artel ART-MD 4212 Lux",
-   "brand": "ARTEL",
-   "url": "https://mediapark.uz/products/view/mini-pech-artel-art-md-4212-lux-9626",
-   "price": 1150000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/9861d76d-8394-4797-b777-036d6176886c_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

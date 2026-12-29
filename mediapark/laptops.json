@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T03:04:21+05:00",
+ "generated_at": "2026-12-29T03:26:36+05:00",
  "items": [
   {
    "id": "33792",
@@ -63,7 +63,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-x1504za-i5-1335u-8gb-ram-512gb-ssd-blue-28046",
    "price": 8248000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/67bc2b7e-d339-45f2-9274-bc1bc77de3b6_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -74,7 +74,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fd0211nia-i5-1335u-8gb-ram-512gb-ssd-15-6-fhd-d-27723",
    "price": 7790000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/2ef9aec3-aba2-48bc-8a2b-2d5b5ad73413_%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-ChatGPT-28-%D1%81%D0%B5%D0%BD%D1%82.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -85,7 +85,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-15-inch-2023-8gb-256-gb-ssd-midnight-17334",
    "price": 22147000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/657072a4-41e3-4453-9515-e60b23cf224f.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -129,7 +129,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-13-m2-16-512gb-midnight-2022-16417",
    "price": 24970000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/7c606bfa-ad97-4b42-a231-58cb747d328d_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -162,7 +162,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-envy-x360-15-fh0013dx-r5-7530u-19352",
    "price": 13167000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/89ec80e2-fde0-43d4-a63d-ea235a422bad_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -217,7 +217,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-tuf-gaming-intel-core-i5-12500h-ddr4-16gb-ssd-512gb-15-6-fhd-4gb-geforce-rtx3050-backlit-dos-ru-black-90nr0gw1-m000p0-fx507zc4-hn009-24358",
    "price": 12908000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/c183a0d2-59c3-45fd-b5db-bb449b4f0cb9_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1@1300x-100.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -228,7 +228,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-rog-zephyrus-intel-core-i7-12700h-ddr4-16gb-ssd-512gb-16-0-wqxga-2560x1600-6gb-gf-rtx4050-dos-ru-black-90nr0h43-m000w0-gu603zu-n4013-24363",
    "price": 24893000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/0c1ff07d-e375-45bc-a613-f81ae85e2f0a_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -239,7 +239,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-ideapad-gaming-3-15ach6-amd-ryzen-5-5500h-ddr4-8gb-ssd-512gb-15-6-fhd-ips-lcd-4gb-geforce-rtx2050-no-dvd-win11-ru-black-82k2028ain-24374",
    "price": 10408000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/5123ca3b-5865-4d8d-9ed8-2d1fca3d2f14_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1@1300x-100.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -250,7 +250,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-legion-5-15ach6h-amd-ryzen-5-5600h-ddr4-8gb-ssd-256gb-16-wqxga-ips-165hz-6gb-geforce-rtx3060-backlit-dos-ru-storm-grey-82jq000qrk-24376",
    "price": 13929000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/c4ecab95-709c-457a-b7d8-91e60fe2737d_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1@1300x-100.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -261,7 +261,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-thinkpad-x13-yoga-gen-2-intel-core-i5-1135g7-ddr4-8gb-ssd-256gb-13-3-wqxga-ips-intel-iris-xe-graphics-backlit-win11-ru-black-20w8002krt-24381",
    "price": 21420000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/c9eaf00d-530a-49e5-b572-3ecbd5aec789_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1@1300x-100.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -272,7 +272,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fd1022nq-intel-core-5-120u-ddr4-16gb-ssd-256gb-15-6-fhd-ips-freedos-64257",
    "price": 9499000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/4ef0336f-3988-4d36-a196-233721e793dd_1.webp",
    "ram_gb": 16,
    "storage_gb": 256
@@ -283,7 +283,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/asus-zenbook-intel-core-i7-1360p-ddr4-16gb-ssd-1tb-14-0-2-8k-oled-intel-iris-xe-graphics-silver-26811",
    "price": 19294000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/0718fdd7-3df4-4107-b787-b4355768d8d1_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -294,7 +294,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/asus-zenbook-pro-14-duo-oled-intel-core-i5-12500h-ddr5-16gb-ssd-1tb-nvme-14-5-2-8k-oled-wqxga-intel-iris-xe-graphics-black-26812",
    "price": 20640000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/7608c982-61a9-41ad-b55d-585c0d5ae981_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -305,7 +305,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/asus-zenbook-pro-duo-intel-core-i7-13700h-ddr5-16gb-ssd-1tb-14-5-oled-wqxga-6gb-gf-rtx4050-black-26813",
    "price": 31335000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/845615f3-c072-4e34-a5af-4978a36516ba_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -316,7 +316,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/asus-rog-zephyrus-amd-ryzen-7-6800hs-ddr5-16gb-ssd-1tb-156-qhd-ips-144hz-6gb-geforce-rtx-3060-eclipse-gray-26815",
    "price": 17682000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/1bea018a-c9b9-404f-85c2-8d2d4ce75102_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -327,7 +327,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/asus-rog-zephyrus-intel-core-i7-12700h-ddr4-16gb-ssd-512gb-16-0-wqxga-2560x1600-6gb-gf-rtx4050-black-26818",
    "price": 24893000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/4c71096a-455e-4a66-9621-1d7b107d452b_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -338,7 +338,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/asus-rog-strix-intel-core-i7-13650hx-ddr5-16gb-ssd-512gb-16-0-wuxga-ips-165hz-6gb-rtx4050-eclipse-gray-26820",
    "price": 21179000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/05b1009f-2327-4e98-a46d-261736dc7d9d_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -349,7 +349,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-15-intel-core-i5-1235u-ddr4-8gb-ssd-512gb-15-6-fhd-ips-intel-iris-xe-graphics-silver-26817",
    "price": 7176000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/bd7ec89a-6df0-46b3-b2f8-abe66c4ee1d1_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -360,7 +360,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/asus-rog-strix-g15-amd-ryzen-7-5800h-ddr4-16gb-ssd-1tb-156-fhd-300mhz-8gb-geforce-rtx3070-eclipse-gray-26821",
    "price": 19110000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/861c3650-43ca-4352-a4ae-7ee43c861916_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -371,7 +371,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/asus-rog-strix-g16-intel-core-i5-13450hx-ddr5-16gb-ssd-512gb-16-wuxga-ips-165hz-6gb-rtx4050-grey-26823",
    "price": 19322000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/797f227f-04bf-4b12-b6e4-3b34cfa51cc6_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -382,7 +382,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-16x-intel-core-i7-13700h-ddr4-16gb-ssd-1tb-16-0-wuxga-1920-x-1200-ips-6gb-gf-rtx4050-black-26822",
    "price": 15744000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/d41c5559-38e3-4725-9e0f-4416123381fa_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -393,7 +393,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/asus-rog-strix-g16-intel-core-i5-13450hx-ddr5-32gb-ssd-1tb-16-wqxga-240hz-8gb-gf-rtx-4060-black-26824",
    "price": 21405000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/7cf05734-cd86-4478-9373-6c3839b3fbf8_Artboard-1.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -404,7 +404,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/asus-rog-strix-g18-intel-core-i7-13650hx-ddr5-16gb-ssd-1tb-18-wqxga-ips-240hz-8gb-gf-rtx-4060-black-26825",
    "price": 22935000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/96db34fa-3943-4f0e-8874-1a8eff17c9b0_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -415,7 +415,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/asus-rog-strix-g18-intel-core-i9-14900hx-ddr5-16gb-ssd-1tb-18-wqxga-ips-240hz-8gb-rtx-4070-grey-26865",
    "price": 35108000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/1b0a35eb-dd3c-4a76-b6a0-046d235a53a2_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -426,7 +426,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/asus-rog-flow-intel-core-i9-13900h-ddr5-16gb-ssd-1000gb-13-4-wqxga-2560x1600-8gb-rtx4060-black-26866",
    "price": 32322000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/eadf7ce3-c209-4dc1-a847-e9f908fc06c9_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -437,7 +437,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-expertbook-b1502cba-intel-core-i5-1235u-ddr4-8gb-ssd-512gb-156-fhd-intel-iris-xe-graphics-star-black-26855",
    "price": 7452000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/ec224466-96af-4bb9-81ce-599522f6937a_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -448,7 +448,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-ideapad-3-17iau7-intel-core-i5-1235u-ddr4-8gb-ssd-256gb-17-3-fhd-ips-intel-iris-xe-graphics-arctic-grey-26876",
    "price": 10018000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/be9dbd22-d53f-4d40-b71b-69fa20a44803_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -459,7 +459,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-ideapad-slim-3-15irh8-intel-core-i5-13420h-ddr5-8gb-ssd-512gb-15-6-fhd-integrated-intel-uhd-graphics-arctic-grey-26877",
    "price": 8365000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/7e86d981-7f6e-4dbd-a3c4-b1995c6aeaba_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -470,7 +470,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-ideapad-slim-3-16iru8-intel-core-i5-1335u-ddr5-8gb-ssd-256gb-16-wuxga-intel-iris-xe-graphics-arctic-grey-26878",
    "price": 7986000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/f9aaf90f-71bf-4dfa-b978-e12852b697ec_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -481,7 +481,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-tuf-gaming-fx507-intel-core-i5-12500h-ddr4-16gb-ssd-512gb-15-6-fhd-144hz-4gb-gf-rtx3050-black-26881",
    "price": 13658000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/62e9aafc-3468-4d1b-9d06-2e12e8ff2dfb_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -492,7 +492,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-tuf-gaming-fx507-intel-core-i7-13620h-ddr5-16gb-ssd-512gb-15-6-fhd-ips-144hz-6gb-rtx4050-black-26882",
    "price": 18393000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/8c139f53-91ac-4aca-b3a0-34739fda321a_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -503,7 +503,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-zenbook-q415ma-intel-core-ultra-5-125h-ddr5-8gb-ssd-512gb-14-wuxga-oled-touch-intel-graphics-grey-26884",
    "price": 12077000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/9e031f38-a650-4a49-acea-7ff22b4aba66_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -514,7 +514,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-tuf-gaming-a15-amd-ryzen-9-7940hs-ddr5-16gb-ssd-512g-156-wqhd-165hz-8gb-rtx-4070-mecha-gray-26883",
    "price": 21630000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/ce050200-5db5-488c-888b-117963c79d7c_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": null
@@ -525,7 +525,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-zenbook-s-amd-ryzen-5-6600u-ddr5-8gb-ssd-512gb-g4-13-3-oled-wqxga-amd-radeon-white-26885",
    "price": 11919000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/0bdbf68d-a3e1-421a-bc21-5abf2dcd1d1c_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -536,7 +536,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-loq-15arp9-amd-ryzen-5-7235hs-ddr5-16gb-ssd-512gb-15-6-fhd-ips-144-hz-6gb-gf-rtx3050-luna-grey-26894",
    "price": 11700000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/d25b75c6-3869-4c8d-b338-0ffb57903506_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -547,7 +547,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-loq-15irh8-intel-core-i5-12450h-ddr5-16gb-ssd-512gb-15-6-fhd-ips-144-hz-6gb-gf-rtx4050-black-26896",
    "price": 14679000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/7feeae25-0e4c-4c07-9a04-7ecebf86f32a_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -558,7 +558,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-loq-15iax9-intel-core-i5-12450hx-ddr5-16gb-ssd-512gb-15-6-fhd-ips-144-hz-8gb-gf-rtx4060-luna-grey-26898",
    "price": 17446000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/6f54ed28-774d-46da-8bec-3c1e151d3278_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -569,7 +569,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-legion-5-15ach6h-amd-ryzen-5-5600h-ddr4-8gb-ssd-256gb-16-wqxga-ips-165hz-6gb-geforce-rtx3060-storm-grey-26900",
    "price": 13929000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/5cf20660-7ec5-4c23-941b-7c83e8f09709_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -580,7 +580,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-ideapad-5-pro-16iah7-intel-core-i7-12700h-ddr5-16gb-ssd-1000gb-16-fhd-ips-120-hz-intel-arc-a370m-4gb-storm-grey-26899",
    "price": 17455000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/4de73b75-6ba4-4664-8a4a-37f317bb2d61_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -591,7 +591,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-legion-5-15arh7h-amd-ryzen-7-6800h-ddr4-16gb-ssd-512gb-15-6-fhd-ips-165hz-6gb-geforce-rtx3060-cloud-grey-26902",
    "price": 15285000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/d18666f0-e804-4894-8040-82d4e451cf5f_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -602,7 +602,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-legion-5-16iah7h-intel-core-i7-12700h-ddr5-16gb-ssd-1tb-16-wqxga-ips-165hz-6gb-gf-rtx3060-glacier-white-26903",
    "price": 17580000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/1afe22ce-8452-480f-a118-202f1f3317d6_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -613,7 +613,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-legion-5-15iah7h-intel-core-i7-12700h-ddr5-16gb-ssd-1tb-15-6-wqxga-ips-165hz-8gb-gf-rtx3070ti-grey-26904",
    "price": 20640000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/e3efc8f3-91a7-4ad4-adae-9e9d19e7f4fe_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -624,7 +624,7 @@
    "brand": "Acer",
    "url": "https://mediapark.uz/products/view/noutbuk-acer-swift-3-sf314-intel-core-i3-1115g4-ddr4-8gb-ssd-256gb-14-fhd-lcd-intel-iris-xe-graphics-silver-26906",
    "price": 6411000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/bcf225a9-95aa-4c7d-b563-7880173507f0_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -635,7 +635,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-thinkbook-15-g4-intel-core-i3-1215u-ddr4-8gb-ssd-256gb-156-fhd-ips-intel-iris-xe-graphics-gray-26909",
    "price": 10018000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/66f8dad0-63be-4e86-a17b-7920f5a37111_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -646,7 +646,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-thinkpad-x13-yoga-gen-2-intel-core-i5-1135g7-ddr4-8gb-ssd-256gb-13-3-wqxga-ips-intel-iris-xe-graphics-black-26911",
    "price": 17504000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/573e1bde-8ac5-4c39-b298-06f6169989cf_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -657,7 +657,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-thinkpad-t16-gen-1-intel-core-i5-1235u-ddr4-8gb-ssd-256gb-16-wuxga-ips-intel-iris-xe-graphics-black-26910",
    "price": 21632000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/8a6f549a-1975-40f4-bc66-8b619db27731_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -668,7 +668,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-thinkpad-x1-carbon-g11-intel-core-i7-1365u-ddr5-16gb-ssd-512gb-14-wuxga-ips-intel-iris-xe-graphic-black-26913",
    "price": 27724000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/e097db14-be9d-4806-a55f-aee6069471fd_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -679,7 +679,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-yoga-s7-pro-14ihu5-intel-i5-11300h-ddr4-16gb-ssd-256gb-14-oled-intel-iris-xe-graphics-slate-grey-26912",
    "price": 16620000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/c2918d09-17a1-4f4b-98af-a2e072a38a6e_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 256
@@ -690,7 +690,7 @@
    "brand": "Acer",
    "url": "https://mediapark.uz/products/view/noutbuk-acer-nitro-5-an515-58-intel-i5-12450h-ddr4-8gb-ssd-512gb-15-6-fhd-ips-144hz-4gb-gf-rtx-3050-black-26915",
    "price": 10542000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/aad2521e-e904-42f1-bb13-1e116d580c4a_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -701,7 +701,7 @@
    "brand": "Acer",
    "url": "https://mediapark.uz/products/view/acer-aspire-lite-al15-52-intel-core-i5-1235u-ddr4-16gb-ssd-512gb-15-6-fhd-intel-uhd-graphics-steel-gray-26918",
    "price": 8499000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/ca19853d-4f3e-4764-a964-f15443d10fa3_Artboard-11300.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -712,7 +712,7 @@
    "brand": "Acer",
    "url": "https://mediapark.uz/products/view/acer-aspire-3-a315-59-intel-core-i7-1255u-ddr4-8gb-ssd-512gb-15-6-fhd-ips-intel-uhd-graphics-pure-silver-26921",
    "price": 8094000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/a895776f-c639-41c2-9616-2a67cefad065_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -723,7 +723,7 @@
    "brand": "Acer",
    "url": "https://mediapark.uz/products/view/noutbuk-acer-predator-triton-300-pt315-53-intel-core-i5-11400h-ddr4-8gb-ssd-512gb-pcie-nvme-15-6-fhd-ips-144hz-6gb-gf-rtx3060-black-26923",
    "price": 15236000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/a4d72fc9-9e2a-4a4b-92d1-0efe98b6aa70_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -734,7 +734,7 @@
    "brand": "Acer",
    "url": "https://mediapark.uz/products/view/noutbuk-acer-predator-helios-18-intel-i9-13900hx-ddr5-32gb-ssd-1024gb-18-wqxga-ips-240hz-12gb-gf-rtx4080-black-26924",
    "price": 39000000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/50139118-e1fa-42e4-ae1d-47f714644884_Artboard-1.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -745,7 +745,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-250-g8-7q4-intel-core-i5-1135g7-ddr4-4gb-hdd-1000gb-15-6-fhd-lcd-intel-iris-xe-graphics-black-26933",
    "price": 6972000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/fa628e15-cbb0-407f-b39b-20dfad250495_Artboard-1.webp",
    "ram_gb": 4,
    "storage_gb": 1024
@@ -756,7 +756,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15s-fq5349nia-1q4-intel-core-i5-1235u-ddr4-8gb-ssd-512gb-15-6-fhd-ips-intel-uhd-graphics-silver-26935",
    "price": 7253000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/da2c9c30-258a-4eb4-969a-aa2549faa959_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -767,7 +767,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15s-fq5029nq-2j7-intel-core-i5-1235u-ddr4-8gb-ssd-512gb-15-6-fhd-ips-intel-uhd-graphics-silver-26936",
    "price": 7253000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/f957dc25-6868-48ad-8719-081f86c9d58f_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -778,7 +778,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fd0356nia-212-intel-core-i5-1334u-ddr4-8gb-ssd-512gb-15-6-fhd-ips-intel-iris-xe-graphics-silver-26938",
    "price": 8350000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/3417ce23-f56c-412c-b223-0aba603e7963_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -789,7 +789,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-250-g9-6v4-intel-core-i7-1255u-ddr4-8gb-ssd-512gb-156-fhd-ips-intel-iris-xe-graphics-asteroid-silver-26939",
    "price": 9165000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/e5fa1a74-8270-45a9-a516-caa42c83297a_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -800,7 +800,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-probook-450-g10-b70-intel-core-i5-1335u-ddr4-8gb-ssd-512gb-15-6-fhd-ips-intel-uhd-graphics-pike-silver-26942",
    "price": 9624000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/5589d0a8-8979-4223-92ac-9d56a78e96a1_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -811,7 +811,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-probook-450-g10-5a7-intel-core-i7-1355u-ddr4-8gb-ssd-512gb-156-hd-ips-intel-uhd-graphics-pink-silver-26943",
    "price": 11307000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/bf4b9dba-cf96-48c2-a54b-4367a90b7b1e_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -822,7 +822,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-pavilion-15-eg0085ur-823-intel-core-i7-1165g7-ddr4-8gb-ssd-256gb-156-fhd-ips-intel-iris-xe-graphics-silver-26944",
    "price": 9777000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/98d1f8c1-a716-4930-bdf6-675d21185a96_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -833,7 +833,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-elitebook-840-g8-3n9-intel-core-i5-1135g7-ddr4-8gb-ssd-512gb-14-fhd-integrated-intel-uhd-graphics-silver-26959",
    "price": 10018000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/5c4fc8dd-b295-42e4-8b3a-addf1d339003_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -844,7 +844,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-rog-strix-g18-g815lr-s9007-intel-core-ultra-9-275hx-ddr5-16gb-ssd-1tb-18-240hz-rtx-5070-ti-eclipse-gray-64170",
    "price": 35999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/cc38598d-39a4-4bb8-bac9-5a6cc8d54f54_%D0%A2%D0%BE%D0%B2%D0%B0%D1%80-(1).webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -855,7 +855,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-ideapad-3-15itl6-intel-core-i7-1165g7-ddr4-8gb-hdd-1000gb-15-6-hd-tn-220n-lcd-2gb-geforce-mx450-no-dvd-dos-ru-silver-82h800mnkg-27554",
    "price": 8210000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/d22709ca-11fe-4380-bc9d-14dfa913c341_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 1024
@@ -866,7 +866,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/lenovo-legion-pro-5-16irx8-intel-core-i9-13900hx-ddr5-16gb-ssd-512gb-16-wqxga-165hz-6gb-rtx-4050-win10pro-ru-onyx-grey-82wk00nuax-27556",
    "price": 18345000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/1bf678d9-49b9-45b0-954a-4630143820d3_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -877,7 +877,7 @@
    "brand": "Acer",
    "url": "https://mediapark.uz/products/view/acer-extensa-215-intel-core-i5-1235u-ddr4-8gb-ssd-512gb-15-6-fhd-intel-uhd-graphics-no-os-ru-black-nx-egyer-01y-27567",
    "price": 6717000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/39bbdce8-6c8e-4b2a-9458-71f9a09de7d4_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -888,7 +888,7 @@
    "brand": "Acer",
    "url": "https://mediapark.uz/products/view/acer-aspire-3-a315-59-intel-core-i7-1255u-ddr4-8gb-ssd-512gb-15-6-fhd-ips-intel-uhd-graphics-no-dvd-win10pro-ru-pure-silver-nx-k6tem-00b-27568",
    "price": 8171000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/f3b5edc6-8742-4a54-9120-16c92ccbffe4_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -899,7 +899,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/hp-pavilion-15-eg3018ci-636-246-intel-core-i5-1335u-ddr4-8gb-ssd-512gb-156-fhd-ips-intel-iris-xe-graphics-dos-natural-silver-7p433ea-27569",
    "price": 9471000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/c6bfcc45-c3c8-4a6f-9b1a-bec95520e5b0_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -910,7 +910,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/hp-pavilion-15-eg3015ci-248-intel-core-i5-1335u-ddr4-16gb-ssd-512gb-156-fhd-ips-intel-iris-xe-graphics-dos-natural-silver-7p4e1ea-27570",
    "price": 9777000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/7e78fc1d-7a8f-488f-be36-94a737d96bc2_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -921,7 +921,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/hp-envy-x360-15-fh0002ci-083-amd-r5-7530u-ddr4-8gb-ssd-512gb-15-6-fhd-ips-amd-radeon-integrated-graphics-touch-dos-nightfall-black-81k41ea-27571",
    "price": 11460000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/a8521cb2-7751-4f39-8aaf-0385555bbc97_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -932,7 +932,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/hp-elitebook-850-g8-900-938-intel-core-i5-1135g7-ddr4-8gb-3200-ssd-256gb-nvme-m-2-15-6-fhd-ips-intel-iris-xe-graphics-no-dvd-dos-ru-silver-3c6d5es-27572",
    "price": 9103000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/503cd080-5ccb-4640-90a0-960873d96ad0_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -943,7 +943,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-v15-g3-iap-intel-core-i5-1235u-ddr4-8gb-ssd-512gb-15-6-fhd-lcd-intel-iris-xe-graphics-black-82tt000sue-27593",
    "price": 7250000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/efd39ced-fc83-4bc8-857c-e9bc9a44ece6_Artboard-2.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -954,7 +954,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-rog-strix-g16-intel-core-i5-13450hx-ddr5-16gb-ssd-512gb-16-wuxga-ips-165hz-6gb-rtx4050-grey-27594",
    "price": 19322000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/b44eddc0-db39-480e-8eea-ae2ab6ab232c_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -965,7 +965,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/asus-vivobook-s-15-snapdragon-x-elite-x1e-78-100-ddr5-32gb-ssd-1tb-gen4-15-6-3k-oled-120hz-qualcomm-adreno-backlit-win11h-ru-cool-silver-s5507qa-ma001w-90nb14q2-m005h0-27608",
    "price": 24143000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/446586b1-271c-458b-8703-a8e8cc91c6d9_Artboard-11300.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -976,7 +976,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/asus-tuf-gaming-f15-intel-core-i5-12500h-ddr4-16gb-ssd-512gb-15-6-fhd-144hz-4gb-gf-rtx3050-noos-ru-mecha-grey-fx507zc4-hn009-90nr0gw1-m000p0-27610",
    "price": 13658000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/d94d65c6-b1be-409b-a6bc-38850a660541_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -987,7 +987,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-14-inch-macbook-pro-apple-m4-chip-16gb-ram-512gb-silver-mw2w3ru-a-28194",
    "price": 26075000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/f5dddb5d-acef-4c07-9617-226d49f6c094_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -998,7 +998,7 @@
    "brand": "Acer",
    "url": "https://mediapark.uz/products/view/noutbuk-acer-aspire-lite-al15-31p-intel-celeron-n4500-ddr4-8gb-ssd-256gb-black-28358",
    "price": 24414000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/73404ff7-660a-4b30-bce0-f1812f553bc0_Artboard-133cv.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -1009,7 +1009,7 @@
    "brand": "Acer",
    "url": "https://mediapark.uz/products/view/noutbuk-acer-nitro-v15-amd-ryzen-5-7535hs-ddr5-8gb-ssd-512gb-15-6-fhd-ips-144hz-6gb-rtx3050-backlit-noos-ru-black-nh-qshem-001-28385",
    "price": 12265000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/b732b02f-bf36-467f-9052-ff22d8b5326e_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -1020,7 +1020,7 @@
    "brand": "Keetab",
    "url": "https://mediapark.uz/products/view/noutbuk-keetab-pksu6-intel-core-i5-1235u-8-gb-ddr4-ssd-m-2-256-gb-intel-iris-xe-graphics-156-fhd-ips-silver-windows-11-61988",
    "price": 6299000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/8ab85cac-3e28-400c-946c-8cf88425518f_1.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -1031,7 +1031,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-16-m5-pro-48-gb-1-tb-silver-61023",
    "price": 45999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/e1184981-037e-42e0-adfd-13f4394930e4_1.webp",
    "ram_gb": 48,
    "storage_gb": 1024
@@ -1064,7 +1064,7 @@
    "brand": "Acer",
    "url": "https://mediapark.uz/products/view/noutbuk-acer-aspire-3-i5-1235u-8gb-512gb-ssd-mx550-15-6-fhd-ips-30313",
    "price": 9337000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/116da33c-f961-41fa-be2a-b674c324760f_Artboard-1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -1075,7 +1075,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-pavilion-15-eh3058ci-r7-7730u-16gb-512gb-ssd-15-6-fhd-ips-30317",
    "price": 10250000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/a6aa9148-9844-4aa1-a183-04924971c24f_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -1086,7 +1086,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-x1504va-qb542-i7-1355u-16gb-1tb-ssd-15-6-fhd-ips-30361",
    "price": 13539000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/3c47f4b6-6fc3-42fc-827d-a3b21d9537b7_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -1097,7 +1097,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-k3504va-ma507-i7-1355u-16gb-1tb-ssd-15-6-2-8k-oled-30370",
    "price": 13539000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/244a8eef-4e4f-47c7-97b9-631f43f92889_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -1108,7 +1108,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-rog-strix-g814jvr-n6044-ru-i9-14900hx-16gb-1tb-ssd-rtx4060-18-wqxga-240hz-ips-30376",
    "price": 29069000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/7f7c8ed7-9089-4053-a757-8ddc9c3bfb07_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -1119,7 +1119,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-rog-strix-g814jir-n6021-i9-14900hx-16gb-1tb-ssd-rtx4070-18-wqxga-240hz-ips-30377",
    "price": 33636000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/4c15a98f-1e66-475a-86d3-36f2e4512556_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -1130,7 +1130,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-rog-zephyrus-gu605mv-qr238-qr242-u9-185h-16gb-1tb-ssd-rtx4060-16-wqxga-oled-240hz-30379",
    "price": 31809000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/397b6f1a-caa6-4cf1-bb9c-e6fcc629c551_photo_2025-04-29_23-33-52.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -1141,7 +1141,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-rog-strix-g814jir-n6055-i9-14900hx-32gb-1tb-ssd-rtx4070-18-wqxga-240hz-ips-30400",
    "price": 34550000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/389b3865-ebcb-4b21-839c-a2651eb0c5dc_%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA-ASUS-ROG-Strix-G814JIR-N6055-i9-14900HX,-32GB,-1TB-SSD,-RTX4070,-18%E2%80%9D-WQXGA-240Hz-IPS-5.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -1152,7 +1152,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-proart-h7606wi-me133-r9-370hx-32gb-2tb-ssd-rtx4070-16-wquxga-oled-31519",
    "price": 41375000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/ea9a12a3-a1b6-489e-a38c-3474435429e2_Artboard-1.webp",
    "ram_gb": 32,
    "storage_gb": 2048
@@ -1163,7 +1163,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-legion-5-pro-5060-u9-275hx-32gb-1tb-ssd-rtx5060-16-wqxga-oled-165hz-31528",
    "price": 30000000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/7766a392-7e8f-40d5-97d1-2665569554af_Lenovo--------Legion-5-PRO-5060-01.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -1174,7 +1174,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-legion-5-pro-5070-u9-275hx-32gb-1tb-ssd-rtx5070-16-wqxga-oled-165hz-31529",
    "price": 33250000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/df0272ca-1840-49f6-8f9f-99c19f55fc9c_Lenovo--------Legion-5-PRO-5070-01.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -1185,7 +1185,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-legion-pro7-u9-275hx-32gb-1tb-ssd-rtx5070ti-16-wqxga-oled-240hz-31530",
    "price": 41375000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/d1cf0e6b-8fc1-4d8b-a4c1-ccdd7fe69a97_Lenovo--------Legion-Pro7-01.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -1196,7 +1196,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-tuf-fa808um-s8030-r7-260-16gb-1tb-ssd-rtx5060-18-wuxga-144hz-31531",
    "price": 22200000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/920edd8e-a8b5-414d-b19b-abffbfd7de06_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -1207,7 +1207,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-legion-pro7-u9-275hx-32gb-1tb-ssd-rtx5080-16-wqxga-oled-240hz-31532",
    "price": 49500000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/03ac9007-28f5-4ee7-b50d-ed1a354553e3_Lenovo--------Legion-Pro7-01.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -1218,7 +1218,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-tuf-fa808up-s8030-r7-260-32gb-1tb-ssd-rtx5070-18-wuxga-144hz-31533",
    "price": 29188000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/ad701d0f-d2ab-47a4-89e5-8d37a60ef732_Artboard-1.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -1229,7 +1229,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-legion-pro7-win11-u9-275hx-64gb-1tb-ssd-rtx5080-16-wqxga-oled-240hz-31535",
    "price": 51125000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/094d95b1-dbc1-46e0-a28a-da8d965592b3_Lenovo--------Legion-Pro7-01.webp",
    "ram_gb": 64,
    "storage_gb": 1024
@@ -1240,7 +1240,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-strix-g614fp-s5058-r9-9955hx-32gb-1tb-ssd-rtx5070-16-wqxga-240hz-31543",
    "price": 35688000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/fee7a102-89a9-422a-9e3a-6cca5fe74caf_Artboard-1.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -1251,7 +1251,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-strix-g614pr-rv007-r9-8940hx-16gb-1tb-ssd-rtx5070ti-16-wuxga-165hz-31546",
    "price": 34063000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/dbb0d012-809f-42d9-9e58-26eaaed0fdc1_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -1262,7 +1262,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-strix-g614fr-rv008-r9-9955hx-16gb-1tb-ssd-rtx5070ti-16-wuxga-165hz-31547",
    "price": 38125000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/7b8f5d19-a617-40f4-ae85-6864946bc7aa_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -1273,7 +1273,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-strix-g615jpr-rv098-i7-14650hx-16gb-1tb-ssd-rtx5070-16-wuxga-ips-165hz-31548",
    "price": 32438000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/e3131e6e-361f-4152-bc85-7516e735adcb_Artboard-1-(1).webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -1284,7 +1284,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-strix-g615lw-s5005-u9-275hx-16gb-1tb-ssd-rtx5080-16-wqxga-240hz-31552",
    "price": 50313000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/9c9fa745-ee9e-4f72-87f9-02e90f781456_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -1295,7 +1295,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-x1502va-bq827-i7-13620h-16gb-512gb-ssd-15-6-fhd-ips-31558",
    "price": 10500000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/ad588bed-03ac-45b9-8470-aebe197a6279_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -1306,7 +1306,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-x1505va-l1798-1734-i5-13420h-16gb-512gb-ssd-15-6-fhd-oled-31559",
    "price": 10500000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/3af691c2-1161-4643-ab0d-27af34edc48a_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -1317,7 +1317,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-strix-g615lw-s5004-u9-275hx-32gb-2tb-ssd-rtx5080-16-wqxga-240hz-31569",
    "price": 53563000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/6be0a9a1-6c54-485b-97f5-1d940a0cba87_Artboard-1.webp",
    "ram_gb": 32,
    "storage_gb": 2048
@@ -1328,7 +1328,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-rog-zephyrus-gu605cx-qr077-u9-285h-64gb-1tb-ssd-rtx5090-16-wqxga-oled-240hz-31571",
    "price": 67375000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/eca7fb79-036d-4e7f-8df9-51fa579f5007_Artboard-1.webp",
    "ram_gb": 64,
    "storage_gb": 1024
@@ -1339,7 +1339,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-strix-scar-g635lr-rw010-u9-275hx-32gb-2tb-ssd-rtx5070ti-16-wqxga-240hz-31572",
    "price": 50313000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/76c875b2-a795-4a7d-b069-47c2e55b08a7_Artboard-1.webp",
    "ram_gb": 32,
    "storage_gb": 2048
@@ -1350,7 +1350,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-rog-zephyrus-gu605cw-qr094w-u9-285h-32gb-1tb-ssd-rtx5080-16-wqxga-oled-240hz-31573",
    "price": 57625000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/6a379961-b034-4d8b-8b00-a7b953efc93e_Artboard-1.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -1361,7 +1361,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-rog-zephyrus-gu605cr-qr130-u9-285h-32gb-1tb-ssd-rtx5070ti-16-wqxga-oled-240hz-31574",
    "price": 42350000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/8b107b06-f59a-44dd-851d-4c966f65f258_Artboard-1.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -1372,7 +1372,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-strix-g814ph-s8011-r9-8940hx-16gb-1tb-rtx5060-18-wuxga-165hz-31575",
    "price": 25938000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/ba7e3d7b-b2a2-4dc1-a17a-99d3b3f04197_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -1383,7 +1383,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-strix-g814pm-s9027-r9-8940hx-32gb-1tb-ssd-rtx5060-18-wqxga-240hz-ips-31576",
    "price": 29188000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/c0eb70a2-e85d-4b45-b582-3c8777b7276c_Artboard-1.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -1394,7 +1394,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-strix-g815lw-s9014-u9-275hx-32gb-1tb-ssd-rtx5080-18-wqxga-ips-240hz-31578",
    "price": 51125000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/a56076bd-13ee-4a78-ab29-c43f0f91cb0a_Artboard-1-(2).webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -1405,7 +1405,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-strix-scar-g835lw-sa013-u9-275hx-32gb-2tb-ssd-rtx5080-18-wqxga-240hz-31579",
    "price": 56000000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/ebc3e1bc-62c2-4b31-b792-f77fb4a800cf_Artboard-1.webp",
    "ram_gb": 32,
    "storage_gb": 2048
@@ -1416,7 +1416,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-strix-scar-g835lx-sa015-u9-275hx-64gb-2tb-ssd-rtx5090-18-wqxga-ips-240hz-31580",
    "price": 76963000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/cb7893bc-db79-4139-a661-682fba42bec0_Artboard-1.webp",
    "ram_gb": 64,
    "storage_gb": 2048
@@ -1427,7 +1427,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-zephyrus-gu605cm-qr061-u7-255h-16gb-1tb-ssd-rtx5060-16-wqxga-oled-240hz-31581",
    "price": 36500000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/b4f0cc71-4bfd-4d42-8415-5f750ff35cb8_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -1438,7 +1438,7 @@
    "brand": "Keetab",
    "url": "https://mediapark.uz/products/view/noutbuk-keetab-pksu6-intel-core-i3-1215u-8-gb-ddr4-ssd-256-gb-m-2-156-fhd-ips-silver-lan-eng-ru-windows-11-pro-61989",
    "price": 5899000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/370a54ef-f0d4-499e-a8d0-c917a910d092_1.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -1449,7 +1449,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-14-inch-macbook-pro-apple-m4-chip-with-10-core-cpu-and-10-core-gpu-16gb-512gb-ssd-space-blackmodel-a3112-32774",
    "price": 27612000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/6ff026c2-8eaa-48f8-a1bc-20ee71ab8144_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -1460,7 +1460,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-14-inch-macbook-pro-apple-m4-chip-with-10-core-cpu-and-10-core-gpu-16gb-512gb-ssd-silvermodel-a3112-32775",
    "price": 37612000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/d752375b-601e-48c7-9477-4cc62972e793_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -1471,7 +1471,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-14-inch-macbook-pro-apple-m4-pro-chip-with-12-core-cpu-and-16-core-gpu-24gb-512gb-ssd-silvermodel-a3401-32776",
    "price": 44518000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/c70fa389-8343-4e2f-b338-3791eae48bee_Artboard-1.webp",
    "ram_gb": 24,
    "storage_gb": 512
@@ -1482,7 +1482,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-14-inch-macbook-pro-apple-m4-pro-chip-with-12-core-cpu-and-16-core-gpu-24gb-512gb-ssd-space-blackmodel-a3401-32778",
    "price": 44518000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/bda91474-ec07-49a4-96c8-2d6fb5ed06d9_Artboard-1.webp",
    "ram_gb": 24,
    "storage_gb": 512
@@ -1493,7 +1493,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-16-inch-macbook-pro-apple-m4-pro-chip-with-14-core-cpu-and-20-core-gpu-24gb-512gb-ssd-space-blackmodel-a3403-32780",
    "price": 53152000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/06900b54-d2f9-4566-92d9-777bb15c4027_Artboard-1.webp",
    "ram_gb": 24,
    "storage_gb": 512
@@ -1504,7 +1504,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-16-inch-macbook-pro-apple-m4-max-chip-with-14-core-cpu-and-32-core-gpu-36gb-1tb-ssd-space-blackmodel-a3186-32782",
    "price": 70420000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/1fd66e43-c553-4b2f-8eb2-2afdbfcd3456_Artboard-1.webp",
    "ram_gb": 36,
    "storage_gb": 1024
@@ -1515,7 +1515,7 @@
    "brand": "Huawei",
    "url": "https://mediapark.uz/products/view/noutbuk-huawei-matebook-d14-2024-14-i5-12450h-8gb-512gb-dos-33037",
    "price": 10571000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/50412594-9e0e-465e-b5b3-576c947dd57a_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -1526,7 +1526,7 @@
    "brand": "Huawei",
    "url": "https://mediapark.uz/products/view/noutbuk-huawei-matebook-d16-2024-16-i5-12450h-8gb-512gb-dos-33038",
    "price": 10750000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/afc7551e-7622-4106-a8bb-3ddac332a909_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -1537,7 +1537,7 @@
    "brand": "Huawei",
    "url": "https://mediapark.uz/products/view/noutbuk-huawei-matebook-d16-2024-16-i5-12450h-16gb-512gb-dos-33041",
    "price": 11821000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/d8143c71-25d6-42c3-b75d-ab3fd8dc61ae_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -1548,7 +1548,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-ideapad-slim-3-15irh10-intel-core-i5-13420h-8gb-ddr5-512gb-ssd-15-6-wuxga-ips-luna-grey-62918",
    "price": 7650000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/a99f71d2-2f82-44ad-aaeb-c0fa96461975_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -1559,7 +1559,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-tuf-gaming-f17-intel-core-i7-13620h-ddr5-16gb-ssd-512gb-173-fhd-ips-144hz-6gb-gf-rtx4050-backlit-noos-ru-mecha-gray-34926",
    "price": 19670000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/4df99b17-b7d5-4246-b88c-801e22ba9286_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -1570,7 +1570,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-zenbook-14-oled-intel-core-ultra-9-285h-ddr5-16gb-ssd-1tb-14-oled-3k-120hz-intel-arc-graphics-backlit-noos-ru-silver-34927",
    "price": 19670000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/8998ef87-0f43-4156-ac99-0d67852c729d_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -1581,7 +1581,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-rog-strix-g16-intel-core-i7-13650hx-ddr5-16gb-ssd-1tb-16-0-wuxga-240hz-6gb-rtx4050-backlit-noos-ru-eclipse-gray-34930",
    "price": 21390000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/72a43040-77cf-457b-b5c9-630d18e21c49_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -1592,7 +1592,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-rog-strix-g18-intel-core-i7-14650hx-ddr5-16gb-ssd-1tb-18-wqxga-ips-240hz-8gb-rtx5050-backlit-noos-ru-eclipse-gray-34932",
    "price": 31710000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/efa9f39a-d316-49ea-8d7e-b1077dcd94ad_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -1603,7 +1603,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-rog-strix-g18-eclipse-gray-g814pm-s9027-90nr0l28-m001n0-34963",
    "price": 29130000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/965a0d95-a72f-444e-bd61-7704dffb9599_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": null,
    "storage_gb": null
@@ -1614,7 +1614,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-rog-strix-g18-eclipse-gray-90nr0le1-m002c0-g815jmr-s9050-34964",
    "price": 31710000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/e1dbfbd7-9dbe-4d13-b39c-94123abd927f_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": null,
    "storage_gb": null
@@ -1625,7 +1625,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-rog-strix-g18-eclipse-gray-90nr0lm1-m001c0-g815jpr-s9037-34965",
    "price": 37730000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/a7587943-3412-4c77-9028-07f00c4408c4_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": null,
    "storage_gb": null
@@ -1636,7 +1636,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-rog-strix-g18-eclipse-gray-90nr0lc1-m000f0-g815lw-s9014-34966",
    "price": 54070000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/a6f0e4d6-c618-4916-b85a-673f4f5f83db_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": null,
    "storage_gb": null
@@ -1647,7 +1647,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-v15-g4-abp-black-82yy0013ru-34967",
    "price": 9178000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/a18d0288-5a4d-4349-9e6e-d3f17038888b_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": null,
    "storage_gb": null
@@ -1658,7 +1658,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-legion-pro-5-16fr10-eclipse-black-83f20020rk-34968",
    "price": 33430000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/6336a9fe-2696-42b5-b3ec-f2fb249075f2_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": null,
    "storage_gb": null
@@ -1669,7 +1669,7 @@
    "brand": "Gigabyte",
    "url": "https://mediapark.uz/products/view/noutbuk-gigabyte-gaming-a16-ga63h-amd-ryzen-7-260-ddr5-16gb-ssd-512gb-16-0-fhd-165hz-8gb-gf-rtx5050-backlit-noos-ru-black-3thk3kz893sd-34976",
    "price": 19092000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/dad0c94e-ae8c-422c-81d5-c65b0c0ea773_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -1680,7 +1680,7 @@
    "brand": "Gigabyte",
    "url": "https://mediapark.uz/products/view/noutbuk-gigabyte-aero-x16-1th-amd-ryzen-ai-7-350-ddr5-16gb-ssd-1tb-16-0-qhd-ips-165hz-8gb-gf-rtx-5050-backlit-noos-ru-space-gray-1th93kzc94ad-34977",
    "price": 21734000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/a537ed25-5a30-46af-b81c-0efed1fe6826_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -1691,7 +1691,7 @@
    "brand": "Dell",
    "url": "https://mediapark.uz/products/view/noutbuk-dell-15-dc15250-intel-core-i5-1334u-ddr5-8gb-ssd-512gb-15-6-fhd-lcd-intel-uhd-graphics-win11-eng-black-34978",
    "price": 8849000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/46f5e836-9b0f-40b7-a6bf-de5b4d5ff713_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -1702,7 +1702,7 @@
    "brand": "Dell",
    "url": "https://mediapark.uz/products/view/noutbuk-dell-pro-13-premium-pa13250-intel-core-ultra-7-266v-vpro-ddr5-16gb-ssd-512gb-ultralight-13-3-fhd-integrated-intel-arc-graphics-win11pro-ru-black-34979",
    "price": 28252000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/833e04ce-b4d6-4ac0-b8e4-16a9646472e3_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -1713,7 +1713,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-go-15-amd-ryzen-5-7520u-ddr4-8gb-ssd-512gb-15-6-fhd-ips-amd-radeon-610m-noos-ru-black-90nb0zr2-m03yy0-e150fa-nj009-34980",
    "price": 7372000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/d2603f91-3241-4d64-929e-80b03f69b1a3_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -1724,7 +1724,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-go-15-amd-ryzen-5-7520u-ddr4-8gb-ssd-512gb-15-6-fhd-ips-amd-radeon-610m-noos-ru-silver-90nb0zr1-m02260-e1504fa-bq1163-34982",
    "price": 7458000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/3ee504d7-9003-435f-a9c6-0312a42838f6_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -1735,7 +1735,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-thinkbook-16-g8-intel-core-i5-13420h-ddr5-16gb-ssd-512gb-16-wuxga-ips-intel-uhd-graphics-backlit-noos-ru-arctic-grey-21sh00jefw-34999",
    "price": 10898000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/ae0598e2-6646-4da2-9db8-9ab13d1c5661_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -1746,7 +1746,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-thinkbook-16-g8-intel-core-ultra-7-255h-ddr5-16gb-ssd-512gb-16-wuxga-ips-integrated-intel-arc-140t-backlit-no-ru-arctic-grey-21sk007urt-35003",
    "price": 15026000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/e23deca0-e8bc-4989-81ae-c275410d125a_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -1757,7 +1757,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-thinkbook-13x-g4-imh-intel-core-ultra-5-125u-ddr5-16gb-ssd-512gb-13-5-2-8k-2880x1920-ips-integrated-intel-arc-graphics-backlit-win11pro-ru-luna-grey-21kr0008ru-35006",
    "price": 17262000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/90b1a7a6-e1b4-4c9e-8adb-6c786dcc5e0a_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -1768,7 +1768,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-thinkpad-x1-carbon-g13-aura-edition-intel-core-ultra-7-255u-ddr5-32gb-ssd-1000gb-14-wuxga-ips-integrated-intel-graphics-backlit-win11pro-ru-black-21nx00f8fw-35008",
    "price": 38590000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/f914043b-de44-47d2-a424-09e39ba147c5_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -1779,7 +1779,7 @@
    "brand": "Acer",
    "url": "https://mediapark.uz/products/view/noutbuk-acer-aspire-lite-al16-54p-intel-core-i5-1334u-ddr5-16gb-ssd-512gb-16-wuxga-ips-intel-uhd-graphics-noos-ru-silver-nx-d76er-001-35010",
    "price": 8514000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/0bff9ce0-a987-4215-a516-659d5e6d3619_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -1790,7 +1790,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-omnibook-ultra-flip-x360-14-fh0005ci-4z9-intel-core-ultra-7-256v-lpddr5x-16gb-ssd-1tb-14-3k-oled-intel-arc-graphics-w11h-ru-eclipse-gray-b54z9ea-35025",
    "price": 26550000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/903a7fc8-52b4-45e0-8ff7-790fb7c626dc_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -1801,7 +1801,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-omen-slim-16-an0007ci-7a1-intel-core-ultra-9-285h-ddr5-24gb-ssd-1tb-16-wqxga-ips-240hz-8gb-rtx5070-rgb-backlit-freedos-ru-shadow-black-ct7a1ea-35026",
    "price": 29130000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/46763c60-028e-47b5-9a48-28817181badc_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 24,
    "storage_gb": 1024
@@ -1812,7 +1812,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-omen-max-16-ah0028ci-4l4-intel-core-ultra-9-275hx-ddr5-32gb-ssd-1tb-16-wqxga-ips-240hz-8gb-rtx5060-rgb-backlit-freedos-ru-shadow-black-c94l4ea-35027",
    "price": 32226000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/7d3efa49-6aea-4b39-8654-dd431d53f7ee_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -1823,7 +1823,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-omen-max-16-ah0027ci-4l3-intel-core-ultra-9-275hx-ddr5-32gb-ssd-1tb-16-wqxga-ips-240hz-8gb-rtx5060-rgb-backlit-freedos-ru-ceramic-white-c94l3ea-35028",
    "price": 32570000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/0b405df4-7a53-4813-9a71-2160731c05dd_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -1834,7 +1834,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-omen-max-16-ah0019ci-9z2-intel-core-ultra-9-275hx-ddr5-64gb-ssd-2tb-16-wqxga-ips-240hz-24gb-rtx5090-rgb-backlit-freedos-ru-shadow-black-bk9z2ea-35029",
    "price": 63530000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/0b34ab76-2c85-4f4d-8c73-bbe9d3cdc142_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1_1300.webp",
    "ram_gb": 64,
    "storage_gb": 2048
@@ -1856,7 +1856,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-neo-13-a3404-apple-a18-pro-8gb-ram-512gb-ssd-silver-36951",
    "price": 20999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/ee9250f3-500e-45d4-ac2e-f7460487f538_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -1944,7 +1944,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-go-15-intel-core-i3-n305-4gb-256gb-156-fhd-intel-uhd-graphics-noos-black-40219",
    "price": 6214000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/2d8b915b-c1f0-4673-81fb-8a7cdd333f64_1.webp",
    "ram_gb": 4,
    "storage_gb": 256
@@ -1955,7 +1955,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-ideapad-slim-3-15irh10-intel-core-i7-13620h-ddr5-8gb-ssd-512gb-16-wuxga-intel-uhd-graphics-noos-ru-luna-grey-40220",
    "price": 9704000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/fdeb5be7-9803-4d2b-9a0c-31cc18038845_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -1966,7 +1966,7 @@
    "brand": "Dell",
    "url": "https://mediapark.uz/products/view/noutbuk-dell-pro-16-pc16250-intel-core-5-120u-8gb-512gb-16-fhd-ips-black-40221",
    "price": 12132000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/116e99a5-2b03-4dde-81d1-ed47ec209bd9_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -1977,7 +1977,7 @@
    "brand": "Dell",
    "url": "https://mediapark.uz/products/view/noutbuk-dell-pro-14-pc14250-intel-core-5-120u-8gb-512gb-14-fhd-ips-black-40222",
    "price": 11829000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/471f0369-cb0a-4152-bcc7-6219f06ab171_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -1988,7 +1988,7 @@
    "brand": "Dell",
    "url": "https://mediapark.uz/products/view/noutbuk-dell-15-dc15250-intel-core-i5-1334u-8gb-512gb-156-fhd-touch-black-40223",
    "price": 8186000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/a8b35d7d-8078-473a-ae42-911bb2353072_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -1999,7 +1999,7 @@
    "brand": "Dell",
    "url": "https://mediapark.uz/products/view/noutbuk-dell-pro-15-pv15250-intel-core-i3-100u-8gb-512gb-156-fhd-black-40224",
    "price": 6821000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/6201feca-f818-46dc-a255-5bb3ea4ae9ca_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2010,7 +2010,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fc0196nia-amd-ryzen-5-7520u-ddr5-8gb-ssd-512gb-15-6-fhd-amd-radeon-graphics-noos-eng-natural-silver-40225",
    "price": 7428000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/e825d7f2-9f15-43d7-9a59-4846b4d0f382_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2021,7 +2021,7 @@
    "brand": "MSI",
    "url": "https://mediapark.uz/products/view/noutbuk-msi-thin-a15-amd-ryzen-7-7735hs-8gb-512gb-rtx-3050-4gb-156-fhd-144hz-cosmos-gray-40228",
    "price": 11525000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/f079d435-932a-427f-a3a6-4658197d94e1_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2032,7 +2032,7 @@
    "brand": "Gigabyte",
    "url": "https://mediapark.uz/products/view/noutbuk-gigabyte-aero-x16-amd-ryzen-ai-7-350-32gb-1tb-rtx-5070-8gb-16-wqxga-165hz-white-40229",
    "price": 31862000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/911bf69e-6d39-4bab-97ea-b46922c1376c_1.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -2043,7 +2043,7 @@
    "brand": "Gigabyte",
    "url": "https://mediapark.uz/products/view/noutbuk-gigabyte-aero-x16-amd-ryzen-ai-7-350-32gb-1tb-rtx-5060-8gb-16-wqxga-165hz-space-gray-40230",
    "price": 29585000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/c743576e-8584-4004-beb8-034169ea9255_1.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -2054,7 +2054,7 @@
    "brand": "Gigabyte",
    "url": "https://mediapark.uz/products/view/noutbuk-gigabyte-aero-x16-amd-ryzen-ai-7-350-16gb-1tb-rtx-5060-8gb-16-wqxga-165hz-space-gray-40231",
    "price": 27309000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/d87483cf-1822-451f-a2bb-afe55f789520_1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -2065,7 +2065,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fc0028ci-amd-ryzen-3-7320u-lpddr5-8gb-ssd-512gb-15-6-fhd-ips-amd-radeon-graphics-noos-ru-natural-silver-40232",
    "price": 6972000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/3b115711-3917-40ed-9751-c5dcaab7d450_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2076,7 +2076,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fc1002nq-amd-ryzen-3-7320u-lpddr5-8gb-ssd-512gb-15-6-fhd-ips-amd-radeon-610m-graphics-noos-ru-black-40233",
    "price": 6896000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/f84db0d3-d0ad-4800-84ab-54d37dacacba_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2087,7 +2087,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fd0133wm-intel-core-i3-n305-ddr4-8gb-ssd-256gb-15-6-fhd-intel-uhd-graphics-windows-11-home-ru-silver-40234",
    "price": 7124000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/1e7262b5-bd81-405f-976e-131e97bfccdf_1.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -2098,7 +2098,7 @@
    "brand": "Gigabyte",
    "url": "https://mediapark.uz/products/view/noutbuk-gigabyte-aero-x16-amd-ryzen-ai-7-350-16gb-1tb-rtx-5050-8gb-16-wqxga-165hz-space-gray-40235",
    "price": 25032000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/a23d0bec-5206-4827-85d4-588b0825ade4_1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -2109,7 +2109,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-ideapad-slim-3-15irh10-intel-core-i7-13620h-ddr5-8gb-ssd-512gb-15-3-wuxga-intel-uhd-graphics-noos-ru-luna-grey-40241",
    "price": 9628000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/f06e29f2-8a43-4725-b93b-ed4dd8d53969_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2120,7 +2120,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-ideapad-slim-3-amd-ryzen-5-40-ddr5-8gb-ssd-512gb-15-6-fhd-ips-integrated-amd-radeon-graphics-noos-ru-arctic-grey-40242",
    "price": 7428000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/18f21478-298e-4d74-8ad2-416aec774699_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2131,7 +2131,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-ideapad-slim-3-15iru8-intel-core-i3-1315u-ddr5-8gb-ssd-512gb-15-6-fhd-integrated-intel-uhd-graphics-noos-ru-arctic-grey-40243",
    "price": 7276000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/0f8d80bb-6cd8-4e92-9ee0-88cc8e6417be_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2142,7 +2142,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-tuf-gaming-fx707-intel-core-i5-210h-ddr5-16gb-ssd-1tb-17-3-fhd-144hz-6gb-gf-rtx3050-backlit-noos-ru-jaeger-gray-40244",
    "price": 15623000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/705f9f2b-51e2-482f-a8fe-d7486f12d91e_1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -2153,7 +2153,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-tuf-gaming-fx607-intel-core-i5-210h-ddr4-16gb-ssd-512gb-16-wuxga-144hz-6gb-gf-rtx3050-backlit-noos-ru-black-40245",
    "price": 14394000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/d7b596d1-54c4-44aa-8245-a3d52d7e5a6d_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -2164,7 +2164,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-expertbook-b3-flip-intel-core-5-120u-ddr4-16gb-ssd-512gb-14-ips-fhd-touch-intel-graphics-noos-ru-black-40246",
    "price": 11829000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/042f2654-00a7-463f-8dc1-4a727d898d20_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -2175,7 +2175,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-loq-15arp10e-amd-ryzen-5-150-ddr5-16gb-ssd-512gb-15-6-fhd-ips-144hz-6gb-gf-rtx3050-win11-ru-luna-grey-40248",
    "price": 12588000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/5dd8fdbe-1430-4b6e-ac92-31f64e5df755_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -2186,7 +2186,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-go-15-intel-core-i3-n305-8gb-256gb-156-fhd-intel-uhd-graphics-win11-silver-40249",
    "price": 6745000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/074308c4-3822-47a9-a38c-ab1b773b5348_1.webp",
    "ram_gb": 8,
    "storage_gb": 256
@@ -2197,7 +2197,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-loq-17irx10-intel-core-i5-13450hx-ddr5-16gb-ssd-512gb-17-3-fhd-ips-165hz-8gb-gf-rtx5050-backlit-noos-ru-luna-grey-40250",
    "price": 17444000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/f56ec64a-7c81-4760-87bb-d982442de4b4_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -2208,7 +2208,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-go-15-amd-ryzen-3-7320u-8gb-512gb-156-fhd-ips-amd-radeon-610m-noos-black-40251",
    "price": 7048000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/45b95c60-4240-49ca-9e5f-f16b685e3ab9_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2219,7 +2219,7 @@
    "brand": "Acer",
    "url": "https://mediapark.uz/products/view/noutbuk-acer-aspire-lite-al15-72p-intel-core-i5-13420h-ddr5-8gb-ssd-512gb-15-6-fhd-ips-intel-uhd-graphics-noos-ru-silver-40252",
    "price": 7588000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/560e4dd3-d1fa-4073-b45a-886e53d83497_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2230,7 +2230,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fd1062ci-intel-core-7-150u-ddr4-16gb-ssd-512gb-15-6-fhd-ips-intel-uhd-graphics-noos-ru-natural-silver-40253",
    "price": 12284000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/0d788650-be70-44cc-867c-375afba0aba0_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -2241,7 +2241,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fd0458nia-intel-core-i7-1255u-ddr4-8gb-ssd-512gb-15-6-fhd-ips-intel-iris-xe-graphics-noos-ru-silver-40254",
    "price": 9249000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/9ceac6bc-2d5a-4cc7-9c99-42a7cfd793df_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2252,7 +2252,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fd0154wm-intel-core-i5-1334u-ddr4-8gb-ssd-512gb-15-6-fhd-ips-touch-intel-iris-xe-graphics-windows-11-home-ru-silver-40255",
    "price": 8718000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/6271aaa3-3b08-4a5a-a40d-071e31a92351_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2263,7 +2263,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fd0912tu-intel-core-5-120u-ddr5-8gb-ssd-512gb-15-6-fhd-ips-intel-uhd-graphics-noos-ru-silver-40256",
    "price": 8490000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/3e27151d-7ab7-4495-af84-0fcabce5b952_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2274,7 +2274,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-250r-g10-intel-core-5-120u-ddr4-8gb-ssd-512gb-15-6-fhd-ips-intel-uhd-graphics-noos-ru-silver-40257",
    "price": 8414000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/e5ae82c5-20de-4cdd-ad07-976d8b491957_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2285,7 +2285,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fd1132ci-intel-core-3-100u-ddr4-8gb-ssd-512gb-15-6-fhd-ips-intel-uhd-graphics-noos-ru-natural-silver-40258",
    "price": 7731000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/7ea08bdb-c3a4-46e7-a747-597771d6e3bd_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2296,7 +2296,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fd0249ci-intel-core-i3-1315u-ddr4-8gb-ssd-512gb-15-6-fhd-ips-intel-uhd-graphics-noos-ru-natural-silver-40259",
    "price": 7579000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/e3a1356e-6fbd-408f-867a-c5ab7c937d46_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2307,7 +2307,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fc0120nia-amd-ryzen-7-7730u-ddr4-8gb-ssd-512gb-15-6-fhd-amd-radeon-graphics-noos-ru-silver-40260",
    "price": 8490000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/0ecc516e-41ca-4620-bee5-530fabcd3ede_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2318,7 +2318,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fc0043nq-amd-ryzen-5-7520u-ddr5-16gb-ssd-1tb-15-6-fhd-amd-radeon-graphics-noos-ru-grey-40261",
    "price": 9249000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/4482e055-269f-4d09-9925-980c7448b759_1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -2329,7 +2329,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fc0025wm-amd-ryzen-5-7520u-lpddr5-8gb-ssd-1tb-15-6-fhd-touch-amd-radeon-graphics-noos-ru-silver-40262",
    "price": 8035000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/23be4ad8-0ada-4b84-bc55-be8e83acd535_1.webp",
    "ram_gb": 8,
    "storage_gb": 1024
@@ -2340,7 +2340,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fc0122nia-amd-ryzen-5-7520u-lpddr5-8gb-ssd-512gb-15-6-fhd-amd-radeon-graphics-noos-ru-silver-40263",
    "price": 7428000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/9e3272ea-281d-48c3-b07c-b9a0bc2f3bbf_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2351,7 +2351,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-thinkbook-14-g9-intel-core-i5-13420h-ddr5-16gb-ssd-512gb-14-wuxga-ips-intel-uhd-graphics-noos-ru-arctic-grey-40274",
    "price": 11829000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/7dcb0529-05cf-49f4-a037-e5ecc3fd234d_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -2362,7 +2362,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-thinkbook-14-g6-intel-core-i5-13420h-ddr5-8gb-ssd-512gb-14-wuxga-ips-intel-uhd-graphics-noos-ru-arctic-grey-40275",
    "price": 9856000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/464e7e74-faac-484c-8e20-d7eecb17b462_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2373,7 +2373,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-legion-5-15iax10-intel-core-ultra-9-275hx-ddr5-32gb-ssd-1tb-15-6-wuxga-oled-165hz-8gb-gf-rtx5070-backlit-noos-ru-eclipse-black-40276",
    "price": 30951000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/25744d2c-f433-455e-a476-68a83b77df1a_1.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -2384,7 +2384,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-x1504va-intel-core-7-150u-8gb-512gb-156-fhd-ips-silver-40277",
    "price": 9476000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/17cfe4ef-c3df-40e2-b653-4a20fb531652_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2395,7 +2395,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-legion-5-15ahp11-amd-ryzen-7-250-ddr5-32gb-ssd-1tb-15-3-wqxga-oled-165hz-8gb-gf-rtx5060-backlit-noos-ru-eclipse-black-40278",
    "price": 25032000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/c7922482-cc89-4b3e-af38-0027af016b20_1.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -2406,7 +2406,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-x1704va-intel-core-5-120u-16gb-512gb-173-fhd-ips-silver-40279",
    "price": 9856000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/9cb3a24f-fe74-4410-a8f4-5505d0907930_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -2417,7 +2417,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-legion-5-15ahp11-amd-ryzen-7-250-ddr5-16gb-ssd-512gb-15-3-wqxga-oled-165hz-8gb-gf-rtx5060-backlit-noos-ru-eclipse-black-40280",
    "price": 21238000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/c1d176e7-800e-43fc-857d-301cef5a3a53_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -2428,7 +2428,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-x1504va-intel-core-5-120u-16gb-512gb-156-fhd-ips-silver-40281",
    "price": 9552000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/adf7cd19-cd89-44bb-ab47-29b46782fd2e_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -2439,7 +2439,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-x1504va-intel-core-5-120u-8gb-512gb-156-fhd-silver-40282",
    "price": 8338000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/f4ef40f9-c591-4cde-90d0-3544d6ab2863_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2450,7 +2450,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-legion-5-15ahp11-amd-ryzen-7-250-ddr5-16gb-ssd-512gb-15-3-wqxga-oled-165hz-8gb-gf-rtx5050-backlit-noos-ru-eclipse-black-40283",
    "price": 19721000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/fc9937f6-c64b-4c1a-8ab6-320b26658a48_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -2461,7 +2461,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-loq-15ahp10-amd-ryzen-7-250-ddr5-16gb-ssd-1tb-15-6-fhd-ips-144hz-8gb-gf-rtx5060-backlit-noos-ru-luna-grey-40284",
    "price": 21238000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/5ce2e1b1-d5d4-47b9-b0db-7d8370e3498f_1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -2472,7 +2472,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-x1504va-intel-core-5-120u-8gb-512gb-156-fhd-intel-iris-xe-graphics-noos-silver-40285",
    "price": 8338000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/58d41542-e4c2-4180-86a5-6a20d846654d_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2483,7 +2483,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-loq-15ahp11-amd-ryzen-7-250-ddr5-16gb-ssd-512gb-15-3-wuxga-ips-165hz-8gb-gf-rtx5050-backlit-noos-ru-luna-grey-40286",
    "price": 18203000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/8ec0c044-f5aa-4558-8985-c21364f16f84_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -2494,7 +2494,7 @@
    "brand": "Asus",
    "url": "https://mediapark.uz/products/view/noutbuk-asus-vivobook-go-15-amd-ryzen-5-40-8gb-512gb-156-fhd-ips-amd-radeon-610m-win11h-black-40287",
    "price": 7504000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/f37e6a5d-71a8-4f7a-82fb-43b19bae4f6c_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2505,7 +2505,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-ideapad-slim-3-15irh10-intel-core-i5-13420h-ddr5-8gb-ssd-512gb-15-6-wxuga-ips-intel-uhd-graphics-noos-ru-luna-grey-40288",
    "price": 8186000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/e2fcc77e-4715-4c4f-be26-d1733af6ccfa_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2516,7 +2516,7 @@
    "brand": "Acer",
    "url": "https://mediapark.uz/products/view/acer-aspire-3-a315-35-intel-celeron-n4500-ddr4-4gb-ssd-256gb-15-6-fhd-lcd-intel-uhd-graphics-pure-silver-26914",
    "price": 8200000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/65c26ee4-2c5d-437b-a0ff-1db69850e0cd_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -2615,7 +2615,7 @@
    "brand": "Acer",
    "url": "https://mediapark.uz/products/view/noutbuk-acer-etbook-plus-intel-core-i5-1334u-8gb-lpddr4-512gb-ssd-fhd-ips-eng-rus-64332",
    "price": 7359000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/cad4a8fa-d6e7-4b32-8b52-bf8caa8f2a12_1.webp",
    "ram_gb": 8,
    "storage_gb": 512
@@ -2703,7 +2703,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-omnibook-5-16-bc1026au-amd-ryzen-5-8540u-16gb-lpddr5-512gb-ssd-16-wuxga-ips-64116",
    "price": 13430000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/bd81de27-f0ac-42f0-b5ce-0860bcb49957_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -2857,7 +2857,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-14-m5-pro-24-gb-2-tb-silver-61033",
    "price": 36499000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/f104c284-04eb-47d5-89c5-ea4594f5c735_1.webp",
    "ram_gb": 24,
    "storage_gb": 2048
@@ -2879,7 +2879,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-pavilion-15-eg3015ci-i5-1335u-16gb-512gb-ssd-15-6-fhd-ips-30316",
    "price": 10250000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/21d0c41e-ffb3-4270-9c41-fefb3be061b5_Artboard-1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -2890,7 +2890,7 @@
    "brand": "HP",
    "url": "https://mediapark.uz/products/view/noutbuk-hp-15-fd0177c-i7-1355u-16gb-512gb-ssd-15-6-fhd-ips-31491",
    "price": 9850000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/7ad76ba3-d94b-4855-ae5b-a0c9228cc615_HP--------Laptop-15-fd0177c--------i7-1355U,-16GB,-512GB-SSD,-15.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -2901,7 +2901,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-13-m5-16-gb-ssd-1-tb-starlight-60960",
    "price": 31999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/cb5a4b90-4548-445f-ba98-609a6cc35187_1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -2912,7 +2912,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-13-m5-16-gb-ssd-1-tb-sky-blue-60962",
    "price": 30999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/2ab2d5ef-c3d3-4e12-a3cb-69b669ec6e82_1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -2923,7 +2923,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-13-m5-16-gb-ssd-1-tb-silver-60965",
    "price": 30999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/3616c1e3-99be-4fc5-9372-f5eea37703c1_1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -2934,7 +2934,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-13-m5-16-gb-ssd-1-tb-midnight-60967",
    "price": 30999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/d80af2e9-4e0e-463d-a347-9d5c82b73e2c_1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -2945,7 +2945,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-13-m5-16-gb-ssd-512-gb-starlight-60975",
    "price": 28499000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/a6f26ea8-4fc2-419d-97ed-eca15a1f29b4_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -2956,7 +2956,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-13-m5-16-gb-ssd-512-gb-silver-60976",
    "price": 28499000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/7135a6ab-120d-4524-88f6-0f17c4c339e0_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -2967,7 +2967,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-16-m5-pro-48-gb-1-tb-space-black-61024",
    "price": 45999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/d0001801-8085-4445-a2de-57e6d1505fa7_1.webp",
    "ram_gb": 48,
    "storage_gb": 1024
@@ -2978,7 +2978,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-16-m5-max-36-gb-2-tb-silver-61025",
    "price": 49999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/e77a087d-ec27-476b-99dc-507ca28a7732_1.webp",
    "ram_gb": 36,
    "storage_gb": 2048
@@ -2989,7 +2989,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-16-m5-pro-24-gb-1-tb-space-black-61027",
    "price": 35499000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/9613f4cc-02a0-4247-8f34-795b658d6493_1.webp",
    "ram_gb": 24,
    "storage_gb": 1024
@@ -3000,7 +3000,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-16-m5-pro-24-gb-1-tb-silver-61028",
    "price": 35499000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/15127c3a-9c81-446a-bac3-3374453b066c_1.webp",
    "ram_gb": 24,
    "storage_gb": 1024
@@ -3011,7 +3011,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-14-m5-max-36-gb-2-tb-space-black-61029",
    "price": 54999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/9ba10e3b-758c-4c61-87e6-d532a30968d7_1.webp",
    "ram_gb": 36,
    "storage_gb": 2048
@@ -3022,7 +3022,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-14-m5-max-36-gb-2-tb-silver-61030",
    "price": 45999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/1fd737ec-4125-4590-98e6-90a80fb9f9dd_1.webp",
    "ram_gb": 36,
    "storage_gb": 2048
@@ -3033,7 +3033,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-14-m5-pro-24-gb-2-tb-space-black-61032",
    "price": 36499000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/4cc162e6-10d1-4640-a9d1-10ab6c87c412_1.webp",
    "ram_gb": 24,
    "storage_gb": 2048
@@ -3044,7 +3044,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-14-m5-pro-24-gb-1-tb-space-black-61038",
    "price": 32999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/976199e8-5735-44a4-b9d3-a26697c14e79_1.webp",
    "ram_gb": 24,
    "storage_gb": 1024
@@ -3055,7 +3055,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-14-m5-pro-24-gb-1-tb-silver-61039",
    "price": 32999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/9e248e88-5a9f-4d67-b3ed-e12fe3041b50_1.webp",
    "ram_gb": 24,
    "storage_gb": 1024
@@ -3066,7 +3066,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-14-m5-32-gb-1-tb-silver-61040",
    "price": 35999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/97a19742-1440-4379-a130-7b1c49060455_1.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -3077,7 +3077,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-14-m5-32-gb-1-tb-space-black-61041",
    "price": 35999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/ab232ce8-fff6-4543-a245-c065fa2eb540_1.webp",
    "ram_gb": 32,
    "storage_gb": 1024
@@ -3088,7 +3088,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-14-m5-24-gb-1-tb-space-black-61044",
    "price": 31999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/22e72fc8-e7e4-4ba2-a43f-7c704eae7c46_1.webp",
    "ram_gb": 24,
    "storage_gb": 1024
@@ -3099,7 +3099,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-14-m5-16-gb-1-tb-silver-61045",
    "price": 26999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/afe783a5-a9f5-485b-9dc6-fee316dce51f_1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -3110,7 +3110,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-14-m5-16-gb-1-tb-space-black-61048",
    "price": 26999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/918af2c9-3a78-4b6c-bd33-a2f7038f40fc_1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -3121,7 +3121,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-14-m5-16-gb-512-gb-space-black-61070",
    "price": 26499000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/d2b68fd2-5929-494a-9d45-76dc1921f64d_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -3132,7 +3132,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-15-m5-24-gb-1-tb-starlight-61071",
    "price": 26999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/fac50e8d-e8b5-4f99-8fc4-d1aac4ad1b39_1.webp",
    "ram_gb": 24,
    "storage_gb": 1024
@@ -3143,7 +3143,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-15-m5-24-gb-1-tb-sky-blue-61073",
    "price": 46299000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/d2323e82-b919-4fb4-b1f6-4bdcd563bfc6_1.webp",
    "ram_gb": 24,
    "storage_gb": 1024
@@ -3154,7 +3154,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-15-m5-24-gb-1-tb-silver-61074",
    "price": 26999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/b6ea708b-ef68-4b60-85fa-6d04b60c9c4c_1.webp",
    "ram_gb": 24,
    "storage_gb": 1024
@@ -3165,7 +3165,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-15-m5-24-gb-1-tb-midnight-61076",
    "price": 36999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/178eae82-98e3-4f75-8a3e-4396c05b8057_1.webp",
    "ram_gb": 24,
    "storage_gb": 1024
@@ -3176,7 +3176,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-15-m5-16-gb-1-tb-starlight-61077",
    "price": 33499000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/1c02fe22-30dd-4f37-9262-19d899ffa6bc_1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -3187,7 +3187,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-15-m5-16-gb-1-tb-sky-blue-61082",
    "price": 23499000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/25672d62-99c0-4280-b82b-fdc3ef561990_1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -3198,7 +3198,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-15-m5-16-gb-1-tb-silver-61083",
    "price": 23499000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/77542775-2d7f-4f9b-b752-d07e62a956f4_1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -3209,7 +3209,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-15-m5-16-gb-1-tb-midnight-61085",
    "price": 43199000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/f73fbd47-316c-4b78-be16-8602a756f1cb_1.webp",
    "ram_gb": 16,
    "storage_gb": 1024
@@ -3220,7 +3220,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-15-m5-16-gb-512-gb-starlight-61087",
    "price": 38299000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/c6d0fb28-497d-47b5-9535-0a9227b04bab_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -3231,7 +3231,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-15-m5-16-gb-512-gb-sky-blue-61088",
    "price": 31999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/1ec1b4e8-5147-43d1-80e3-b7c6a05fe49d_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -3242,7 +3242,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-15-m5-16-gb-512-gb-silver-61089",
    "price": 31999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/3f7a848b-65c6-4e1c-a9fa-90bcb4faeba7_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -3253,7 +3253,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-15-m5-16-gb-512-gb-midnight-61090",
    "price": 31999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/866f460f-9512-4e51-9f68-4dfebd819143_1.webp",
    "ram_gb": 16,
    "storage_gb": 512
@@ -3264,7 +3264,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-13-m5-24-gb-ssd-1-tb-starlight-61091",
    "price": 43199000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/9acdd212-a6c7-48dc-b2fa-90a12d8182f2_1.webp",
    "ram_gb": 24,
    "storage_gb": 1024
@@ -3275,7 +3275,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-13-m5-24-gb-ssd-1-tb-sky-blue-61092",
    "price": 26999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/32a44e99-e4be-49ba-ad3a-eec6dfe91ad1_1.webp",
    "ram_gb": 24,
    "storage_gb": 1024
@@ -3286,7 +3286,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-13-m5-24-gb-ssd-1-tb-silver-61093",
    "price": 36999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/be64065f-7916-4dad-9d36-e1b5cf2b4201_1.webp",
    "ram_gb": 24,
    "storage_gb": 1024
@@ -3297,7 +3297,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-air-13-m5-24-gb-ssd-1-tb-midnight-61096",
    "price": 36999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/efa85cb9-ef38-49d4-8fbd-5b4d775b25b2_1.webp",
    "ram_gb": 24,
    "storage_gb": 1024
@@ -3308,7 +3308,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-16-m5-max-48-gb-2-tb-space-black-61146",
    "price": 82999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/c3c688d7-38ed-4990-a450-1dc54e60ae96_1.webp",
    "ram_gb": 48,
    "storage_gb": 2048
@@ -3319,7 +3319,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-16-m5-max-48-gb-2-tb-silver-61148",
    "price": 82999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/06cb94ad-70b6-492c-ab86-c95d1fdb9dc7_1.webp",
    "ram_gb": 48,
    "storage_gb": 2048
@@ -3330,7 +3330,7 @@
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/noutbuk-apple-macbook-pro-16-m5-max-36-gb-2-tb-space-black-61150",
    "price": 73699000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/68460612-48fb-478c-a279-87cc7dc073f4_1.webp",
    "ram_gb": 36,
    "storage_gb": 2048
@@ -3341,7 +3341,7 @@
    "brand": "Lenovo",
    "url": "https://mediapark.uz/products/view/noutbuk-lenovo-thinkpad-t14s-gen-3-intel-core-i5-1250p-16-gb-lpddr5-ssd-256-gb-14-wuxga-ips-touch-black-61870",
    "price": 14400000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/d5a45c3b-464d-4a44-90ec-24ab8f024529_1.webp",
    "ram_gb": 16,
    "storage_gb": 256
@@ -3352,7 +3352,7 @@
    "brand": "Keetab",
    "url": "https://mediapark.uz/products/view/noutbuk-keetab-nkshc-15a-8r256s-intel-pentium-6500y-8-gb-lpddr3-ssd-256-gb-156-fhd-ips-grey-lan-eng-ru-61992",
    "price": 4999000,
-   "available": true,
+   "available": false,
    "image": "https://cdn.mediapark.uz/imgs/7fb29fa9-b317-410d-ad58-a85655b4aba0_%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-ChatGPT-17-%D0%BE%D0%BA%D1%82.webp",
    "ram_gb": 8,
    "storage_gb": 256

@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-28T20:10:26+05:00",
+ "generated_at": "2026-12-29T05:22:41+05:00",
  "items": [
   {
    "id": "9415",
@@ -784,6 +784,61 @@
    "storage_gb": null
   },
   {
+   "id": "37344",
+   "name": "Маршрутизатор MIKROTIK CCR2004-16G-2S+",
+   "brand": "MIKROTIK",
+   "url": "https://mediapark.uz/products/view/marshrutizator-mikrotik-ccr2004-16g-2s-37344",
+   "price": 10714000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/4a5932f8-303b-4c12-aec8-ef12a9754382_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "37393",
+   "name": "Маршрутизатор Hikvision DS-3WR15X",
+   "brand": "HIKVISION",
+   "url": "https://mediapark.uz/products/view/marshrutizator-hikvision-ds-3wr15x-37393",
+   "price": 536000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/c0c348fe-9c27-4ab9-836d-08d5e87cb30e_01d4bf19-5f2f-4c64-a974-6f49075c8be2.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "37394",
+   "name": "Маршрутизатор Hikvision DS-3WG507G-SI",
+   "brand": "HIKVISION",
+   "url": "https://mediapark.uz/products/view/marshrutizator-hikvision-ds-3wg507g-si-37394",
+   "price": 1964000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/77a188bc-2412-4891-a11e-9fe6a41c70f2_0017e1ba-bcba-4cad-b002-7b6e8fb5e45d.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "37451",
+   "name": "Маршрутизатор Hikvision DS-3WG105G-SI",
+   "brand": "HIKVISION",
+   "url": "https://mediapark.uz/products/view/marshrutizator-hikvision-ds-3wg105g-si-37451",
+   "price": 750000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/be5422fc-1f9a-4551-be58-fc192bf27c96_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "37508",
+   "name": "Маршрутизатор Hikvision DS-3WG210GP-SI",
+   "brand": "HIKVISION",
+   "url": "https://mediapark.uz/products/view/marshrutizator-hikvision-ds-3wg210gp-si-37508",
+   "price": 2625000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/e614a200-c2f3-4954-89af-338d23d918a0_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "35993",
    "name": "VPN-маршрутизатор TP-Link ER8411 Omada VPN Router with 10G Ports",
    "brand": "TP-Link",
@@ -967,61 +1022,6 @@
    "price": 21429000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/6b6b8cc9-8c87-42f7-8dda-3e8d9128adc0_ca5ade814e31cb2c938be5f30faf5d9631c74a3e8ca42249eab0360b321fe33d.jpg.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "37344",
-   "name": "Маршрутизатор MIKROTIK CCR2004-16G-2S+",
-   "brand": "MIKROTIK",
-   "url": "https://mediapark.uz/products/view/marshrutizator-mikrotik-ccr2004-16g-2s-37344",
-   "price": 10714000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/4a5932f8-303b-4c12-aec8-ef12a9754382_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "37393",
-   "name": "Маршрутизатор Hikvision DS-3WR15X",
-   "brand": "HIKVISION",
-   "url": "https://mediapark.uz/products/view/marshrutizator-hikvision-ds-3wr15x-37393",
-   "price": 536000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/c0c348fe-9c27-4ab9-836d-08d5e87cb30e_01d4bf19-5f2f-4c64-a974-6f49075c8be2.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "37394",
-   "name": "Маршрутизатор Hikvision DS-3WG507G-SI",
-   "brand": "HIKVISION",
-   "url": "https://mediapark.uz/products/view/marshrutizator-hikvision-ds-3wg507g-si-37394",
-   "price": 1964000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/77a188bc-2412-4891-a11e-9fe6a41c70f2_0017e1ba-bcba-4cad-b002-7b6e8fb5e45d.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "37451",
-   "name": "Маршрутизатор Hikvision DS-3WG105G-SI",
-   "brand": "HIKVISION",
-   "url": "https://mediapark.uz/products/view/marshrutizator-hikvision-ds-3wg105g-si-37451",
-   "price": 750000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/be5422fc-1f9a-4551-be58-fc192bf27c96_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "37508",
-   "name": "Маршрутизатор Hikvision DS-3WG210GP-SI",
-   "brand": "HIKVISION",
-   "url": "https://mediapark.uz/products/view/marshrutizator-hikvision-ds-3wg210gp-si-37508",
-   "price": 2625000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/e614a200-c2f3-4954-89af-338d23d918a0_1.webp",
    "ram_gb": null,
    "storage_gb": null
   }

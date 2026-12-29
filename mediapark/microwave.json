@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-28T20:10:26+05:00",
+ "generated_at": "2026-12-29T05:22:41+05:00",
  "items": [
   {
    "id": "811",
@@ -322,17 +322,6 @@
    "storage_gb": null
   },
   {
-   "id": "1816",
-   "name": "Микроволновая печь LG MS2535GIS Smart Inverter",
-   "brand": "LG",
-   "url": "https://mediapark.uz/products/view/mikrovolnovaya-pech-lg-ms2535gis-1816",
-   "price": 1650000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/cdd30890-9195-4a59-84b6-7a67d3d9ed66_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "1813",
    "name": "Микроволновая печь LG MS2336GIH",
    "brand": "LG",
@@ -340,6 +329,17 @@
    "price": 1550000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/2f347a90-a994-4ad8-83ca-de1b8bbce6fb_5e94c3d61d93530b23ff5da32728e54d7cb6b7f306ab93f8aa6a91a1e084c1ce.jpg.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "1816",
+   "name": "Микроволновая печь LG MS2535GIS Smart Inverter",
+   "brand": "LG",
+   "url": "https://mediapark.uz/products/view/mikrovolnovaya-pech-lg-ms2535gis-1816",
+   "price": 1650000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/cdd30890-9195-4a59-84b6-7a67d3d9ed66_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

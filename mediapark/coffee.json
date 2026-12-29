@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-28T20:10:26+05:00",
+ "generated_at": "2026-12-29T05:22:41+05:00",
  "items": [
   {
    "id": "15300",
@@ -322,17 +322,6 @@
    "storage_gb": null
   },
   {
-   "id": "40395",
-   "name": "Кофемашина KRUPS Coffee Crush Experience SA403BE0",
-   "brand": "KRUPS",
-   "url": "https://mediapark.uz/products/view/kofemashina-krups-coffee-crush-experience-sa403be0-40395",
-   "price": 6211000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/e88fd21c-8762-4ebc-8c00-f1d7bf294177_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "40396",
    "name": "Кофемашина KRUPS My Coffee+ EA201BE0",
    "brand": "KRUPS",
@@ -450,6 +439,17 @@
    "price": 6496000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/968093a9-5b1a-4642-b53a-9afc4c252d2c_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "34132",
+   "name": "Кофемашина BQ CM9003 Black",
+   "brand": "BQ",
+   "url": "https://mediapark.uz/products/view/kofemashina-bq-cm9003-black-34132",
+   "price": 6348000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/1fef8314-ca9c-45db-bbd5-79bf537f440c_5.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -923,17 +923,6 @@
    "price": 9514000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/553596f5-15ff-4572-bd29-b7af9422d680_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "34132",
-   "name": "Кофемашина BQ CM9003 Black",
-   "brand": "BQ",
-   "url": "https://mediapark.uz/products/view/kofemashina-bq-cm9003-black-34132",
-   "price": 6348000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/1fef8314-ca9c-45db-bbd5-79bf537f440c_5.webp",
    "ram_gb": null,
    "storage_gb": null
   },

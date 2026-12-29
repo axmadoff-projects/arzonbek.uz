@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-28T20:10:26+05:00",
+ "generated_at": "2026-12-29T05:22:41+05:00",
  "items": [
   {
    "id": "19377",
@@ -949,39 +949,6 @@
    "storage_gb": null
   },
   {
-   "id": "24958",
-   "name": "Принтер Canon i-Sensys LBP633Cdw",
-   "brand": "Canon",
-   "url": "https://mediapark.uz/products/view/printer-canon-i-sensys-lbp633cdw-24958",
-   "price": 3366000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/60c6b647-2c8f-45cd-bad5-ee29bf0fb32f_canon-i-sensys-lbp633cdw_.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "24961",
-   "name": "МФУ лазерное Canon i-SENSYS MF651CW",
-   "brand": "Canon",
-   "url": "https://mediapark.uz/products/view/mfu-lazernoe-canon-i-sensys-mf651cw-24961",
-   "price": 4973000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/0f584aa3-0205-477d-8fcd-1c054f35d6b7_canon-i-sensys-mf651cw_.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "27634",
-   "name": "Принтер Xerox Phaser 6500N (A4, 24стр/мин, 256Mb, 600dpi, цветной, лазерный, сетевой)",
-   "brand": "Xerox",
-   "url": "https://mediapark.uz/products/view/printer-xerox-phaser-6500n-a4-24str-min-256mb-600dpi-tsvetnoy-lazernyy-setevoy-kartridzh-1000-listov-dlya-kazhdogo-tsveta-27634",
-   "price": 6408000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/7dbf6ae8-25e7-4abb-9531-90d85bb58812_xerox_6500n.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "24746",
    "name": "Принтер Pantum - M6500",
    "brand": "Pantum",
@@ -1011,6 +978,39 @@
    "price": 3158000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/fb331b6e-1cc4-48fa-b596-2e5a4e5c0e99_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "24958",
+   "name": "Принтер Canon i-Sensys LBP633Cdw",
+   "brand": "Canon",
+   "url": "https://mediapark.uz/products/view/printer-canon-i-sensys-lbp633cdw-24958",
+   "price": 3366000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/60c6b647-2c8f-45cd-bad5-ee29bf0fb32f_canon-i-sensys-lbp633cdw_.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "24961",
+   "name": "МФУ лазерное Canon i-SENSYS MF651CW",
+   "brand": "Canon",
+   "url": "https://mediapark.uz/products/view/mfu-lazernoe-canon-i-sensys-mf651cw-24961",
+   "price": 4973000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/0f584aa3-0205-477d-8fcd-1c054f35d6b7_canon-i-sensys-mf651cw_.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "27634",
+   "name": "Принтер Xerox Phaser 6500N (A4, 24стр/мин, 256Mb, 600dpi, цветной, лазерный, сетевой)",
+   "brand": "Xerox",
+   "url": "https://mediapark.uz/products/view/printer-xerox-phaser-6500n-a4-24str-min-256mb-600dpi-tsvetnoy-lazernyy-setevoy-kartridzh-1000-listov-dlya-kazhdogo-tsveta-27634",
+   "price": 6408000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/7dbf6ae8-25e7-4abb-9531-90d85bb58812_xerox_6500n.webp",
    "ram_gb": null,
    "storage_gb": null
   },

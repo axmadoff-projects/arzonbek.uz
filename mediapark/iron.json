@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-28T20:10:26+05:00",
+ "generated_at": "2026-12-29T05:22:41+05:00",
  "items": [
   {
    "id": "3258",
@@ -157,17 +157,6 @@
    "storage_gb": null
   },
   {
-   "id": "16279",
-   "name": "Парогенератор Tefal GV9721E0",
-   "brand": "Tefal",
-   "url": "https://mediapark.uz/products/view/parogenerator-tefal-gv9721e0-16279",
-   "price": 5499000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/906ba316-a757-4a7a-98b8-68c3fc6f6b86_test.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "16270",
    "name": "Парогенератор Tefal Pro Express Vision GV9812E0",
    "brand": "Tefal",
@@ -208,6 +197,17 @@
    "price": 4499000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/91ba4d16-3f6f-4fd1-abd2-bde3004d3c3a_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "16279",
+   "name": "Парогенератор Tefal GV9721E0",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/parogenerator-tefal-gv9721e0-16279",
+   "price": 5499000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/906ba316-a757-4a7a-98b8-68c3fc6f6b86_test.webp",
    "ram_gb": null,
    "storage_gb": null
   },

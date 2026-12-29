@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-28T20:10:26+05:00",
+ "generated_at": "2026-12-29T05:22:41+05:00",
  "items": [
   {
    "id": "12288",
@@ -43,6 +43,17 @@
    "price": 3092000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/b671d250-dae3-4eee-ac66-c46af920e82c.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "4042",
+   "name": "Электрическая плита Artel Comarella 01-E White",
+   "brand": "ARTEL",
+   "url": "https://mediapark.uz/products/view/elektricheskaya-plita-artel-comarella-01-e-white-4042",
+   "price": 2951000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/9948bdbf-675b-40ed-ad99-d4f00b992777.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -256,17 +267,6 @@
    "storage_gb": null
   },
   {
-   "id": "17132",
-   "name": "Газовая плита Shivaki 6402 GK Серый",
-   "brand": "SHIVAKI",
-   "url": "https://mediapark.uz/products/view/gazovaya-plita-shivaki-6402-gk-seryy-17132",
-   "price": 2886000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/b2f07402-55fa-4e2b-aa67-7b013fcd335f_Artboard-2.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "17096",
    "name": "Газовая плита Artel Apetito 00G GK Inox",
    "brand": "ARTEL",
@@ -421,6 +421,17 @@
    "storage_gb": null
   },
   {
+   "id": "4075",
+   "name": "Газовая плита Shivaki 6402-G Brown",
+   "brand": "SHIVAKI",
+   "url": "https://mediapark.uz/products/view/gazovaya-plita-shivaki-6402-g-brown-4075",
+   "price": 3092000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/4dbc3509-daaa-4483-a4b3-87795f21505b_%D0%93%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F-%D0%BF%D0%BB%D0%B8%D1%82%D0%B0-Shivaki-6402-G-Brown.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "5349",
    "name": "Газовая плита Gefest 6300-03 0040",
    "brand": "GEFEST",
@@ -494,17 +505,6 @@
    "price": 3092000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/83a3412d-3ba3-46c1-81d1-134f049da5ac.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "4075",
-   "name": "Газовая плита Shivaki 6402-G Brown",
-   "brand": "SHIVAKI",
-   "url": "https://mediapark.uz/products/view/gazovaya-plita-shivaki-6402-g-brown-4075",
-   "price": 3092000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/4dbc3509-daaa-4483-a4b3-87795f21505b_%D0%93%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F-%D0%BF%D0%BB%D0%B8%D1%82%D0%B0-Shivaki-6402-G-Brown.webp",
    "ram_gb": null,
    "storage_gb": null
   },

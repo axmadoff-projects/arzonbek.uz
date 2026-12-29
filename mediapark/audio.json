@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-28T20:10:25+05:00",
+ "generated_at": "2026-12-29T05:22:41+05:00",
  "items": [
   {
    "id": "16817",
@@ -674,50 +674,6 @@
    "storage_gb": null
   },
   {
-   "id": "24532",
-   "name": "Игровые наушники проводные с микрофоном Redragon PANDORA H350RGB",
-   "brand": "Redragon",
-   "url": "https://mediapark.uz/products/view/igrovye-naushniki-provodnye-s-mikrofonom-redragon-pandora-h350rgb-24532",
-   "price": 576000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/3014edf8-e7c7-41c3-bcd8-705083aa6400_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "24531",
-   "name": "Игровые наушники проводные с микрофоном Redragon LUNA H540",
-   "brand": "Redragon",
-   "url": "https://mediapark.uz/products/view/igrovye-naushniki-provodnye-s-mikrofonom-redragon-luna-h540-24531",
-   "price": 608000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/1f0618d8-ee29-4198-b097-3e2dd24869ef_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "24529",
-   "name": "Игровые наушники проводные с микрофоном Redragon HYLAS H260RGB",
-   "brand": "Redragon",
-   "url": "https://mediapark.uz/products/view/igrovye-naushniki-provodnye-s-mikrofonom-redragon-hylas-h260rgb-24529",
-   "price": 345000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/fcf858f8-d69c-4896-87d0-c2d520774270_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "24527",
-   "name": "Игровые наушники проводные с микрофоном Redragon LAGOPASMUTUS-2 H201-1",
-   "brand": "Redragon",
-   "url": "https://mediapark.uz/products/view/igrovye-naushniki-provodnye-s-mikrofonom-redragon-lagopasmutus-2-h201-1-24527",
-   "price": 260000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/1dfd8684-4d18-4d2e-8837-00deb43b4b46_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "62636",
    "name": "Беспроводные наушники Logitech G PRO X 2 White",
    "brand": "Logitech",
@@ -758,6 +714,50 @@
    "price": 378000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/d9d1282a-3cbf-403e-9076-883876f72001.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "24532",
+   "name": "Игровые наушники проводные с микрофоном Redragon PANDORA H350RGB",
+   "brand": "Redragon",
+   "url": "https://mediapark.uz/products/view/igrovye-naushniki-provodnye-s-mikrofonom-redragon-pandora-h350rgb-24532",
+   "price": 576000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/3014edf8-e7c7-41c3-bcd8-705083aa6400_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "24531",
+   "name": "Игровые наушники проводные с микрофоном Redragon LUNA H540",
+   "brand": "Redragon",
+   "url": "https://mediapark.uz/products/view/igrovye-naushniki-provodnye-s-mikrofonom-redragon-luna-h540-24531",
+   "price": 608000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/1f0618d8-ee29-4198-b097-3e2dd24869ef_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "24529",
+   "name": "Игровые наушники проводные с микрофоном Redragon HYLAS H260RGB",
+   "brand": "Redragon",
+   "url": "https://mediapark.uz/products/view/igrovye-naushniki-provodnye-s-mikrofonom-redragon-hylas-h260rgb-24529",
+   "price": 345000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/fcf858f8-d69c-4896-87d0-c2d520774270_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "24527",
+   "name": "Игровые наушники проводные с микрофоном Redragon LAGOPASMUTUS-2 H201-1",
+   "brand": "Redragon",
+   "url": "https://mediapark.uz/products/view/igrovye-naushniki-provodnye-s-mikrofonom-redragon-lagopasmutus-2-h201-1-24527",
+   "price": 260000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/1dfd8684-4d18-4d2e-8837-00deb43b4b46_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -894,39 +894,6 @@
    "storage_gb": null
   },
   {
-   "id": "62606",
-   "name": "Беспроводные наушники Sony WH 1000XM4 Beige",
-   "brand": "SONY",
-   "url": "https://mediapark.uz/products/view/besprovodnye-naushniki-sony-wh-1000xm4-beige-62606",
-   "price": 3380000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/5b6cffd4-c694-4a58-ae56-084ef314aae9_%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-ChatGPT-31-%D0%BE%D0%BA%D1%82.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "62608",
-   "name": "Беспроводные наушники Sony WH 1000XM4 Blue",
-   "brand": "SONY",
-   "url": "https://mediapark.uz/products/view/besprovodnye-naushniki-sony-wh-1000xm4-blue-62608",
-   "price": 3140000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/8e745bac-1da4-482b-af6e-40c54c4a23f2_%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-ChatGPT-31-%D0%BE%D0%BA%D1%82.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "62618",
-   "name": "Беспроводные наушники Shokz OpenMeet Black",
-   "brand": "Shokz",
-   "url": "https://mediapark.uz/products/view/besprovodnye-naushniki-shokz-openmeet-black-62618",
-   "price": 3020000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/41a61771-292a-452f-ba15-16475d97fc15_01.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "62633",
    "name": "Беспроводные наушники Sony WF-1000XM5 White cream",
    "brand": "SONY",
@@ -934,39 +901,6 @@
    "price": 2720000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/0d6da81e-0b06-4180-b4f3-3f56fe1c717a_01.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "62634",
-   "name": "Беспроводные наушники Sony WF-1000XM5 Black",
-   "brand": "SONY",
-   "url": "https://mediapark.uz/products/view/besprovodnye-naushniki-sony-wf-1000xm5-black-62634",
-   "price": 2720000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/fa73d7b2-457b-4669-8bf9-d8e1fd7f17a4_%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-ChatGPT-31-%D0%BE%D0%BA%D1%82.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "62638",
-   "name": "Беспроводные наушники Shokz OpenSwim Pro",
-   "brand": "Shokz",
-   "url": "https://mediapark.uz/products/view/besprovodnye-naushniki-shokz-openswim-pro-62638",
-   "price": 2600000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/c3293741-3c48-4828-a1d7-27b49b340dd4_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "62639",
-   "name": "Беспроводные наушники Shokz OpenRun Pro 2 Orange",
-   "brand": "Shokz",
-   "url": "https://mediapark.uz/products/view/besprovodnye-naushniki-shokz-openrun-pro-2-orange-62639",
-   "price": 2589000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/18073684-a49c-4d51-8b4b-fb3d79628efb_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -1066,6 +1000,72 @@
    "price": 1105000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/35458899-34c1-4a0c-b620-f9ff779bfc05_29a87cf17ec3c263c799cc5de2e8030b21baca147ad9879e67477b3c4cef4d30.jpg.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "62606",
+   "name": "Беспроводные наушники Sony WH 1000XM4 Beige",
+   "brand": "SONY",
+   "url": "https://mediapark.uz/products/view/besprovodnye-naushniki-sony-wh-1000xm4-beige-62606",
+   "price": 3380000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/5b6cffd4-c694-4a58-ae56-084ef314aae9_%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-ChatGPT-31-%D0%BE%D0%BA%D1%82.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "62608",
+   "name": "Беспроводные наушники Sony WH 1000XM4 Blue",
+   "brand": "SONY",
+   "url": "https://mediapark.uz/products/view/besprovodnye-naushniki-sony-wh-1000xm4-blue-62608",
+   "price": 3140000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/8e745bac-1da4-482b-af6e-40c54c4a23f2_%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-ChatGPT-31-%D0%BE%D0%BA%D1%82.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "62618",
+   "name": "Беспроводные наушники Shokz OpenMeet Black",
+   "brand": "Shokz",
+   "url": "https://mediapark.uz/products/view/besprovodnye-naushniki-shokz-openmeet-black-62618",
+   "price": 3020000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/41a61771-292a-452f-ba15-16475d97fc15_01.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "62634",
+   "name": "Беспроводные наушники Sony WF-1000XM5 Black",
+   "brand": "SONY",
+   "url": "https://mediapark.uz/products/view/besprovodnye-naushniki-sony-wf-1000xm5-black-62634",
+   "price": 2720000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/fa73d7b2-457b-4669-8bf9-d8e1fd7f17a4_%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-ChatGPT-31-%D0%BE%D0%BA%D1%82.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "62638",
+   "name": "Беспроводные наушники Shokz OpenSwim Pro",
+   "brand": "Shokz",
+   "url": "https://mediapark.uz/products/view/besprovodnye-naushniki-shokz-openswim-pro-62638",
+   "price": 2600000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/c3293741-3c48-4828-a1d7-27b49b340dd4_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "62639",
+   "name": "Беспроводные наушники Shokz OpenRun Pro 2 Orange",
+   "brand": "Shokz",
+   "url": "https://mediapark.uz/products/view/besprovodnye-naushniki-shokz-openrun-pro-2-orange-62639",
+   "price": 2589000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/18073684-a49c-4d51-8b4b-fb3d79628efb_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
