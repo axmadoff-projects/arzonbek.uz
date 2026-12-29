@@ -539,6 +539,12 @@ W::boot($config, 'uz'); $hu = v_page('home', 't', 'd', '', '');
 W::boot($config, 'ru'); $hr = v_page('home', 't', 'd', '', '');
 check(str_contains($hu, '<html lang="uz" translate="no">') && str_contains($hu, 'content="notranslate"') && !str_contains($hr, 'notranslate'), 'uz pages: no translation prompt');
 
+$dk = Shop::parseIdea('<a href="/product/738-televizor-x"> Телевизор Samsung UE55U8001F</a><p>6 708 000 сум</p><span>475 150 сум в месяц</span>', 'https://diskont.uz');
+check($dk[0]['price'] === 6708000 && $dk[0]['month'] === 475150, 'a monthly instalment is never the price');
+
+$h = Catalog::addHistory(['x' => ['2026-12-27' => 475150, '2026-12-28' => 6500000]], ['products' => ['x' => ['offers' => ['idea' => ['price' => 6708000, 'avail' => true, 'seen' => 0]]]]], '2026-12-29');
+check($h['x'] === ['2026-12-28' => 6500000, '2026-12-29' => 6708000], 'misread prices leave the history');
+
 foreach ($config['kinds'] as $k => $kc) check(is_file(__DIR__ . '/../assets/' . $kc['ph']), "section drawing exists: $k");
 
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";

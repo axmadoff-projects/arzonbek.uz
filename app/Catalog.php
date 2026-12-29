@@ -9,6 +9,8 @@ final class Catalog
 {
     /** Offers not seen for this long are dropped (the store removed the product or the page). */
     public const OFFER_TTL = 3 * 86400;
+    /** Diskont offers read before this stored the monthly instalment as the price (29-12-2026). */
+    private const DISKONT_FIXED = 1798524000;
 
     /**
      * Groups one store's parsed items by phone model and keeps the cheapest colour per model.
@@ -92,7 +94,7 @@ final class Catalog
             $cat['products'][$key] = $p;
         }
         foreach ($cat['products'] as $key => &$p) {
-            foreach ($p['offers'] as $s => $o) if ($now - (int) $o['seen'] > self::OFFER_TTL) unset($p['offers'][$s]);
+            foreach ($p['offers'] as $s => $o) if ($now - (int) $o['seen'] > self::OFFER_TTL || ($s === 'diskont' && (int) $o['seen'] < self::DISKONT_FIXED && $now >= self::DISKONT_FIXED)) unset($p['offers'][$s]);
             if (!$p['offers']) unset($cat['products'][$key]); else $p['image'] = self::image($p);
         }
         unset($p);
@@ -154,6 +156,8 @@ final class Catalog
             if (!$b) continue;
             $prev = $hist[$key][$date] ?? null;
             $hist[$key][$date] = $prev === null ? $b[1]['price'] : min($prev, $b[1]['price']);
+            // A past price under a third of today's cheapest is a misread (an instalment, a typo), not a sale.
+            $hist[$key] = array_filter($hist[$key], fn($v) => $v * 3 >= $b[1]['price']);
         }
         $cut = date('Y-m-d', strtotime($date . ' -' . $days . ' days'));
         foreach ($hist as $key => &$h) {

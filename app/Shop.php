@@ -155,7 +155,7 @@ final class Shop
             $card = substr($html, $from, max(0, min($to, $from + 6000) - $from));
             $card = (string) preg_replace('~<!--.*?-->~s', '', $card);
             $prices = []; $months = [];
-            if (preg_match_all('~>\s*(?:от\s*)?([\d][\d\s\x{00A0}]{4,}?)\s*(?:<[^>]+>\s*)*[cс]ум\s*(х|x|/\s*мес)?~u', $card, $pm, PREG_SET_ORDER)) {
+            if (preg_match_all('~>\s*(?:от\s*)?([\d][\d\s\x{00A0}]{4,}?)\s*(?:<[^>]+>\s*)*[cс]ум\s*(х|x|/\s*мес|в\s*мес)?~u', $card, $pm, PREG_SET_ORDER)) {
                 foreach ($pm as $p) if (empty($p[2])) $prices[] = self::number($p[1]); else $months[] = self::number($p[1]);
             }
             $prices = array_filter($prices, fn($v) => $v > 0);
