@@ -127,8 +127,11 @@ final class Db
                     (int) ($p['first'] ?? 0), mb_substr(Search::index($p + ['kind' => $kind], (string) $k), 0, 400), json_encode($p, JSON_UNESCAPED_UNICODE), $now]);
             }
             $put = $pdo->prepare('REPLACE INTO price_daily (kind, pkey, day, low) VALUES (?,?,?,?)');
+            $wipe = $pdo->prepare('DELETE FROM price_daily WHERE kind = ? AND pkey = ? AND low < CAST(? AS DECIMAL)');
             foreach ($hist as $k => $days) {
-                if (!is_array($days)) continue;
+                if (!is_array($days) || !$days) continue;
+                // Older rows under a third of the latest price are misreads (an instalment, a typo), as in the JSON history.
+                $wipe->execute([$kind, (string) $k, intdiv((int) end($days), 3)]);
                 foreach ($days as $day => $v) if ((int) $v > 0) $put->execute([$kind, (string) $k, (string) $day, (int) $v]);
             }
             $pdo->commit();

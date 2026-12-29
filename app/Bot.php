@@ -563,6 +563,8 @@ final class Bot
             $p = W::product($s['pkey']);
             $now = $p ? self::price($p) : 0;
             if (!$now) continue;
+            // A saved price under a third of today's was a misread: start again from the real one, silently.
+            if ($s['base'] * 3 < $now) { $this->q('UPDATE tg_subs SET base = ? WHERE chat = ? AND pkey = ?', [$now, $s['chat'], $s['pkey']]); continue; }
             $hit = $s['target'] ? $now <= $s['target'] : $s['base'] - $now >= max(1000, (int) $this->ui['min_drop']);
             if (!$hit) continue;
             W::$lang = $s['lang'];
