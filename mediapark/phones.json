@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T10:00:41+05:00",
+ "generated_at": "2026-12-29T11:00:41+05:00",
  "items": [
   {
    "id": "32417",
@@ -1642,6 +1642,17 @@
    "storage_gb": 256
   },
   {
+   "id": "32641",
+   "name": "Apple iPhone 17 Pro Max 512GB",
+   "brand": "Apple",
+   "url": "https://mediapark.uz/products/view/smartfon-apple-iphone-17-pro-max-12-512-gb-silver-32641",
+   "price": 23999000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/19525c8c-3a49-46a1-a7af-f032087f8a7c_5.webp",
+   "ram_gb": null,
+   "storage_gb": 512
+  },
+  {
    "id": "61291",
    "name": "HONOR X9e Pro 8/256GB",
    "brand": "HONOR",
@@ -2273,7 +2284,7 @@
    "name": "Apple iPhone 18 Pro 512GB",
    "brand": "Apple",
    "url": "https://mediapark.uz/products/view/smartfon-apple-iphone-18-pro-512gb-burgundy-40531",
-   "price": 24399000,
+   "price": 24499000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/c1b4fc79-e8ec-461e-893c-89cb6761ad39_1.webp",
    "ram_gb": null,
