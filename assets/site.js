@@ -307,7 +307,7 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
       const view = ev.target.closest('[data-view]');
       if (view) {
         document.documentElement.classList.toggle('v-rows', view.dataset.view === 'rows');
-        try { localStorage.setItem('view', view.dataset.view); } catch (e) { /* private mode */ }
+        try { sessionStorage.setItem('view', view.dataset.view); } catch (e) { /* private mode */ }
         ready();
         return;
       }
