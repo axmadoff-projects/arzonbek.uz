@@ -52,7 +52,7 @@ if (isset($opt['kind']) && $opt['kind'] !== $kind) continue;
 $sources = [];
 foreach ($config['stores'] as $id => $s0) {
     if ($kind === 'phones') $sources[$id] = $s0;
-    elseif (isset($s0[$kind])) $sources[$id] = $s0[$kind] + ['site' => $s0['site'], 'pause_ms' => $s0['pause_ms']];
+    elseif (isset($s0[$kind])) $sources[$id] = $s0[$kind] + array_intersect_key($s0, ['site' => 1, 'pause_ms' => 1, 'pages_file' => 1]);
 }
 // A store removed from the config leaves the catalog at once.
 $load = fn() => [
@@ -84,6 +84,13 @@ foreach ($procs ? array_diff_key($sources, $procs) : $sources as $id => $s) { //
             $pages = 1;
         } elseif (isset($s['list'])) {
             // Paged listing(s): read pages until one comes back empty.
+            // Pages already read elsewhere (the PC): {"generated_at": ..., "pages": {address: offers}}.
+            $file = null;
+            if (isset($s['pages_file'])) {
+                $file = json_decode((string) @file_get_contents(__DIR__ . '/../' . $s['pages_file']), true);
+                if (!is_array($file['pages'] ?? null)) throw new RuntimeException('no pages file');
+                if ($made = strtotime((string) ($file['generated_at'] ?? ''))) $asOf = min($now, $made);
+            }
             foreach ((array) $s['list'] as $li => $list) {
             if ($li) usleep($s['pause_ms'] * 1000);
             $lastSig = null; $fails = 0; $cached = false;
@@ -93,7 +100,8 @@ foreach ($procs ? array_diff_key($sources, $procs) : $sources as $id => $s) { //
                 try {
                     $url = $list . ($n > 1 ? sprintf($s['page'], $n) : '');
                     // Sections that share a listing read it once.
-                    if (!isset($seen[$url])) $seen[$url] = Shop::{$s['parser']}(Http::get($url, $config), $s['site']);
+                    if ($file) { $seen[$url] = $file['pages'][$url] ?? []; $cached = true; }
+                    elseif (!isset($seen[$url])) $seen[$url] = Shop::{$s['parser']}(Http::get($url, $config), $s['site']);
                     else $cached = true;
                     $found = $seen[$url];
                     // Some stores answer a page past the end with the last page again.

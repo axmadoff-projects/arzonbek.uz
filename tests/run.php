@@ -603,5 +603,9 @@ check(count(v_day_kinds(1, 1)) >= 1 && v_day_kinds(1)[0] === $ks[0] && count(v_d
 $in = v_intro('Telefonlar', W::$cats['phones']['products']);
 check(str_starts_with($in, 'Telefonlar: ') && str_contains($in, 'Eng arzoni ') && str_contains($in, 'eng katta farq'), 'section intro: models, lowest price and the widest gap');
 
+require __DIR__ . '/../tools/radius/urls.php';
+$rc = require __DIR__ . '/../app/config.php';
+check(json_decode((string) file_get_contents(__DIR__ . '/../tools/radius/urls.json'), true) === radius_urls($rc), 'radius: the PC reads every page the config lists (else: php tools/radius/urls.php)');
+
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
 exit($fail ? 1 : 0);

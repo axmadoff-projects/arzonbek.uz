@@ -264,6 +264,8 @@ $config = [
             'list' => ['https://radius.uz/ru/category/2314-smartfony', 'https://radius.uz/ru/category/2334-iphone-17-17-pro-17-pro-max-air', 'https://radius.uz/ru/category/2478-iphone-18-18-pro-18-pro-max'],
             'page' => '?page=%d',
             'parser' => 'parseRadius',
+            // radius.uz answers our server with HTTP 500 (12-28): the pages are read on the owner's PC (tools/radius).
+            'pages_file' => 'radius/pages.json',
             'name_match' => '~смартфон|iphone|zte|honor|samsung|xiaomi|redmi|poco|tecno|vivo|realme|huawei~iu',
             'name_skip' => '~б/у|восстановл|реплик|копия|refurb|чехол|стекло|часы|наушник|планшет~iu',
             'max_pages' => 20,
