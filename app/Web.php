@@ -47,8 +47,47 @@ final class W
             self::$hists[$kind] = $store->load($kc['hist']) ?? [];
             self::$statuses[$kind] = $store->load($kc['status']) ?? [];
         }
+        self::$moved = self::unite(self::$cats);
         self::useKind('phones');
         self::$today = (new DateTimeImmutable('now', new DateTimeZone('Asia/Tashkent')))->format('Y-m-d');
+    }
+
+    /** key => the section a model listed in several sections was united into. */
+    public static array $moved = [];
+
+    /**
+     * Stores file the same model in different sections (a steam station as an iron and as a steamer), which splits
+     * its prices. One entry stays, in the section with most stores (a tie: the first section), with every offer.
+     * Prices 1.5 times apart or more may be different goods under one code (a blender and a fridge): left alone.
+     *
+     * @param array<string, array> $cats
+     * @return array<string, string>
+     */
+    public static function unite(array &$cats): array
+    {
+        $at = [];
+        foreach ($cats as $kind => $c) foreach ($c['products'] as $k => $_) $at[$k][] = $kind;
+        $moved = [];
+        foreach ($at as $k => $kinds) {
+            if (count($kinds) < 2) continue;
+            $low = array_map(fn($kind) => (int) (Catalog::best($cats[$kind]['products'][$k])[1]['price'] ?? 0), $kinds);
+            if (min($low) <= 0 || max($low) >= min($low) * 1.5) continue;
+            $home = $kinds[0];
+            foreach ($kinds as $kind) if (count($cats[$kind]['products'][$k]['offers']) > count($cats[$home]['products'][$k]['offers'])) $home = $kind;
+            $p = $cats[$home]['products'][$k];
+            foreach ($kinds as $kind) {
+                if ($kind === $home) continue;
+                foreach ($cats[$kind]['products'][$k]['offers'] as $s => $o) {
+                    $cur = $p['offers'][$s] ?? null;
+                    if (!$cur || ($o['avail'] && !$cur['avail']) || ($o['avail'] === $cur['avail'] && $o['price'] < $cur['price'])) $p['offers'][$s] = $o;
+                }
+                if (empty($p['image'])) $p['image'] = $cats[$kind]['products'][$k]['image'] ?? null;
+                unset($cats[$kind]['products'][$k]);
+            }
+            $cats[$home]['products'][$k] = $p;
+            $moved[$k] = $home;
+        }
+        return $moved;
     }
 
     public static function useKind(string $kind): void

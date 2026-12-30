@@ -615,6 +615,13 @@ check(W::inKind('braun-x1', 'steamer') && W::product('braun-x1')['kind'] === 'st
 W::$cats = $keep;
 W::useKind('phones');
 
+$o = fn(int $p) => ['price' => $p, 'avail' => true];
+$two = ['iron' => ['products' => ['braun-x1' => ['offers' => ['a' => $o(100), 'b' => $o(120)], 'image' => null], 'artel-f1' => ['offers' => ['a' => $o(100)]]]],
+    'steamer' => ['products' => ['braun-x1' => ['offers' => ['b' => $o(110), 'c' => $o(105)], 'image' => 'i.jpg'], 'artel-f1' => ['offers' => ['b' => $o(900)]]]]];
+$mv = W::unite($two);
+check($mv === ['braun-x1' => 'iron'] && !isset($two['steamer']['products']['braun-x1']) && array_column($two['iron']['products']['braun-x1']['offers'], 'price') === [100, 110, 105]
+    && $two['iron']['products']['braun-x1']['image'] === 'i.jpg' && isset($two['steamer']['products']['artel-f1']), 'one model in two sections is united; very different prices stay apart');
+
 require __DIR__ . '/../tools/radius/urls.php';
 $rc = require __DIR__ . '/../app/config.php';
 check(json_decode((string) file_get_contents(__DIR__ . '/../tools/radius/urls.json'), true) === radius_urls($rc), 'radius: the PC reads every page the config lists (else: php tools/radius/urls.php)');

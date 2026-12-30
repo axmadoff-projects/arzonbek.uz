@@ -63,6 +63,14 @@ final class Search
             $st = $pdo->prepare($sql);
             $st->execute(array_map(fn($w) => "%$w%", $words));
             $rows = $st->fetchAll(PDO::FETCH_ASSOC);
+            // A model united from two sections (W::unite) is shown once, with the united price and store count.
+            foreach (class_exists('W', false) ? $rows : [] as $i => $r) {
+                if (!($home = W::$moved[$r['pkey']] ?? null)) continue;
+                if ($r['kind'] !== $home || !($p = $cats[$home]['products'][$r['pkey']] ?? null)) { unset($rows[$i]); continue; }
+                $rows[$i]['low'] = (int) (Catalog::best($p)[1]['price'] ?? 0);
+                $rows[$i]['stores'] = count($p['offers']);
+            }
+            $rows = array_values($rows);
         } else {
             foreach ($cats as $kind => $c) foreach ($c['products'] as $k => $p) {
                 $s = self::index($p + ['kind' => $kind], (string) $k);

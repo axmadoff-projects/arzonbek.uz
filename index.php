@@ -216,8 +216,8 @@ elseif (preg_match('~^(' . $listRe . '|solishtirish|dokonlar|dokonlarga|haqida|m
 }
 }
 
-// A model merged in the admin: its old address leads to the model it joined.
-if ($page === null && preg_match('~^(' . $itemRe . ')/([a-z0-9-]{1,90})/$~', $sub, $m) && ($to = W::$overrides['merge'][$m[2]] ?? null) && W::product($to)) {
+// A model merged in the admin, or united from two sections: its old address leads to where it is now.
+if ($page === null && preg_match('~^(' . $itemRe . ')/([a-z0-9-]{1,90})/$~', $sub, $m) && ($to = W::$overrides['merge'][$m[2]] ?? (isset(W::$moved[$m[2]]) ? $m[2] : null)) && W::product($to)) {
     header('Location: ' . W::item($to), true, 301); exit;
 }
 if ($page === null) {
