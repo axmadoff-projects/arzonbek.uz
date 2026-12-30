@@ -13,7 +13,13 @@ $store = new Store($config['storage']);
 $cats = [];
 require_once __DIR__ . '/app/Catalog.php';
 $ov = $store->load('overrides') ?? [];
-foreach ($config['kinds'] as $kind => $kc) $cats[$kind] = Catalog::overrides($store->load($kc['file']) ?? ['products' => []], $ov);
+foreach ($config['kinds'] as $kind => $kc) {
+    $ids = array_keys(array_filter($config['stores'], fn($s) => $kind === 'phones' || isset($s[$kind])));
+    $cats[$kind] = Catalog::overrides(Catalog::prune($store->load($kc['file']) ?? ['products' => []], $ids), $ov);
+}
+// The same united view as the site: an address that redirects does not belong in the sitemap.
+require_once __DIR__ . '/app/Web.php';
+W::unite($cats);
 $upd = date('c', (int) ($cats['phones']['updated'] ?? filemtime(__DIR__ . '/app/views.php')));
 $static = date('c', filemtime(__DIR__ . '/app/views.php'));
 $part ??= '';
