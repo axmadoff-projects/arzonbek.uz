@@ -249,6 +249,15 @@ if ($in) {
         $body .= '<div class="cols cols--3"><section class="card"><h2>Топ моделей по переходам <small>7 дней</small></h2>' . a_hbars($tl, $links) . '</section>'
             . '<section class="card"><h2>Разделы по переходам <small>7 дней</small></h2>' . a_hbars($bySec) . '</section>'
             . '<section class="card"><h2>Магазины по переходам <small>7 дней</small></h2>' . a_hbars($bySt) . '</section></div>';
+        // What the hourly self-check found.
+        $chk = $store->load('check');
+        $body .= '<section class="card"><h2>Проверка сайта</h2>';
+        if (!$chk) $body .= '<p class="muted">Первая проверка ещё не проходила.</p>';
+        else {
+            $body .= '<p>' . a_status($chk['problems'] ? 'warn' : 'good', $chk['problems'] ? 'Проблем: ' . count($chk['problems']) : 'Всё в порядке') . ' <span class="muted">проверено ' . date('d.m H:i', $chk['at']) . '</span></p>';
+            if ($chk['problems']) $body .= '<ul>' . implode('', array_map(fn($p) => '<li>' . $e($p['text']) . '</li>', array_slice($chk['problems'], 0, 30))) . '</ul>';
+        }
+        $body .= '</section>';
         // Update health in one line per section.
         $body .= '<section class="card"><h2>Обновление цен</h2><div class="health">';
         foreach ($config['kinds'] as $kind => $kc) {

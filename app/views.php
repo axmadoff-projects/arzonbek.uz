@@ -159,9 +159,10 @@ function v_showcase(?array $items = null): string
     return '<div class="top__head"><div class="tabs" role="tablist" aria-label="' . e($home ? W::t('Bo‘limlar bo‘yicha tanlov', 'Выбор по разделам') : W::t('Mashhur telefonlar', 'Популярные телефоны')) . '">' . $tabs . '</div></div>' . $panels;
 }
 
-/** Home picks: one product per section, the one sold in most stores (photo first, then the biggest saving). [key => kind] */
-function v_home_picks(): array
+/** Home picks: one product per section, a different one every day out of its ten best-sold ones. [key => kind] */
+function v_home_picks(?int $day = null): array
 {
+    $day ??= intdiv(time() + 5 * 3600, 86400); // days in Tashkent
     $was = W::$kind;
     $out = [];
     $skip = W::$config['home_photo_skip'] ?? [];
@@ -172,17 +173,20 @@ function v_home_picks(): array
     };
     foreach (array_keys(W::sections()) as $kind) {
         W::useKind($kind);
-        $best = null; $score = null;
-        $pool = $kind === 'phones' ? W::showcase(12) : array_keys(W::$cat['products']);
-        foreach ($pool as $k) {
+        $good = [];
+        $pool = $kind === 'phones' ? W::showcase(30) : array_keys(W::$cat['products']);
+        foreach ($pool as $i => $k) {
             $p = W::$cat['products'][$k] ?? null;
-            if (!$p || !$clean($p)) continue;
+            if (!$p || !$clean($p) || empty($p['image'])) continue;
             $n = count(array_filter($p['offers'], fn($o) => $o['avail']));
-            if ($n < 2 || empty($p['image'])) continue;
-            $sc = $kind === 'phones' ? [-array_search($k, $pool)] : [$n, W::spread($p)[2]];
-            if ($score === null || $sc > $score) { $score = $sc; $best = $k; }
+            if ($n < 2) continue;
+            [$lo, , $d] = W::spread($p);
+            // A gap over half the price is more likely a store's mistake than a bargain: such a model goes last.
+            $good[$k] = $kind === 'phones' ? [$d <= $lo / 2, -$i] : [$d <= $lo / 2, $n, $d];
         }
-        if ($best !== null) $out[$best] = $kind;
+        arsort($good);
+        $top = array_slice(array_keys($good), 0, 10);
+        if ($top) $out[(string) $top[$day % count($top)]] = $kind;
     }
     W::useKind($was);
     return $out;

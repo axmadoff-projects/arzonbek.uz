@@ -553,5 +553,23 @@ check($h['x'] === ['2026-12-28' => 6500000, '2026-12-29' => 6708000], 'misread p
 
 foreach ($config['kinds'] as $k => $kc) check(is_file(__DIR__ . '/../assets/' . $kc['ph']), "section drawing exists: $k");
 
+// The home slider shows another product of the section every day.
+W::boot($config, 'uz');
+$o = fn(int $price) => ['price' => $price, 'url' => 'https://x/1', 'image' => 'https://x/i.jpg', 'title' => 't', 'avail' => true, 'seen' => time(), 'colors' => 1];
+foreach (['a1' => 'Apple', 'a2' => 'Samsung', 'a3' => 'Honor'] as $kk => $br) W::$cats['phones']['products'][$kk] = ['kind' => 'phones', 'name' => "$br X", 'brand' => $br, 'model' => 'X', 'rom' => 128, 'ram' => 8, 'image' => 'https://x/i.jpg', 'first' => 1, 'offers' => ['texnomart' => $o(2000000), 'idea' => $o(2200000)]];
+W::useKind('phones');
+$pick = fn(int $d) => array_search('phones', v_home_picks($d), true);
+check($pick(0) !== false && $pick(0) !== $pick(1) && $pick(0) === $pick(0), 'home slider: the pick changes with the day');
+
+require __DIR__ . '/../app/Health.php';
+$hp = fn(array $prices, int $seen) => ['name' => 'N', 'offers' => array_map(fn($x) => ['price' => $x, 'avail' => true, 'seen' => $seen], $prices)];
+$hs = ['a' => ['name' => 'A'], 'b' => ['name' => 'B'], 'c' => ['name' => 'C']];
+$r = Health::data(['tv' => ['products' => ['k' => $hp(['a' => 500000, 'b' => 6000000, 'c' => 6500000], 100000)]]], $hs, ['tv' => 40], 100000);
+check(array_column($r['problems'], 'type') === ['section', 'price'] && $r['counts'] === ['tv' => 1], 'check: a shrunk section and an instalment-like price are reported');
+$r = Health::data(['tv' => ['products' => ['k' => $hp(['a' => 5000000, 'b' => 6000000], 100000)]]], $hs, [], 100000 + 11 * 3600);
+check(array_column($r['problems'], 'type') === ['store', 'store'], 'check: quiet stores are reported, a normal price gap is not');
+$r = Health::pages(['/ok', '/500', '/err'], fn($p) => [$p === '/500' ? 500 : 200, $p === '/err' ? '<b>Fatal error</b>' : str_repeat('x', 300)]);
+check(array_column($r, 'key') === ['/500', '/err'], 'check: broken pages are reported');
+
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
 exit($fail ? 1 : 0);

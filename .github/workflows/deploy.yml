@@ -145,6 +145,9 @@ jobs:
           # Telegram channel autoposts: sends what is due, the schedule lives in the admin page (Tashkent time).
           LINE="*/5 * * * * $PHP $1/cron/channel.php >> $1/storage/cron.log 2>&1 # arzonbek-channel"
           { $CT -l 2>/dev/null | grep -v '# arzonbek-channel' || true; echo "$LINE"; } | $CT -
+          # The site checks itself at :45, when the price run of this hour is over.
+          LINE="45 * * * * $PHP $1/cron/check.php >> $1/storage/cron.log 2>&1 # arzonbek-check"
+          { $CT -l 2>/dev/null | grep -v '# arzonbek-check' || true; echo "$LINE"; } | $CT -
           echo "cron:"; $CT -l | grep '# arzonbek-'
           "$PHP" -r 'echo "gd text: ", (function_exists("imagettftext") ? "yes" : "no"), "\n";'
           REMOTE
