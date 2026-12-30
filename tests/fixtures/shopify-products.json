@@ -1,0 +1,5 @@
+{"products":[{"title":"iPhone 17 Pro","handle":"iphone-17-pro","images":[{"src":"https://cdn.shopify.com/a.jpg"}],"variants":[
+{"id":1,"title":"Silver / 256GB / eSIM","price":"16000000.00","available":true},
+{"id":2,"title":"Silver / 256GB / Single SIM","price":"17000000.00","available":true},
+{"id":3,"title":"Silver / 1TB / Single SIM","price":"20000000.00","available":false}]},
+{"title":"Смартфон Samsung Galaxy Z Flip 8","handle":"flip-8","images":[],"variants":[{"id":4,"title":"Cream / 256 GB / 12 GB","price":"13990000.00","available":true}]}]}

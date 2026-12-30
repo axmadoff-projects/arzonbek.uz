@@ -273,6 +273,19 @@ $config = [
             'tv' => ['list' => ['https://radius.uz/ru/category/1862-televizory', 'https://radius.uz/ru/category/1861-televizory-samsung', 'https://radius.uz/ru/category/1860-televizory-lg', 'https://radius.uz/ru/category/1863-televizory-premier', 'https://radius.uz/ru/category/2004-televizory-artel'],
                 'page' => '?page=%d', 'parser' => 'parseRadius', 'name_match' => '~телевизор~iu', 'name_skip' => '~б/у|восстановл|кронштейн|пульт~iu', 'max_pages' => 10],
         ],
+        'mcbro' => [
+            'name' => 'McBro',
+            'site' => 'https://mcbro.uz',
+            'color' => '#111827',
+            // A Shopify shop: the whole product list in a few pages, shared by every section (read once per run).
+            'list' => 'https://mcbro.uz/products.json?limit=250',
+            'page' => '&page=%d',
+            'parser' => 'parseShopify',
+            'name_match' => '~^(смартфон|iphone)~iu',
+            'name_skip' => '~^(п/г|б/у)|verified|чехол|стекло|замена|полировка~iu',
+            'max_pages' => 8,
+            'pause_ms' => 2000,
+        ],
         'beemarket' => [
             'name' => 'Beeline Market',
             'site' => 'https://market.beeline.uz',
@@ -394,6 +407,12 @@ $add('kattachegirma', 'parseIdea', '?page=%d', 'https://kattachegirma.uz/categor
 // Diskont: first page only (robots.txt closes "?").
 $add('diskont', 'parseIdea', '', 'https://diskont.uz/categories/%s/', 1,
     ['iron' => '132-utyugi', 'blender' => '148-blendery'], $ru);
+// McBro: the same product list for every section, told apart by the first word of the name.
+$mc = [];
+foreach (['tablets' => '^планшет\\s', 'laptops' => '^ноутбук', 'watch' => '^(часы|фитнес-браслет)', 'audio' => '^наушники', 'speaker' => '^(умная )?колонка',
+    'vacuum' => 'пылесос', 'hairdryer' => '^фен\\s', 'styler' => '(стайлер|выпрямитель)', 'purifier' => 'очистител', 'humidifier' => 'увлажнител'] as $kind => $re)
+    $mc[$kind] = ["~$re~iu", $config['stores']['mcbro']['name_skip']];
+$add('mcbro', 'parseShopify', '&page=%d', 'https://mcbro.uz/%s', 8, array_fill_keys(array_keys($mc), 'products.json?limit=250'), $mc);
 // OpenShop: one narrow category per section (names are Uzbek, the category already says what it is).
 $os = [
     'tv' => '30-televizorlar', 'ac' => '31-konditsionerlar', 'stove' => '32-elektr-va-gaz-plitalari', 'fridge' => '33-sovutgichlar',

@@ -282,6 +282,37 @@ final class Shop
     }
 
     /**
+     * Shopify product list (/products.json), prices in so'm. One offer per in-stock variant, with its memory and
+     * watch size in the name. eSIM-only versions are left out when a SIM-card version of the product exists
+     * (they are cheaper and other stores do not sell them).
+     */
+    public static function parseShopify(string $json, string $base): array
+    {
+        $out = [];
+        foreach (json_decode($json, true)['products'] ?? throw new RuntimeException('shopify: no products') as $p) {
+            $variants = array_filter($p['variants'] ?? [], fn($v) => !empty($v['available']));
+            $sim = array_filter($variants, fn($v) => !preg_match('~(^|/ )eSIM($| /)~i', $v['title']));
+            foreach ($sim ?: $variants as $v) {
+                $gb = []; $extra = '';
+                foreach (explode(' / ', $v['title']) as $part) {
+                    if (preg_match('~^(\d+)\s*(GB|TB)$~i', trim($part), $m)) $gb[] = (int) $m[1] * (strtoupper($m[2]) === 'TB' ? 1024 : 1);
+                    elseif (preg_match('~^(\d{2})\s*MM$~i', trim($part), $m)) $extra .= " {$m[1]}mm";
+                    elseif (stripos($part, 'cellular') !== false) $extra .= ' Cellular';
+                }
+                sort($gb);
+                if ($gb) $extra = ' ' . (count($gb) > 1 ? $gb[0] . '/' : '') . end($gb) . 'GB' . $extra;
+                $out[] = [
+                    'name' => trim($p['title'] . $extra), 'category' => '', 'sku' => (string) $v['id'],
+                    'url' => rtrim($base, '/') . '/products/' . rawurlencode($p['handle']) . '?variant=' . (int) $v['id'],
+                    'price' => (int) (float) $v['price'], 'avail' => true,
+                    'image' => $v['featured_image']['src'] ?? $p['images'][0]['src'] ?? null,
+                ];
+            }
+        }
+        return $out;
+    }
+
+    /**
      * A store's own JSON feed (format from our spec: shop, generated_at, items[]).
      * Keeps only items whose links point to the store's own site ($base).
      */
