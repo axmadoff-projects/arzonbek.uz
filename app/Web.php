@@ -173,6 +173,22 @@ final class W
         foreach (self::$cats as $c) if (isset($c['products'][$key])) return $c['products'][$key];
         return null;
     }
+    /**
+     * Two sections can hold the same model code (a steam station listed as an iron and as a steamer), so a page and
+     * a store link are looked up by section, not by the first section that has the key.
+     */
+    public static function inKind(string $key, string $kind): bool
+    {
+        self::useKind($kind);
+        if (isset(self::$cat['products'][$key])) return true;
+        self::useKind('phones');
+        return false;
+    }
+    public static function offer(string $store, string $key): ?array
+    {
+        foreach (self::$cats as $c) if (isset($c['products'][$key]['offers'][$store])) return $c['products'][$key]['offers'][$store];
+        return null;
+    }
     public static function best(array $p): array { return Catalog::best($p) ?? ['', ['price' => 0, 'avail' => false, 'seen' => 0, 'url' => '']]; }
     public static function low(array $p): int { return self::best($p)[1]['price']; }
     public static function storeCount(): int

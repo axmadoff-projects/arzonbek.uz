@@ -36,7 +36,8 @@ echo date('c') . ' check: ' . count($res['problems']) . ' problems, ' . count($n
 $bot = Bot::settings($dir);
 $chat = Support::settings($dir)['chat_id'];
 if ($new && $bot['token'] !== '' && $chat) {
-    $text = "⚠️ Проверка сайта: новые проблемы\n\n" . implode("\n", array_map(fn($p) => '• ' . $p['text'], array_slice(array_values($new), 0, 15)))
+    // Full addresses: Telegram turns a bare "/section..." into a bot command.
+    $text = "⚠️ Проверка сайта: новые проблемы\n\n" . implode("\n", array_map(fn($p) => '• ' . str_replace('Страница /', "Страница $site/", $p['text']), array_slice(array_values($new), 0, 15)))
         . (count($new) > 15 ? "\n… ещё " . (count($new) - 15) : '') . "\n\nВсе: $site/admin/";
     Bot::api($bot['token'], 'sendMessage', ['chat_id' => $chat, 'text' => $text, 'link_preview_options' => ['is_disabled' => true]]);
 }

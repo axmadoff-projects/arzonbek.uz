@@ -132,7 +132,7 @@ if ($sub === 'api/ask') {
 
 // Outbound link to a store: only URLs from our catalog (no open redirect).
 if (preg_match('~^go/([a-z0-9-]{1,32})/([a-z0-9-]{1,90})/$~', $sub, $m)) {
-    $o = W::product($m[2])['offers'][$m[1]] ?? null;
+    $o = W::offer($m[1], $m[2]);
     header('X-Robots-Tag: noindex, nofollow');
     header('Cache-Control: no-store');
     if ($o && preg_match('~^https://~', $o['url'])) {
@@ -210,7 +210,7 @@ elseif ($sub === 'dokonlar/') $page = 'stores';
 elseif ($sub === 'haqida/') $page = 'about';
 elseif ($sub === 'maxfiylik/') $page = 'privacy';
 elseif ($sub === 'dokonlarga/') $page = 'partners';
-elseif (preg_match('~^(' . $itemRe . ')/([a-z0-9-]{1,90})/$~', $sub, $m) && ($pp = W::product($m[2])) && $pp['kind'] === $itemKind[$m[1]]) { $page = 'product'; $key = $m[2]; W::useKind($pp['kind']); }
+elseif (preg_match('~^(' . $itemRe . ')/([a-z0-9-]{1,90})/$~', $sub, $m) && W::inKind($m[2], $itemKind[$m[1]])) { $page = 'product'; $key = $m[2]; }
 elseif (preg_match('~^(' . $listRe . '|solishtirish|dokonlar|dokonlarga|haqida|maxfiylik|(?:' . $itemRe . ')/[a-z0-9-]{1,90})$~', $sub) && !str_starts_with($sub, 'go/')) {
     header('Location: ' . $reqPath . '/', true, 301); exit; // canonical URLs end with a slash
 }

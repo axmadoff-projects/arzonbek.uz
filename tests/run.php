@@ -607,6 +607,14 @@ $mc = Shop::parseShopify(file_get_contents(__DIR__ . '/fixtures/shopify-products
 check(array_column($mc, 'name') === ['iPhone 17 Pro 256GB', 'Смартфон Samsung Galaxy Z Flip 8 12/256GB'] && $mc[0]['price'] === 17000000
     && $mc[0]['url'] === 'https://mcbro.uz/products/iphone-17-pro?variant=2', 'shopify: in stock, memory in the name, eSIM-only skipped');
 
+$keep = W::$cats;
+$one = fn(string $s) => ['products' => ['braun-x1' => ['kind' => $s, 'offers' => [$s => ['url' => "https://$s.uz/x"]]]]];
+W::$cats = ['iron' => $one('iron'), 'steamer' => $one('steamer')] + $keep;
+check(W::inKind('braun-x1', 'steamer') && W::product('braun-x1')['kind'] === 'steamer' && !W::inKind('braun-x1', 'phones')
+    && W::offer('steamer', 'braun-x1')['url'] === 'https://steamer.uz/x', 'one model code in two sections: each section page and store link works');
+W::$cats = $keep;
+W::useKind('phones');
+
 require __DIR__ . '/../tools/radius/urls.php';
 $rc = require __DIR__ . '/../app/config.php';
 check(json_decode((string) file_get_contents(__DIR__ . '/../tools/radius/urls.json'), true) === radius_urls($rc), 'radius: the PC reads every page the config lists (else: php tools/radius/urls.php)');
