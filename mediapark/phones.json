@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T00:15:38+05:00",
+ "generated_at": "2026-12-30T06:00:40+05:00",
  "items": [
   {
    "id": "32417",
@@ -95,7 +95,7 @@
    "name": "Samsung Galaxy S25 Ultra 12/256GB",
    "brand": "Samsung",
    "url": "https://mediapark.uz/products/view/smartfon-samsung-galaxy-s25-ultra-12-256-titanium-gray-28520",
-   "price": 15208000,
+   "price": 13999000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/3955bfbe-f744-4164-862e-db7c568f3eb3_Artboard-1.webp",
    "ram_gb": 12,
@@ -106,7 +106,7 @@
    "name": "Samsung Galaxy S25 Ultra 12/256GB",
    "brand": "Samsung",
    "url": "https://mediapark.uz/products/view/smartfon-galaxy-s25-ultra-12-256-titanium-jetblack-31279",
-   "price": 15208000,
+   "price": 13999000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/071758fd-e32b-4428-9db0-f73741d4b0e2_%D0%A2%D0%BE%D0%B2%D0%B0%D1%80-(1).webp",
    "ram_gb": 12,
@@ -447,7 +447,7 @@
    "name": "Samsung Galaxy S25 Ultra 12/256GB",
    "brand": "Samsung",
    "url": "https://mediapark.uz/products/view/smartfon-samsung-galaxy-s25-ultra-12-256-titanium-black-28513",
-   "price": 15208000,
+   "price": 13999000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/04d7fd50-dd92-4a25-b29f-7fd8bfd3e545_496813b7-d51d-4643-8ad6-49ac8f8f1a5a_Artboard-7.webp",
    "ram_gb": 12,
