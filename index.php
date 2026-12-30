@@ -253,7 +253,7 @@ switch ($page) {
             exit;
         }
         // Any filter, sort or page 2+ is noindex; the clean section and brand pages are the indexable ones.
-        $filtered = $f['price'] !== '' || $f['rom'] !== '' || $f['all'] !== '' || $f['mo'] !== '' || $f['sort'] !== 'best' || $f['page'] > 1 || ($brandPage === null && $f['brand'] !== '');
+        $filtered = $f['q'] !== '' || $f['store'] !== '' || $f['two'] !== '' || $f['price'] !== '' || $f['rom'] !== '' || $f['all'] !== '' || $f['mo'] !== '' || $f['sort'] !== 'best' || $f['page'] > 1 || ($brandPage === null && $f['brand'] !== '');
         $sec = W::kindName(W::$kind); $secL = mb_strtolower($sec);
         $count = count(W::filtered(['page' => 1] + $f));
         if (!W::$cat['products']) $filtered = true; // a section whose first prices are still being collected stays out of the index

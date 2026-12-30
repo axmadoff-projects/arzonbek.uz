@@ -265,6 +265,8 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
     const ready = () => {
       const f = $('#filters');
       if (f) f.classList.add('is-auto');
+      const rows = document.documentElement.classList.contains('v-rows');
+      $$('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.view === 'rows') === rows)));
       const a = $('.chips--nav [aria-current=true]');
       if (a && a.previousElementSibling) a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 16;
     };
@@ -302,6 +304,13 @@ const nStores = (t, n) => { const f = t.split('|'); return (f.length < 3 ? f[0] 
       if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
       const sheet = ev.target.closest('[data-fsheet]');
       if (sheet) { sheet.setAttribute('aria-expanded', String($('#filters').classList.toggle('is-open'))); return; }
+      const view = ev.target.closest('[data-view]');
+      if (view) {
+        document.documentElement.classList.toggle('v-rows', view.dataset.view === 'rows');
+        try { localStorage.setItem('view', view.dataset.view); } catch (e) { /* private mode */ }
+        ready();
+        return;
+      }
       const more = ev.target.closest('#more');
       if (!more) {
         const a = ev.target.closest('.chips--nav a, .chips--links a, .qsort a, .fsel a, .pager a');

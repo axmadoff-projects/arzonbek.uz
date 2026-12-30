@@ -418,7 +418,8 @@ final class W
     {
         $str = fn($k, $re) => is_string($q[$k] ?? null) && preg_match($re, $q[$k]) ? $q[$k] : '';
         return ['brand' => mb_substr($str('brand', '~^[\p{L}\p{N} .&+-]{1,40}$~u'), 0, 40), 'price' => $str('price', '~^\d{1,9}-\d{1,9}$~'), 'rom' => $str('rom', '~^\d{1,5}$~'),
-            'all' => ($q['all'] ?? '') === '1' ? '1' : '', 'mo' => '', 'sort' => in_array($q['sort'] ?? '', ['price', '-price', 'new', 'gap'], true) ? $q['sort'] : 'best',
+            'all' => ($q['all'] ?? '') === '1' ? '1' : '', 'mo' => '',
+            'q' => trim($str('q', '~^[\p{L}\p{N} .+/_"″-]{1,60}$~u')), 'store' => isset(self::$config['stores'][$str('store', '~^[a-z]{2,20}$~')]) ? $q['store'] : '', 'two' => ($q['two'] ?? '') === '1' ? '1' : '', 'sort' => in_array($q['sort'] ?? '', ['price', '-price', 'new', 'gap'], true) ? $q['sort'] : 'best',
             'page' => max(1, min(500, (int) ($q['page'] ?? 1)))];
     }
 
@@ -426,9 +427,16 @@ final class W
     public static function matching(array $f, string $skip = ''): array
     {
         [$lo, $hi] = $f['price'] !== '' ? array_map('intval', explode('-', $f['price'])) : [0, 0];
+        $words = preg_split('~\s+~u', mb_strtolower($f['q'] ?? ''), -1, PREG_SPLIT_NO_EMPTY);
         $out = [];
         foreach (self::$cat['products'] as $k => $p) {
             $b = self::best($p);
+            if (($f['two'] ?? '') === '1' && count(self::live($p)) < 2) continue;
+            if ($skip !== 'store' && ($f['store'] ?? '') !== '' && !isset($p['offers'][$f['store']])) continue;
+            if ($words) {
+                $hay = mb_strtolower($p['name'] . ' ' . self::size($p));
+                foreach ($words as $w) if (!str_contains($hay, $w)) continue 2;
+            }
             if ($skip !== 'brand' && $f['brand'] !== '' && $p['brand'] !== $f['brand']) continue;
             if ($skip !== 'rom' && $f['rom'] !== '' && (string) $p['rom'] !== $f['rom']) continue;
             if ($skip !== 'price' && $f['price'] !== '' && ($b[1]['price'] < $lo || ($hi && $b[1]['price'] >= $hi))) continue;
@@ -462,7 +470,7 @@ final class W
         $own = ($f['brand'] ?? '') !== '' && isset(self::brandPages()[$f['brand']]);
         $base = self::list() . ($own ? self::slug($f['brand']) . '/' : '');
         $q = [];
-        foreach (['brand', 'price', 'rom', 'all', 'mo', 'sort', 'page'] as $k) {
+        foreach (['brand', 'q', 'price', 'rom', 'store', 'two', 'all', 'mo', 'sort', 'page'] as $k) {
             $v = (string) ($f[$k] ?? '');
             if ($v === '' || ($k === 'sort' && $v === 'best') || ($k === 'page' && $v === '1') || ($k === 'brand' && $own)) continue;
             $q[$k] = $v;

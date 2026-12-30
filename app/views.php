@@ -332,7 +332,7 @@ function v_category(array $f = [], bool $brandPage = false): string
     if (!$total) return '<section class="wrap cathead"><h1 class="two">' . e($secName . '.') . ' <span>' . e(W::t('Narxlar yig‘ilmoqda.', 'Собираем цены.')) . '</span></h1>'
         . '<p class="muted">' . e(W::t('Do‘konlardagi narxlar bir necha soatda shu yerda chiqadi.', 'Цены из магазинов появятся здесь через несколько часов.')) . '</p>'
         . '<p><a class="pill pill--blue" href="' . W::url() . '#bolimlar">' . e(W::t('Boshqa bo‘limlar', 'Другие разделы')) . '</a></p></section>';
-    $clean = $f['brand'] === '' && $f['price'] === '' && $f['rom'] === '' && $f['all'] === '' && $f['mo'] === '' && $f['sort'] === 'best' && $f['page'] === 1;
+    $clean = $f['brand'] === '' && $f['price'] === '' && $f['rom'] === '' && $f['all'] === '' && $f['mo'] === '' && $f['q'] === '' && $f['store'] === '' && $f['two'] === '' && $f['sort'] === 'best' && $f['page'] === 1;
 
     // Facet counts: each filter counts with the other filters applied; empty values are hidden.
     $brandN = array_count_values(array_column(W::matching($f, 'brand'), 'brand'));
@@ -340,6 +340,9 @@ function v_category(array $f = [], bool $brandPage = false): string
     $romN = array_count_values(array_map(fn($p) => (string) $p['rom'], W::matching($f, 'rom')));
     ksort($romN, SORT_NUMERIC);
     $priceSet = W::matching($f, 'price');
+    $storeN = [];
+    foreach (W::matching($f, 'store') as $p) foreach ($p['offers'] as $s => $_) $storeN[$s] = ($storeN[$s] ?? 0) + 1;
+    arsort($storeN);
 
     $title = $brandPage ? W::t($f['brand'] . ' ' . (W::$config['kinds'][W::$kind]['uz_of'] ?? mb_strtolower($secName)), $secName . ' ' . $f['brand']) : $secName;
     $h = '<section class="wrap cathead"><nav class="crumbs" aria-label="' . e(W::t('Yo‘l', 'Навигация')) . '"><a href="' . W::url() . '">' . e(W::t('Bosh sahifa', 'Главная')) . '</a> / '
@@ -353,13 +356,14 @@ function v_category(array $f = [], bool $brandPage = false): string
     $h .= '</nav>';
 
     // Filters: a plain GET form (works without JS); site.js submits it on change. On phones it opens as a sheet.
-    $active = ($f['price'] !== '') + ($f['rom'] !== '') + ($f['mo'] === '1') + ($f['all'] === '1');
+    $active = ($f['price'] !== '') + ($f['rom'] !== '') + ($f['mo'] === '1') + ($f['all'] === '1') + ($f['q'] !== '') + ($f['store'] !== '') + ($f['two'] === '1');
     $h .= '<button type="button" class="fbtn" data-fsheet aria-expanded="false" aria-controls="filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' . e(W::t('Filtrlar', 'Фильтры')) . ($active ? ' <b>' . $active . '</b>' : '') . '</button>'
         . '<nav class="qsort" aria-label="' . e(W::t('Saralash', 'Сортировка')) . '">'
         . '<a href="' . e(W::listUrl($f, ['sort' => 'best', 'page' => 1])) . '"' . ($f['sort'] === 'best' ? ' aria-current="true"' : '') . '>' . e(W::t('Foydalisi', 'Выгодные')) . '</a>'
         . '<a href="' . e(W::listUrl($f, ['sort' => 'price', 'page' => 1])) . '"' . ($f['sort'] === 'price' ? ' aria-current="true"' : '') . '>' . e(W::t('Avval arzoni', 'Дешёвые')) . '</a></nav>'
         . '<form class="filters" id="filters" method="get" action="' . ($brandPage ? W::list() . W::slug($f['brand']) . '/' : W::list()) . '">';
     if ($f['brand'] !== '' && !$brandPage) $h .= '<input type="hidden" name="brand" value="' . e($f['brand']) . '">';
+    $h .= '<input type="search" name="q" maxlength="60" enterkeyhint="search" value="' . e($f['q']) . '" placeholder="' . e(W::t('Model bo‘yicha qidirish', 'Поиск по модели')) . '" aria-label="' . e(W::t('Shu bo‘limdan qidirish', 'Искать в этом разделе')) . '">';
     $h .= '<label>' . e(W::t('Narx', 'Цена')) . ' <select name="price"><option value="">' . e(W::t('Istalgan', 'Любая')) . '</option>';
     foreach (W::bands() as [$a, $b]) {
         $n = count(array_filter($priceSet, fn($p) => W::low($p) >= $a && ($b === 0 || W::low($p) < $b)));
@@ -373,7 +377,10 @@ function v_category(array $f = [], bool $brandPage = false): string
         foreach ($romN as $r => $n) if ($r) $h .= '<option value="' . e((string) $r) . '"' . ($f['rom'] === (string) $r ? ' selected' : '') . '>' . e(W::size(['kind' => W::$kind, 'rom' => $r])) . ' (' . $n . ')</option>';
         $h .= '</select></label>';
     }
-    $h .= ''
+    $h .= '<label>' . e(W::t('Do‘kon', 'Магазин')) . ' <select name="store"><option value="">' . e(W::t('Hammasi', 'Все')) . '</option>';
+    foreach ($storeN as $s => $n) $h .= '<option value="' . e($s) . '"' . ($f['store'] === $s ? ' selected' : '') . '>' . e(W::store($s)['name']) . ' (' . $n . ')</option>';
+    $h .= '</select></label>'
+        . '<label class="cmp"><input type="checkbox" name="two" value="1"' . ($f['two'] === '1' ? ' checked' : '') . '>' . e(W::t('2+ do‘konda', 'В 2+ магазинах')) . '</label>'
         . '<label class="cmp"><input type="checkbox" name="all" value="1"' . ($f['all'] === '1' ? ' checked' : '') . '>' . e(W::t('Sotuvda yo‘qlari ham', 'И нет в наличии')) . '</label>'
         . '<label>' . e(W::t('Saralash', 'Сортировка')) . ' <select name="sort">';
     foreach (['best' => W::t('Avval foydalisi', 'Сначала выгодные'), 'price' => W::t('Avval arzoni', 'Сначала дешёвые'), '-price' => W::t('Avval qimmati', 'Сначала дорогие'), 'gap' => W::t('Farqi katta', 'Большая разница'), 'new' => W::t('Yangi qo‘shilganlar', 'Новые на сайте')] as $v => $l) {
@@ -381,9 +388,19 @@ function v_category(array $f = [], bool $brandPage = false): string
     }
     $h .= '</select></label><button class="pill pill--sm pill--blue fapply">' . e(W::t('Ko‘rsatish', 'Показать')) . '</button></form>';
 
+    // Tiles or rows: the choice stays in the browser (html.v-rows).
+    $h .= '<div class="viewsw" role="group" aria-label="' . e(W::t('Ko‘rinish', 'Вид')) . '">';
+    foreach (['grid' => [W::t('Plitka', 'Плиткой'), 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'], 'rows' => [W::t('Ro‘yxat', 'Списком'), 'M4 6h16M4 12h16M4 18h16']] as $v => [$l, $d]) {
+        $h .= '<button type="button" data-view="' . $v . '" title="' . e($l) . '" aria-label="' . e($l) . '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' . $d . '"/></svg></button>';
+    }
+    $h .= '</div>';
+
     // Chosen filters as chips, each removable.
     $sel = [];
     if ($f['brand'] !== '' && !$brandPage) $sel[] = [$f['brand'], ['brand' => '']];
+    if ($f['q'] !== '') $sel[] = ['«' . $f['q'] . '»', ['q' => '']];
+    if ($f['store'] !== '') $sel[] = [W::store($f['store'])['name'], ['store' => '']];
+    if ($f['two'] === '1') $sel[] = [W::t('2+ do‘konda', 'В 2+ магазинах'), ['two' => '']];
     if ($f['price'] !== '') { [$a, $b] = array_map('intval', explode('-', $f['price'])); $sel[] = [W::bandLabel($a, $b), ['price' => '']]; }
     if ($f['rom'] !== '') $sel[] = [W::size(['kind' => W::$kind, 'rom' => (int) $f['rom']]), ['rom' => '']];
     if ($f['all'] === '1') $sel[] = [W::t('Sotuvda yo‘qlari ham', 'И нет в наличии'), ['all' => '']];

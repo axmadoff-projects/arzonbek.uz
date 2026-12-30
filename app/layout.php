@@ -53,7 +53,7 @@ function v_page(string $page, string $title, string $desc, string $sub, string $
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= W::asset('site.css') ?>">
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark';if(localStorage.getItem('view')==='rows')document.documentElement.classList.add('v-rows')}catch(e){}</script>
 <script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 </head>
 <body class="pg-<?= e($page) ?>">
