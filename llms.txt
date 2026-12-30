@@ -1,6 +1,6 @@
 # Arzonbek
 
-> Arzonbek (arzonbek.uz) compares prices of electronics and home appliances in online stores of Uzbekistan and shows the cheapest offer. Nothing is sold on the site: every offer links to the store's own page. Prices are read from the stores' public pages every 3 hours; each price shows when it was checked. Languages: Uzbek (/) and Russian (/ru/).
+> Arzonbek (arzonbek.uz) compares prices of electronics and home appliances in online stores of Uzbekistan and shows the cheapest offer. Nothing is sold on the site: every offer links to the store's own page. Prices are read from the stores' public pages every hour; each price shows when it was checked. Languages: Uzbek (/) and Russian (/ru/).
 
 ## Sections (add /ru before the path for Russian)
 
@@ -25,6 +25,40 @@
 - [Blenderlar / Блендеры](https://arzonbek.uz/blenderlar/)
 - [Pishirish panellari / Варочные панели](https://arzonbek.uz/pishirish-panellari/)
 - [Duxovkalar / Духовые шкафы](https://arzonbek.uz/duxovkalar/)
+- [Monitorlar / Мониторы](https://arzonbek.uz/monitor-narxlari/)
+- [Printerlar / Принтеры и МФУ](https://arzonbek.uz/printer-narxlari/)
+- [Routerlar / Роутеры](https://arzonbek.uz/router-narxlari/)
+- [Klaviaturalar / Клавиатуры](https://arzonbek.uz/keyboard-narxlari/)
+- [Sichqonchalar / Компьютерные мыши](https://arzonbek.uz/mouse-narxlari/)
+- [Veb-kameralar / Веб-камеры](https://arzonbek.uz/webcam-narxlari/)
+- [Powerbanklar / Внешние аккумуляторы](https://arzonbek.uz/powerbank-narxlari/)
+- [Saundbarlar / Саундбары](https://arzonbek.uz/soundbar-narxlari/)
+- [Muzlatish kameralari / Морозильники](https://arzonbek.uz/freezer-narxlari/)
+- [Kir quritish mashinalari / Сушильные машины](https://arzonbek.uz/dryer-narxlari/)
+- [Bug‘ dazmollari / Отпариватели](https://arzonbek.uz/steamer-narxlari/)
+- [Tikuv mashinalari / Швейные машины](https://arzonbek.uz/sewing-narxlari/)
+- [Suv isitgichlar / Водонагреватели](https://arzonbek.uz/waterheater-narxlari/)
+- [Havo namlagichlar / Увлажнители воздуха](https://arzonbek.uz/humidifier-narxlari/)
+- [Havo tozalagichlar / Очистители воздуха](https://arzonbek.uz/purifier-narxlari/)
+- [Suv kulerlari / Кулеры для воды](https://arzonbek.uz/cooler-narxlari/)
+- [Havo so‘rgichlar / Вытяжки](https://arzonbek.uz/hood-narxlari/)
+- [Qahva mashinalari / Кофеварки и кофемашины](https://arzonbek.uz/coffee-narxlari/)
+- [Go‘sht maydalagichlar / Мясорубки](https://arzonbek.uz/meatgrinder-narxlari/)
+- [Multivarkalar / Мультиварки](https://arzonbek.uz/multicooker-narxlari/)
+- [Mikserlar / Миксеры](https://arzonbek.uz/mixer-narxlari/)
+- [Sharbat chiqargichlar / Соковыжималки](https://arzonbek.uz/juicer-narxlari/)
+- [Tosterlar / Тостеры](https://arzonbek.uz/toaster-narxlari/)
+- [Aerogrillar / Аэрогрили](https://arzonbek.uz/airfryer-narxlari/)
+- [Mini pechlar / Мини-печи](https://arzonbek.uz/minioven-narxlari/)
+- [Vafli pishirgichlar / Вафельницы и сэндвичницы](https://arzonbek.uz/waffle-narxlari/)
+- [Kombayn va maydalagichlar / Комбайны и измельчители](https://arzonbek.uz/chopper-narxlari/)
+- [Trimmerlar / Триммеры и бритвы](https://arzonbek.uz/trimmer-narxlari/)
+- [Soch to‘g‘rilagichlar / Выпрямители и стайлеры](https://arzonbek.uz/styler-narxlari/)
+- [Epilyatorlar / Эпиляторы](https://arzonbek.uz/epilator-narxlari/)
+- [Tarozilar / Напольные весы](https://arzonbek.uz/scales-narxlari/)
+- [Drel va shurupovertlar / Дрели и шуруповёрты](https://arzonbek.uz/drill-narxlari/)
+- [Bolgarkalar / Болгарки](https://arzonbek.uz/grinder-narxlari/)
+- [Perforatorlar / Перфораторы](https://arzonbek.uz/perforator-narxlari/)
 
 ## About
 
