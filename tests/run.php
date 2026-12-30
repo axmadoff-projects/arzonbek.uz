@@ -398,6 +398,19 @@ check(!in_array('editMessageText', array_column($out, 0), true) && !in_array('de
 
 // Channel autoposts: what is picked, when it is sent, what a drop is.
 require_once __DIR__ . '/../app/Channel.php';
+// Post photos: the whole product on white and big enough, or no post.
+$pic = function (int $size, int $bg, array $box) {
+    $im = imagecreatetruecolor($size, $size);
+    imagefill($im, 0, 0, $bg);
+    imagefilledrectangle($im, $box[0], $box[1], $box[2], $box[3], 0x333333);
+    ob_start(); imagepng($im); return (string) ob_get_clean();
+};
+$cut = Photo::clean($pic(600, 0xffffff, [200, 50, 400, 550]));
+check($cut !== null && getimagesizefromstring($cut)[1] >= 500 && getimagesizefromstring($cut)[0] < 260, 'photo: a product on white is cut out');
+check(Photo::clean($pic(600, 0x2255aa, [200, 50, 400, 550])) === null && Photo::clean($pic(300, 0xffffff, [50, 20, 250, 280])) === null
+    && Photo::clean($pic(600, 0xffffff, [250, 250, 350, 350])) === null && Photo::clean($pic(600, 0xffffff, [0, 0, 599, 400])) === null && Photo::clean('junk') === null, 'photo: coloured backdrop, small, tiny product and cut-off pictures are refused');
+$shot = tempnam(sys_get_temp_dir(), 'shot'); file_put_contents($shot, $cut);
+Photo::$source = fn(array $p) => ['file' => $shot, 'url' => $p['image']];
 $o = fn(int $price, bool $avail = true) => ['price' => $price, 'avail' => $avail, 'seen' => time(), 'url' => 'https://a.uz/x'];
 $ph = fn(string $model, int $a, int $b) => ['kind' => 'phones', 'name' => $model, 'brand' => str_ends_with($model, 'Three') ? 'Vivo' : 'Honor', 'model' => $model, 'rom' => 256, 'ram' => 8, 'image' => 'https://a.uz/i.jpg', 'offers' => ['idea' => $o($a), 'alifshop' => $o($b)]];
 $keep = W::$cats;
@@ -414,7 +427,7 @@ check(Channel::run($set, $state, '', $fake, $at('10:08')) === [] && Channel::run
 W::$cats['phones']['products']['three'] = $ph('Honor Three', 4300000, 4500000);
 $sent = [];
 Channel::run($set, $state, '', $fake, $at('14:01'));
-check(array_column($sent, 0) === ['sendMediaGroup', 'sendPoll'] && count($sent[1][1]['options']) === 2 && !str_contains($sent[0][1]['media'][0]['caption'], 'Honor One'), 'channel: duel of two fresh models with a poll');
+check(array_column($sent, 0) === ['sendPhoto', 'sendPoll'] && $sent[0][1]['photo'] instanceof CURLFile && count($sent[1][1]['options']) === 2 && !str_contains($sent[0][1]['caption'], 'Honor One'), 'channel: duel of two fresh models in one picture with a poll');
 W::$cats['phones']['products']['three']['offers']['idea']['price'] = 3900000;
 $sent = [];
 $done = Channel::run($set, $state, '', $fake, $at('15:00'));
@@ -424,7 +437,20 @@ W::$cats['phones']['products']['three']['offers']['idea']['price'] = 3600000;
 $done = Channel::run($set, $state, '', $fake, $at('15:05'));
 check($done === ['drop: ok'] && str_contains($sent[0][1]['caption'], 'arzonladi') && Channel::run($set, $state, '', $fake, $at('15:10')) === [], 'channel: a real drop in the same store, once a day');
 $g = Channel::compose('gap', [], '');
-check(str_contains($g['text'], 'Honor Three 8/256 GB: ') && str_contains($g['text'], 'tejang</b>') && str_contains($g['text'], '❌ Alif Shop'), 'channel: the headline says the model and the saving');
+check(str_contains($g['text'], 'Honor Three 8/256 GB') && str_contains($g['text'], 'Bitta telefon. Farqi ') && str_contains($g['text'], '🔴 <s>') && str_contains($g['text'], 'Alif Shop'), 'channel: the headline says the saving, both prices follow');
+$qz = Channel::compose('quiz', [], '');
+$sent = [];
+Channel::publish($qz, '@c', $fake, 'card');
+check(array_column($sent, 0) === ['sendPhoto', 'sendPoll'] && $sent[1][1]['type'] === 'quiz' && $qz['poll']['options'][$qz['poll']['correct']] === W::store('idea')['name'] && $qz['rows'] === [] && !str_contains($qz['text'], 'Idea'), 'channel: the quiz hides the answer and marks the cheaper store');
+$wk = Channel::compose('week', [], '');
+check($wk && str_contains($wk['text'], 'Hafta yakuni') && $wk['keys'] === [], 'channel: the week summary');
+check(Channel::run(['slots' => [['18:00', 'week']], 'drops' => false] + $set, $state, '', $fake, $at('18:01')) === [], 'channel: the week summary waits for Sunday');
+$sent = [];
+check(Channel::publish($g, '@c', function (string $m, array $p) use (&$sent) { $sent[] = $m; return ['ok' => false, 'description' => 'no']; }, 'card') === 'no' && !in_array('sendMessage', $sent, true), 'channel: a picture post never goes out as bare words');
+$src = Photo::$source;
+Photo::$source = fn() => null;
+check(Channel::compose('gap', [], '') === null && Channel::compose('top', [], '') === null && Channel::compose('product', [], '', 'one') === null, 'channel: without a good photo there is no post');
+Photo::$source = $src;
 W::$cats['phones']['products']['three-512'] = ['rom' => 512] + W::$cats['phones']['products']['three'];
 check(!str_contains(Channel::compose('gap', ['used' => ['three' => time()]], '')['text'], 'Honor Three'), 'channel: another memory size of a posted model waits too');
 unset(W::$cats['phones']['products']['three-512']);
@@ -452,15 +478,15 @@ check(Card::render(['label' => 'TOP-5', 'items' => array_fill(0, 5, $gp['card'][
 foreach (['four', 'five'] as $k) W::$cats['phones']['products'][$k] = $ph('Honor ' . ucfirst($k), 4100000, 4300000);
 $sent = []; $n = 0;
 $num = function (string $m, array $p) use (&$sent, &$n) { $sent[] = [$m, $p]; return ['ok' => true, 'result' => ['message_id' => ++$n]]; };
-$dset = ['chat' => '@c', 'posts' => ['gap' => [true, '10:00', '', 'card'], 'duel' => [true, '', '', 'text'], 'top' => [true, '', '', 'photo']]];
+$dset = ['chat' => '@c', 'posts' => ['gap' => [true, '10:00', '', 'card'], 'duel' => [true, '', '', 'text'], 'top' => [true, '', '', 'photo'], 'quiz' => [false, '', '', 'card'], 'week' => [false, '', '', 'card']]];
 $st = [];
-check(Channel::demo($dset, $st, '', $num, false, 0) === '' && array_column($sent, 0) === ['sendPhoto', 'sendMessage', 'sendPoll', 'sendPhoto'] && $sent[0][1]['photo'] instanceof CURLFile && count($st['demo']) === 4 && isset($st['used']['three'], $st['used']['one']), 'demo: one sample per type in its style, the models shown are not posted again soon');
+check(Channel::demo($dset, $st, '', $num, false, 0) === '' && array_column($sent, 0) === ['sendPhoto', 'sendMessage', 'sendPoll', 'sendPhoto', 'sendPhoto', 'sendPoll', 'sendPhoto'] && $sent[0][1]['photo'] instanceof CURLFile && count($st['demo']) === 7 && isset($st['used']['three'], $st['used']['one']), 'demo: one sample per type in its style, the models shown are not posted again soon');
 Channel::clearDemo($dset, $st, $num);
 check(end($sent)[0] === 'deleteMessage' && empty($st['demo']), 'demo: samples are removed');
 $tmp = sys_get_temp_dir() . '/abch' . getmypid(); @mkdir($tmp);
 file_put_contents("$tmp/tgchannel.json", json_encode(['slots' => [['09:00', 'gap'], ['21:00', 'gap']]]));
 check(Channel::settings($tmp)['slots'] === [['09:00', 'gap', 'card'], ['21:00', 'gap', 'card']], 'channel settings: times saved before are kept');
-unlink("$tmp/tgchannel.json"); rmdir($tmp);
+unlink("$tmp/tgchannel.json"); rmdir($tmp); unlink($shot);
 check(count(Channel::settings($tmp)['slots']) === 3, 'channel settings: three posts a day by default');
 W::$cats = $keep;
 

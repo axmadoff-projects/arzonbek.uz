@@ -6,7 +6,7 @@ const BOT_TABS = ['setup' => 'Подключение', 'design' => 'Дизайн
 const BOT_OK = ['bot-saved' => 'Бот подключён и включён. Напишите ему /start.', 'bot-bad' => 'Это не похоже на токен бота. Скопируйте его из @BotFather целиком.', 'bot-fail' => 'Telegram не принял: ',
     'ui-saved' => 'Сохранено. Напишите боту /start, чтобы увидеть.', 'img-bad' => 'Картинка не подошла: нужен PNG или JPG до 2 МБ.', 'send-bad' => 'Напишите текст на узбекском и отметьте, что проверили его.',
     'send-busy' => 'Предыдущая рассылка ещё идёт.', 'send-off' => 'Сначала подключите и включите бота.', 'send-started' => 'Рассылка запущена, итог появится здесь через пару минут.',
-    'ch-saved' => 'Настройки канала сохранены.', 'ch-bad' => 'Имя канала не похоже на настоящее: нужно @имя.', 'ch-sent' => 'Опубликовано в канале.', 'ch-empty' => 'Сейчас нечего публиковать этим типом: нет подходящих товаров.',
+    'ch-saved' => 'Настройки канала сохранены.', 'ch-bad' => 'Имя канала не похоже на настоящее: нужно @имя.', 'ch-sent' => 'Опубликовано в канале.', 'ch-empty' => 'Сейчас нечего публиковать: нет подходящих товаров с качественным фото.',
     'ch-off' => 'Сначала подключите бота.', 'ch-sure' => 'Отметьте галочку подтверждения рядом с кнопкой.', 'ch-demo' => 'Пробные посты в канале. Посмотрите и при желании удалите их здесь же.', 'ch-cleared' => 'Пробные посты удалены.', 'ch-busy' => 'Канал сейчас занят публикацией, попробуйте через минуту.', 'ch-fail' => 'Telegram не принял (проверьте, что бот назначен администратором канала): ',
     'chat-saved' => 'Сохранено.', 'chat-cleared' => 'Обращения обнулены, нумерация начнётся с #1.', 'chat-topics' => 'Не все темы удалены. Дайте боту право «Удаление сообщений» и повторите. Telegram ответил: ', 'chat-reset' => 'Чат сброшен. Получите новый код и подключите группу.', 'chat-code' => 'Новый код готов: отправьте команду в группу.',
     'post-where' => 'Отметьте, куда отправить.', 'post-sent' => 'Отправлено. Пользователям бота пост уходит в течение пары минут.'];
@@ -380,7 +380,7 @@ function bot_page(array $config, Store $store, ?PDO $pdo, string $csrfToken, cal
                 . '<label class="chk"><input type="checkbox" required> Я проверил предпросмотр, отправить</label>'
                 . '<p class="muted small">Отменить после отправки нельзя. Уходит то, что в предпросмотре. Пользователям бота пост идёт с обычным фото.</p>'
                 . '<p><button class="btn btn--blue"' . ($has ? '' : ' disabled') . '>Отправить</button></p></form></section></div>';
-        } elseif ($key !== '') $h .= '<p class="empty">Такой модели сейчас нет в каталоге.</p>';
+        } elseif ($key !== '') $h .= '<p class="empty">Такой модели нет в каталоге, или у неё нет качественного фото: пост без него не отправляется.</p>';
     }
 
     if ($tab === 'send') {
@@ -438,7 +438,7 @@ function bot_page(array $config, Store $store, ?PDO $pdo, string $csrfToken, cal
                 continue;
             }
             $h .= '<div class="row"><label>Время <input class="inp" type="time" name="t1[' . $type . ']" value="' . a_e($t1) . '"></label><label>Ещё раз <input class="inp" type="time" name="t2[' . $type . ']" value="' . a_e($t2) . '"></label></div>' . $pick($type, $style);
-            if (!$post) { $h .= '<p class="muted small">Сейчас нет подходящих товаров.</p></section>'; continue; }
+            if (!$post) { $h .= '<p class="muted small">Сейчас нет подходящих товаров с качественным фото.</p></section>'; continue; }
             foreach (array_keys(Channel::STYLES) as $k) $h .= $preview($post, $k);
             $h .= '<label class="chk"><input type="checkbox" name="sure[' . $type . ']" value="1"> Отправить в ' . a_e($ch['chat']) . ' сейчас</label>'
                 . '<p><button class="btn btn--sm" name="now" value="' . $type . '"' . ($has ? '' : ' disabled') . '>Опубликовать</button></p></section>';
@@ -447,7 +447,7 @@ function bot_page(array $config, Store $store, ?PDO $pdo, string $csrfToken, cal
         $h .= '</div></form>';
         $h .= '<div class="cols cols--2"><section class="card"><h2>Пробная отправка</h2><p class="muted small">Отправит в ' . a_e($ch['chat']) . ' примеры постов, чтобы посмотреть, как они выглядят. Их увидят все подписчики. Потом их можно удалить одной кнопкой.</p>'
             . '<form method="post" class="form">' . $csrf . '<input type="hidden" name="act" value="bot-demo">'
-            . '<label>Что отправить<select name="which"><option value="chosen">Выбранные виды (3 поста)</option><option value="all">Все виды всех постов (12 постов)</option></select></label>'
+            . '<label>Что отправить<select name="which"><option value="chosen">Выбранные виды (5 постов)</option><option value="all">Все виды всех постов (20 постов)</option></select></label>'
             . '<label class="chk"><input type="checkbox" required> Отправить в канал</label><p><button class="btn btn--blue"' . ($has ? '' : ' disabled') . '>Отправить все посты</button></p></form>'
             . (!empty($state['demo']) ? '<form method="post">' . $csrf . '<button class="btn btn--red" name="act" value="bot-demo-del">Удалить пробные посты из канала</button></form>' : '') . '</section>';
         $h .= '<section class="card"><h2>История <small>последние 30</small></h2>';

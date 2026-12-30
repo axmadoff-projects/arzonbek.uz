@@ -542,7 +542,8 @@ final class Bot
             // A post about a model: the same picture, prices and buttons as in the channel, in the person's language.
             if (isset($msg['product'])) {
                 $post = Channel::compose('product', [], $bot, $msg['product'], 0, (string) $msg['note']);
-                if ($post) Channel::publish($post, (string) $u['chat'], function (string $m, array $p) use (&$r) { return $r = ($this->send)($m, $p); });
+                // Bot users get the picture by its link: a file would be uploaded once per person.
+                if ($post) Channel::publish(['files' => []] + $post, (string) $u['chat'], function (string $m, array $p) use (&$r) { return $r = ($this->send)($m, $p); });
             } else $r = $this->say((int) $u['chat'], $text, $button ? [[$button]] : []);
             $msg[($r['ok'] ?? false) ? 'sent' : 'failed']++;
             if (($r['error_code'] ?? 0) === 403) { // blocked: forget the person

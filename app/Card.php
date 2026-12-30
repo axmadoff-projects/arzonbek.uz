@@ -1,7 +1,7 @@
 <?php
 /**
  * A channel post as one square picture (1080×1080), drawn with GD: same header, same footer, everything centred.
- * $card = ['label' => string, 'items' => [['key','name','price','store','image']], 'boxes' => [[title, value]]]; 1, 2 or 5 items.
+ * $card = ['label' => string, 'items' => [['key','name','price','store','file']], 'boxes' => [[title, value]]]; 1, 2, 3 or 5 items.
  */
 declare(strict_types=1);
 
@@ -60,16 +60,23 @@ final class Card
             $c->rect(492, 396, 96, 96, 48, $pill);
             $c->text(540, 458, 30, 'VS', $pillInk);
         } else {
-            foreach (array_slice($items, 0, 5) as $n => $i) {
-                $y = 194 + $n * 162;
-                $c->rect(50, $y, 980, 150, 26, $panel);
-                $c->rect(76, $y + 47, 56, 56, 28, $box);
-                $c->text(104, $y + 87, 24, (string) ($n + 1), $accent);
-                $c->photo($i, 152, $y + 12, 126, 126);
-                $two = count($c->wrap(21, $i['name'], 400)) > 1;
-                $c->lines(505, $y + ($two ? 66 : 87), 21, $i['name'], $ink, 400);
-                $c->text(1000, $y + 72, 28, $i['price'], $accent, true, 270, 'right');
-                $c->text(1000, $y + 114, 19, $i['store'], $muted, false, 270, 'right');
+            $items = array_slice($items, 0, 5);
+            // Three rows get taller, so the photos fill the picture.
+            $step = count($items) > 3 ? 162 : 268;
+            foreach ($items as $n => $i) {
+                $y = 194 + $n * $step;
+                $hh = $step - 12;
+                $mid = $y + $hh / 2;
+                $c->rect(50, $y, 980, $hh, 26, $panel);
+                $c->rect(76, $mid - 28, 56, 56, 28, $box);
+                $c->text(104, $mid + 12, 24, (string) ($n + 1), $accent);
+                $c->photo($i, 152, $y + 12, $hh - 24, $hh - 24);
+                $left = 152 + $hh - 24;
+                $room = 700 - $left;
+                $two = count($c->wrap(21, $i['name'], $room)) > 1;
+                $c->lines($left + $room / 2, $mid + ($two ? -9 : 12), 21, $i['name'], $ink, $room);
+                $c->text(1000, $mid - 3, 28, $i['price'], $accent, true, 270, 'right');
+                $c->text(1000, $mid + 39, 19, $i['store'], $muted, false, 270, 'right');
             }
         }
         $c->text(540, 1048, 22, 'arzonbek.uz  ·  @arzonbek_uz', $head, false);
@@ -138,20 +145,8 @@ final class Card
 
     private static function bytes(array $item): string
     {
-        static $mem = [];
-        // Our own thumbnail first: no request to the store.
-        $local = dirname(__DIR__) . '/media/p/' . ($item['key'] ?? '') . '.webp';
-        if (!empty($item['key']) && is_file($local)) return (string) file_get_contents($local);
-        $url = (string) ($item['image'] ?? '');
-        if (!str_starts_with($url, 'https://')) return '';
-        if (!isset($mem[$url])) {
-            try {
-                require_once __DIR__ . '/Http.php';
-                $bin = Http::get($url, ['http_timeout' => 6] + W::$config);
-                $size = strlen($bin) <= 8 * 1048576 ? @getimagesizefromstring($bin) : false;
-                $mem[$url] = $size && $size[0] <= 5000 && $size[1] <= 5000 ? $bin : '';
-            } catch (RuntimeException) { $mem[$url] = ''; }
-        }
-        return $mem[$url];
+        // Only a photo that Photo::good() has passed is ever drawn.
+        $file = (string) ($item['file'] ?? '');
+        return $file !== '' && is_file($file) ? (string) file_get_contents($file) : '';
     }
 }
