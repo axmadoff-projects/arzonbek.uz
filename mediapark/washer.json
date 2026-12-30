@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T05:22:41+05:00",
+ "generated_at": "2026-12-30T02:09:23+05:00",
  "items": [
   {
    "id": "26893",
@@ -267,28 +267,6 @@
    "storage_gb": null
   },
   {
-   "id": "17464",
-   "name": "Стиральная машина SAMSUNG WW70AGAS22AE/LD",
-   "brand": "Samsung",
-   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-samsung-ww70agas22ae-ld-17464",
-   "price": 5350000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/e54ccb80-ee3c-437d-8565-2107dc3688a5.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "17463",
-   "name": "Стиральная машина SAMSUNG WW70AGAS22AX/LD",
-   "brand": "Samsung",
-   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-samsung-ww70agas22ax-ld-17463",
-   "price": 5450000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/84269deb-992c-403c-85c0-e898f0763af5.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "17466",
    "name": "Стиральная машина SAMSUNG WW70AG5S21CXLD",
    "brand": "Samsung",
@@ -296,6 +274,17 @@
    "price": 5250000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/cee28b88-cd09-4a49-8ea4-e95185dcbd2c.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "17464",
+   "name": "Стиральная машина SAMSUNG WW70AGAS22AE/LD",
+   "brand": "Samsung",
+   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-samsung-ww70agas22ae-ld-17464",
+   "price": 5350000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/e54ccb80-ee3c-437d-8565-2107dc3688a5.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -520,6 +509,17 @@
    "storage_gb": null
   },
   {
+   "id": "17463",
+   "name": "Стиральная машина SAMSUNG WW70AGAS22AX/LD",
+   "brand": "Samsung",
+   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-samsung-ww70agas22ax-ld-17463",
+   "price": 5450000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/84269deb-992c-403c-85c0-e898f0763af5.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "26454",
    "name": "Стиральная машина SAMSUNG WW80AGAS26AXLD",
    "brand": "Samsung",
@@ -663,17 +663,6 @@
    "storage_gb": null
   },
   {
-   "id": "26438",
-   "name": "Стиральная машина LG TW4V5ES2S",
-   "brand": "LG",
-   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-lg-tw4v5es2s-26438",
-   "price": 8020000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/c05477de-d228-46a4-ada1-e48e6a445c3f_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "33958",
    "name": "Стиральная машина автомат ARTEL ART-WM6002 S PURE Серый",
    "brand": "ARTEL",
@@ -703,6 +692,17 @@
    "price": 3467000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/72a0f91d-3166-40b8-a395-7c1ed63086b1_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "33961",
+   "name": "Стиральная машина автомат ARTEL WF70O3013K00 Серый",
+   "brand": "ARTEL",
+   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-avtomat-artel-wf70o3013k00-seryy-33961",
+   "price": 3542000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/4075ee32-8763-4af6-9d8a-a38d02fc715d_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -1132,17 +1132,6 @@
    "price": 10128000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/353a44a4-5703-4a2b-9569-45e3e6a77abd_greestmxqg100d_01_white_front.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "28539",
-   "name": "Стирально-сушильная машина LG W4W8LVPK2HM",
-   "brand": "LG",
-   "url": "https://mediapark.uz/products/view/stiralno-sushilnaya-mashina-lg-w4w8lvpk2hm-28539",
-   "price": 26000000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/5be1547e-2b95-4976-99ea-365ad12155af_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

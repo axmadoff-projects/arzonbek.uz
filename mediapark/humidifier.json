@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T05:22:41+05:00",
+ "generated_at": "2026-12-30T02:09:23+05:00",
  "items": [
   {
    "id": "26239",
@@ -87,6 +87,17 @@
    "price": 1199000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/2d2685ae-c572-4f0e-a3a3-c7572d382a1d_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-11300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "4732",
+   "name": "Воздухоувлажнитель Polaris PUH 7005",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/vozduhouvlazhnitel-polaris-puh-7005-4732",
+   "price": 900000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/9e53d4e7-d9be-471e-bb6f-9ce3cd5116c5_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

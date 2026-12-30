@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T05:22:41+05:00",
+ "generated_at": "2026-12-30T02:09:23+05:00",
  "items": [
   {
    "id": "811",
@@ -318,6 +318,17 @@
    "price": 1670000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/c41ad506-c3f2-44b6-af52-39064e30392b_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "1815",
+   "name": "Микроволновая печь LG MH6336GIB",
+   "brand": "LG",
+   "url": "https://mediapark.uz/products/view/mikrovolnovaya-pech-lg-mh6336gib-1815",
+   "price": 1700000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/192cf572-5020-4f13-b59d-eb80d25bd9bd_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T05:22:41+05:00",
+ "generated_at": "2026-12-30T02:09:23+05:00",
  "items": [
   {
    "id": "15300",
@@ -43,17 +43,6 @@
    "price": 11299000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/8ac0abde-1e07-4ae2-a755-81838ccafa44_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "33914",
-   "name": "Кофемашина DELONGHI ECAM320.60.B",
-   "brand": "DeLonghi",
-   "url": "https://mediapark.uz/products/view/kofemashina-delonghi-ecam320-60-b-33914",
-   "price": 8199000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/d8139a7b-0bc2-46d2-98aa-9e778263cddb_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

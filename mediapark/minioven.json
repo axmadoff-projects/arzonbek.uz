@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T05:22:41+05:00",
+ "generated_at": "2026-12-30T02:09:23+05:00",
  "items": [
   {
    "id": "4148",
@@ -65,6 +65,17 @@
    "price": 725000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/a0ff2c4e-4398-415c-bfe2-9fbef79d5976_Artboard-2.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "13374",
+   "name": "Мини печь Artel MD4218 Econom Black",
+   "brand": "ARTEL",
+   "url": "https://mediapark.uz/products/view/mini-pech-artel-md4218-econom-black-13374",
+   "price": 900000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/41b1d89e-7219-4be2-b42c-08e246ff03e1_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T05:22:41+05:00",
+ "generated_at": "2026-12-30T02:09:23+05:00",
  "items": [
   {
    "id": "12288",
@@ -168,6 +168,17 @@
    "storage_gb": null
   },
   {
+   "id": "7579",
+   "name": "Комбинированная плита Shivaki 6403-E Grey",
+   "brand": "SHIVAKI",
+   "url": "https://mediapark.uz/products/view/kombinirovannaya-plita-shivaki-6403-e-grey-7579",
+   "price": 3418000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/c3badd2b-11b5-41aa-a29c-fdb9f577cf96.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "34602",
    "name": "Комбинированная плита Bosch HXC39AG51Q",
    "brand": "BOSCH",
@@ -186,17 +197,6 @@
    "price": 3388000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/de99f078-b857-4978-b698-f8336270ed5c_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "13331",
-   "name": "Газовая плита Shivaki 6300 K GK Gray",
-   "brand": "SHIVAKI",
-   "url": "https://mediapark.uz/products/view/gazovaya-plita-shivaki-6300-k-gk-gray-13331",
-   "price": 2497000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/054a7846-420a-49fb-a691-a7accceb38a6_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -432,6 +432,17 @@
    "storage_gb": null
   },
   {
+   "id": "4074",
+   "name": "Газовая плита Shivaki 6402-G White",
+   "brand": "SHIVAKI",
+   "url": "https://mediapark.uz/products/view/gazovaya-plita-shivaki-6402-g-white-4074",
+   "price": 3092000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/83a3412d-3ba3-46c1-81d1-134f049da5ac.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "5349",
    "name": "Газовая плита Gefest 6300-03 0040",
    "brand": "GEFEST",
@@ -439,17 +450,6 @@
    "price": 6244000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/f8d8a4c5-06ee-4526-a91c-2b4510e4435e_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "3616",
-   "name": "Газовая плита Gefest 6100-02 0310",
-   "brand": "GEFEST",
-   "url": "https://mediapark.uz/products/view/gazovaya-plita-gefest-6100-02-0310-3616",
-   "price": 4506000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/7789982f-2223-4128-b571-e7c8532275b2.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -487,6 +487,17 @@
    "storage_gb": null
   },
   {
+   "id": "3616",
+   "name": "Газовая плита Gefest 6100-02 0310",
+   "brand": "GEFEST",
+   "url": "https://mediapark.uz/products/view/gazovaya-plita-gefest-6100-02-0310-3616",
+   "price": 4506000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/7789982f-2223-4128-b571-e7c8532275b2.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "2463",
    "name": "Газовая плита Gefest 6100-03 0001",
    "brand": "GEFEST",
@@ -494,17 +505,6 @@
    "price": 5038000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/60e6c82b-8155-4fc5-83c6-fb25c3352ece_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "4074",
-   "name": "Газовая плита Shivaki 6402-G White",
-   "brand": "SHIVAKI",
-   "url": "https://mediapark.uz/products/view/gazovaya-plita-shivaki-6402-g-white-4074",
-   "price": 3092000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/83a3412d-3ba3-46c1-81d1-134f049da5ac.webp",
    "ram_gb": null,
    "storage_gb": null
   },

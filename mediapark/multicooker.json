@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T05:22:41+05:00",
+ "generated_at": "2026-12-30T02:09:23+05:00",
  "items": [
   {
    "id": "31198",
@@ -58,13 +58,13 @@
    "storage_gb": null
   },
   {
-   "id": "12152",
-   "name": "Мультиварка Tefal Multicook&Stir IH RK905A32",
+   "id": "12195",
+   "name": "Мультиварка-скороварка Tefal CY625D32",
    "brand": "Tefal",
-   "url": "https://mediapark.uz/products/view/multivarka-tefal-rk-905-12152",
-   "price": 2699000,
+   "url": "https://mediapark.uz/products/view/multivarka-skorovarka-tefal-cy625d32-12195",
+   "price": 3893000,
    "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/60927a0b-a2e2-474c-9252-09379801298b_30d278ae2c56dfab043bf5e447b88e725c036290022c73d0133c68f44eaeb8f7.jpg.webp",
+   "image": "https://cdn.mediapark.uz/imgs/49595ab5-4d1c-4ca8-ac7b-b91d3bc609bc_Artboard1-1300.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -80,13 +80,13 @@
    "storage_gb": null
   },
   {
-   "id": "2923",
-   "name": "Мультиварка Tefal RK901832",
+   "id": "12152",
+   "name": "Мультиварка Tefal Multicook&Stir IH RK905A32",
    "brand": "Tefal",
-   "url": "https://mediapark.uz/products/view/multivarka-tefal-rk901832-2923",
-   "price": 3702000,
+   "url": "https://mediapark.uz/products/view/multivarka-tefal-rk-905-12152",
+   "price": 2699000,
    "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/e43d71ba-59f9-4bf5-9f87-5ca528342fdb_Artboard1-1300.webp",
+   "image": "https://cdn.mediapark.uz/imgs/60927a0b-a2e2-474c-9252-09379801298b_30d278ae2c56dfab043bf5e447b88e725c036290022c73d0133c68f44eaeb8f7.jpg.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -98,6 +98,17 @@
    "price": 3340000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/c21c635e-78d0-4242-bcb7-9be408b06dfe_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "2923",
+   "name": "Мультиварка Tefal RK901832",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/multivarka-tefal-rk901832-2923",
+   "price": 3702000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/e43d71ba-59f9-4bf5-9f87-5ca528342fdb_Artboard1-1300.webp",
    "ram_gb": null,
    "storage_gb": null
   },

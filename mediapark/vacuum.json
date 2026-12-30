@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T05:22:41+05:00",
+ "generated_at": "2026-12-30T02:09:23+05:00",
  "items": [
   {
    "id": "27983",
@@ -80,6 +80,17 @@
    "storage_gb": null
   },
   {
+   "id": "64591",
+   "name": "Пылесос Tefal Silence Force Cyclonic 8 TW7C89E0",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/pylesos-tefal-silence-force-cyclonic-8-tw7c89e0-64591",
+   "price": 4936000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/5f3072d5-9e07-4d84-b1da-e671c6a61f74_050000000000088276-packaging-1879.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "34210",
    "name": "Пылесос LAMO LM-VC33G",
    "brand": "LAMO",
@@ -98,17 +109,6 @@
    "price": 2043000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/0738ff4b-b06d-40d5-95e6-5af720351dde_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "34194",
-   "name": "Пылесос LAMO LM-VC37G",
-   "brand": "LAMO",
-   "url": "https://mediapark.uz/products/view/pylesos-lamo-lm-vc37g-34194",
-   "price": 1430000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/077bdfee-3014-4f7d-8a90-ab5104059cd7_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -223,6 +223,17 @@
    "storage_gb": null
   },
   {
+   "id": "64595",
+   "name": "Робот-пылесос Polaris PVCRAC 7750",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/robot-pylesos-polaris-pvcrac-7750-64595",
+   "price": 12999000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/914b1c90-31d8-4a46-a025-d6c91a5bf2e1_050000000000088241-packshot-1897.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "30979",
    "name": "Робот пылесос Gyro250",
    "brand": "",
@@ -307,17 +318,6 @@
    "price": 5999000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/c0641789-78b4-456b-98f6-049b4d7ae1a4_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "16046",
-   "name": "Робот-пылесос Tefal RG7865WH",
-   "brand": "Tefal",
-   "url": "https://mediapark.uz/products/view/robot-pylesos-tefal-rg7865wh-16046",
-   "price": 11714000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/a7d2f6fb-bd4d-420f-a41d-64edae5e599f.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -476,6 +476,17 @@
    "storage_gb": null
   },
   {
+   "id": "34194",
+   "name": "Пылесос LAMO LM-VC37G",
+   "brand": "LAMO",
+   "url": "https://mediapark.uz/products/view/pylesos-lamo-lm-vc37g-34194",
+   "price": 1430000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/077bdfee-3014-4f7d-8a90-ab5104059cd7_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "25569",
    "name": "Пылесос Samsung VC20M257BWR/UZ",
    "brand": "Samsung",
@@ -571,17 +582,6 @@
    "price": 5180000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/df59f749-74e1-44f3-9929-f556e78c18a2_Artboard-3.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "3389",
-   "name": "Пылесос Artel VCC 0220 Gray",
-   "brand": "ARTEL",
-   "url": "https://mediapark.uz/products/view/pylesos-artel-vcc-0220-gray-3389",
-   "price": 1288000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/81e329f6-8fcb-4997-a127-0682c040e540_Artboard-2.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -802,6 +802,17 @@
    "price": 1760000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/435a650b-2a11-4dd0-823b-f9da8c01ff4c_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "12198",
+   "name": "Пылесос Tefal Swift Power Cyclonic TW2947EA",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/pylesos-tefal-tw2947-12198",
+   "price": 1818000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/6048753e-d8fa-4b42-8e13-4c7581e0c650_2.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -1121,6 +1132,17 @@
    "price": 1225000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/b766ec59-0b01-4587-a121-fb258a35ecc9_Artboard-2.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "16046",
+   "name": "Робот-пылесос Tefal RG7865WH",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/robot-pylesos-tefal-rg7865wh-16046",
+   "price": 11714000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/a7d2f6fb-bd4d-420f-a41d-64edae5e599f.webp",
    "ram_gb": null,
    "storage_gb": null
   },

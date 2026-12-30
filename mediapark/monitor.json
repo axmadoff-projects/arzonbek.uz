@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T05:22:41+05:00",
+ "generated_at": "2026-12-30T02:09:23+05:00",
  "items": [
   {
    "id": "23326",
@@ -43,6 +43,17 @@
    "price": 8326000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/11034fb2-b9d0-4b7e-9bd5-59ef5f3d83e4_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "64599",
+   "name": "Монитор Blackview DCM8 15.3” IPS 1920x1200 60 Гц Grey Black",
+   "brand": "Blackview",
+   "url": "https://mediapark.uz/products/view/monitor-blackview-dcm8-15-3-ips-1920x1200-60-gts-grey-black-64599",
+   "price": 5765000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/4a1bcd41-e981-48c5-9beb-dcf90b3eaa82_050000000000088327-packshot-1872.webp",
    "ram_gb": null,
    "storage_gb": null
   },

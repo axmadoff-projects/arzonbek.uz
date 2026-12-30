@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T05:22:41+05:00",
+ "generated_at": "2026-12-30T02:09:23+05:00",
  "items": [
   {
    "id": "33720",
@@ -113,6 +113,61 @@
    "storage_gb": null
   },
   {
+   "id": "29025",
+   "name": "Колонный кондиционер Midea FST-24",
+   "brand": "Midea",
+   "url": "https://mediapark.uz/products/view/kolonnyy-konditsioner-midea-fst-24-29025",
+   "price": 14642000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/4713594d-1f16-4f60-883b-d2d9ab15452c_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "29024",
+   "name": "Колонный кондиционер Midea FST-48",
+   "brand": "Midea",
+   "url": "https://mediapark.uz/products/view/kolonnyy-konditsioner-midea-fst-48-29024",
+   "price": 26026000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/f2d077a8-bef4-4120-9277-d5b99df13eee_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "29023",
+   "name": "Колонный кондиционер Midea FST-60",
+   "brand": "Midea",
+   "url": "https://mediapark.uz/products/view/kolonnyy-konditsioner-midea-fst-60-29023",
+   "price": 29868000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/e689725b-739e-4358-b7fc-39296534d85f_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "29004",
+   "name": "Кондиционер Midea MFA-96 Inverter",
+   "brand": "Midea",
+   "url": "https://mediapark.uz/products/view/konditsioner-midea-mfa-96-inverter-29004",
+   "price": 63754000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/accc346b-0497-46c1-a8ad-4088c02a4f90_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "28497",
+   "name": "Колонный кондиционер Midea FST-60 INV",
+   "brand": "Midea",
+   "url": "https://mediapark.uz/products/view/kolonnyy-konditsioner-midea-fst-60-inv-28497",
+   "price": 37030000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/775ffbe7-8144-4107-b5eb-186c689db989_Artboard-5.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "37888",
    "name": "Кондиционер Artel Shahrisabz S AW24BE Inverter",
    "brand": "ARTEL",
@@ -219,61 +274,6 @@
    "price": 4223000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/501721d4-c458-4f08-ac67-d7206700332e_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "29025",
-   "name": "Колонный кондиционер Midea FST-24",
-   "brand": "Midea",
-   "url": "https://mediapark.uz/products/view/kolonnyy-konditsioner-midea-fst-24-29025",
-   "price": 14642000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/4713594d-1f16-4f60-883b-d2d9ab15452c_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "29024",
-   "name": "Колонный кондиционер Midea FST-48",
-   "brand": "Midea",
-   "url": "https://mediapark.uz/products/view/kolonnyy-konditsioner-midea-fst-48-29024",
-   "price": 26026000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/f2d077a8-bef4-4120-9277-d5b99df13eee_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "29023",
-   "name": "Колонный кондиционер Midea FST-60",
-   "brand": "Midea",
-   "url": "https://mediapark.uz/products/view/kolonnyy-konditsioner-midea-fst-60-29023",
-   "price": 29868000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/e689725b-739e-4358-b7fc-39296534d85f_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "29004",
-   "name": "Кондиционер Midea MFA-96 Inverter",
-   "brand": "Midea",
-   "url": "https://mediapark.uz/products/view/konditsioner-midea-mfa-96-inverter-29004",
-   "price": 63754000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/accc346b-0497-46c1-a8ad-4088c02a4f90_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "28497",
-   "name": "Колонный кондиционер Midea FST-60 INV",
-   "brand": "Midea",
-   "url": "https://mediapark.uz/products/view/kolonnyy-konditsioner-midea-fst-60-inv-28497",
-   "price": 37030000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/775ffbe7-8144-4107-b5eb-186c689db989_Artboard-5.webp",
    "ram_gb": null,
    "storage_gb": null
   },

@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T05:22:41+05:00",
+ "generated_at": "2026-12-30T02:09:23+05:00",
  "items": [
   {
    "id": "17981",
@@ -10,17 +10,6 @@
    "price": 310000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/f0bcff35-4c1a-4d05-baf9-723b451564ea_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "18013",
-   "name": "Повербанк Canyon PB-107 18W 10000MAH",
-   "brand": "CANYON",
-   "url": "https://mediapark.uz/products/view/power-bank-canyon-pb-107-18w-10000mah-18013",
-   "price": 93000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/53a96b65-77e2-44de-8447-9f90f24d63d4_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

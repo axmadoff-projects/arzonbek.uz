@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T05:22:41+05:00",
+ "generated_at": "2026-12-30T02:09:23+05:00",
  "items": [
   {
    "id": "3258",
@@ -157,6 +157,17 @@
    "storage_gb": null
   },
   {
+   "id": "16279",
+   "name": "Парогенератор Tefal GV9721E0",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/parogenerator-tefal-gv9721e0-16279",
+   "price": 5499000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/906ba316-a757-4a7a-98b8-68c3fc6f6b86_test.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "16270",
    "name": "Парогенератор Tefal Pro Express Vision GV9812E0",
    "brand": "Tefal",
@@ -197,17 +208,6 @@
    "price": 4499000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/91ba4d16-3f6f-4fd1-abd2-bde3004d3c3a_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "16279",
-   "name": "Парогенератор Tefal GV9721E0",
-   "brand": "Tefal",
-   "url": "https://mediapark.uz/products/view/parogenerator-tefal-gv9721e0-16279",
-   "price": 5499000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/906ba316-a757-4a7a-98b8-68c3fc6f6b86_test.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -1191,6 +1191,17 @@
    "storage_gb": null
   },
   {
+   "id": "9502",
+   "name": "Утюг с парогенератором Philips GC9420/80",
+   "brand": "PHILIPS",
+   "url": "https://mediapark.uz/products/view/utyug-s-parogeneratorom-philips-gc9420-80-9502",
+   "price": 120000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/e8a17e88-68dd-41e0-8cde-ae0d455fa91d_Artboard3_1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "9513",
    "name": "Утюг с парогенератором Tefal GV9565E0",
    "brand": "Tefal",
@@ -1539,6 +1550,17 @@
    "price": 615000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/9c671e48-228a-455d-974a-6f81e38337c6_48cd2de95b6621dfeb680f069fb5645f08c72a6e400e2dd821dfb046ccdfb3fb.png.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "64592",
+   "name": "Утюг Tefal Energy Power FV6884E0",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/utyug-tefal-energy-power-fv6884e0-64592",
+   "price": 1802000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/ebddb363-2b25-4a4d-a598-f57cbe121ac0_050000000000088280-packshot-1863.webp",
    "ram_gb": null,
    "storage_gb": null
   },

@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T05:22:41+05:00",
+ "generated_at": "2026-12-30T02:09:23+05:00",
  "items": [
   {
    "id": "17311",
@@ -87,6 +87,17 @@
    "price": 3276000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/efb84aea-8075-44fa-b9bf-6373b550b607_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "64598",
+   "name": "Игровая мышь Logitech G Pro X Superlight 2 Black/K",
+   "brand": "Logitech",
+   "url": "https://mediapark.uz/products/view/igrovaya-mysh-logitech-g-pro-x-superlight-2-black-k-64598",
+   "price": 2184000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/7681cec1-faa4-4eee-8bc7-2ac040b9a238_050000000000088269-packshot-1781.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -615,17 +626,6 @@
    "price": 1170000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/340f864a-66ac-409f-bd67-ffb3d2587d43_Artboard1-1300.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "9202",
-   "name": "Мышь Defender MB-160",
-   "brand": "Defender",
-   "url": "https://mediapark.uz/products/view/mysh-defender-mb-160-9202",
-   "price": 44000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/352f2612-305a-43fd-b971-c896f681d388_Artboard1-1300.webp",
    "ram_gb": null,
    "storage_gb": null
   },

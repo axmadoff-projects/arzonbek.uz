@@ -1,7 +1,18 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T05:22:41+05:00",
+ "generated_at": "2026-12-30T02:09:23+05:00",
  "items": [
+  {
+   "id": "10146",
+   "name": "Чаша керамическая для кухонного комбайна Kitchen Aid 5KSM2CB5PWF",
+   "brand": "KitchenAid",
+   "url": "https://mediapark.uz/products/view/chasha-keramicheskaya-dlya-kuhonnogo-kombayna-kitchen-aid-5ksm2cb5pwf-10146",
+   "price": 1630000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/081a9405-0ef3-456c-963e-a1c78c77d848_test.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
   {
    "id": "19368",
    "name": "Кухонный комбайн Polaris PKM 1403",
@@ -43,17 +54,6 @@
    "price": 2395000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/b84a627b-4928-45bd-8412-b55c13eacc5e_Artboard1-1300.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "23918",
-   "name": "Кухонный комбайн KENWOOD CCL50.A0CP",
-   "brand": "Kenwood",
-   "url": "https://mediapark.uz/products/view/kuhonnyy-kombayn-kenwood-ccl50-a0cp-23918",
-   "price": 9999000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/3f12ce32-7124-424c-b545-2b9c0041b6a7.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -131,6 +131,17 @@
    "price": 447000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/d8be20a9-84e1-4900-b96b-a38ba6a189fb_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "23918",
+   "name": "Кухонный комбайн KENWOOD CCL50.A0CP",
+   "brand": "Kenwood",
+   "url": "https://mediapark.uz/products/view/kuhonnyy-kombayn-kenwood-ccl50-a0cp-23918",
+   "price": 9999000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/3f12ce32-7124-424c-b545-2b9c0041b6a7.webp",
    "ram_gb": null,
    "storage_gb": null
   },

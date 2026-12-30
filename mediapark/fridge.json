@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T05:22:41+05:00",
+ "generated_at": "2026-12-30T02:09:23+05:00",
  "items": [
   {
    "id": "16586",
@@ -87,6 +87,17 @@
    "price": 5535000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/83b39b27-17db-4435-a3a8-2aa2462fdfa8_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "14823",
+   "name": "Холодильник Artel ART HD 117 RN Мебель",
+   "brand": "ARTEL",
+   "url": "https://mediapark.uz/products/view/holodilnik-artel-art-hd-117-rn-mebel-14823",
+   "price": 2100000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/a8d8a7e8-883f-468b-b97b-8599ba464caf_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

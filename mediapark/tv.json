@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-29T05:22:41+05:00",
+ "generated_at": "2026-12-30T02:09:23+05:00",
  "items": [
   {
    "id": "33844",
@@ -38,7 +38,7 @@
   {
    "id": "33845",
    "name": "Телевизор ARTEL A32PHCH010",
-   "brand": "",
+   "brand": "ARTEL",
    "url": "https://mediapark.uz/products/view/televizor-artel-a32phch010-33845",
    "price": 1700000,
    "available": true,
@@ -131,6 +131,17 @@
    "price": 4849000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/5133de79-7ccd-44f7-aaf5-433a8ffb7129.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "64597",
+   "name": "Телевизор Artel A50PFCH010 Black",
+   "brand": "",
+   "url": "https://mediapark.uz/products/view/televizor-artel-a50pfch010-black-64597",
+   "price": 4300000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/afc00915-6414-4256-8461-d6f0e6e4c888_050000000000088285-packshot-1827.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -351,17 +362,6 @@
    "price": 12279000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/28ccc391-c266-4234-9525-961a076f8079_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "64186",
-   "name": "Телевизор LG 75QNED82A6B 75'' QNED AI 4K",
-   "brand": "LG",
-   "url": "https://mediapark.uz/products/view/televizor-lg-75qned82a6b-64186",
-   "price": 19900000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/c2814c92-ae4d-4e9d-8eaf-181020f91dce_050000000000087386-packshot-382.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -1264,6 +1264,17 @@
    "price": 6000000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/eab4e9ae-8909-4f8c-b846-b22f600c56d0_%D0%A2%D0%BE%D0%B2%D0%B0%D1%80-(1).webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "64186",
+   "name": "Телевизор LG 75QNED82A6B 75'' QNED AI 4K",
+   "brand": "LG",
+   "url": "https://mediapark.uz/products/view/televizor-lg-75qned82a6b-64186",
+   "price": 19900000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/c2814c92-ae4d-4e9d-8eaf-181020f91dce_050000000000087386-packshot-382.webp",
    "ram_gb": null,
    "storage_gb": null
   },
