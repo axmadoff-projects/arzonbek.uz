@@ -159,6 +159,44 @@ function v_showcase(?array $items = null): string
     return '<div class="top__head"><div class="tabs" role="tablist" aria-label="' . e($home ? W::t('Bo‘limlar bo‘yicha tanlov', 'Выбор по разделам') : W::t('Mashhur telefonlar', 'Популярные телефоны')) . '">' . $tabs . '</div></div>' . $panels;
 }
 
+/** The sections the home page works with today: phones and nine more that change daily, so the page stays light. @return string[] */
+function v_day_kinds(?int $day = null, int $n = 10): array
+{
+    $day ??= intdiv(time() + 5 * 3600, 86400); // days in Tashkent
+    $kinds = array_keys(W::sections());
+    if (count($kinds) <= $n) return $kinds;
+    $rest = array_slice($kinds, 1);
+    $from = $day * ($n - 1) % count($rest);
+    return array_merge([$kinds[0]], array_slice(array_merge($rest, $rest), $from, $n - 1));
+}
+
+/** @param array<string, array> $models the models of one section or brand page */
+function v_intro(string $title, array $models): string
+{
+    $low = 0; $shared = 0; $stores = []; $gap = 0; $who = null;
+    foreach ($models as $p) {
+        $live = W::live($p);
+        if (!$live) continue;
+        $stores += $live;
+        [$lo, , $d] = W::spread($p);
+        if ($low === 0 || $lo < $low) $low = $lo;
+        if (count($live) < 2) continue;
+        $shared++;
+        // A wider gap than a third is more often a store's mistake than a bargain.
+        if ($d > $gap && $d <= $lo * 0.35) { $gap = $d; $who = $p; }
+    }
+    $n = count($models); $s = count($stores);
+    if (!$low || $s < 2) return ''; // one store: nothing is compared
+    $text = W::t("$title: $n ta model, $s ta do‘kon narxi solishtiriladi. Eng arzoni " . W::price($low) . '.',
+        "$title: $n " . W::plural($n, 'модель', 'модели', 'моделей') . ", цены из $s " . W::plural($s, 'магазина', 'магазинов', 'магазинов') . '. Самая низкая цена ' . W::price($low) . '.');
+    if ($who) {
+        $name = trim($who['name'] . ' ' . W::size($who));
+        $text .= ' ' . W::t("$shared ta model ikki va undan ko‘p do‘konda bor. Hozir eng katta farq: $name, " . W::mln($gap) . ' so‘m.',
+            "В двух и более магазинах есть $shared " . W::plural($shared, 'модель', 'модели', 'моделей') . ". Сейчас самая большая разница: $name, " . W::mln($gap) . ' сум.');
+    }
+    return $text;
+}
+
 /** Home picks: one product per section, a different one every day out of its ten best-sold ones. [key => kind] */
 function v_home_picks(?int $day = null): array
 {
@@ -171,7 +209,7 @@ function v_home_picks(?int $day = null): array
         foreach (Catalog::offers($p) as $s => $o) if (!empty($o['image'])) return !in_array($s, $skip, true);
         return false;
     };
-    foreach (array_keys(W::sections()) as $kind) {
+    foreach (v_day_kinds($day) as $kind) {
         W::useKind($kind);
         $good = [];
         $pool = $kind === 'phones' ? W::showcase(30) : array_keys(W::$cat['products']);
@@ -257,7 +295,8 @@ function v_home(): string
     // Where stores differ the most, a tab per section.
     $tabs = ''; $panels = ''; $i = 0;
     $was = W::$kind;
-    foreach ($secs as $kind => $s) {
+    foreach (v_day_kinds() as $kind) {
+        $s = $secs[$kind];
         W::useKind($kind);
         $keys = array_keys(W::gaps(8));
         if (count($keys) < 4) continue;
@@ -376,6 +415,10 @@ function v_category(array $f = [], bool $brandPage = false): string
         $h .= '<button type="button" data-view="' . $v . '" title="' . e($l) . '" aria-label="' . e($l) . '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' . $d . '"/></svg></button>';
     }
     $h .= '</div></div>';
+
+    // A few sentences of the page's own, from today's prices: for people who arrive from search, and for search itself.
+    $plain = $f['price'] . $f['rom'] . $f['mo'] . $f['all'] . $f['q'] . $f['store'] . $f['two'] === '' && $f['page'] === 1 && ($f['brand'] === '' || $brandPage);
+    if ($plain && ($text = v_intro($title, W::matching($f))) !== '') $h .= '<p class="intro">' . e($text) . '</p>';
 
     // Brands: links (brand pages for big brands), with counts.
     $h .= '<nav class="chips chips--nav" id="brands" aria-label="' . e(W::t('Brendlar', 'Бренды')) . '"><a href="' . e(W::listUrl($f, ['brand' => '', 'page' => 1])) . '"' . ($f['brand'] === '' ? ' aria-current="true"' : '') . '>' . e(W::t('Hammasi', 'Все')) . '</a>';

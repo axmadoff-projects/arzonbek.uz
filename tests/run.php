@@ -597,5 +597,11 @@ check(array_column($r['problems'], 'type') === ['store', 'store'], 'check: quiet
 $r = Health::pages(['/ok', '/500', '/err'], fn($p) => [$p === '/500' ? 500 : 200, $p === '/err' ? '<b>Fatal error</b>' : str_repeat('x', 300)]);
 check(array_column($r, 'key') === ['/500', '/err'], 'check: broken pages are reported');
 
+// The home page takes ten sections a day, phones always; a section page says a few sentences of its own.
+$ks = array_keys(W::sections());
+check(count(v_day_kinds(1, 1)) >= 1 && v_day_kinds(1)[0] === $ks[0] && count(v_day_kinds(1)) === min(10, count($ks)), 'home: a day takes at most ten sections, phones first');
+$in = v_intro('Telefonlar', W::$cats['phones']['products']);
+check(str_starts_with($in, 'Telefonlar: ') && str_contains($in, 'Eng arzoni ') && str_contains($in, 'eng katta farq'), 'section intro: models, lowest price and the widest gap');
+
 echo $fail ? "\n$fail FAILED\n" : "\nall ok\n";
 exit($fail ? 1 : 0);

@@ -148,6 +148,9 @@ jobs:
           # The site checks itself at :45, when the price run of this hour is over.
           LINE="45 * * * * $PHP $1/cron/check.php >> $1/storage/cron.log 2>&1 # arzonbek-check"
           { $CT -l 2>/dev/null | grep -v '# arzonbek-check' || true; echo "$LINE"; } | $CT -
+          # Temporary (30-12): why Radius stopped loading on the server.
+          echo "--- radius log"; grep -E 'radius' storage/cron.log | tail -n 12 || true
+          curl -s -o /dev/null -m 40 -A 'Arzonbek/1.0 (+https://arzonbek.uz)' -w 'radius from server: %{http_code} %{time_total}s %{errormsg}\n' https://radius.uz/ru/category/2314-smartfony || true
           echo "cron:"; $CT -l | grep '# arzonbek-'
           "$PHP" -r 'echo "gd text: ", (function_exists("imagettftext") ? "yes" : "no"), "\n";'
           REMOTE
