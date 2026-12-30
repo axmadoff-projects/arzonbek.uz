@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T19:03:06+05:00",
+ "generated_at": "2026-12-30T20:01:14+05:00",
  "items": [
   {
    "id": "31169",
@@ -649,6 +649,17 @@
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/48200e4b-15a0-422a-b3e5-9456233af679_1.webp",
    "ram_gb": 4,
+   "storage_gb": 128
+  },
+  {
+   "id": "34220",
+   "name": "Samsung Galaxy Tab A11 Wi-Fi 8/128GB",
+   "brand": "Samsung",
+   "url": "https://mediapark.uz/products/view/planshet-samsung-galaxy-tab-a11-wi-fi-8-128-gray-34220",
+   "price": 2459000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/8451a14e-0aa8-401d-908f-008c9d06f54d_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1-100.webp",
+   "ram_gb": 8,
    "storage_gb": 128
   }
  ]
