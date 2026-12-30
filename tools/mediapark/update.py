@@ -75,12 +75,18 @@ def main(night):
             shutil.copy(old, tmp)
         run(PYTHON, TOOLS / "collect.py", tmp, check=not night)
         # Radius заодно с тем же запуском: сбой не мешает Mediapark, прежний файл остаётся.
-        radius = run(PYTHON, TOOLS.parent / "radius" / "radius.py", check=False) == 0
+        # В папку репозитория файл попадает только в конце: оборванный ночной сбор не оставит незакоммиченных правок.
+        prices, fresh = REPO / "radius" / "pages.json", tmp / "radius.new"
+        if prices.exists():
+            shutil.copy(prices, fresh)
+        radius = run(PYTHON, TOOLS.parent / "radius" / "radius.py", fresh, check=False) == 0
         if night:  # код 1: часть разделов неполная, их файлы остались прежними
             run(PYTHON, TOOLS / "catalog.py", CATALOG, tmp, check=False)
         names = [p.name for p in tmp.glob("*.json")] if night else FILES
         for name in names:
             shutil.copy(tmp / name, REPO / "mediapark" / name)
+        if radius:
+            shutil.copy(fresh, prices)
     paths = [f"mediapark/{name}" for name in names] + (["radius/pages.json"] if radius else [])
     run(GIT, "add", "--", *paths)
     run(GIT, "commit", "-m", f"Mediapark prices {time.strftime('%Y-%m-%d %H:%M')}", "--", *paths)
