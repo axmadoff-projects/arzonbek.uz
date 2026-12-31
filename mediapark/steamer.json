@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "64200",
@@ -560,17 +560,6 @@
    "price": 476000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/beaa0363-fdd0-4100-9ae3-13fd7987e5aa_77550f81a1c9e51361ceba0e7df0a28b_11zon-(5).webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "9716",
-   "name": "Отпариватель Philips GC529/60",
-   "brand": "PHILIPS",
-   "url": "https://mediapark.uz/products/view/otparivatel-philips-gc529-60-9716",
-   "price": 140000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/0b53298c-4abb-4be7-9fb0-256c0702dc99_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-11300.webp",
    "ram_gb": null,
    "storage_gb": null
   },

@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "16586",
@@ -80,6 +80,17 @@
    "storage_gb": null
   },
   {
+   "id": "12900",
+   "name": "Холодильник Artel HS 137RN Мебель",
+   "brand": "ARTEL",
+   "url": "https://mediapark.uz/products/view/holodilnik-artel-hs-137rn-mebel-12900",
+   "price": 2451000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/a4f0a5de-7ce5-4d1d-8513-eba9ab7a90e1_mediaparkproduct1300x1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "29895",
    "name": "Холодильник ARTEL HD380RWENI White",
    "brand": "ARTEL",
@@ -109,6 +120,17 @@
    "price": 1991000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/375c00c7-135c-48e4-b5d4-5d948984d35c_mediaparkproduct1300x1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "1118",
+   "name": "Холодильник Artel HS 137 RN",
+   "brand": "ARTEL",
+   "url": "https://mediapark.uz/products/view/holodilnik-artel-hs-137-rn-1118",
+   "price": 2473000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/d45a0c39-fe1e-4202-8846-ead8342220d1_6256a9cea19268a17f8fe24e3bf3b3a650e44e8493bc7f20e43ad91ca3c8427e.jpg.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -234,6 +256,17 @@
    "storage_gb": null
   },
   {
+   "id": "38791",
+   "name": "Холодильник Artel HD455RWENEG Inverter Black Glass",
+   "brand": "ARTEL",
+   "url": "https://mediapark.uz/products/view/holodilnik-artel-hd455rweneg-inverter-black-glass-38791",
+   "price": 7603000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/eec087a5-659d-41a6-900f-747aa460b69d_df213cbc-7a57-43c9-8aba-ce27728a8fde.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "39848",
    "name": "Холодильник ARTEL HD276FND ECO FROST Black Mat",
    "brand": "ARTEL",
@@ -333,17 +366,6 @@
    "storage_gb": null
   },
   {
-   "id": "37742",
-   "name": "Холодильник LG GC-B459EMTM",
-   "brand": "LG",
-   "url": "https://mediapark.uz/products/view/holodilnik-lg-gc-b459emtm-37742",
-   "price": 8958000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/249ceca4-615d-48d2-8d1e-9bf06e0acc57_bottom-freezer-f-ub7-2025-gc-b459emtw-gc-b459emtm-kz-essencesilver-01-front.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "32665",
    "name": "Холодильник SAMSUNG RB29FERNDEL/UZ",
    "brand": "Samsung",
@@ -414,7 +436,7 @@
    "name": "Холодильник LG GC-B257JLYV",
    "brand": "LG",
    "url": "https://mediapark.uz/products/view/holodilnik-lg-gc-b257jlyv-32535",
-   "price": 19225000,
+   "price": 16964000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/ff4b968d-9d48-49e7-8812-bbb73f747b40_Artboard-1.webp",
    "ram_gb": null,
@@ -425,7 +447,7 @@
    "name": "Холодильник LG GC-Q257CBFC",
    "brand": "LG",
    "url": "https://mediapark.uz/products/view/holodilnik-lg-gc-q257cbfc-15693",
-   "price": 26935000,
+   "price": 23767000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/f39c5688-5107-40bc-8225-b238e37e5f80_mediaparkproduct1300x1300.webp",
    "ram_gb": null,
@@ -465,6 +487,17 @@
    "storage_gb": null
   },
   {
+   "id": "37202",
+   "name": "Мини-холодильник Aiwa TB-50G",
+   "brand": "Aiwa",
+   "url": "https://mediapark.uz/products/view/holodilniki-aiwa-tb-50g-37202",
+   "price": 2250000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/521b9a86-eafa-4952-9bea-c0ad7ee22d54_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "37196",
    "name": "Холодильник Aiwa TB-90G",
    "brand": "Aiwa",
@@ -487,28 +520,6 @@
    "storage_gb": null
   },
   {
-   "id": "37201",
-   "name": "Мини-холодильник Aiwa TB-50B",
-   "brand": "Aiwa",
-   "url": "https://mediapark.uz/products/view/holodilniki-aiwa-tb-50b-37201",
-   "price": 2250000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/9b5937ee-dce2-4965-afb9-a623bf2a3c90_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "37202",
-   "name": "Мини-холодильник Aiwa TB-50G",
-   "brand": "Aiwa",
-   "url": "https://mediapark.uz/products/view/holodilniki-aiwa-tb-50g-37202",
-   "price": 2250000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/521b9a86-eafa-4952-9bea-c0ad7ee22d54_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "37203",
    "name": "Мини-холодильник Aiwa TB-50W",
    "brand": "Aiwa",
@@ -516,6 +527,17 @@
    "price": 2250000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/bd57cb8b-5590-46df-85b8-7a2a90f7826f_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "37201",
+   "name": "Мини-холодильник Aiwa TB-50B",
+   "brand": "Aiwa",
+   "url": "https://mediapark.uz/products/view/holodilniki-aiwa-tb-50b-37201",
+   "price": 2250000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/9b5937ee-dce2-4965-afb9-a623bf2a3c90_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -549,6 +571,17 @@
    "price": 18247000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/39684580-5cd0-4abb-89f0-838e92ee6f26_mediaparkproduct1300x1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "3651",
+   "name": "Холодильник Samsung RT53K6510EF",
+   "brand": "Samsung",
+   "url": "https://mediapark.uz/products/view/holodilnik-samsung-rt53k6510ef-3651",
+   "price": 12707000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/c7de765b-4fc0-4d10-a62a-115a245e8e31_mediaparkproduct1300x1300.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -634,7 +667,7 @@
    "name": "Холодильник LG GC-B459MLWM",
    "brand": "LG",
    "url": "https://mediapark.uz/products/view/holodilnik-lg-gc-b459mlwm-27888",
-   "price": 10999000,
+   "price": 9082000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/762ffa50-3c58-470d-b70e-13678c6d90ae_Artboard-11300.webp",
    "ram_gb": null,
@@ -711,7 +744,7 @@
    "name": "Холодильник LG GC-B509FNPW",
    "brand": "LG",
    "url": "https://mediapark.uz/products/view/holodilnik-lg-gc-b509fnpw-31022",
-   "price": 12564000,
+   "price": 11108000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/66fc26ab-b3d6-4080-9035-ee98824ce1cb_Holodilnik-LG-GC-B509FNPW.webp",
    "ram_gb": null,
@@ -733,7 +766,7 @@
    "name": "Холодильник Samsung RT47CG6442S9WT",
    "brand": "Samsung",
    "url": "https://mediapark.uz/products/view/holodilnik-samsung-rt47cg6442s9wt-26346",
-   "price": 12585000,
+   "price": 11455000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/3a034141-4e78-465b-928b-b415c3082d64_70691d87a8c4858af87d569476a35ea26e0d2217e2d00175338e80aa415157a6.jpg.webp",
    "ram_gb": null,
@@ -755,7 +788,7 @@
    "name": "Холодильник SAMSUNG RB50DG602ES9WT",
    "brand": "Samsung",
    "url": "https://mediapark.uz/products/view/holodilnik-samsung-rb50dg602es9wt-26343",
-   "price": 16372000,
+   "price": 14675000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/b052bb2f-f008-4506-aded-116bd196375f_Artboard-1.webp",
    "ram_gb": null,
@@ -821,7 +854,7 @@
    "name": "Холодильник SAMSUNG RB53DG703ES9WT",
    "brand": "Samsung",
    "url": "https://mediapark.uz/products/view/holodilnik-samsung-rb53dg703es9wt-26345",
-   "price": 17452000,
+   "price": 15683000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/0744ad64-ca53-4d7b-aa67-6b9d2d9c86c1_Artboard-1.webp",
    "ram_gb": null,
@@ -832,7 +865,7 @@
    "name": "Холодильник SAMSUNG RT42CB662022WT",
    "brand": "Samsung",
    "url": "https://mediapark.uz/products/view/holodilnik-samsung-rt42cb662022wt-27780",
-   "price": 13054000,
+   "price": 11731000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/2e1334e3-1330-44a2-9399-3da488fc8f47_Artboard-1.webp",
    "ram_gb": null,
@@ -898,7 +931,7 @@
    "name": "Холодильник Samsung RB31FERNDBC/UZ",
    "brand": "Samsung",
    "url": "https://mediapark.uz/products/view/holodilnik-samsung-rb31ferndbc-15705",
-   "price": 9697000,
+   "price": 8552000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/a45b5589-1dd2-4502-968c-a0d90a5aa32e_mediaparkproduct1300x1300.webp",
    "ram_gb": null,
@@ -953,7 +986,7 @@
    "name": "Холодильник LG GL-B282PMKB",
    "brand": "LG",
    "url": "https://mediapark.uz/products/view/holodilnik-lg-gl-b282pmkb-34270",
-   "price": 5990000,
+   "price": 7061000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/5c0a932b-ac6d-48a2-a432-92c7be7e17f3_top-freezer-vt10-2025-gl-b262plkb-gl-b282pmkb-kz-pz-01-front.webp",
    "ram_gb": null,
@@ -1250,7 +1283,7 @@
    "name": "Холодильник Samsung RT42CG6420S9WT",
    "brand": "Samsung",
    "url": "https://mediapark.uz/products/view/holodilnik-samsung-rt42cg6420s9wt-36681",
-   "price": 11600000,
+   "price": 10625000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/c6eb5c0f-e037-440a-9531-12095edae8f2_1.webp",
    "ram_gb": null,
@@ -1858,6 +1891,17 @@
    "price": 9478000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/945a6192-dc0b-49c8-944a-b8b7a3a3a213_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "37742",
+   "name": "Холодильник LG GC-B459EMTM",
+   "brand": "LG",
+   "url": "https://mediapark.uz/products/view/holodilnik-lg-gc-b459emtm-37742",
+   "price": 8958000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/249ceca4-615d-48d2-8d1e-9bf06e0acc57_bottom-freezer-f-ub7-2025-gc-b459emtw-gc-b459emtm-kz-essencesilver-01-front.webp",
    "ram_gb": null,
    "storage_gb": null
   },

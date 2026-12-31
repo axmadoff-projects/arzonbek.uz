@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "3235",
@@ -421,6 +421,17 @@
    "storage_gb": null
   },
   {
+   "id": "9944",
+   "name": "Электрочайник Braun WK3100BK",
+   "brand": "BRAUN",
+   "url": "https://mediapark.uz/products/view/elektrochaynik-braun-wk3100bk-9944",
+   "price": 469000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/b2065cb6-9c90-4149-968c-311e17412efe_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "21444",
    "name": "Электрочайник LAMO LM-EK1826S",
    "brand": "LAMO",
@@ -571,6 +582,17 @@
    "price": 1062000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/7e0c93f3-a3ef-418a-a415-5d0c943a1a54_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "2394",
+   "name": "Электрочайник Tefal KO330130",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/elektrochaynik-tefal-ko330130-2394",
+   "price": 836000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/755582a1-4365-4143-8468-943296997957.webp",
    "ram_gb": null,
    "storage_gb": null
   },

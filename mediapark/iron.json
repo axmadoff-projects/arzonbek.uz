@@ -1,18 +1,7 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
-  {
-   "id": "3258",
-   "name": "Утюг Artel SI 8003",
-   "brand": "ARTEL",
-   "url": "https://mediapark.uz/products/view/utyug-artel-si-8003-3258",
-   "price": 370000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/1e42cb7c-1d35-4bd9-abfd-96f76f5f704c_Artboard-5.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
   {
    "id": "4923",
    "name": "Утюг Artel ART-SI-9500",
@@ -117,7 +106,7 @@
    "name": "Утюг Artel SI 278",
    "brand": "ARTEL",
    "url": "https://mediapark.uz/products/view/utyug-artel-si-278-3256",
-   "price": 530000,
+   "price": 406000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/85e6d796-05c2-41f8-afea-96033063a258_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-11300.webp",
    "ram_gb": null,
@@ -157,28 +146,6 @@
    "storage_gb": null
   },
   {
-   "id": "16279",
-   "name": "Парогенератор Tefal GV9721E0",
-   "brand": "Tefal",
-   "url": "https://mediapark.uz/products/view/parogenerator-tefal-gv9721e0-16279",
-   "price": 5499000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/906ba316-a757-4a7a-98b8-68c3fc6f6b86_test.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "16270",
-   "name": "Парогенератор Tefal Pro Express Vision GV9812E0",
-   "brand": "Tefal",
-   "url": "https://mediapark.uz/products/view/parogenerator-tefal-gv9812e0-16270",
-   "price": 6999000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/d00826a9-ce50-497c-a2cc-8e46d6ff97ee_4.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "16269",
    "name": "Парогенератор Tefal Pro Express Vision GV9810E0",
    "brand": "Tefal",
@@ -212,6 +179,50 @@
    "storage_gb": null
   },
   {
+   "id": "16270",
+   "name": "Парогенератор Tefal Pro Express Vision GV9812E0",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/parogenerator-tefal-gv9812e0-16270",
+   "price": 6999000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/d00826a9-ce50-497c-a2cc-8e46d6ff97ee_4.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "16279",
+   "name": "Парогенератор Tefal GV9721E0",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/parogenerator-tefal-gv9721e0-16279",
+   "price": 5499000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/906ba316-a757-4a7a-98b8-68c3fc6f6b86_test.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "9515",
+   "name": "Парогенератором Tefal Pro Express Ultimate GV9620E0",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/utyug-s-parogeneratorom-tefal-gv9620e0-9515",
+   "price": 7430000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/8f6e1fd8-a150-4722-9fe0-288b3ee177c5_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "9519",
+   "name": "Утюг с парогенератором Tefal SV6120E0",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/utyug-s-parogeneratorom-tefal-sv6120e0-9519",
+   "price": 2494000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/522b536c-fb55-4fad-84ac-1cdb23022736_Artboard1_1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "32399",
    "name": "Парогенератор Tefal Express Vision SV8151E0",
    "brand": "Tefal",
@@ -230,17 +241,6 @@
    "price": 11597000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/64788cb4-6429-4f23-9abf-a66a059354ab_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "61221",
-   "name": "Утюг с парогенератором Tefal Pro Express Vision Max GV9920E0, 3000 Вт",
-   "brand": "Tefal",
-   "url": "https://mediapark.uz/products/view/utyug-s-parogeneratorom-tefal-pro-express-vision-max-gv9920e0-3000-vt-61221",
-   "price": 6299000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/d470bbbb-b7c3-4bc1-8801-a28ddd3a1637_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -487,6 +487,17 @@
    "storage_gb": null
   },
   {
+   "id": "61221",
+   "name": "Утюг с парогенератором Tefal Pro Express Vision Max GV9920E0, 3000 Вт",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/utyug-s-parogeneratorom-tefal-pro-express-vision-max-gv9920e0-3000-vt-61221",
+   "price": 6299000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/d470bbbb-b7c3-4bc1-8801-a28ddd3a1637_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "26242",
    "name": "Утюг Bork I604",
    "brand": "BORK",
@@ -681,6 +692,17 @@
    "price": 1109000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/33e52f3f-5851-4453-b8f2-6c711aaf3b94_test.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "16364",
+   "name": "Утюг Braun EloxalPlus FreeGlide 3D SI5078GY",
+   "brand": "BRAUN",
+   "url": "https://mediapark.uz/products/view/utyug-braun-si5078gy-16364",
+   "price": 1099000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/251a03ef-28bf-435d-971a-56124d62edfa_39da210f7af216169da01fddce8105c030d3f1fbd73d89950d176ec53f6bed23.jpg.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -960,6 +982,17 @@
    "storage_gb": null
   },
   {
+   "id": "9947",
+   "name": "Утюг TEFAL ULTIMATE PURE FV9867E0",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/utyug-tefal-ultimate-pure-fv9867e0-9947",
+   "price": 2895000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/b1779714-8c56-4a6f-a17a-eb625426ad2f_test.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "14534",
    "name": "Утюг Tefal Easygliss 2 FV5720E0",
    "brand": "Tefal",
@@ -1158,28 +1191,6 @@
    "storage_gb": null
   },
   {
-   "id": "3559",
-   "name": "Утюг с парогенератором Tefal GV6733E0",
-   "brand": "Tefal",
-   "url": "https://mediapark.uz/products/view/utyug-s-parogeneratorom-tefal-gv6733e0-3559",
-   "price": 4199000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/2abdb017-d62e-44e0-a9df-43cda2ecf1bc.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "9522",
-   "name": "Утюг с парогенератором Tefal SV9201E0",
-   "brand": "Tefal",
-   "url": "https://mediapark.uz/products/view/utyug-s-parogeneratorom-tefal-sv9201e0-9522",
-   "price": 890000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/ce58ba6a-5917-4271-8e41-15c69da59579_Artboard4_1300.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "6179",
    "name": "Утюг Braun SI5006BL",
    "brand": "BRAUN",
@@ -1187,28 +1198,6 @@
    "price": 569000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/b0921506-695d-45f2-a452-12658a884ac6_test.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "9502",
-   "name": "Утюг с парогенератором Philips GC9420/80",
-   "brand": "PHILIPS",
-   "url": "https://mediapark.uz/products/view/utyug-s-parogeneratorom-philips-gc9420-80-9502",
-   "price": 120000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/e8a17e88-68dd-41e0-8cde-ae0d455fa91d_Artboard3_1300.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "9513",
-   "name": "Утюг с парогенератором Tefal GV9565E0",
-   "brand": "Tefal",
-   "url": "https://mediapark.uz/products/view/utyug-s-parogeneratorom-tefal-gv9565e0-9513",
-   "price": 3600000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/7fe501b7-2fbb-4b5f-9011-96c4a1872b5a_Artboard1_600.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -1363,6 +1352,17 @@
    "price": 260000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/5945bd6e-8807-49b3-8a4a-c160d442f950_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "36684",
+   "name": "Утюг Braun TexStyle 3 SI3041GR",
+   "brand": "BRAUN",
+   "url": "https://mediapark.uz/products/view/utyug-braun-texstyle-3-si3041gr-36684",
+   "price": 539000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/46f8a95a-abad-4b83-8aa3-e27c2d72a107_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -1583,6 +1583,17 @@
    "price": 2429000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/93ac77bb-0b63-4f94-89a4-429bc4948965_050000000000087936-packshot-256.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "3506",
+   "name": "Утюг BRAUN SI3055BK",
+   "brand": "BRAUN",
+   "url": "https://mediapark.uz/products/view/utyug-braun-si3055bk-3506",
+   "price": 719000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/85e2f56f-68ab-43b3-9395-2c0444559850_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

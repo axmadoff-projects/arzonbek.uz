@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "811",
@@ -322,17 +322,6 @@
    "storage_gb": null
   },
   {
-   "id": "1815",
-   "name": "Микроволновая печь LG MH6336GIB",
-   "brand": "LG",
-   "url": "https://mediapark.uz/products/view/mikrovolnovaya-pech-lg-mh6336gib-1815",
-   "price": 1700000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/192cf572-5020-4f13-b59d-eb80d25bd9bd_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "1813",
    "name": "Микроволновая печь LG MS2336GIH",
    "brand": "LG",
@@ -340,6 +329,17 @@
    "price": 1550000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/2f347a90-a994-4ad8-83ca-de1b8bbce6fb_5e94c3d61d93530b23ff5da32728e54d7cb6b7f306ab93f8aa6a91a1e084c1ce.jpg.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "1815",
+   "name": "Микроволновая печь LG MH6336GIB",
+   "brand": "LG",
+   "url": "https://mediapark.uz/products/view/mikrovolnovaya-pech-lg-mh6336gib-1815",
+   "price": 1700000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/192cf572-5020-4f13-b59d-eb80d25bd9bd_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -450,6 +450,28 @@
    "price": 1791000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/91aa8881-fdb3-4727-9414-8c5d24b3aa99_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "3409",
+   "name": "Микроволновая печь Shivaki 20UX66-L",
+   "brand": "SHIVAKI",
+   "url": "https://mediapark.uz/products/view/mikrovolnovaya-pech-shivaki-20ux66-l-3409",
+   "price": 1100000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/07c5a35c-9e41-4b1d-a495-76172d4ccf12_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "3410",
+   "name": "Микроволновая печь Shivaki 23UX39",
+   "brand": "SHIVAKI",
+   "url": "https://mediapark.uz/products/view/mikrovolnovaya-pech-shivaki-23ux39-3410",
+   "price": 1488000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/a65d8f0a-39c2-42fa-86dc-557a833ff375_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "36597",
@@ -168,6 +168,17 @@
    "storage_gb": null
   },
   {
+   "id": "12736",
+   "name": "Блендер Braun PowerBlend 3 JB 3100",
+   "brand": "BRAUN",
+   "url": "https://mediapark.uz/products/view/blender-braun-powerblend-3-jb-3100-12736",
+   "price": 979000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/95dcd026-652b-47d0-9fb3-c94bb34c1adf_jb3100bk-1-1000x1000.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "19265",
    "name": "Блендер Braun JB9040BK",
    "brand": "BRAUN",
@@ -267,6 +278,17 @@
    "storage_gb": null
   },
   {
+   "id": "15013",
+   "name": "Погружной блендер Braun MQ9187XLI",
+   "brand": "BRAUN",
+   "url": "https://mediapark.uz/products/view/pogruzhnoy-blender-braun-mq9187xli-15013",
+   "price": 2219000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/4da8cca4-a832-470b-8c67-a2e7169ee9b7.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "4545",
    "name": "Погружной блендер Polaris PHB 1589AL",
    "brand": "Polaris",
@@ -296,6 +318,17 @@
    "price": 799000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/91807cfd-e628-420e-8979-47afd7e092af_4.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "8159",
+   "name": "Блендер Braun PowerBlend JB3272SI",
+   "brand": "BRAUN",
+   "url": "https://mediapark.uz/products/view/blender-braun-jb3272si-8159",
+   "price": 1299000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/a9beed8e-6232-44b5-8129-a5fdf3241408_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -542,6 +575,17 @@
    "storage_gb": null
   },
   {
+   "id": "8157",
+   "name": "Блендер Braun JB3150 Black",
+   "brand": "BRAUN",
+   "url": "https://mediapark.uz/products/view/blender-braun-jb3150-black-8157",
+   "price": 1199000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/129174a3-8cf4-4805-8b25-d46425f36756_Artboard1_1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "6171",
    "name": "Погружной блендер Moulinex InfinyForce Pro DD95HD10",
    "brand": "Moulinex",
@@ -615,6 +659,17 @@
    "price": 1893000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/1ff147d6-28ad-4771-8180-1114ff53a889_Artboard1_1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "3311",
+   "name": "Блендер Shivaki BL 818",
+   "brand": "SHIVAKI",
+   "url": "https://mediapark.uz/products/view/blender-shivaki-bl-818-3311",
+   "price": 935000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/5c4298b7-daf0-4d9d-802b-631271d135a4_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -839,6 +894,17 @@
    "storage_gb": null
   },
   {
+   "id": "2867",
+   "name": "Блендер Moulinex LM420110",
+   "brand": "Moulinex",
+   "url": "https://mediapark.uz/products/view/blender-moulinex-lm420110-2867",
+   "price": 1169000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/1fd5e45e-4a5b-4dde-98bb-c027eb244db3_Artboard1_1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "6367",
    "name": "Погружной блендер Artel HB-801B",
    "brand": "ARTEL",
@@ -857,6 +923,17 @@
    "price": 723000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/88271ab3-b0b0-4944-aea3-5de024ed9b82.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "23612",
+   "name": "Блендер Moulinex DD655832",
+   "brand": "Moulinex",
+   "url": "https://mediapark.uz/products/view/blender-moulinex-dd655832-23612",
+   "price": 1212000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/701fe532-5962-415b-a60d-35f3ee06f78f.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -1081,6 +1158,17 @@
    "storage_gb": null
   },
   {
+   "id": "8144",
+   "name": "Блендер Sonifer SF-8031",
+   "brand": "Sonifer",
+   "url": "https://mediapark.uz/products/view/blender-sonifer-sf-8031-8144",
+   "price": 832000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/a6273cc4-6f85-411a-962c-93f11971bfd8_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "15994",
    "name": "Погружной блендер Bosch MS84CB6110",
    "brand": "BOSCH",
@@ -1107,7 +1195,7 @@
    "name": "Блендер BORK B784",
    "brand": "BORK",
    "url": "https://mediapark.uz/products/view/blender-bork-b784-26257",
-   "price": 3826000,
+   "price": 3720000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/fd07e73d-8e57-41c5-8bf2-381f63b4c19a_1_575552.webp",
    "ram_gb": null,

@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:23+05:00",
  "items": [
   {
    "id": "33844",
@@ -139,7 +139,7 @@
    "name": "Телевизор Artel A50PFCH010 Black",
    "brand": "",
    "url": "https://mediapark.uz/products/view/televizor-artel-a50pfch010-black-64597",
-   "price": 4300000,
+   "price": 3550000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/afc00915-6414-4256-8461-d6f0e6e4c888_050000000000088285-packshot-1827.webp",
    "ram_gb": null,
@@ -201,13 +201,13 @@
    "storage_gb": null
   },
   {
-   "id": "37147",
-   "name": "Телевизор LG 55NU900B6LA",
-   "brand": "LG",
-   "url": "https://mediapark.uz/products/view/televizor-lg-55nu900b6la-37147",
-   "price": 6600000,
+   "id": "37901",
+   "name": "Телевизор Samsung UE55M80HAUXUZ",
+   "brand": "Samsung",
+   "url": "https://mediapark.uz/products/view/televizor-samsung-ue55m80hauxuz-37901",
+   "price": 7990000,
    "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/8814ef7b-f6c1-4720-8948-b257b3f263ef_1.webp",
+   "image": "https://cdn.mediapark.uz/imgs/54bfe42c-6e5a-46d6-82ba-995c5bba3c47_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -216,20 +216,20 @@
    "name": "Телевизор Samsung UE43M70HAUXUZ",
    "brand": "Samsung",
    "url": "https://mediapark.uz/products/view/televizor-samsung-ue43m70hauxuz-39175",
-   "price": 4990000,
+   "price": 4750000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/0e68a90c-d114-47d1-9364-52c2c7168cc0_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
   {
-   "id": "37901",
-   "name": "Телевизор Samsung UE55M80HAUXUZ",
-   "brand": "Samsung",
-   "url": "https://mediapark.uz/products/view/televizor-samsung-ue55m80hauxuz-37901",
-   "price": 7990000,
+   "id": "37147",
+   "name": "Телевизор LG 55NU900B6LA",
+   "brand": "LG",
+   "url": "https://mediapark.uz/products/view/televizor-lg-55nu900b6la-37147",
+   "price": 6450000,
    "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/54bfe42c-6e5a-46d6-82ba-995c5bba3c47_1.webp",
+   "image": "https://cdn.mediapark.uz/imgs/8814ef7b-f6c1-4720-8948-b257b3f263ef_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -399,17 +399,6 @@
    "storage_gb": null
   },
   {
-   "id": "37354",
-   "name": "Телевизор Samsung UE75M70HAUXUZ",
-   "brand": "Samsung",
-   "url": "https://mediapark.uz/products/view/televizor-samsung-ue75m70hauxuz-37354",
-   "price": 18000000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/b38bf1e1-3c63-4864-bc46-681dc7c40bd9_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "37353",
    "name": "Телевизор Samsung UE85M70HAUXUZ",
    "brand": "Samsung",
@@ -439,6 +428,17 @@
    "price": 26000000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/b17912ae-d256-4943-ac8a-0a3cd7c937a5_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "38155",
+   "name": "Телевизор LG 65QNED70B6C",
+   "brand": "LG",
+   "url": "https://mediapark.uz/products/view/televizor-lg-65qned70b6c-38155",
+   "price": 11600000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/86e8ebb9-4724-4072-9475-d31c4be1e118_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -560,6 +560,17 @@
    "price": 1960000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/f01d0d79-4c13-44fd-a684-e7ddabb4ab94_mediaparkproduct1_1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "27204",
+   "name": "Телевизор Samsung UE55DU7100UXUZ",
+   "brand": "Samsung",
+   "url": "https://mediapark.uz/products/view/televizor-samsung-ue55du7100uxuz-27204",
+   "price": 7599000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/ffa229c7-d2ad-4761-bf96-4860664fca36_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -744,7 +755,7 @@
    "name": "Телевизор Samsung UE50U8001FUXUZ Crystal UHD 4K Smart TV",
    "brand": "Samsung",
    "url": "https://mediapark.uz/products/view/televizor-samsung-ue50u8001fuxuz-crystal-uhd-4k-smart-tv-34255",
-   "price": 4990000,
+   "price": 4750000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/b36b17eb-8351-4903-9bd7-8f7fdb46dcdd_1.webp",
    "ram_gb": null,
@@ -758,17 +769,6 @@
    "price": 9412000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/b9262688-3df1-4873-8d58-42f04c8884d3_f0c85ce1bf8ccdda61dc60024e551ebc59c715d1a8ebfae66b2a475d23b39919.jpg.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "33915",
-   "name": "Телевизор AVALON B65MUA800",
-   "brand": "AVALON",
-   "url": "https://mediapark.uz/products/view/televizor-avalon-b65mua800-33915",
-   "price": 7300000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/e08b982e-cf9e-49b4-b7d9-b66faf0a92fb_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -1341,17 +1341,6 @@
    "price": 7600000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/8d8fa9ad-f0ba-4f99-a93c-2d6d35ef0c3a_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "38155",
-   "name": "Телевизор LG 65QNED70B6C",
-   "brand": "LG",
-   "url": "https://mediapark.uz/products/view/televizor-lg-65qned70b6c-38155",
-   "price": 11600000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/86e8ebb9-4724-4072-9475-d31c4be1e118_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

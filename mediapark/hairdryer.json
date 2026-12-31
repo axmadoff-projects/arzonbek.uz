@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "3294",
@@ -21,6 +21,17 @@
    "price": 467000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/d8f54906-0985-419f-b571-81d6e13126a2_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "1180",
+   "name": "Фен Artel ART HD-1880",
+   "brand": "ARTEL",
+   "url": "https://mediapark.uz/products/view/fen-artel-art-hd-1880-1180",
+   "price": 390000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/b01198a8-3515-423c-b906-f791a7252fe3_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -201,6 +212,17 @@
    "storage_gb": null
   },
   {
+   "id": "12382",
+   "name": "Фен Rowenta Charming CV3624F0",
+   "brand": "Rowenta",
+   "url": "https://mediapark.uz/products/view/fen-rowenta-charming-cv3624f0-12382",
+   "price": 535000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/952bc51b-f1f5-4784-835d-adfa141faa2a_product_1888_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "2387",
    "name": "Фен Rowenta CV7930F0",
    "brand": "Rowenta",
@@ -219,6 +241,17 @@
    "price": 1199000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/544762b0-0e47-4ad3-9774-898ffdfb45e5_67ee9fa1-4067-4e91-b7a6-9fa93bf0be34_Artboard3-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "2386",
+   "name": "Фен Rowenta CV4741D0",
+   "brand": "Rowenta",
+   "url": "https://mediapark.uz/products/view/fen-rowenta-cv4741d0-2386",
+   "price": 715000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/df9172ec-eafc-406f-883a-1a5e697fe39a_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -307,6 +340,17 @@
    "price": 363000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/5b3e60dd-173d-4638-b788-a7297a9dec39_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "2940",
+   "name": "Фен Polaris PHD 2289AC",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/fen-polaris-phd-2289ac-2940",
+   "price": 350000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/eb28171c-f5ac-4ee0-985a-1c48f9f9c5c4_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -542,6 +586,17 @@
    "storage_gb": null
   },
   {
+   "id": "14705",
+   "name": "Фен Philips HPS910/10",
+   "brand": "PHILIPS",
+   "url": "https://mediapark.uz/products/view/fen-philips-hps910-10-14705",
+   "price": 994000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/8d6d549b-b75b-4817-a013-8ad49f891314_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "9684",
    "name": "Фен Philips BHD341/10",
    "brand": "PHILIPS",
@@ -630,17 +685,6 @@
    "storage_gb": null
   },
   {
-   "id": "12125",
-   "name": "Фен для укладки волос MAC MC-6687",
-   "brand": "MAC",
-   "url": "https://mediapark.uz/products/view/fen-dlya-ukladki-volos-mac-mc-6687-12125",
-   "price": 316000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/e837e748-2895-4f05-a09d-152bb0de1823_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "17962",
    "name": "Фен Mac MC-808A",
    "brand": "MAC",
@@ -659,6 +703,17 @@
    "price": 596000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/8c8c07ec-e81e-46af-8338-507788c9dab3_2cfbabc9ae91a734747c3a42d674654d05a9e4e42047805bd2a3afd27aa6edb6.jpg.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "410",
+   "name": "Фен Polaris PHD 2038TI",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/fen-polaris-phd-2038ti-410",
+   "price": 399000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/ed36de62-dac1-417e-aed3-9ca9b960e101.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -921,7 +976,7 @@
    "brand": "Polaris",
    "url": "https://mediapark.uz/products/view/fen-shchetka-polaris-phsb-9000-64594",
    "price": 1599000,
-   "available": false,
+   "available": true,
    "image": "https://cdn.mediapark.uz/imgs/61d80d25-3182-476d-9e8c-128ab5d5bf91_57798afde1ba2a840c18a7bce6f07b94b5d5fdc0b5a321ff0eebf70ff1e0e69b.jpg.webp",
    "ram_gb": null,
    "storage_gb": null

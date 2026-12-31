@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "26893",
@@ -619,17 +619,6 @@
    "storage_gb": null
   },
   {
-   "id": "23587",
-   "name": "Стиральная машина полуавтомат ARTEL TG90P City 03",
-   "brand": "ARTEL",
-   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-poluavtomat-artel-tg90p-city-03-23587",
-   "price": 1689000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/092fb0c1-9689-4188-93d7-19b3b08c311f_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "33936",
    "name": "Стиральная машина автомат ARTEL WF70O3012D00",
    "brand": "ARTEL",
@@ -758,6 +747,17 @@
    "price": 3780000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/a1e41e8b-c8f3-4956-b5bc-7da44c4c1edd_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "23593",
+   "name": "Стиральная машина полуавтомат SHIVAKI TG70P City 01",
+   "brand": "SHIVAKI",
+   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-poluavtomat-shivaki-tg70p-city-01-23593",
+   "price": 1475000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/42978d15-09dc-47f8-8438-2010727abe7c.webp",
    "ram_gb": null,
    "storage_gb": null
   },

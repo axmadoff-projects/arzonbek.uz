@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "4148",
@@ -190,6 +190,17 @@
    "storage_gb": null
   },
   {
+   "id": "785",
+   "name": "Мини-печь Shivaki ART MD-4212 L",
+   "brand": "SHIVAKI",
+   "url": "https://mediapark.uz/products/view/mini-pech-shivaki-art-md-4212-l-785",
+   "price": 1250000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/4602e3e8-7388-4a53-8129-8d6540843cb9_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "34202",
    "name": "Мини-печь Wincler 60 Lamp Dark Grey",
    "brand": "Wincler",
@@ -241,17 +252,6 @@
    "price": 1480000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/645692b1-59ec-42b6-a3f7-fdc91d3666f3_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "34341",
-   "name": "Мини-печь ITIMAT K-60 DCGFL Matt Grey 48Litr",
-   "brand": "ITIMAT",
-   "url": "https://mediapark.uz/products/view/mini-pech-itimat-k-60-dcgfl-matt-grey-48litr-34341",
-   "price": 1850000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/135c0f48-228a-4174-a33c-8e74200c3489_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

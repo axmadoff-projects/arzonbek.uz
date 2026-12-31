@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "23326",
@@ -10,6 +10,17 @@
    "price": 1521000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/70d9100d-9ede-4dd5-b7fa-85aae49cf0dd_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "64610",
+   "name": "Монитор Blackview DCM6 14” IPS 1920x1080 60Hz 16:9 Grey Black",
+   "brand": "Blackview",
+   "url": "https://mediapark.uz/products/view/monitor-blackview-dcm6-14-ips-1920x1080-60hz-16-9-grey-black-64610",
+   "price": 5188000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/502be39e-6ce6-4729-a3de-6f4b0b9e3a76_%D0%A2%D0%BE%D0%B2%D0%B0%D1%80-(1).webp",
    "ram_gb": null,
    "storage_gb": null
   },

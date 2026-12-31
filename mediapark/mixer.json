@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "14317",
@@ -21,6 +21,17 @@
    "price": 439000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/37cf18b5-30ec-48cf-a343-caf814e982a0_49a4edf2d2ec98922b7ff9b77f26e09cec46e31c927ccb7799f47ee1ca8e9d77.jpg.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "23966",
+   "name": "Миксер BRAUN HM1070WH",
+   "brand": "BRAUN",
+   "url": "https://mediapark.uz/products/view/mikser-braun-hm1070wh-23966",
+   "price": 679000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/fbff44f0-c691-4a55-b48c-969c4115e31c.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -76,6 +87,28 @@
    "price": 439000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/fae68d05-bec1-4372-9791-eca902f11066_test.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "2896",
+   "name": "Миксер Moulinex Quickmix HM3121B1",
+   "brand": "Moulinex",
+   "url": "https://mediapark.uz/products/view/mikser-moulinex-hm3121b1-2896",
+   "price": 1378000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/9de9ff0c-da81-4f3e-a4f3-4d0bbf46897c_product_1933_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "2895",
+   "name": "Миксер Moulinex HM3108B1",
+   "brand": "Moulinex",
+   "url": "https://mediapark.uz/products/view/mikser-moulinex-hm3108b1-2895",
+   "price": 920000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/f3540bbf-704e-4534-b718-f54d2fb8d3db_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -296,6 +329,17 @@
    "price": 472000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/a96ec5c1-5d33-4ac9-a16c-ed80fd38bc9a_%D0%9C%D0%B8%D0%BA%D1%81%D0%B5%D1%80-Shivaki-SH-HM-9917-2.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "1373",
+   "name": "Миксер Braun HM3000WH",
+   "brand": "BRAUN",
+   "url": "https://mediapark.uz/products/view/mikser-braun-hm3000wh-1373",
+   "price": 399000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/93fbb4ad-cb6e-48f7-a75b-2f5811de7594_705c83b261850b94122e4da928c05885258399c8d633eb50d740b84168c28e61.jpg.webp",
    "ram_gb": null,
    "storage_gb": null
   },

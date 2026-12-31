@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "27983",
@@ -322,13 +322,13 @@
    "storage_gb": null
   },
   {
-   "id": "16047",
-   "name": "Робот-пылесос Tefal RG7867WH",
+   "id": "16046",
+   "name": "Робот-пылесос Tefal RG7865WH",
    "brand": "Tefal",
-   "url": "https://mediapark.uz/products/view/robot-pylesos-tefal-rg7867wh-16047",
-   "price": 11445000,
+   "url": "https://mediapark.uz/products/view/robot-pylesos-tefal-rg7865wh-16046",
+   "price": 11714000,
    "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/2c562c86-1f35-44a5-a73a-f078920eab24_1.webp",
+   "image": "https://cdn.mediapark.uz/imgs/a7d2f6fb-bd4d-420f-a41d-64edae5e599f.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -707,6 +707,17 @@
    "storage_gb": null
   },
   {
+   "id": "3393",
+   "name": "Пылесос Artel VCB 0316 Black",
+   "brand": "ARTEL",
+   "url": "https://mediapark.uz/products/view/pylesos-artel-vcb-0316-black-3393",
+   "price": 818000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/2b68a4c5-46f6-4951-bd62-e44d5ac56c84.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "29931",
    "name": "Пылесос с контейнером Tefal X-Trem Cyclonic Effitech® TW7C71EA",
    "brand": "Tefal",
@@ -912,6 +923,28 @@
    "price": 5999000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/c2a72412-e73b-4cd1-b53b-eb7345ec1f3d_4.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "1424",
+   "name": "Пылесос Avalon AVL-VCC 2245R",
+   "brand": "AVALON",
+   "url": "https://mediapark.uz/products/view/pylesos-avalon-avl-vcc-2245r-1424",
+   "price": 1757000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/20f7d7c1-60e2-491d-98ab-9d9c9842ac67_a5-(1).webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "2505",
+   "name": "Пылесос Avalon AVL-VCC 2248G",
+   "brand": "AVALON",
+   "url": "https://mediapark.uz/products/view/pylesos-avalon-avl-vcc-2248g-2505",
+   "price": 1951000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/12ae83b7-ab4a-4abf-868e-9a9385d2585e_a5-(2).webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -1136,17 +1169,6 @@
    "storage_gb": null
   },
   {
-   "id": "16046",
-   "name": "Робот-пылесос Tefal RG7865WH",
-   "brand": "Tefal",
-   "url": "https://mediapark.uz/products/view/robot-pylesos-tefal-rg7865wh-16046",
-   "price": 11714000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/a7d2f6fb-bd4d-420f-a41d-64edae5e599f.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "16955",
    "name": "Пылесос Shivaki VCC2050G",
    "brand": "SHIVAKI",
@@ -1176,6 +1198,17 @@
    "price": 6288000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/58b84018-f9dd-4008-ae4a-056d5a81991e_85a7de83ccd26d476aba7edb661a76b0f1258dabfa743ffcc11122c8ca316d50.jpg.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "7968",
+   "name": "Робот-пылесос Polaris PVCR 0726W",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/robot-pylesos-polaris-pvcr-0726w-7968",
+   "price": 4655000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/d4f06641-75f2-4be4-98dc-2772446f4227_8688b913-10b6-4c1d-8648-5f119a74093c.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -1246,6 +1279,39 @@
    "storage_gb": null
   },
   {
+   "id": "5141",
+   "name": "Пылесос Tefal TW7752EA",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/pylesos-tefal-tw7752ea-5141",
+   "price": 5142000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/aaee169f-403c-4302-b9e3-dea5e16d9820_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "7971",
+   "name": "Пылесос Polaris PVCS 1102 HandStickPRO+",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/pylesos-polaris-pvcs-1102-handstickpro-7971",
+   "price": 5269000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/71cf372f-a19d-4f9b-8e79-8e5d8dc0eaa0_test.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "16047",
+   "name": "Робот-пылесос Tefal RG7867WH",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/robot-pylesos-tefal-rg7867wh-16047",
+   "price": 11445000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/2c562c86-1f35-44a5-a73a-f078920eab24_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "35598",
    "name": "Вертикальный пылесос DYSON V12 DETECT SLIM ABSOLUTE",
    "brand": "Dyson",
@@ -1268,6 +1334,17 @@
    "storage_gb": null
   },
   {
+   "id": "4999",
+   "name": "Пылесос Tefal TY9256WO",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/pylesos-tefal-ty9256wo-4999",
+   "price": 4438000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/d1aa3809-d8aa-40f5-9958-6d62747e1eb2.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "7891",
    "name": "Пылесос Bosch Unlimited BCS611P4A POWER FOR ALL 18V",
    "brand": "BOSCH",
@@ -1275,6 +1352,17 @@
    "price": 6698000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/ec49105d-0fbf-40fc-8315-4f984c1bf588_%D0%9F%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81-Bosch-BCS611P4A-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "7969",
+   "name": "Робот-пылесос Polaris PVCR 0826",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/robot-pylesos-polaris-pvcr-0826-7969",
+   "price": 4452000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/b84e33b8-7038-4621-a584-15562ae304e2_polaris-pvcr-0726w-_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

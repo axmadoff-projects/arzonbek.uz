@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "34224",
@@ -65,17 +65,6 @@
    "price": 2490000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/edd0ae8f-646d-4247-800d-ecc36b29b73c_Artboard-3.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "36407",
-   "name": "Аэрогриль Tefal Dual Easy Fry EY9428E0",
-   "brand": "Tefal",
-   "url": "https://mediapark.uz/products/view/aerogril-tefal-ey9428e0-36407",
-   "price": 4266000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/19161227-f60f-4e4a-870c-3434d21760b2_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -219,6 +208,17 @@
    "price": 2499000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/7648d147-7326-46af-8f45-88c1391ab7b5_%D0%A2%D0%BE%D0%B2%D0%B0%D1%80-(3).webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "36407",
+   "name": "Аэрогриль Tefal Dual Easy Fry EY9428E0",
+   "brand": "Tefal",
+   "url": "https://mediapark.uz/products/view/aerogril-tefal-ey9428e0-36407",
+   "price": 4266000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/19161227-f60f-4e4a-870c-3434d21760b2_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -384,17 +384,6 @@
    "price": 2450000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/3f9d2621-0fca-4849-adbe-703317ecfd37_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "38509",
-   "name": "Аэрогриль Braun MultiFry 5 HF5034IBK",
-   "brand": "BRAUN",
-   "url": "https://mediapark.uz/products/view/aerogril-braun-multifry-5-hf5034ibk-38509",
-   "price": 1499000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/3c2a4d15-8de4-49a6-af24-dc9265c5b23e_a6410734-7611-46dd-8bd2-a6d3deab7144.webp",
    "ram_gb": null,
    "storage_gb": null
   },

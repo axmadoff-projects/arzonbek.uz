@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "9415",
@@ -54,6 +54,17 @@
    "price": 412000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/26c8a1ce-90d6-4d4d-bce0-fed1f6ebdacb.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "9482",
+   "name": "Wi-Fi роутер TENDA F9",
+   "brand": "TENDA",
+   "url": "https://mediapark.uz/products/view/wi-fi-router-tenda-f9-9482",
+   "price": 441000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/59d802f2-2183-44e3-8aea-fc9bbbd7300a.webp",
    "ram_gb": null,
    "storage_gb": null
   },

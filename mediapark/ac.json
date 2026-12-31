@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "33720",
@@ -267,13 +267,13 @@
    "storage_gb": null
   },
   {
-   "id": "25566",
-   "name": "Кондиционер ARTEL ICEBERG 09BE INVERTER",
+   "id": "2703",
+   "name": "Колонный кондиционер Artel Registon ART-60 FS",
    "brand": "ARTEL",
-   "url": "https://mediapark.uz/products/view/split-sistema-artel-iceberg-09be-inverter-25566",
-   "price": 4223000,
+   "url": "https://mediapark.uz/products/view/konditsioner-kolonnyy-artel-registon-art-60-fs-2703",
+   "price": 24515000,
    "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/501721d4-c458-4f08-ac67-d7206700332e_Artboard-1.webp",
+   "image": "https://cdn.mediapark.uz/imgs/b5d95ebb-ee21-49d9-9890-926b4734cc39.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -322,11 +322,22 @@
    "storage_gb": null
   },
   {
+   "id": "25566",
+   "name": "Кондиционер ARTEL ICEBERG 09BE INVERTER",
+   "brand": "ARTEL",
+   "url": "https://mediapark.uz/products/view/split-sistema-artel-iceberg-09be-inverter-25566",
+   "price": 4223000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/501721d4-c458-4f08-ac67-d7206700332e_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "14821",
    "name": "Кондиционер Shivaki Sendo 12BE Inverter",
    "brand": "SHIVAKI",
    "url": "https://mediapark.uz/products/view/konditsioner-shivaki-sendo-12be-inverter-14821",
-   "price": 6702000,
+   "price": 4242000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/c3fdb2ab-babc-4898-a246-08f6f8e57eb0_Artboard-1.webp",
    "ram_gb": null,
@@ -1396,17 +1407,6 @@
    "price": 24232000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/e814a5d4-934b-4a4f-a8b5-c3115bc61950_ChatGPT-Image-17-%D0%B8%D1%8E%D0%BD.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "6304",
-   "name": "Колонный кондиционер Shivaki SIA2-F30HE",
-   "brand": "SHIVAKI",
-   "url": "https://mediapark.uz/products/view/konditsioner-shivaki-sia2-f30he-6304",
-   "price": 14820000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/52729010-e0dc-4fc0-9ea5-00af97b8eff4_ChatGPT-Image-17-%D0%B8%D1%8E%D0%BD.webp",
    "ram_gb": null,
    "storage_gb": null
   },

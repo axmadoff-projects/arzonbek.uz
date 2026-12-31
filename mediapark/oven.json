@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "6411",
@@ -223,6 +223,17 @@
    "storage_gb": null
   },
   {
+   "id": "17180",
+   "name": "Духовой шкаф Goodwell 7822XM",
+   "brand": "Goodwell",
+   "url": "https://mediapark.uz/products/view/duhovoy-shkaf-goodwell-7822xm-17180",
+   "price": 3638000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/1b6b59de-5099-40df-96ce-79c4b4d7753c_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "17178",
    "name": "Духовой шкаф Goodwell 8083X6",
    "brand": "Goodwell",
@@ -245,13 +256,13 @@
    "storage_gb": null
   },
   {
-   "id": "16966",
-   "name": "Духовой Шкаф Avalon BO 6712",
+   "id": "1644",
+   "name": "Духовой шкаф Avalon AVL-BO6711",
    "brand": "AVALON",
-   "url": "https://mediapark.uz/products/view/duhovoy-shkaf-avalon-bo-6712-16966",
-   "price": 6245000,
+   "url": "https://mediapark.uz/products/view/duhovoy-shkaf-avalon-avl-bo6711-1644",
+   "price": 5288000,
    "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/067040d0-18d6-44aa-82af-e5cd9fad8131_1.webp",
+   "image": "https://cdn.mediapark.uz/imgs/45a4c1bf-6591-483b-9eac-e9cdd0ff3950_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -263,6 +274,17 @@
    "price": 6255000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/c8f7737b-f07a-407c-90f6-4a57a5b59961_%D0%94%D1%83%D1%85%D0%BE%D0%B2%D0%BE%D0%B9-%D0%A8%D0%BA%D0%B0%D1%84-Avalon-BO-6713.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "16966",
+   "name": "Духовой Шкаф Avalon BO 6712",
+   "brand": "AVALON",
+   "url": "https://mediapark.uz/products/view/duhovoy-shkaf-avalon-bo-6712-16966",
+   "price": 6245000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/067040d0-18d6-44aa-82af-e5cd9fad8131_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -307,17 +329,6 @@
    "price": 6964000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/198a9344-43a8-42ec-ae54-fb40f25fcdab_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "40939",
-   "name": "Духовой шкаф GOODWELL GWO 81 GSE 04 BG",
-   "brand": "Goodwell",
-   "url": "https://mediapark.uz/products/view/duhovoy-shkaf-goodwell-gwo-81-gse-04-bg-40939",
-   "price": 3540000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/679eae59-9fc0-40bc-93f9-7c3a86635e9e_ChatGPT-Image-17-%D1%81%D0%B5%D0%BD%D1%82.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -428,6 +439,17 @@
    "price": 7692000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/b13a4e30-4a73-4ebe-b51f-be6a2c333370_Artboard-2.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "40939",
+   "name": "Духовой шкаф GOODWELL GWO 81 GSE 04 BG",
+   "brand": "Goodwell",
+   "url": "https://mediapark.uz/products/view/duhovoy-shkaf-goodwell-gwo-81-gse-04-bg-40939",
+   "price": 3540000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/679eae59-9fc0-40bc-93f9-7c3a86635e9e_ChatGPT-Image-17-%D1%81%D0%B5%D0%BD%D1%82.webp",
    "ram_gb": null,
    "storage_gb": null
   }

@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "26239",
@@ -153,6 +153,17 @@
    "price": 1799000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/dcbef70d-6659-4cdc-9959-605e1a3f0e3a_PUH_5405D_(8)-Photoroom.png-Photoroom.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "2262",
+   "name": "Воздухоувлажнитель Polaris PUH 0806Di",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/vozduhouvlazhnitel-polaris-puh-0806di-2262",
+   "price": 1862000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/316fc132-f1a2-4838-85de-6a910c4aab9c_67bd8a52594af28cfb599d5d298a03930d7c6e11d6711b4ba372a04bb2f127b5.jpg.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -340,17 +351,6 @@
    "price": 3720000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/ee2b6372-181e-4d26-9d8a-d4bd52f8164b_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "12201",
-   "name": "Увлажнитель воздуха Tefal HD5222",
-   "brand": "Tefal",
-   "url": "https://mediapark.uz/products/view/uvlazhnitel-vozduha-tefal-hd5222-12201",
-   "price": 159000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/638b4cbe-ef76-4c66-b989-d28b8b200914_Artboard-2.webp",
    "ram_gb": null,
    "storage_gb": null
   },

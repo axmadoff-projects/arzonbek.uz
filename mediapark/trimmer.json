@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "18089",
@@ -586,6 +586,17 @@
    "storage_gb": null
   },
   {
+   "id": "14726",
+   "name": "Машинка для стрижки Philips MG 3740/15",
+   "brand": "PHILIPS",
+   "url": "https://mediapark.uz/products/view/mashinka-dlya-strizhki-philips-mg-3740-15-14726",
+   "price": 989000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/755de5a5-0393-4cbd-b20a-bbc46b21498c_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "2071",
    "name": "Машинка для стрижки волос Polaris PHC 0512RC",
    "brand": "Polaris",
@@ -736,6 +747,17 @@
    "price": 792000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/d30eee04-ba3e-4e16-9559-8836ddcdfe47_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "8184",
+   "name": "Триммер Rowenta TN2310F0",
+   "brand": "Rowenta",
+   "url": "https://mediapark.uz/products/view/trimmer-rowenta-tn2310f0-8184",
+   "price": 666000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/c2ec7922-c857-4704-b950-f5bc46626f8a_3.webp",
    "ram_gb": null,
    "storage_gb": null
   },

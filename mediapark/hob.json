@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "37605",
@@ -69,17 +69,6 @@
    "storage_gb": null
   },
   {
-   "id": "13203",
-   "name": "Варочная панель Goodwell 6323 X",
-   "brand": "Goodwell",
-   "url": "https://mediapark.uz/products/view/varochnaya-panel-goodwell-6323-x-13203",
-   "price": 1790000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/185485c2-f97c-4250-930f-a8dfb679d7a3_test.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "12731",
    "name": "Варочная поверхность Goodwell 9562 BG",
    "brand": "Goodwell",
@@ -102,13 +91,13 @@
    "storage_gb": null
   },
   {
-   "id": "1648",
-   "name": "Газовая варочная панель Avalon AVL-GH460",
-   "brand": "AVALON",
-   "url": "https://mediapark.uz/products/view/gazovaya-varochnaya-panel-avalon-avl-gh460-1648",
-   "price": 1176000,
+   "id": "4496",
+   "name": "Газовая варочная панель Goodwell GWP-6461B",
+   "brand": "Goodwell",
+   "url": "https://mediapark.uz/products/view/gazovaya-varochnaya-panel-goodwell-gwp-6461b-4496",
+   "price": 3217000,
    "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/f344996c-c164-4835-b75f-5ba40c48fb65_mediapark_product1_1300p.webp",
+   "image": "https://cdn.mediapark.uz/imgs/6e84950b-6cdc-4ac8-9fde-be9b74d1408d_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -153,6 +142,17 @@
    "price": 3575000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/2aa12185-521d-4966-bede-cfc4bc3dbaa5_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "31598",
+   "name": "Газовая варочная панель Haier HHX-G64CWLI",
+   "brand": "Haier",
+   "url": "https://mediapark.uz/products/view/gazovaya-varochnaya-panel-haier-hhx-g64cwli-31598",
+   "price": 3683000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/d11614c4-2efb-420e-939c-8cf67a61af55_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -399,13 +399,13 @@
    "storage_gb": null
   },
   {
-   "id": "143",
-   "name": "Газовая варочная панель Bosch PPQ9A6B90",
-   "brand": "BOSCH",
-   "url": "https://mediapark.uz/products/view/gazovaya-varochnaya-panel-bosch-ppq9a6b90-143",
-   "price": 10259000,
+   "id": "28408",
+   "name": "Варочная панель GOODWELL 6462 B",
+   "brand": "Goodwell",
+   "url": "https://mediapark.uz/products/view/varochnaya-panel-goodwell-6462-b-28408",
+   "price": 3097000,
    "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/309c0cba-d98e-4a6a-a0b6-1adcb69f38d6_c4ca4238a0b923820dcc509a6f75849b2022122611312360674Gm6IK51NtH.jpg.webp",
+   "image": "https://cdn.mediapark.uz/imgs/06172e25-49d5-427a-9597-018a1f8f586a_%D0%92%D0%B0%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F-%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D1%8C-GOODWELL-6462-B.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -421,13 +421,13 @@
    "storage_gb": null
   },
   {
-   "id": "28408",
-   "name": "Варочная панель GOODWELL 6462 B",
-   "brand": "Goodwell",
-   "url": "https://mediapark.uz/products/view/varochnaya-panel-goodwell-6462-b-28408",
-   "price": 3097000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/06172e25-49d5-427a-9597-018a1f8f586a_%D0%92%D0%B0%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F-%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D1%8C-GOODWELL-6462-B.webp",
+   "id": "143",
+   "name": "Газовая варочная панель Bosch PPQ9A6B90",
+   "brand": "BOSCH",
+   "url": "https://mediapark.uz/products/view/gazovaya-varochnaya-panel-bosch-ppq9a6b90-143",
+   "price": 10259000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/309c0cba-d98e-4a6a-a0b6-1adcb69f38d6_c4ca4238a0b923820dcc509a6f75849b2022122611312360674Gm6IK51NtH.jpg.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -483,17 +483,6 @@
    "price": 2971000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/0c57f230-41d0-4e0f-a650-7c4033befb7a_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "31598",
-   "name": "Газовая варочная панель Haier HHX-G64CWLI",
-   "brand": "Haier",
-   "url": "https://mediapark.uz/products/view/gazovaya-varochnaya-panel-haier-hhx-g64cwli-31598",
-   "price": 3683000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/d11614c4-2efb-420e-939c-8cf67a61af55_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

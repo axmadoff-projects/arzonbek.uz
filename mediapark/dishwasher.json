@@ -1,7 +1,18 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
+  {
+   "id": "6305",
+   "name": "Посудомоечная машина Samsung DW50R4040BB/WT",
+   "brand": "Samsung",
+   "url": "https://mediapark.uz/products/view/posudomoechnaya-mashina-samsung-dw50r4040bb-wt-6305",
+   "price": 4750000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/c6567c72-ee97-48fb-b3c9-322fe6053666_2.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
   {
    "id": "14005",
    "name": "Посудомоечная машина Samsung DW50R4050FW/WT",

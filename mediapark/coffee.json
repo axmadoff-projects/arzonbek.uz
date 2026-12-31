@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "15300",
@@ -109,6 +109,17 @@
    "price": 13499000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/ea045136-abef-4349-9391-37c4df64dd48.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "23637",
+   "name": "Кофемашина De'Longhi ECAM450.55 S Eletta Explore",
+   "brand": "DeLonghi",
+   "url": "https://mediapark.uz/products/view/kofemashina-delonghi-ecam450-55-s-23637",
+   "price": 12599000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/8a0ec5fe-f8b8-4879-8581-e0b18026bf70_Eletta_ECAM45055S_fronte-fondo-bianco.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -747,6 +758,17 @@
    "price": 13800000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/33940003-76f8-47f3-8651-41c138c02085_Artboard1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "5230",
+   "name": "Кофемашина Krups EA891C10 Evidence",
+   "brand": "KRUPS",
+   "url": "https://mediapark.uz/products/view/kofemashina-krups-ea891c10-evidence-5230",
+   "price": 14306000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/c7d8da59-c4e4-48cc-bed5-43e7c83fd97a_Artboard1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -1451,17 +1473,6 @@
    "price": 2799000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/378f06ea-5a2b-4f11-96e2-2f744d698700_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "64306",
-   "name": "Кофеварка DeLonghi Stilosa EC260.BK",
-   "brand": "DeLonghi",
-   "url": "https://mediapark.uz/products/view/kofevarka-delonghi-stilosa-ec260-bk-64306",
-   "price": 1299000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/eafa3d21-1c3f-44c5-a3e1-ddea534b3aa7_5612938a6bc2771b0e9f36aeccb88a5c0cffcd6e21dda2ae5bccc9f0c3a79096.jpg.webp",
    "ram_gb": null,
    "storage_gb": null
   }

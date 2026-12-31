@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "19377",
@@ -300,17 +300,6 @@
    "storage_gb": null
   },
   {
-   "id": "28909",
-   "name": "Принтер Canon PIXMA G3416",
-   "brand": "Canon",
-   "url": "https://mediapark.uz/products/view/printer-canon-pixma-g3416-28909",
-   "price": 2436000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/f32d646e-15b4-4ada-9326-21e5415b6681_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "24964",
    "name": "МФУ лазерное Canon ImageClass MF3010",
    "brand": "Canon",
@@ -340,6 +329,17 @@
    "price": 22286000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/2319584c-58bb-4d61-a8e5-bd936148f601_Artboard-2.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "24883",
+   "name": "МФУ лазерное Canon i-SENSYS MF465dw",
+   "brand": "Canon",
+   "url": "https://mediapark.uz/products/view/lazernoe-mfu-canon-i-sensys-mf465dw-24883",
+   "price": 7800000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/d55aa0bb-298f-484e-9976-fe7d1052ac4a_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -406,17 +406,6 @@
    "price": 7522000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/8f1382ab-9689-49d4-b4a7-db992f701a58_42f4f57f30eeeb7879136c7c3447b9828a2a7d7c19ac76287885bf9d16442aa8.jpg.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "24883",
-   "name": "МФУ лазерное Canon i-SENSYS MF465dw",
-   "brand": "Canon",
-   "url": "https://mediapark.uz/products/view/lazernoe-mfu-canon-i-sensys-mf465dw-24883",
-   "price": 7800000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/d55aa0bb-298f-484e-9976-fe7d1052ac4a_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -494,6 +483,17 @@
    "price": 3738000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/c6b9ae2e-0ffd-4f54-a3ff-44fe8033fa04_01-front.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "28909",
+   "name": "Принтер Canon PIXMA G3416",
+   "brand": "Canon",
+   "url": "https://mediapark.uz/products/view/printer-canon-pixma-g3416-28909",
+   "price": 2436000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/f32d646e-15b4-4ada-9326-21e5415b6681_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

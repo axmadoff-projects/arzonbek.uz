@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:23+05:00",
  "items": [
   {
    "id": "16817",
@@ -982,6 +982,17 @@
    "storage_gb": null
   },
   {
+   "id": "64611",
+   "name": "Беспроводные наушники Philips TAT1139BK Black",
+   "brand": "PHILIPS",
+   "url": "https://mediapark.uz/products/view/besprovodnye-naushniki-philips-tat1139bk-black-64611",
+   "price": 399000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/42964521-935a-4f96-a2aa-fb1b9b77b9cd_philtt1139bl-packshot-1943.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "30419",
    "name": "Беспроводные наушники Sony WF-C500 White",
    "brand": "SONY",
@@ -1055,17 +1066,6 @@
    "price": 1105000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/6d35631f-b6aa-454c-a916-9916a57edf76_%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-ChatGPT-27-%D0%BE%D0%BA%D1%82.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "62270",
-   "name": "Беспроводные наушники Honor Choice Earbuds Clip Black",
-   "brand": "HONOR",
-   "url": "https://mediapark.uz/products/view/besprovodnye-naushniki-honor-choice-earbuds-clip-black-62270",
-   "price": 1105000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/35458899-34c1-4a0c-b620-f9ff779bfc05_29a87cf17ec3c263c799cc5de2e8030b21baca147ad9879e67477b3c4cef4d30.jpg.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -2023,6 +2023,17 @@
    "price": 150000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/53d81dff-5d52-479d-8787-fcd2b200ff19_4622493f-2fd3-4169-b399-90107e1a73cd.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "62270",
+   "name": "Беспроводные наушники Honor Choice Earbuds Clip Black",
+   "brand": "HONOR",
+   "url": "https://mediapark.uz/products/view/besprovodnye-naushniki-honor-choice-earbuds-clip-black-62270",
+   "price": 1105000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/35458899-34c1-4a0c-b620-f9ff779bfc05_29a87cf17ec3c263c799cc5de2e8030b21baca147ad9879e67477b3c4cef4d30.jpg.webp",
    "ram_gb": null,
    "storage_gb": null
   },

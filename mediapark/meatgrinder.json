@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "3249",
@@ -212,6 +212,28 @@
    "storage_gb": null
   },
   {
+   "id": "10689",
+   "name": "Мясорубка Moulinex ME620132",
+   "brand": "Moulinex",
+   "url": "https://mediapark.uz/products/view/myasorubka-moulinex-me620132-10689",
+   "price": 1499000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/6a35f344-d970-406b-9fb2-f9e47666cf8c_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "10688",
+   "name": "Мясорубка Moulinex ME458139",
+   "brand": "Moulinex",
+   "url": "https://mediapark.uz/products/view/myasorubka-moulinex-me458139-10688",
+   "price": 2209000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/e28c8cf2-3b67-42a4-9b0b-3f3b26de2f84_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "10675",
    "name": "Мясорубка Moulinex ME111032",
    "brand": "Moulinex",
@@ -219,6 +241,17 @@
    "price": 1227000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/5f60fed7-94c0-4499-9245-ef158c496cc0_5d6878cf38e3ba16e2ea73b104f7ba954485f77a184d6d2c2b1f5df62a37acdb.jpg.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "10679",
+   "name": "Мясорубка Moulinex ME112832",
+   "brand": "Moulinex",
+   "url": "https://mediapark.uz/products/view/myasorubka-moulinex-me112832-10679",
+   "price": 2133000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/85b75f3f-b472-48d2-9572-39cbc67d9095_Artboard1-1300.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -274,28 +307,6 @@
    "price": 3684000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/0bb548ce-c5b7-43cf-b1c5-df4c7122e845_Artboard1-1300.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "3499",
-   "name": "Мясорубка Moulinex ME 683832",
-   "brand": "Moulinex",
-   "url": "https://mediapark.uz/products/view/myasorubka-moulinex-me-683832-3499",
-   "price": 2099000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/f13d1733-de40-4893-86de-ccec692f10a2_Artboard1-1300.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "3498",
-   "name": "Мясорубка Moulinex ME 626132",
-   "brand": "Moulinex",
-   "url": "https://mediapark.uz/products/view/myasorubka-moulinex-me-626132-3498",
-   "price": 2908000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/982fe653-3b21-4dd7-9d74-11ba6dd746ef_%D0%9C%D1%8F%D1%81%D0%BE%D1%80%D1%83%D0%B1%D0%BA%D0%B0-Moulinex-ME-626132.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -388,6 +399,28 @@
    "storage_gb": null
   },
   {
+   "id": "3499",
+   "name": "Мясорубка Moulinex ME 683832",
+   "brand": "Moulinex",
+   "url": "https://mediapark.uz/products/view/myasorubka-moulinex-me-683832-3499",
+   "price": 2099000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/f13d1733-de40-4893-86de-ccec692f10a2_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "3307",
+   "name": "Мясорубка Shivaki MG 3750",
+   "brand": "SHIVAKI",
+   "url": "https://mediapark.uz/products/view/myasorubka-shivaki-mg-3750-3307",
+   "price": 1625000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/a54237ad-e70e-40b9-97ad-827585f44646_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "3495",
    "name": "Мясорубка Moulinex ME 106832",
    "brand": "Moulinex",
@@ -472,6 +505,17 @@
    "price": 1029000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/1311c1e9-7d8a-4f0d-94db-96642717aa2d_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-11300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "2372",
+   "name": "Мясорубка Moulinex HV10 ME856D32",
+   "brand": "Moulinex",
+   "url": "https://mediapark.uz/products/view/myasorubka-moulinex-hv10-me856d32-2372",
+   "price": 4999000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/ec5a628d-d28e-4e46-883d-8c8f7120fdfc_Artboard1-1300.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -575,6 +619,17 @@
    "storage_gb": null
   },
   {
+   "id": "3498",
+   "name": "Мясорубка Moulinex ME 626132",
+   "brand": "Moulinex",
+   "url": "https://mediapark.uz/products/view/myasorubka-moulinex-me-626132-3498",
+   "price": 2908000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/982fe653-3b21-4dd7-9d74-11ba6dd746ef_%D0%9C%D1%8F%D1%81%D0%BE%D1%80%D1%83%D0%B1%D0%BA%D0%B0-Moulinex-ME-626132.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "15992",
    "name": "Мясорубка Аксион M642.01",
    "brand": "АКСИОН",
@@ -626,6 +681,17 @@
    "price": 445000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/6b39f12f-dd43-431e-b079-cf3c3e68fb38_Artboard1-1300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "3275",
+   "name": "Мясорубка Shivaki MG 1015",
+   "brand": "SHIVAKI",
+   "url": "https://mediapark.uz/products/view/myasorubka-shivaki-mg-1015-3275",
+   "price": 893000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/d9e915ea-17ca-47dc-a39c-531a168ba155_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

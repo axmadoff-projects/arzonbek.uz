@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-30T02:09:23+05:00",
+ "generated_at": "2026-12-31T02:14:24+05:00",
  "items": [
   {
    "id": "28105",
@@ -21,6 +21,17 @@
    "price": 1252000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/acd638b4-8329-4598-b4f3-8860d0717601_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "3267",
+   "name": "Соковыжималка Artel JMО 614",
+   "brand": "ARTEL",
+   "url": "https://mediapark.uz/products/view/sokovyzhimalka-artel-jmo-614-3267",
+   "price": 1091000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/85e2cafa-ac25-4b44-937a-3eb17234d8e4_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -91,6 +102,17 @@
    "storage_gb": null
   },
   {
+   "id": "3270",
+   "name": "Соковыжималка Artel JM 3408 (8043)",
+   "brand": "ARTEL",
+   "url": "https://mediapark.uz/products/view/sokovyzhimalka-artel-jm-3408-8043-3270",
+   "price": 650000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/a6abb0d9-aa8f-413d-9844-c8dff8fdfaf5_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "12136",
    "name": "Соковыжималка Polaris PSJ 0601",
    "brand": "Polaris",
@@ -109,6 +131,17 @@
    "price": 2699000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/1c1c1344-163f-4ac1-b428-f91d1f2185de_Artboard-11300.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "5208",
+   "name": "Соковыжималка Moulinex ZU420E10",
+   "brand": "Moulinex",
+   "url": "https://mediapark.uz/products/view/sokovyzhimalka-moulinex-zu420e10-5208",
+   "price": 2499000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/a3630724-bad2-43d3-a3c0-af7c75dabceb_370f99a16cd4b10baa68554a61ff37020a6249a0ee6b80f8ce5bca2e9d55e2a2.jpg.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -241,6 +274,17 @@
    "price": 1499000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/47ee0ce3-31a4-4f8c-8f42-f3a976b932df_3d753ce163248c4b979eba7b53c5263af8361cfdbe0c0e5b7cb72af7d3d6f9d9.jpg.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "2080",
+   "name": "Соковыжималка Polaris PEA 1031 Apple",
+   "brand": "Polaris",
+   "url": "https://mediapark.uz/products/view/sokovyzhimalka-polaris-pea-1031-apple-2080",
+   "price": 1577000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/1f1ee71b-7c8a-48d1-8601-2743619df15f_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -527,6 +571,17 @@
    "price": 1799000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/43dd30a0-419a-4126-a5bb-c7b77850fc06_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "15144",
+   "name": "Соковыжималка Kenwood JMP601SI",
+   "brand": "Kenwood",
+   "url": "https://mediapark.uz/products/view/sokovyzhimalka-kenwood-jmp601si-15144",
+   "price": 2499000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/4c9475a9-012e-4210-aa4e-667b21965228_7769050891.webp",
    "ram_gb": null,
    "storage_gb": null
   },
