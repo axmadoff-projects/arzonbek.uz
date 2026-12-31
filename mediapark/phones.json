@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-31T15:00:40+05:00",
+ "generated_at": "2026-12-31T16:00:42+05:00",
  "items": [
   {
    "id": "32417",
@@ -265,17 +265,6 @@
    "image": "https://cdn.mediapark.uz/imgs/37b672dc-8aca-4d76-aea5-4779f0b7e9ba_1.webp",
    "ram_gb": 8,
    "storage_gb": 128
-  },
-  {
-   "id": "34151",
-   "name": "Xiaomi Redmi Note 15 Pro 5G 8/256GB",
-   "brand": "Xiaomi",
-   "url": "https://mediapark.uz/products/view/smartfon-xiaomi-redmi-note-15-pro-5g-8-256-black-34151",
-   "price": 4435000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/9c4e9fd4-9d30-4f7c-b504-dbbc3d6f45a8_1.webp",
-   "ram_gb": 8,
-   "storage_gb": 256
   },
   {
    "id": "34144",
@@ -2267,17 +2256,6 @@
    "image": "https://cdn.mediapark.uz/imgs/e64ef2d8-04ab-4063-acf8-5c1ef8b44e0a_1.webp",
    "ram_gb": 8,
    "storage_gb": 256
-  },
-  {
-   "id": "40529",
-   "name": "Apple iPhone 18 Pro 512GB",
-   "brand": "Apple",
-   "url": "https://mediapark.uz/products/view/smartfon-apple-iphone-18-pro-512gb-silver-40529",
-   "price": 24499000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/adf25b3b-ea6a-4df5-a895-c609552033b7_1.webp",
-   "ram_gb": null,
-   "storage_gb": 512
   },
   {
    "id": "40531",
