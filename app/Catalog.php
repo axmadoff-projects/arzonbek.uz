@@ -120,6 +120,22 @@ final class Catalog
             unset($cat['products'][$from]);
         }
         foreach ($ov['hide'] ?? [] as $k => $on) if ($on) unset($cat['products'][$k]);
+        return self::withoutOverpriced($cat);
+    }
+
+    /**
+     * Some Uzum sellers put a round placeholder price, several times the real one, instead of "sold out".
+     * Such an offer is not shown when other stores sell the model.
+     */
+    private static function withoutOverpriced(array $cat): array
+    {
+        foreach ($cat['products'] ?? [] as $key => $p) {
+            if (!isset($p['offers']['uzum'])) continue;
+            $others = array_column(array_filter(array_diff_key($p['offers'], ['uzum' => 1]), fn($o) => $o['avail']), 'price');
+            if (!$others) continue;
+            sort($others);
+            if ($p['offers']['uzum']['price'] >= 2.5 * $others[intdiv(count($others), 2)]) unset($cat['products'][$key]['offers']['uzum']);
+        }
         return $cat;
     }
 

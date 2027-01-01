@@ -29,7 +29,10 @@ final class Health
                     $others = array_values(array_diff_key($prices, [$s => 1]));
                     sort($others);
                     $mid = $others[intdiv(count($others), 2)];
-                    if ($price * 3 < $mid) $bad[] = ['type' => 'price', 'key' => (string) $key, 'text' => trim(($p['name'] ?? $key)) . ': ' . ($stores[$s]['name'] ?? $s) . " $price сум, в других магазинах около $mid"];
+                    // Either side can be the wrong one, so both stores are named.
+                    if ($price * 3 >= $mid) continue;
+                    $o = (string) array_search($mid, $prices, true);
+                    $bad[] = ['type' => 'price', 'key' => (string) $key, 'text' => trim(($p['name'] ?? $key)) . ': ' . ($stores[$s]['name'] ?? $s) . " $price сум, а " . ($stores[$o]['name'] ?? $o) . " $mid сум"];
                 }
             }
         }

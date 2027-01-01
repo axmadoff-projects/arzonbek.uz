@@ -594,6 +594,8 @@ $hp = fn(array $prices, int $seen) => ['name' => 'N', 'offers' => array_map(fn($
 $hs = ['a' => ['name' => 'A'], 'b' => ['name' => 'B'], 'c' => ['name' => 'C']];
 $r = Health::data(['tv' => ['products' => ['k' => $hp(['a' => 500000, 'b' => 6000000, 'c' => 6500000], 100000)]]], $hs, ['tv' => 40], 100000);
 check(array_column($r['problems'], 'type') === ['section', 'price'] && $r['counts'] === ['tv' => 1], 'check: a shrunk section and an instalment-like price are reported');
+$ov = fn(array $offers) => array_keys(Catalog::overrides(['products' => ['k' => $hp($offers, 1)]], [])['products']['k']['offers']);
+check($ov(['a' => 1699000, 'uzum' => 10000000]) === ['a'] && $ov(['a' => 5000000, 'uzum' => 9000000]) === ['a', 'uzum'] && $ov(['uzum' => 10000000]) === ['uzum'], 'uzum: a placeholder price several times higher is not shown');
 $r = Health::data(['tv' => ['products' => ['k' => $hp(['a' => 5000000, 'b' => 6000000], 100000)]]], $hs, [], 100000 + 11 * 3600);
 check(array_column($r['problems'], 'type') === ['store', 'store'], 'check: quiet stores are reported, a normal price gap is not');
 $r = Health::pages(['/ok', '/500', '/err'], fn($p) => [$p === '/500' ? 500 : 200, $p === '/err' ? '<b>Fatal error</b>' : str_repeat('x', 300)]);
