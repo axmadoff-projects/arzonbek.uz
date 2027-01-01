@@ -4,6 +4,7 @@
         python tools/uzum/update.py ac tv      (только названные)
 Не собравшийся раздел остаётся прежним. Лог: storage/uzum-update.log.
 """
+import ctypes
 import msvcrt
 import os
 import pathlib
@@ -100,6 +101,8 @@ if __name__ == "__main__":
         log("ПРОПУСК: предыдущий сбор ещё идёт")
         sys.exit(0)
     log("СТАРТ")
+    # сбор идёт часами: не даём компьютеру уснуть, пока скрипт работает
+    ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
     try:
         main(wanted)
     except Exception as e:
