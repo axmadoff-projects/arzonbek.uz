@@ -1,6 +1,6 @@
 {
  "shop": "uzum.uz",
- "generated_at": "2027-01-02T00:09:33+05:00",
+ "generated_at": "2027-01-02T02:04:09+05:00",
  "items": [
   {
    "id": "1977941",
@@ -167,7 +167,7 @@
    "seller": {
     "name": "Yandex Factory",
     "rating": 4.8,
-    "reviews": 1561,
+    "reviews": 1562,
     "official": false
    },
    "image": "https://images.uzum.uz/d9m80pa1146g73i1srpg/t_product_540_high.jpg"
@@ -460,6 +460,40 @@
     "official": false
    },
    "image": "https://images.uzum.uz/dbmmaqg71o5c73f2c0f0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13883745",
+   "name": "Shivaki S32PHB100 32\"",
+   "full_name": "Смарт ТВ SHIVAKI S32PHB100 32 дюйма, HD 1366×768, IPS экран, Wi-Fi",
+   "brand": "Shivaki",
+   "url": "https://uzum.uz/ru/product/3704893?skuId=13883745",
+   "price": 1990000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Intershop",
+    "rating": 4.7,
+    "reviews": 198,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc29j2348nfc738f5h20/t_product_540_high.jpg"
+  },
+  {
+   "id": "13883820",
+   "name": "Shivaki NHCH900 32\"",
+   "full_name": "Телевизор Shivaki NHCH900 32 дюйма HD IPS Google Смарт ТВ, Wi-Fi, YouTube, Play Market",
+   "brand": "Shivaki",
+   "url": "https://uzum.uz/ru/product/3704904?skuId=13883820",
+   "price": 1990000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Intershop",
+    "rating": 4.7,
+    "reviews": 198,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc29nac8jgjs73envrc0/t_product_540_high.jpg"
   },
   {
    "id": "14333896",
