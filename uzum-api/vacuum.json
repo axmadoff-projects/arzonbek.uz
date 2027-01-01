@@ -1,0 +1,6109 @@
+{
+ "shop": "uzum.uz",
+ "generated_at": "2027-01-01T23:02:19+05:00",
+ "items": [
+  {
+   "id": "54177",
+   "name": "Bosch BGC21X300",
+   "full_name": "Пылесос Bosch BGC21X300",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/39733?skuId=54177",
+   "price": 1905940,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc96f9k8jgjs73eqdng0/t_product_540_high.jpg"
+  },
+  {
+   "id": "78722",
+   "name": "Pioneer VC460S",
+   "full_name": "Вертикальный пылесос, Pioneer VC460S, Япония",
+   "brand": "Pioneer",
+   "url": "https://uzum.uz/ru/product/55037?skuId=78722",
+   "price": 900000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Dostavkanadom",
+    "rating": 4.5,
+    "reviews": 589,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cfnni77g49devoa8fnmg/t_product_540_high.jpg"
+  },
+  {
+   "id": "156987",
+   "name": "Ardesto RVC-S1300W",
+   "full_name": "Робот-пылесос Ardesto RVC-S1300W",
+   "brand": "Ardesto",
+   "url": "https://uzum.uz/ru/product/106166?skuId=156987",
+   "price": 1299000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Premium Бытовой Техники",
+    "rating": 4.8,
+    "reviews": 70,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cjm9bprk9fqacmkvr190/t_product_540_high.jpg"
+  },
+  {
+   "id": "1923324",
+   "name": "Artel VCB0120",
+   "full_name": "Пылесос Artel VCB0120, 2000 Вт",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/120071?skuId=1923324",
+   "price": 946120,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Artel Brand Shop",
+    "rating": 4.8,
+    "reviews": 11405,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d23ni9b4eu2ublqhl8hg/t_product_540_high.jpg"
+  },
+  {
+   "id": "406424",
+   "name": "Midea MKY18C",
+   "full_name": "Пылесос Midea MKY18C",
+   "brand": "Midea",
+   "url": "https://uzum.uz/ru/product/268061?skuId=406424",
+   "price": 1368000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Technohouse.uz",
+    "rating": 4.7,
+    "reviews": 1746,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc9876p45vvs73dsha2g/t_product_540_high.jpg"
+  },
+  {
+   "id": "627469",
+   "name": "Loretto LVC-1601",
+   "full_name": "Пылесос Loretto LVC-1601, 1600 Вт",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/364038?skuId=627469",
+   "price": 970000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO",
+    "rating": 4.8,
+    "reviews": 1072,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cjpdc0svutv2h2t9uorg/t_product_540_high.jpg"
+  },
+  {
+   "id": "852665",
+   "name": "Avalon AVL-VCC 2248",
+   "full_name": "Пылесос Avalon AVL-VCC 2248",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/452094?skuId=852665",
+   "price": 2015040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cvh9bvlpb7f9qcnjfeb0/t_product_540_high.jpg"
+  },
+  {
+   "id": "853022",
+   "name": "Avalon AVL-VCC2255",
+   "full_name": "Пылесос Avalon AVL-VCC2255",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/452163?skuId=853022",
+   "price": 2207040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d821d5i1146tv06vpqa0/t_product_540_high.jpg"
+  },
+  {
+   "id": "853190",
+   "name": "Avalon AVL-VCC 4135",
+   "full_name": "Пылесос Avalon AVL-VCC 4135",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/452196?skuId=853190",
+   "price": 2375010,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cvh9bgtpb7f9qcnjfe1g/t_product_540_high.jpg"
+  },
+  {
+   "id": "1116289",
+   "name": "BQ VC1606C",
+   "full_name": "Пылесос циклонный BQ VC1606C, мощность 1600 Вт, объем контейнера 3 л, фильтр HEPA H12",
+   "brand": "BQ",
+   "url": "https://uzum.uz/ru/product/509161?skuId=1116289",
+   "price": 1231110,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BQ",
+    "rating": 4.8,
+    "reviews": 9717,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cqq6h3ksslomdvnk196g/t_product_540_high.jpg"
+  },
+  {
+   "id": "1678983",
+   "name": "BQ VCA1000W",
+   "full_name": "Беспроводной вертикальный пылесос BQ VCA1000W, мощность 450 Вт, 2200 мА/ч, 500 мл",
+   "brand": "BQ",
+   "url": "https://uzum.uz/ru/product/691527?skuId=1678983",
+   "price": 2040290,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BQ",
+    "rating": 4.8,
+    "reviews": 9717,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/culicj45j42bjc4dlicg/t_product_540_high.jpg"
+  },
+  {
+   "id": "1659885",
+   "name": "AENO RC2S",
+   "full_name": "РОБОТ-ПЫЛЕСОС AENO RC2S",
+   "brand": "AENO",
+   "url": "https://uzum.uz/ru/product/721480?skuId=1659885",
+   "price": 2999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Фирменный магазин AENO",
+    "rating": 4.8,
+    "reviews": 31,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/ckan09cvutv73otr5ulg/t_product_540_high.jpg"
+  },
+  {
+   "id": "1659881",
+   "name": "AENO RC3S",
+   "full_name": "РОБОТ-ПЫЛЕСОС AENO RC3S",
+   "brand": "AENO",
+   "url": "https://uzum.uz/ru/product/721481?skuId=1659881",
+   "price": 2599000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Фирменный магазин AENO",
+    "rating": 4.8,
+    "reviews": 31,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/ckamvgsvutv73otr5udg/t_product_540_high.jpg"
+  },
+  {
+   "id": "1659434",
+   "name": "AENO RC4S",
+   "full_name": "Робот-пылесос Aeno RC4S",
+   "brand": "AENO",
+   "url": "https://uzum.uz/ru/product/721613?skuId=1659434",
+   "price": 3599000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Фирменный магазин AENO",
+    "rating": 4.8,
+    "reviews": 31,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/ckamhl3k9fq1var6s81g/t_product_540_high.jpg"
+  },
+  {
+   "id": "1648137",
+   "name": "Bosch BGS412000",
+   "full_name": "Пылесос Bosch BGS412000",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/721959?skuId=1648137",
+   "price": 2620350,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc96g4h45vvs73dsgjs0/t_product_540_high.jpg"
+  },
+  {
+   "id": "1648365",
+   "name": "Bosch BWD421PRO",
+   "full_name": "Моющий пылесос Bosch BWD421PRO",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/722012?skuId=1648365",
+   "price": 4276010,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc96gjjf7bnc73ccgblg/t_product_540_high.jpg"
+  },
+  {
+   "id": "1648532",
+   "name": "Bosch BCHF2MX20",
+   "full_name": "Ручной пылесос \"BOSCH\" BCHF2MX20",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/722066?skuId=1648532",
+   "price": 2299000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db2v4im347r1j1ll6crg/t_product_540_high.jpg"
+  },
+  {
+   "id": "1648556",
+   "name": "Bosch BGC05AAA1",
+   "full_name": "Пылесос Bosch BGC05AAA1",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/722072?skuId=1648556",
+   "price": 1686140,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc96f3oncjuc73eh2leg/t_product_540_high.jpg"
+  },
+  {
+   "id": "1650843",
+   "name": "Shivaki VCB4530GRY",
+   "full_name": "Пылесос Shivaki VCB4530GRY, 2000 Вт",
+   "brand": "Shivaki",
+   "url": "https://uzum.uz/ru/product/722574?skuId=1650843",
+   "price": 1245420,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Shivaki Uzbekistan",
+    "rating": 4.8,
+    "reviews": 1543,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cjs6cmsvutvfmkmj80ug/t_product_540_high.jpg"
+  },
+  {
+   "id": "1663631",
+   "name": "Shivaki VCC3507WHT",
+   "full_name": "Пылесос Shivaki VCC3507WHT, 1500 Вт",
+   "brand": "Shivaki",
+   "url": "https://uzum.uz/ru/product/726216?skuId=1663631",
+   "price": 1159290,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Shivaki Uzbekistan",
+    "rating": 4.8,
+    "reviews": 1543,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cjp3vl4vutv2h2t9u350/t_product_540_high.jpg"
+  },
+  {
+   "id": "1703779",
+   "name": "Bosch BWD421PET",
+   "full_name": "Моющий пылесос Bosch BWD421PET",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/736607?skuId=1703779",
+   "price": 4321020,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc96gfjf7bnc73ccgbk0/t_product_540_high.jpg"
+  },
+  {
+   "id": "1771112",
+   "name": "Bosch BGS7PET",
+   "full_name": "Пылесос BOSCH BGS7PET",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/754628?skuId=1771112",
+   "price": 4276450,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db1ls234kamtgrh5g4qg/t_product_540_high.jpg"
+  },
+  {
+   "id": "1771205",
+   "name": "Bosch BGS21POW2",
+   "full_name": "Пылесос Bosch BGS21POW2",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/754700?skuId=1771205",
+   "price": 2406160,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc96fqj48nfc738hisfg/t_product_540_high.jpg"
+  },
+  {
+   "id": "1771236",
+   "name": "Bosch BGS41POW1",
+   "full_name": "Пылесос Bosch BGS41POW1",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/754718?skuId=1771236",
+   "price": 3298580,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc96fv0ncjuc73eh2lpg/t_product_540_high.jpg"
+  },
+  {
+   "id": "1871574",
+   "name": "Haley HY-9903",
+   "full_name": "Пылесос Haley HY-9903",
+   "brand": "Haley",
+   "url": "https://uzum.uz/ru/product/766667?skuId=1871574",
+   "price": 1990000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Haley Distribution",
+    "rating": 4.7,
+    "reviews": 2472,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cl2csr7n7c6qm23hjjog/t_product_540_high.jpg"
+  },
+  {
+   "id": "1864867",
+   "name": "Sharp ECCA1820Z",
+   "full_name": "Пылесос Sharp Ecca1820z, 20 л, 1800 Вт",
+   "brand": "Sharp",
+   "url": "https://uzum.uz/ru/product/779356?skuId=1864867",
+   "price": 1245110,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TCL Ssmart.Online",
+    "rating": 4.6,
+    "reviews": 12769,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/ckro14fn7c6qm23g97qg/t_product_540_high.jpg"
+  },
+  {
+   "id": "1871463",
+   "name": "Haley HY-9901",
+   "full_name": "Пылесос Haley HY-9901, 3000 Вт",
+   "brand": "Haley",
+   "url": "https://uzum.uz/ru/product/781400?skuId=1871463",
+   "price": 1999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Haley Distribution",
+    "rating": 4.7,
+    "reviews": 2472,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cvg42lui4n36ls40e91g/t_product_540_high.jpg"
+  },
+  {
+   "id": "1871460",
+   "name": "Haley HY-1718",
+   "full_name": "Пылесос Haley HY-1718",
+   "brand": "Haley",
+   "url": "https://uzum.uz/ru/product/781404?skuId=1871460",
+   "price": 1999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Haley Distribution",
+    "rating": 4.7,
+    "reviews": 2472,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cl0c9e56sfhgee0k21bg/t_product_540_high.jpg"
+  },
+  {
+   "id": "1910505",
+   "name": "Loretto LVC-2401BL",
+   "full_name": "Пылесос Loretto LVC-2401BL, 2400 Вт",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/789991?skuId=1910505",
+   "price": 1335000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO",
+    "rating": 4.8,
+    "reviews": 1072,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cqvdkb6sbq7g1s99ddjg/t_product_540_high.jpg"
+  },
+  {
+   "id": "1923374",
+   "name": "Artel VCB0316",
+   "full_name": "Пылесос Artel VCB0316, 1600 Вт",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/792965?skuId=1923374",
+   "price": 794530,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Artel Brand Shop",
+    "rating": 4.8,
+    "reviews": 11405,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dauueruhge73o198014g/t_product_540_high.jpg"
+  },
+  {
+   "id": "2017351",
+   "name": "Bosch BGS412234A",
+   "full_name": "Пылесос Bosch BGS412234A",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/816532?skuId=2017351",
+   "price": 3036900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc96gar48nfc738hismg/t_product_540_high.jpg"
+  },
+  {
+   "id": "2017352",
+   "name": "Bosch BGS7POW2",
+   "full_name": "Пылесос Bosch BGS7POW2",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/816533?skuId=2017352",
+   "price": 4231900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc96ff945vvs73dsgjg0/t_product_540_high.jpg"
+  },
+  {
+   "id": "2269454",
+   "name": "Ferre VC-1108C",
+   "full_name": "Пылесос Ferre VC-1108C, с HEPA - фильтром, мощность всасывания 450 Вт",
+   "brand": "Ferre",
+   "url": "https://uzum.uz/ru/product/875167?skuId=2269454",
+   "price": 593010,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ferre Uzbekistan",
+    "rating": 4.7,
+    "reviews": 6815,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da2r1lq1146g73i86v70/t_product_540_high.jpg"
+  },
+  {
+   "id": "2300700",
+   "name": "Ferre VC-1201",
+   "full_name": "Пылесос Ferre VC-1201, мощность 2000 Вт, автосматывание шнура, HEPA фильтр",
+   "brand": "Ferre",
+   "url": "https://uzum.uz/ru/product/875190?skuId=2300700",
+   "price": 710390,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ferre Uzbekistan",
+    "rating": 4.7,
+    "reviews": 6815,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da3fvjs9g1kicsgf3kbg/t_product_540_high.jpg"
+  },
+  {
+   "id": "2490586",
+   "name": "Medeo 70A",
+   "full_name": "Вертикальный пылесос Medeo-70A",
+   "brand": "Medeo",
+   "url": "https://uzum.uz/ru/product/925735?skuId=2490586",
+   "price": 9069000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Medeo store",
+    "rating": 4.8,
+    "reviews": 1918,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cslg0or4nkdv7h9jhii0/t_product_540_high.jpg"
+  },
+  {
+   "id": "2554783",
+   "name": "Samsung VC18M3125VB/UZ",
+   "full_name": "Пылесос Samsung VC18M3125VB/UZ",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/940494?skuId=2554783",
+   "price": 1969000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cnkpac4u2hhlb05h17qg/t_product_540_high.jpg"
+  },
+  {
+   "id": "2554758",
+   "name": "Samsung VCC8816V36/UZ",
+   "full_name": "Пылесос Samsung VCC8816V36/UZ",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/940558?skuId=2554758",
+   "price": 2509000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cnjjfsg4idugcqegbe70/t_product_540_high.jpg"
+  },
+  {
+   "id": "2584843",
+   "name": "Samsung VCC8824H35/UZ",
+   "full_name": "Пылесос Samsung VCC8824H35/UZ",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/947870?skuId=2584843",
+   "price": 2629000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cnkp9dtbl7rtgkb9b9gg/t_product_540_high.jpg"
+  },
+  {
+   "id": "2635090",
+   "name": "Samsung VC18M31C5HG/UZ",
+   "full_name": "Пылесос Samsung VC18M31C5HG/UZ",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/958101?skuId=2635090",
+   "price": 2130240,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/co0oq76pom4ma10qsth0/t_product_540_high.jpg"
+  },
+  {
+   "id": "2687792",
+   "name": "Bench BD-K2120PG",
+   "full_name": "Пылесос барабанный Bench BD-K2120PG, 2000 Вт, 21 л, для сухой уборки",
+   "brand": "Bench",
+   "url": "https://uzum.uz/ru/product/969843?skuId=2687792",
+   "price": 719100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bench Uzbekistan",
+    "rating": 4.8,
+    "reviews": 4146,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbng0c871o5c73f2l9tg/t_product_540_high.jpg"
+  },
+  {
+   "id": "2884899",
+   "name": "IDEAL VC-2000",
+   "full_name": "Пылесоc Ideal VC-2000, 2000 Вт, Hepa фильтр, 8 м",
+   "brand": "IDEAL",
+   "url": "https://uzum.uz/ru/product/1003418?skuId=2884899",
+   "price": 829000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ideal Electro Lux",
+    "rating": 4.8,
+    "reviews": 5549,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d6b9hn1e6ph7gqpj8a3g/t_product_540_high.jpg"
+  },
+  {
+   "id": "3145519",
+   "name": "BQ VC1809C",
+   "full_name": "Пылесос циклонный BQ VC1809C, 1800 Вт, объем 2.5 л, мощность всасывания, 380 Вт",
+   "brand": "BQ",
+   "url": "https://uzum.uz/ru/product/1026127?skuId=3145519",
+   "price": 911900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Технномир",
+    "rating": 4.8,
+    "reviews": 286,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1ifv2eojia34bc04ss0/t_product_540_high.jpg"
+  },
+  {
+   "id": "3145440",
+   "name": "BQ VC2208MC",
+   "full_name": "Пылесос циклонный BQ VC2208MC, мощность 2200 Вт, объем 4 л, мощность всасывания 450 Вт",
+   "brand": "BQ",
+   "url": "https://uzum.uz/ru/product/1026134?skuId=3145440",
+   "price": 977900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Технномир",
+    "rating": 4.8,
+    "reviews": 286,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cp3f05s0u44tu6dpuu90/t_product_540_high.jpg"
+  },
+  {
+   "id": "5476210",
+   "name": "BQ VCA1000W",
+   "full_name": "Беспроводной вертикальный пылесос BQ VCA1000W, мощность 450 Вт, 2200 мА/ч, 500 мл",
+   "brand": "BQ",
+   "url": "https://uzum.uz/ru/product/1076527?skuId=5476210",
+   "price": 2003900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Технномир",
+    "rating": 4.8,
+    "reviews": 286,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cvn5cgtpb7fbmqmm64fg/t_product_540_high.jpg"
+  },
+  {
+   "id": "3294267",
+   "name": "Samsung VC18K5150HP/UZ",
+   "full_name": "Пылесос Samsung VC18K5150HP/UZ 1800 Вт, уборка: сухая, контейнер, 2 л",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1086497?skuId=3294267",
+   "price": 1968000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Samsung Electronics Uzbekistan",
+    "rating": 4.8,
+    "reviews": 2720,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da04id21146g73i6ui60/t_product_540_high.jpg"
+  },
+  {
+   "id": "3654843",
+   "name": "Blackton VC1808C",
+   "full_name": "Пылесос Blackton Bt VC1808C, циклон мощный 1800Вт, контейнер 3 л",
+   "brand": "Blackton",
+   "url": "https://uzum.uz/ru/product/1106905?skuId=3654843",
+   "price": 710900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Blackton",
+    "rating": 4.8,
+    "reviews": 1879,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cu8u3v45j42bjc49shcg/t_product_540_high.jpg"
+  },
+  {
+   "id": "3429322",
+   "name": "Samsung VC20M2520JP",
+   "full_name": "Пылесос Samsung VC20M2520JP, мощный, с контейнером и мешком",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1127428?skuId=3429322",
+   "price": 3000000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Extra Electronics",
+    "rating": 4.8,
+    "reviews": 1538,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/damghbnvj3hq80c2ne2g/t_product_540_high.jpg"
+  },
+  {
+   "id": "3506798",
+   "name": "Bosch BGS7RCL",
+   "full_name": "Пылесос Bosch BGS7RCL",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/1147699?skuId=3506798",
+   "price": 3074930,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc96flr48nfc738hiscg/t_product_540_high.jpg"
+  },
+  {
+   "id": "3566253",
+   "name": "BQ VC1810C",
+   "full_name": "Пылесос циклонный BQ VC1810C, мощность 1800 Вт, объем 2.5 л, мощность всасывания 380 Вт",
+   "brand": "BQ",
+   "url": "https://uzum.uz/ru/product/1162489?skuId=3566253",
+   "price": 939900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Технномир",
+    "rating": 4.8,
+    "reviews": 286,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d24vbi34eu2ndi3qlj80/t_product_540_high.jpg"
+  },
+  {
+   "id": "3679337",
+   "name": "Haley HY-917",
+   "full_name": "Пылесос Haley HY-917, автоматическое протягивание кабеля, мощность 2000Вт",
+   "brand": "Haley",
+   "url": "https://uzum.uz/ru/product/1188840?skuId=3679337",
+   "price": 999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "OU7_Electro_City",
+    "rating": 4.7,
+    "reviews": 3065,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cqveb4usbq7g1s99dmkg/t_product_540_high.jpg"
+  },
+  {
+   "id": "3779736",
+   "name": "Loretto LVC-2404",
+   "full_name": "Пылесос LORETTO LVC-2404, Мешочный пылесос",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/1211778?skuId=3779736",
+   "price": 1390000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO",
+    "rating": 4.8,
+    "reviews": 1072,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cr6q6tdbnta1ogm7etmg/t_product_540_high.jpg"
+  },
+  {
+   "id": "3876637",
+   "name": "WellStars AC-1107",
+   "full_name": "Пылесос с контейнером WellStars AC-1107 2.5 л, 500 Вт. Фильтр Meco, радиус 9 м",
+   "brand": "WellStars",
+   "url": "https://uzum.uz/ru/product/1235053?skuId=3876637",
+   "price": 949000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TCL Ssmart.Online",
+    "rating": 4.6,
+    "reviews": 12769,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/crklqepbjcvd8a77446g/t_product_540_high.jpg"
+  },
+  {
+   "id": "3876697",
+   "name": "WellStars T-20",
+   "full_name": "Пылесос WellStars T-20 3 в 1, для сухой, влажной уборки и выдува, радиус до 150 кв",
+   "brand": "WellStars",
+   "url": "https://uzum.uz/ru/product/1235069?skuId=3876697",
+   "price": 899000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TCL Ssmart.Online",
+    "rating": 4.6,
+    "reviews": 12769,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cro0mduvip07shn5m140/t_product_540_high.jpg"
+  },
+  {
+   "id": "3973997",
+   "name": "Bench BVC-M22B32DB",
+   "full_name": "Пылесос Bench BVC-M22B32DB, 2200 Вт, 320 Вт, 6 л, HEPA, с мешком",
+   "brand": "Bench",
+   "url": "https://uzum.uz/ru/product/1241415?skuId=3973997",
+   "price": 809000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bench Uzbekistan",
+    "rating": 4.8,
+    "reviews": 4146,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbnfao1i8djc738v9080/t_product_540_high.jpg"
+  },
+  {
+   "id": "3973998",
+   "name": "Bench BVC-M22B35GR",
+   "full_name": "Пылесос Bench BVC-M22B35GR, 2200 Вт, 6 л, мощное всасывание, сухая уборка",
+   "brand": "Bench",
+   "url": "https://uzum.uz/ru/product/1257872?skuId=3973998",
+   "price": 1199000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bench Uzbekistan",
+    "rating": 4.8,
+    "reviews": 4146,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbi8pt5junjc73cfmsag/t_product_540_high.jpg"
+  },
+  {
+   "id": "4265014",
+   "name": "BQ VC0801H",
+   "full_name": "Беспроводной пылесос BQ VC0801H,вертикальный пылесос,40мин работы,мощность всасывания 50Вт",
+   "brand": "BQ",
+   "url": "https://uzum.uz/ru/product/1271203?skuId=4265014",
+   "price": 1295910,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BQ",
+    "rating": 4.8,
+    "reviews": 9717,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cslji8tpq3ghb2qn5rm0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4264863",
+   "name": "BQ VC1002H",
+   "full_name": "Беспроводной пылесос, BQ VC1002H, вертикальный, 35 мин работы, мощность всасывания 45Вт",
+   "brand": "BQ",
+   "url": "https://uzum.uz/ru/product/1271208?skuId=4264863",
+   "price": 1259900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BQ",
+    "rating": 4.8,
+    "reviews": 9717,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/ctd5nkniub3d1eolq8gg/t_product_540_high.jpg"
+  },
+  {
+   "id": "4487564",
+   "name": "BQ VCA1003W",
+   "full_name": "Беспроводной моющий пылесос, пылесос для пола BQ VCA1003W, вертикальный пылесос, 150 Вт",
+   "brand": "BQ",
+   "url": "https://uzum.uz/ru/product/1329368?skuId=4487564",
+   "price": 1979900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BQ",
+    "rating": 4.8,
+    "reviews": 9717,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cuktvnc5j42bjc4dfpsg/t_product_540_high.jpg"
+  },
+  {
+   "id": "4375536",
+   "name": "Tefal TW2943EA",
+   "full_name": "Пылесос Tefal Swift Power Cyclonic Facelift TW2943EA, циклонный, с контейнером для пыли",
+   "brand": "Tefal",
+   "url": "https://uzum.uz/ru/product/1354901?skuId=4375536",
+   "price": 1631040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Tefal официальный магазин",
+    "rating": 4.8,
+    "reviews": 1963,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dchoknb48nfc73aujbc0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4375721",
+   "name": "Tefal TY99A8WO",
+   "full_name": "Беспроводной пылесос Tefal X-Force Flex 14.60 Animal Care TY99A8WO",
+   "brand": "Tefal",
+   "url": "https://uzum.uz/ru/product/1354906?skuId=4375721",
+   "price": 6499000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Tefal официальный магазин",
+    "rating": 4.8,
+    "reviews": 1963,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dchoofb48nfc73aujdd0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4377129",
+   "name": "Tefal TW2925EA",
+   "full_name": "Пылесос Tefal Swift Power Cyclonic TW2925EA, циклонный, с контейнером для пыли",
+   "brand": "Tefal",
+   "url": "https://uzum.uz/ru/product/1354933?skuId=4377129",
+   "price": 1899000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Tefal официальный магазин",
+    "rating": 4.8,
+    "reviews": 1963,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dchokd5gksqs73dln8o0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4377146",
+   "name": "Tefal TW7941EA",
+   "full_name": "Пылесос Tefal Silence Force Cyclonic Effitech TW7941EA, с контейнером, тихий",
+   "brand": "Tefal",
+   "url": "https://uzum.uz/ru/product/1354934?skuId=4377146",
+   "price": 4999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Tefal официальный магазин",
+    "rating": 4.8,
+    "reviews": 1963,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcholc5gksqs73dln96g/t_product_540_high.jpg"
+  },
+  {
+   "id": "4377337",
+   "name": "Tefal TW7976EA",
+   "full_name": "Пылесос Tefal Silence Force Cyclonic Effitech TW7976EA, с контейнером, тихий",
+   "brand": "Tefal",
+   "url": "https://uzum.uz/ru/product/1354945?skuId=4377337",
+   "price": 5999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Tefal официальный магазин",
+    "rating": 4.8,
+    "reviews": 1963,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcholltgksqs73dln9fg/t_product_540_high.jpg"
+  },
+  {
+   "id": "4377421",
+   "name": "Tefal TY99C0WO",
+   "full_name": "Беспроводной пылесос Tefal X-Force Flex 14.60 Aqua TY99C0WO",
+   "brand": "Tefal",
+   "url": "https://uzum.uz/ru/product/1354950?skuId=4377421",
+   "price": 6699000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Tefal официальный магазин",
+    "rating": 4.8,
+    "reviews": 1963,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dchooqfe6lnc73ba2rl0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4377589",
+   "name": "Tefal TW2913EA",
+   "full_name": "Пылесос Tefal Swift Power Cyclonic TW2913EA, циклонный, с контейнером для пыли",
+   "brand": "Tefal",
+   "url": "https://uzum.uz/ru/product/1354959?skuId=4377589",
+   "price": 1699000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Tefal официальный магазин",
+    "rating": 4.8,
+    "reviews": 1963,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dchojns2pdmc73f7h2jg/t_product_540_high.jpg"
+  },
+  {
+   "id": "4377877",
+   "name": "Tefal TW2922EA",
+   "full_name": "Пылесос Tefal Swift Power Cyclonic TW2922EA, циклонный, с контейнером для пыли",
+   "brand": "Tefal",
+   "url": "https://uzum.uz/ru/product/1354989?skuId=4377877",
+   "price": 1799000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Tefal официальный магазин",
+    "rating": 4.8,
+    "reviews": 1963,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dchok2b48nfc73aujb1g/t_product_540_high.jpg"
+  },
+  {
+   "id": "4409042",
+   "name": "Tefal TY98A9WO",
+   "full_name": "Беспроводной пылесос Tefal X-Force Flex 12.60 Animal Auto TY98A9WO",
+   "brand": "Tefal",
+   "url": "https://uzum.uz/ru/product/1364488?skuId=4409042",
+   "price": 5399000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Tefal официальный магазин",
+    "rating": 4.8,
+    "reviews": 1963,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dchonab48nfc73aujclg/t_product_540_high.jpg"
+  },
+  {
+   "id": "4410488",
+   "name": "Tefal TY2038WO",
+   "full_name": "Беспроводной пылесос Tefal X-Force Flex 9.60 Allergy TY2038WO",
+   "brand": "Tefal",
+   "url": "https://uzum.uz/ru/product/1364659?skuId=4410488",
+   "price": 3399000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Tefal официальный магазин",
+    "rating": 4.8,
+    "reviews": 1963,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dchoqr7e6lnc73ba2sh0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4413528",
+   "name": "Tefal TW1931RH",
+   "full_name": "Пылесос Tefal Cyclonic Power TW1931RH, циклонный, с контейнером для пыли",
+   "brand": "Tefal",
+   "url": "https://uzum.uz/ru/product/1365371?skuId=4413528",
+   "price": 1899000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Tefal официальный магазин",
+    "rating": 4.8,
+    "reviews": 1963,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dckfquj48nfc73aviaf0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4413692",
+   "name": "Samsung VCC5630X32/UZ",
+   "full_name": "Пылесос Samsung VCC5630X32/UZ 1600/360 Вт, уборка: сухая, мешок, 3.5 л",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1365423?skuId=4413692",
+   "price": 1055120,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Samsung Electronics Uzbekistan",
+    "rating": 4.8,
+    "reviews": 2720,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dapq80ih5m4nem28nbk0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4413876",
+   "name": "Tefal RG8577WH",
+   "full_name": "Робот-пылесос Tefal X-plorer Serie 75 S RG8577WH",
+   "brand": "Tefal",
+   "url": "https://uzum.uz/ru/product/1365477?skuId=4413876",
+   "price": 5899000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Tefal официальный магазин",
+    "rating": 4.8,
+    "reviews": 1963,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dch7gek8jgjs73et8nlg/t_product_540_high.jpg"
+  },
+  {
+   "id": "4417903",
+   "name": "Karcher V-19/6/20",
+   "full_name": "Karcher WD 3 V-19/6/20 1.628-123.0 – мощный хозяйственный пылесос с баком 19 л",
+   "brand": "Karcher",
+   "url": "https://uzum.uz/ru/product/1366626?skuId=4417903",
+   "price": 2114640,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "KARCHER",
+    "rating": 4.8,
+    "reviews": 2017,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cui6grk5j42bjc4clg1g/t_product_540_high.jpg"
+  },
+  {
+   "id": "4453569",
+   "name": "Karcher V-12/2/18",
+   "full_name": "Karcher KWD 1 W V-12/2/18 1.628-401.0 – хозяйственный пылесос для сухой и влажной уборки",
+   "brand": "Karcher",
+   "url": "https://uzum.uz/ru/product/1378771?skuId=4453569",
+   "price": 1126390,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "KARCHER",
+    "rating": 4.8,
+    "reviews": 2017,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cuc8ottht56ksubg2210/t_product_540_high.jpg"
+  },
+  {
+   "id": "4461152",
+   "name": "Avalon AVL-VCC 2040",
+   "full_name": "Пылесос AVALON AVL-VCC 2040",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/1380989?skuId=4461152",
+   "price": 1439040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ArtPremium",
+    "rating": 4.8,
+    "reviews": 7472,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1sg2g7iub3cuo9coi00/t_product_540_high.jpg"
+  },
+  {
+   "id": "4461409",
+   "name": "Artel VCB0316",
+   "full_name": "Пылесос ARTEL VCB0316, 1600 Вт",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/1381046?skuId=4461409",
+   "price": 771470,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ArtPremium",
+    "rating": 4.8,
+    "reviews": 7472,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1subrr4eu2jc8ghc9t0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4484670",
+   "name": "Artel VCC 0220",
+   "full_name": "Пылесос Artel VCC 0220",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/1387329?skuId=4484670",
+   "price": 1143120,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ArtPremium",
+    "rating": 4.8,
+    "reviews": 7472,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1sunf34eu2jc8ghce10/t_product_540_high.jpg"
+  },
+  {
+   "id": "4489358",
+   "name": "Karcher V-12/4/18/C",
+   "full_name": "Karcher WD 2 Plus V-12/4/18/C 1.628-009.0 – мощный пылесос с патронным фильтром 12 л",
+   "brand": "Karcher",
+   "url": "https://uzum.uz/ru/product/1388548?skuId=4489358",
+   "price": 1376990,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "KARCHER",
+    "rating": 4.8,
+    "reviews": 2017,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cuc8rv5ht56ksubg23jg/t_product_540_high.jpg"
+  },
+  {
+   "id": "4491920",
+   "name": "Samsung VCC5640X3R/UZ",
+   "full_name": "Пылесос Samsung VCC5640X3R/UZ 1600/360 Вт, уборка: сухая, мешок, 3.5 л",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1389396?skuId=4491920",
+   "price": 1499000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Samsung Electronics Uzbekistan",
+    "rating": 4.8,
+    "reviews": 2720,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dal8gcnvj3hq80c1v270/t_product_540_high.jpg"
+  },
+  {
+   "id": "4491937",
+   "name": "Samsung VCC5660X3K/UZ",
+   "full_name": "Пылесос Samsung VCC5660X3K/UZ 1600/350 Вт, уборка: сухая, мешок, 3.5 литр",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1389403?skuId=4491937",
+   "price": 1549000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Samsung Electronics Uzbekistan",
+    "rating": 4.8,
+    "reviews": 2720,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dal8e0fvj3hq80c1uuq0/t_product_540_high.jpg"
+  },
+  {
+   "id": "8511426",
+   "name": "Karcher V-17/4/20",
+   "full_name": "Пылесос для сухой и влажной уборки Karcher WD 3 V-17/4/20 EU 1.628-130.0",
+   "brand": "Karcher",
+   "url": "https://uzum.uz/ru/product/2372582?skuId=8511426",
+   "price": 1749300,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "KARCHER",
+    "rating": 4.8,
+    "reviews": 2017,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d67buu575tf1bsrors8g/t_product_540_high.jpg"
+  },
+  {
+   "id": "4498460",
+   "name": "LG VC5420NHTR",
+   "full_name": "Пылесос LG VC5420NHTR",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1391054?skuId=4498460",
+   "price": 1993000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d6tqmfi1146ojv97mrag/t_product_540_high.jpg"
+  },
+  {
+   "id": "4498530",
+   "name": "LG VC73189NHTB",
+   "full_name": "Пылесос LG VC73189NHTB ",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1391087?skuId=4498530",
+   "price": 1799100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d6tqpebsv8vlb6mhku20/t_product_540_high.jpg"
+  },
+  {
+   "id": "4562981",
+   "name": "LG VK69662N",
+   "full_name": "Пылесос LG VK69662N",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1407520?skuId=4562981",
+   "price": 1195920,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cte00h6i4n32oio3ugl0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4588960",
+   "name": "Samsung VC20M253BWR/UZ",
+   "full_name": "Пылесос Samsung VC20M253BWR/UZ",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1414530?skuId=4588960",
+   "price": 1439000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/ctgh0g5pb7faledbs3k0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4702266",
+   "name": "Artel B2700",
+   "full_name": "Пылесос Artel B2700, 1800 Вт",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/1445626?skuId=4702266",
+   "price": 1554000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Artel Brand Shop",
+    "rating": 4.8,
+    "reviews": 11405,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dauuohj4kamtgrh4ksp0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4728379",
+   "name": "Samsung VC18K5170HG",
+   "full_name": "Пылесос Samsung VC18K5170HG, 1800/370 Вт, уборка, сухая, контейнер, 2 л",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1452055?skuId=4728379",
+   "price": 2419000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Samsung Electronics Uzbekistan",
+    "rating": 4.8,
+    "reviews": 2720,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da05i249g1ku9j5tgspg/t_product_540_high.jpg"
+  },
+  {
+   "id": "4760893",
+   "name": "Loretto LVC-1801",
+   "full_name": "Пылесос LORETTO LVC-1801, вертикальный 1800W, ручной, с контейнером",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/1460442?skuId=4760893",
+   "price": 1330000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO",
+    "rating": 4.8,
+    "reviews": 1072,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cu1ovvmi4n324lr3nck0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4790136",
+   "name": "IDEAL VC-2010",
+   "full_name": "Пылесоc Ideal VC-2010, 2200 Вт, Hepa фильтр, 8 м",
+   "brand": "IDEAL",
+   "url": "https://uzum.uz/ru/product/1468122?skuId=4790136",
+   "price": 746100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ideal Electro Lux",
+    "rating": 4.8,
+    "reviews": 5549,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9ssm1a1146g73i5cikg/t_product_540_high.jpg"
+  },
+  {
+   "id": "4800029",
+   "name": "Ferre HVC 8213",
+   "full_name": "Вертикальный пылесос Ferre HVC 8213, 600 Вт, 0.8 л",
+   "brand": "Ferre",
+   "url": "https://uzum.uz/ru/product/1470745?skuId=4800029",
+   "price": 316790,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ferre Uzbekistan",
+    "rating": 4.7,
+    "reviews": 6815,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cu70mddht56ksubeerh0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4858139",
+   "name": "Samsung VCC5356C3C/UZ",
+   "full_name": "Пылесос Samsung VCC5356C3C/UZ 1800/440Вт  уборка: сухая, мешок, 2.4 литр",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1485807?skuId=4858139",
+   "price": 1349100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Samsung Electronics Uzbekistan",
+    "rating": 4.8,
+    "reviews": 2720,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dal808fvj3hq80c1ug10/t_product_540_high.jpg"
+  },
+  {
+   "id": "4939196",
+   "name": "Avalon AVL-VCB 2250B",
+   "full_name": "Пылесос Avalon AVL-VCB 2250B",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/1493760?skuId=4939196",
+   "price": 1409060,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cuc6skk5j42bjc4asma0/t_product_540_high.jpg"
+  },
+  {
+   "id": "5027407",
+   "name": "Samsung VC20M255BWB",
+   "full_name": "Пылесос Samsung VC20M255BWB/UZ",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1531779?skuId=5027407",
+   "price": 1424610,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cumvldtht56sc95eln0g/t_product_540_high.jpg"
+  },
+  {
+   "id": "6588084",
+   "name": "Polaris PVCR 4250",
+   "full_name": "Робот-пылесос POLARIS PVCR 4250 WIFI IQ Home, Черный",
+   "brand": "Polaris",
+   "url": "https://uzum.uz/ru/product/1875690?skuId=6588084",
+   "price": 4454100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Фирменный магазин POLARIS",
+    "rating": 4.8,
+    "reviews": 543,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d3f8pdlr1spn6sl2sfs0/t_product_540_high.jpg"
+  },
+  {
+   "id": "5187641",
+   "name": "BQ VCA0103H",
+   "full_name": "Беспроводной пылесос BQ VCA0103H 2 в 1, фильтр HEPA H11 Anti-allergy, до 30 минут работы",
+   "brand": "BQ",
+   "url": "https://uzum.uz/ru/product/1564708?skuId=5187641",
+   "price": 1247300,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BQ",
+    "rating": 4.8,
+    "reviews": 9717,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbul8p0ncjuc73ed99m0/t_product_540_high.jpg"
+  },
+  {
+   "id": "5187654",
+   "name": "BQ VCA1004W",
+   "full_name": "Беспроводной моющий пылесос BQ VCA1004W 2 в 1, HEPA H10 Anti-allergy фильтр, гибкий корпус",
+   "brand": "BQ",
+   "url": "https://uzum.uz/ru/product/1564719?skuId=5187654",
+   "price": 1529100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BQ",
+    "rating": 4.8,
+    "reviews": 9717,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cv9sogjvgbkm5ehjrvk0/t_product_540_high.jpg"
+  },
+  {
+   "id": "5282282",
+   "name": "SSMART GLC3805H",
+   "full_name": "Пылесос Ssmart GLC3805H, 2.1 литр, 1700Вт",
+   "brand": "SSMART",
+   "url": "https://uzum.uz/ru/product/1593970?skuId=5282282",
+   "price": 899000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "JVC",
+    "rating": 4.8,
+    "reviews": 1005,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cv96v6ui4n36ls3uhi6g/t_product_540_high.jpg"
+  },
+  {
+   "id": "5455133",
+   "name": "Blackton VC1403C",
+   "full_name": "Пылесос Blackton Bt VC1403C",
+   "brand": "Blackton",
+   "url": "https://uzum.uz/ru/product/1631316?skuId=5455133",
+   "price": 626900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Технномир",
+    "rating": 4.8,
+    "reviews": 286,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cvlsht5pb7f8td1j6i60/t_product_540_high.jpg"
+  },
+  {
+   "id": "5474437",
+   "name": "Artel VCB 0316E",
+   "full_name": "Пылесос ARTEL VCB 0316E",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/1635163?skuId=5474437",
+   "price": 890000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ArtHumayroPremum",
+    "rating": 4.8,
+    "reviews": 1262,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d0d00qj3uvph509svms0/t_product_540_high.jpg"
+  },
+  {
+   "id": "5476133",
+   "name": "BQ VC0801H",
+   "full_name": "Беспроводной пылесос BQ VC0801H, вертикальный, 40мин работы, мощность всасывания 50 Вт",
+   "brand": "BQ",
+   "url": "https://uzum.uz/ru/product/1635426?skuId=5476133",
+   "price": 1186900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Технномир",
+    "rating": 4.8,
+    "reviews": 286,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cvn54eei4n37npamrf30/t_product_540_high.jpg"
+  },
+  {
+   "id": "5476191",
+   "name": "BQ VCA0103H",
+   "full_name": "Беспроводной пылесос BQ VCA0103H 2 в 1,фильтр  HEPA H11 Anti-allergy, до 30 минут работы",
+   "brand": "BQ",
+   "url": "https://uzum.uz/ru/product/1635450?skuId=5476191",
+   "price": 1528900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Технномир",
+    "rating": 4.8,
+    "reviews": 286,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cvn5b347fd1p445qvs80/t_product_540_high.jpg"
+  },
+  {
+   "id": "5493134",
+   "name": "Avalon VCC-2040",
+   "full_name": "Пылесос Avalon AVL VCC-2040",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/1638917?skuId=5493134",
+   "price": 1615000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ArtHumayroPremum",
+    "rating": 4.8,
+    "reviews": 1262,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d0d13m27s4fo7mq82ve0/t_product_540_high.jpg"
+  },
+  {
+   "id": "5648213",
+   "name": "Karcher V-15/4/18",
+   "full_name": "Karcher WD 2 Plus S V-15/4/18 хозяйственный пылесос для сухой и влажной уборки 1.628-050.0",
+   "brand": "Karcher",
+   "url": "https://uzum.uz/ru/product/1667681?skuId=5648213",
+   "price": 1606490,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "KARCHER",
+    "rating": 4.8,
+    "reviews": 2017,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d031u86i4n37npapimp0/t_product_540_high.jpg"
+  },
+  {
+   "id": "5892506",
+   "name": "Tefal TW1923RH",
+   "full_name": "Пылесос Tefal Cyclonic Power TW1923RH, циклонный, с контейнером для пыли",
+   "brand": "Tefal",
+   "url": "https://uzum.uz/ru/product/1719582?skuId=5892506",
+   "price": 1899000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Tefal официальный магазин",
+    "rating": 4.8,
+    "reviews": 1963,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dchoj8fe6lnc73ba2oog/t_product_540_high.jpg"
+  },
+  {
+   "id": "6015283",
+   "name": "Polaris PVC 2004RI",
+   "full_name": "Пылесос  PVC 2004RI Polaris",
+   "brand": "Polaris",
+   "url": "https://uzum.uz/ru/product/1747476?skuId=6015283",
+   "price": 2495040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Официальный магазин POLARIS",
+    "rating": 4.8,
+    "reviews": 2295,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d4fb8muj76ooegrm0rpg/t_product_540_high.jpg"
+  },
+  {
+   "id": "6013648",
+   "name": "Polaris PVCS 1102",
+   "full_name": "Пылесос портативный PVCS 1102 HandStickPRO+ Black Черный POLARIS CN",
+   "brand": "Polaris",
+   "url": "https://uzum.uz/ru/product/1747483?skuId=6013648",
+   "price": 3599000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Официальный магазин POLARIS",
+    "rating": 4.8,
+    "reviews": 2295,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d291cb34eu2ndi3rnom0/t_product_540_high.jpg"
+  },
+  {
+   "id": "7632204",
+   "name": "Polaris PVC 2211",
+   "full_name": "Пылесос  PVC 2211 Белый Polaris",
+   "brand": "Polaris",
+   "url": "https://uzum.uz/ru/product/1747491?skuId=7632204",
+   "price": 2089050,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Официальный магазин POLARIS",
+    "rating": 4.8,
+    "reviews": 2295,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d3md3mtsp2tj2a5367a0/t_product_540_high.jpg"
+  },
+  {
+   "id": "6074101",
+   "name": "Samsung VC20M2545JN/UZ",
+   "full_name": "Пылесос Samsung VC20M2545JN/UZ, 2000 Вт, мешковой",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1761410?skuId=6074101",
+   "price": 1495120,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d15tcvj3uvppu2abk970/t_product_540_high.jpg"
+  },
+  {
+   "id": "6077349",
+   "name": "Samsung VC20M257BWR/UZ",
+   "full_name": "Пылесос Samsung VC20M257BWR/UZ, 2000 Вт, мешковой",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1762086?skuId=6077349",
+   "price": 1579000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d16177b3uvppu2abluh0/t_product_540_high.jpg"
+  },
+  {
+   "id": "6366870",
+   "name": "Polaris PVCS 1146",
+   "full_name": "Пылесос портативный Polaris PVCS 1146 Master Clean AQUA, Серый",
+   "brand": "Polaris",
+   "url": "https://uzum.uz/ru/product/1784779?skuId=6366870",
+   "price": 4499000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Официальный магазин POLARIS",
+    "rating": 4.8,
+    "reviews": 2295,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1eelqil822nnunh2ot0/t_product_540_high.jpg"
+  },
+  {
+   "id": "6366878",
+   "name": "Polaris PVCS 4050",
+   "full_name": "Пылесос портативный Polaris PVCS 4050, вертикальная парковка, сухая и влажная уборка",
+   "brand": "Polaris",
+   "url": "https://uzum.uz/ru/product/1784865?skuId=6366878",
+   "price": 4607040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Официальный магазин POLARIS",
+    "rating": 4.8,
+    "reviews": 2295,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1ef8o21146jmb900390/t_product_540_high.jpg"
+  },
+  {
+   "id": "6366865",
+   "name": "Polaris PVCS 4060",
+   "full_name": "Пылесос портативный Polaris PVCS 4060 CyclonicSmart Graphite",
+   "brand": "Polaris",
+   "url": "https://uzum.uz/ru/product/1784888?skuId=6366865",
+   "price": 5099000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Официальный магазин POLARIS",
+    "rating": 4.8,
+    "reviews": 2295,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1efd8gs9rf9j55t4s0g/t_product_540_high.jpg"
+  },
+  {
+   "id": "6182516",
+   "name": "Polaris PVCS 7000",
+   "full_name": "Пылесос Polaris PVCS 7000 Energy WAY AQUA White, 400W, 0.5 л, время работы 60 мин",
+   "brand": "Polaris",
+   "url": "https://uzum.uz/ru/product/1784961?skuId=6182516",
+   "price": 4435200,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Официальный магазин POLARIS",
+    "rating": 4.8,
+    "reviews": 2295,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1efq4gs9rf9j55t52dg/t_product_540_high.jpg"
+  },
+  {
+   "id": "6752978",
+   "name": "Polaris PVCR 3600",
+   "full_name": "Робот-пылесос Polaris PVCR 3600 WIFI IQ Home, сухая и влажная уборка",
+   "brand": "Polaris",
+   "url": "https://uzum.uz/ru/product/1785008?skuId=6752978",
+   "price": 1424050,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Официальный магазин POLARIS",
+    "rating": 4.8,
+    "reviews": 2295,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1eg420s9rf9j55t56o0/t_product_540_high.jpg"
+  },
+  {
+   "id": "6366884",
+   "name": "Polaris PVCR 4250",
+   "full_name": "Робот-пылесос Polaris PVCR 4250 WIFI IQ Home, влажная и сухая уборка",
+   "brand": "Polaris",
+   "url": "https://uzum.uz/ru/product/1785072?skuId=6366884",
+   "price": 3999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Официальный магазин POLARIS",
+    "rating": 4.8,
+    "reviews": 2295,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1egh8al822nnunh3km0/t_product_540_high.jpg"
+  },
+  {
+   "id": "6366967",
+   "name": "Polaris PVCR 4260",
+   "full_name": "Робот-пылесос Polaris PVCR 4260 WIFI IQ Home, лазерный дальномер, управление со смартфона",
+   "brand": "Polaris",
+   "url": "https://uzum.uz/ru/product/1785130?skuId=6366967",
+   "price": 3899000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Официальный магазин POLARIS",
+    "rating": 4.8,
+    "reviews": 2295,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1egq42l822nnunh3of0/t_product_540_high.jpg"
+  },
+  {
+   "id": "6366854",
+   "name": "Polaris PVCR 5001",
+   "full_name": "Робот-пылесос Polaris PVCR 5001 WIFI IQ Home, управление со смартфона",
+   "brand": "Polaris",
+   "url": "https://uzum.uz/ru/product/1785197?skuId=6366854",
+   "price": 2999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Официальный магазин POLARIS",
+    "rating": 4.8,
+    "reviews": 2295,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1eh4g8s9rf1c8knr6bg/t_product_540_high.jpg"
+  },
+  {
+   "id": "6366760",
+   "name": "Polaris PVCR 6001",
+   "full_name": "Робот-пылесос Polaris PVCR 6001 WIFI IQ Home, управление со смартфона, лазерная навигация",
+   "brand": "Polaris",
+   "url": "https://uzum.uz/ru/product/1785265?skuId=6366760",
+   "price": 3099000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Официальный магазин POLARIS",
+    "rating": 4.8,
+    "reviews": 2295,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1ehf821146jmb901540/t_product_540_high.jpg"
+  },
+  {
+   "id": "6191039",
+   "name": "MEGA MG-08",
+   "full_name": "Пылесос MEGA MG-08, 3800 Вт, технология шумоподавления",
+   "brand": "MEGA",
+   "url": "https://uzum.uz/ru/product/1786600?skuId=6191039",
+   "price": 1099000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TezFon",
+    "rating": 4.8,
+    "reviews": 1447,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1qja0g9oh61u9a4mhh0/t_product_540_high.jpg"
+  },
+  {
+   "id": "6246310",
+   "name": "Xiaomi S40C",
+   "full_name": "Роботы пылесосы Xiaomi Robot Vacuum S40, S40C, S40 Pro и H40, мощностью до 10000па",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1793802?skuId=6246310",
+   "price": 3149100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi-Uzbekistan",
+    "rating": 4.8,
+    "reviews": 15208,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dclokoj48nfc73b02apg/t_product_540_high.jpg"
+  },
+  {
+   "id": "6543551",
+   "name": "UAKEEN ZL-928",
+   "full_name": "Пылесос Uakeen ZL-928, 3 в 1, для сухой уборки",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/1864253?skuId=6543551",
+   "price": 1631040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Home Techno 6",
+    "rating": 4.5,
+    "reviews": 350,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dambbgo4u16t4d1sceag/t_product_540_high.jpg"
+  },
+  {
+   "id": "6560393",
+   "name": "UAKEEN ZL-930",
+   "full_name": "Пылесос Uakeen ZL-930 4 в 1 для сухой и влажной уборки с функцией мойки",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/1868396?skuId=6560393",
+   "price": 1709100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Home Techno 6",
+    "rating": 4.5,
+    "reviews": 350,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dambb404u16t4d1sce4g/t_product_540_high.jpg"
+  },
+  {
+   "id": "6662932",
+   "name": "Xiaomi S40C",
+   "full_name": "Робот-пылесос Xiaomi S40C,S40 Pro сухая и влажная уборка, 5000Па,2600 мАч, 4 режима работы",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1885358?skuId=6662932",
+   "price": 2474010,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Brand Shop",
+    "rating": 4.8,
+    "reviews": 4437,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d2g0ivb4eu2omiib2nn0/t_product_540_high.jpg"
+  },
+  {
+   "id": "6637471",
+   "name": "Loretto LVC-2405",
+   "full_name": "Пылесос LORETTO LVC-2405",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/1887981?skuId=6637471",
+   "price": 1278000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO",
+    "rating": 4.8,
+    "reviews": 1072,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d4301a5sp2tj49o82hrg/t_product_540_high.jpg"
+  },
+  {
+   "id": "6646808",
+   "name": "Polaris PVC 2004RI",
+   "full_name": "Пылесос Polaris PVC 2004RI",
+   "brand": "Polaris",
+   "url": "https://uzum.uz/ru/product/1891170?skuId=6646808",
+   "price": 2909000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d2ff8ab4eu2hrb2q33m0/t_product_540_high.jpg"
+  },
+  {
+   "id": "6672964",
+   "name": "Hofmann HVC1802MCBR/HF",
+   "full_name": "Пылесос Hofmann HVC1802MCBR/HF, емкость пылесборника: 1.6 л",
+   "brand": "Hofmann",
+   "url": "https://uzum.uz/ru/product/1897856?skuId=6672964",
+   "price": 1249000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Hofmann Official",
+    "rating": 4.8,
+    "reviews": 1071,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dclnj6r48nfc73b01mi0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11141061",
+   "name": "Xiaomi S40C",
+   "full_name": "Роботы пылесосы Xiaomi Robot Vacuum S40, S40C и H40, мощностью всасывания до 10000 па",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1897960?skuId=11141061",
+   "price": 5699000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Universe",
+    "rating": 4.8,
+    "reviews": 307,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d991hgk9g1ku9j5ibni0/t_product_540_high.jpg"
+  },
+  {
+   "id": "6882055",
+   "name": "Kleo VC-1201",
+   "full_name": "Пылесос Kleo VC-1201, HEPA фильтр, 2000 Вт",
+   "brand": "Kleo",
+   "url": "https://uzum.uz/ru/product/1925676?skuId=6882055",
+   "price": 622800,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d2pdv3d2llnd6jujur10/t_product_540_high.jpg"
+  },
+  {
+   "id": "7009780",
+   "name": "Artel ART-VCC4045T",
+   "full_name": "Пылесос Artel ART-VCC4045T",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/1934662?skuId=7009780",
+   "price": 870320,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d3d7lq52lln30qq47k3g/t_product_540_high.jpg"
+  },
+  {
+   "id": "7003556",
+   "name": "Artel ART-WV-307",
+   "full_name": "Вертикальный пылесос Artel ART-WV-307 Black, мощный 2 в 1 сухая и влажная, аккумуляторный",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/1979815?skuId=7003556",
+   "price": 2699000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7r0qrf7bnc73cc18vg/t_product_540_high.jpg"
+  },
+  {
+   "id": "7207865",
+   "name": "Polaris PVCS 4010",
+   "full_name": "Вертикальный пылесос Polaris PVCS 4010 FusionPRO Pearl",
+   "brand": "Polaris",
+   "url": "https://uzum.uz/ru/product/2028387?skuId=7207865",
+   "price": 3299000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Официальный магазин POLARIS",
+    "rating": 4.8,
+    "reviews": 2295,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d3mf3obq345h5oambt80/t_product_540_high.jpg"
+  },
+  {
+   "id": "8466869",
+   "name": "Xiaomi S40C",
+   "full_name": "Умный Робот пылесос, Xiaomi Robot Vacuum S40 и S40c — мощное всасывание, 360° навигация",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2044953?skuId=8466869",
+   "price": 1799100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "iFox",
+    "rating": 4.8,
+    "reviews": 3521,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d6o5u0a1146th72u9k90/t_product_540_high.jpg"
+  },
+  {
+   "id": "7484205",
+   "name": "Tefal GF5035F0",
+   "full_name": "Беспроводной моющий пылесос Tefal X-Clean 4 GF5035F0",
+   "brand": "Tefal",
+   "url": "https://uzum.uz/ru/product/2091532?skuId=7484205",
+   "price": 7999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Tefal официальный магазин",
+    "rating": 4.8,
+    "reviews": 1963,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dch6ns0ncjuc73ejt6rg/t_product_540_high.jpg"
+  },
+  {
+   "id": "7500002",
+   "name": "Tefal TY1R17F1",
+   "full_name": "Пылесос вертикальный Tefal TY1R17F1, проводной, для сухой уборки",
+   "brand": "Tefal",
+   "url": "https://uzum.uz/ru/product/2095891?skuId=7500002",
+   "price": 899000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Tefal официальный магазин",
+    "rating": 4.8,
+    "reviews": 1963,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dchom1tgksqs73dln9mg/t_product_540_high.jpg"
+  },
+  {
+   "id": "7951343",
+   "name": "BQ VCA1002W",
+   "full_name": "Беспроводной моющий пылесос BQ VCA1002W,мощность 200Вт,емкость 4000мАч,до 45мин работы",
+   "brand": "BQ",
+   "url": "https://uzum.uz/ru/product/2116635?skuId=7951343",
+   "price": 3404600,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BQ",
+    "rating": 4.8,
+    "reviews": 9717,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d4dd74lsp2tr82i4trig/t_product_540_high.jpg"
+  },
+  {
+   "id": "7938089",
+   "name": "BQ VCA1006W",
+   "full_name": "Беспроводной моющий пылесос BQ VCA1006W, HEPA H10 фильтр, мощность 160Вт, батарея 3000 мА/ч",
+   "brand": "BQ",
+   "url": "https://uzum.uz/ru/product/2116654?skuId=7938089",
+   "price": 2357000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BQ",
+    "rating": 4.8,
+    "reviews": 9717,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d4ddap5v2sjnqk4h5h5g/t_product_540_high.jpg"
+  },
+  {
+   "id": "7711639",
+   "name": "Avalon AVL-VCC2045R",
+   "full_name": "Пылесос Avalon AVL-VCC2045R",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/2152858?skuId=7711639",
+   "price": 989100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d4kpjndsp2tr82i7fp8g/t_product_540_high.jpg"
+  },
+  {
+   "id": "7758571",
+   "name": "Sonifer SF-2244",
+   "full_name": "Sonifer SF-2244 Моющий пылесос для мебели, для дома влажной и сухой уборки",
+   "brand": "Sonifer",
+   "url": "https://uzum.uz/ru/product/2164950?skuId=7758571",
+   "price": 1286010,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BarakaBox",
+    "rating": 4.7,
+    "reviews": 469,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d4njelkeevj8q4jft8gg/t_product_540_high.jpg"
+  },
+  {
+   "id": "7758875",
+   "name": "Sonifer SF-2251",
+   "full_name": "Sonifer SF-2251 Моющий пылесос для мебели для дома влажной и сухой уборки",
+   "brand": "Sonifer",
+   "url": "https://uzum.uz/ru/product/2165023?skuId=7758875",
+   "price": 1286010,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BarakaBox",
+    "rating": 4.7,
+    "reviews": 469,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d4nk25rtqdhgicarp6ag/t_product_540_high.jpg"
+  },
+  {
+   "id": "7900453",
+   "name": "Sonifer SF-2222",
+   "full_name": "Пылесос Sonifer SF-2222, 2800 Вт, мощный, для дома и ковров",
+   "brand": "Sonifer",
+   "url": "https://uzum.uz/ru/product/2204715?skuId=7900453",
+   "price": 2099000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UyTex shop",
+    "rating": 4.5,
+    "reviews": 1423,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d4vfq2ojsv1o95cifbd0/t_product_540_high.jpg"
+  },
+  {
+   "id": "7900481",
+   "name": "Sonifer SF-2222",
+   "full_name": "Пылесос Sonifer SF-2222, 2800 Вт, мощный, для дома и ковров",
+   "brand": "Sonifer",
+   "url": "https://uzum.uz/ru/product/2204725?skuId=7900481",
+   "price": 2500000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Sonifer.uz",
+    "rating": 4.8,
+    "reviews": 109,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d4vfrbrs2ta3qj5klbrg/t_product_540_high.jpg"
+  },
+  {
+   "id": "7918331",
+   "name": "Karcher V-25/5/22",
+   "full_name": "Karcher WD 5 S V-25/5/22 1.628-350.0 – мощный пылесос с контейнером из нержавеющей стали",
+   "brand": "Karcher",
+   "url": "https://uzum.uz/ru/product/2210145?skuId=7918331",
+   "price": 3095990,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "KARCHER",
+    "rating": 4.8,
+    "reviews": 2017,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d519548jsv1neacplhmg/t_product_540_high.jpg"
+  },
+  {
+   "id": "8171978",
+   "name": "Artel ART-WV-307",
+   "full_name": "Вертикальный моющий пылесос, ручной, беспроводной Artel ART-WV-307",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/2269947?skuId=8171978",
+   "price": 3068000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "VESTAHUMAYROPREMUM",
+    "rating": 4.5,
+    "reviews": 272,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d5gesb3tqdhodfdkq2cg/t_product_540_high.jpg"
+  },
+  {
+   "id": "8172370",
+   "name": "Artel ART-CV-210",
+   "full_name": "Вертикальный пылесос, ручной, беспроводной Artel ART-CV-210",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/2283481?skuId=8172370",
+   "price": 1666000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "VESTAHUMAYROPREMUM",
+    "rating": 4.5,
+    "reviews": 272,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d5j41b8jsv1q0h27ap50/t_product_540_high.jpg"
+  },
+  {
+   "id": "8240966",
+   "name": "Hofmann HVC1802MCBR/HF",
+   "full_name": "Пылесос HOFMANN HVC1802MCBR/HF",
+   "brand": "Hofmann",
+   "url": "https://uzum.uz/ru/product/2301294?skuId=8240966",
+   "price": 1334720,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "HOFMANN Uzbekistan",
+    "rating": 4.9,
+    "reviews": 229,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d5ogrtej76og35gjni7g/t_product_540_high.jpg"
+  },
+  {
+   "id": "8241120",
+   "name": "Hofmann HVC2002MCDB/HF",
+   "full_name": "Пылесос HOFMANN HVC2002MCDB/HF",
+   "brand": "Hofmann",
+   "url": "https://uzum.uz/ru/product/2301367?skuId=8241120",
+   "price": 1613700,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "HOFMANN Uzbekistan",
+    "rating": 4.9,
+    "reviews": 229,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d5ogt8bq345softljp4g/t_product_540_high.jpg"
+  },
+  {
+   "id": "8241794",
+   "name": "Hofmann VC0504STB/HF",
+   "full_name": "Пылесос HOFMANN VC0504STB/HF",
+   "brand": "Hofmann",
+   "url": "https://uzum.uz/ru/product/2301579?skuId=8241794",
+   "price": 4722300,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "HOFMANN Uzbekistan",
+    "rating": 4.9,
+    "reviews": 229,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7ursu3sv8vo2t0cupg0/t_product_540_high.jpg"
+  },
+  {
+   "id": "9017935",
+   "name": "Midea M400",
+   "full_name": "Пылесос Midea M400, 1800/2000 Вт, HEPA-фильтр, мешок 3 л",
+   "brand": "Midea",
+   "url": "https://uzum.uz/ru/product/2308537?skuId=9017935",
+   "price": 5000000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "GLOBAL Tech Store",
+    "rating": 4.7,
+    "reviews": 799,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d6m0pkq1146th72tecig/t_product_540_high.jpg"
+  },
+  {
+   "id": "8492707",
+   "name": "Philips HX2011",
+   "full_name": "Philips HX2011 2-в-1: вертикальный + ручной беспроводной пылесос, для уборки, аккумуляторный ",
+   "brand": "Philips",
+   "url": "https://uzum.uz/ru/product/2367851?skuId=8492707",
+   "price": 3653100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Glow Up Tech",
+    "rating": 4.8,
+    "reviews": 429,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d621j9vqkmamvfqsvrhg/t_product_540_high.jpg"
+  },
+  {
+   "id": "8493015",
+   "name": "Philips XC3031",
+   "full_name": "Пылесос Philips серии 3000 XC3031, аккумуляторный, сухой, без мешка (чёрный, синий)",
+   "brand": "Philips",
+   "url": "https://uzum.uz/ru/product/2367936?skuId=8493015",
+   "price": 4870800,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Glow Up Tech",
+    "rating": 4.8,
+    "reviews": 429,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d6228bjq345o6s4220u0/t_product_540_high.jpg"
+  },
+  {
+   "id": "9010280",
+   "name": "Xiaomi VACUUM5",
+   "full_name": "Робот-пылесос Xiaomi Robot Vacuum5. 5 Pro. 6. 6 MAXс умной навигацией и мощным всасыванием",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2372350?skuId=9010280",
+   "price": 6503410,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "iFox",
+    "rating": 4.8,
+    "reviews": 3521,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d6mr2fq1146th72tncr0/t_product_540_high.jpg"
+  },
+  {
+   "id": "8943082",
+   "name": "Avalon AVL-VCC 6525",
+   "full_name": "Беспроводной пылесос Avalon AVL-VCC 6525 HYPER PRO",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/2438900?skuId=8943082",
+   "price": 3900000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc6m69s8jgjs73epifv0/t_product_540_high.jpg"
+  },
+  {
+   "id": "8943185",
+   "name": "Avalon AVL-VCC 4515",
+   "full_name": "Беспроводной пылесос Avalon AVL-VCC 4515 Hyper X",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/2438969?skuId=8943185",
+   "price": 2682000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc6m62s8jgjs73epifqg/t_product_540_high.jpg"
+  },
+  {
+   "id": "8777062",
+   "name": "Xiaomi H50-H50",
+   "full_name": "Робот-пылесос Xiaomi Robot Vacuum H50-H50 PRO Глобальная версия",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2439533?skuId=8777062",
+   "price": 3239100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "iFox",
+    "rating": 4.8,
+    "reviews": 3521,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d6o3vtlsp2tohdbdti00/t_product_540_high.jpg"
+  },
+  {
+   "id": "8811771",
+   "name": "Ferre DVC 25C",
+   "full_name": "Барабанный пылесос Ferre DVC 25C, 450 Вт, 160 см, щетка для ковра и паркета",
+   "brand": "Ferre",
+   "url": "https://uzum.uz/ru/product/2446194?skuId=8811771",
+   "price": 571990,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ferre Uzbekistan",
+    "rating": 4.7,
+    "reviews": 6815,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d6e3org9oh610dh8lkcg/t_product_540_high.jpg"
+  },
+  {
+   "id": "9455092",
+   "name": "Dreame DF10",
+   "full_name": "Пылесос сухой и влажной уборки Dreame DF10, 16 литров, сила всасывания 19 000 Паскаль",
+   "brand": "Dreame",
+   "url": "https://uzum.uz/ru/product/2594324?skuId=9455092",
+   "price": 863040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Dreame Official Store",
+    "rating": 4.7,
+    "reviews": 609,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db65fvb5mkts738oheqg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10183940",
+   "name": "Dreame R10S",
+   "full_name": "Беспроводной вертикальный пылесос Dreame R10s LITE, R10s, R10s Pro, R10 Pro до 90 мин работы",
+   "brand": "Dreame",
+   "url": "https://uzum.uz/ru/product/2595686?skuId=10183940",
+   "price": 4706000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Dreame Brand Store",
+    "rating": 4.8,
+    "reviews": 48,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d86nu849g1ktqmlo6up0/t_product_540_high.jpg"
+  },
+  {
+   "id": "9711747",
+   "name": "Hofmann VC-22RCETG/HF",
+   "full_name": "Пылесос Hofmann VC-22RCETG/HF",
+   "brand": "Hofmann",
+   "url": "https://uzum.uz/ru/product/2655426?skuId=9711747",
+   "price": 2737300,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "HOFMANN Uzbekistan",
+    "rating": 4.9,
+    "reviews": 229,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7tdgla1146tv06tt5sg/t_product_540_high.jpg"
+  },
+  {
+   "id": "9711823",
+   "name": "Hofmann VC-CB250G/HF",
+   "full_name": "Беспроводной вертикальный пылесос Hofmann VC-CB250G/HF",
+   "brand": "Hofmann",
+   "url": "https://uzum.uz/ru/product/2655440?skuId=9711823",
+   "price": 1933470,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "HOFMANN Uzbekistan",
+    "rating": 4.9,
+    "reviews": 229,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7ursdq1146tv06uhpk0/t_product_540_high.jpg"
+  },
+  {
+   "id": "9825117",
+   "name": "Artel VCB0316",
+   "full_name": "Пылесос ARTEL VCB0316, 1600 Вт, HEPA-фильтр",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/2683888?skuId=9825117",
+   "price": 701100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Mediamag.Uz",
+    "rating": 4.7,
+    "reviews": 5089,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7k6lq3sv8vghom29stg/t_product_540_high.jpg"
+  },
+  {
+   "id": "9884050",
+   "name": "Philips FC9735",
+   "full_name": "Пылесос Philips FC9735 (PowerPro Expert)",
+   "brand": "Philips",
+   "url": "https://uzum.uz/ru/product/2700682?skuId=9884050",
+   "price": 2207040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "PRO I",
+    "rating": 4.7,
+    "reviews": 75,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7lqchi1146tv06qld9g/t_product_540_high.jpg"
+  },
+  {
+   "id": "9884229",
+   "name": "Philips FC8632",
+   "full_name": "Пылесос Philips FC8632 (с контейнером)",
+   "brand": "Philips",
+   "url": "https://uzum.uz/ru/product/2700732?skuId=9884229",
+   "price": 2299000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "PRO I",
+    "rating": 4.7,
+    "reviews": 75,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7lqg8bsv8vo2t0925ng/t_product_540_high.jpg"
+  },
+  {
+   "id": "10082271",
+   "name": "BQ VCA0104H",
+   "full_name": "Беспроводной вертикальный пылесос BQ VCA0104H,BLDC-мотор 300Вт,Li-ion аккумулятор 2200мАч",
+   "brand": "BQ",
+   "url": "https://uzum.uz/ru/product/2745917?skuId=10082271",
+   "price": 1889900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BQ",
+    "rating": 4.8,
+    "reviews": 9717,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7q4s449g1ktqmlj2ncg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10082285",
+   "name": "BQ VCA1005W",
+   "full_name": "Беспроводной моющий пылесос BQ VCA1005W, мощность 700 Вт, до 60 минут работы, OLED-дисплей",
+   "brand": "BQ",
+   "url": "https://uzum.uz/ru/product/2745943?skuId=10082285",
+   "price": 2519900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BQ",
+    "rating": 4.8,
+    "reviews": 9717,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7q4v5a1146tv06sivsg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10038236",
+   "name": "Philips FC9735",
+   "full_name": "Пылесос Philips FC9735 оснащён современной технологией PowerCyclone 8",
+   "brand": "Philips",
+   "url": "https://uzum.uz/ru/product/2746682?skuId=10038236",
+   "price": 2025000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7q7k6i1146tv06skj0g/t_product_540_high.jpg"
+  },
+  {
+   "id": "10064219",
+   "name": "Philips FC9573",
+   "full_name": "Пылесос Philips FC9573 changyutgich —Мощное и надежное чистящее средство мощностью 3000 Вт",
+   "brand": "Philips",
+   "url": "https://uzum.uz/ru/product/2753403?skuId=10064219",
+   "price": 1350000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TRONIX",
+    "rating": 4.6,
+    "reviews": 210,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7reuoa1146tv06t34mg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10195629",
+   "name": "Arshia VC272-3863",
+   "full_name": "Пылесос ARSHIA VC272-3863 — ваш главный эксперт по чистоте",
+   "brand": "Arshia",
+   "url": "https://uzum.uz/ru/product/2794171?skuId=10195629",
+   "price": 1009800,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TEXMIRA",
+    "rating": 4.7,
+    "reviews": 735,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbvk2mgncjuc73ednq20/t_product_540_high.jpg"
+  },
+  {
+   "id": "10215257",
+   "name": "Arshia VC762-3095",
+   "full_name": "Безмешковый пылесос ARSHIA (Модель: VC762-3095)",
+   "brand": "Arshia",
+   "url": "https://uzum.uz/ru/product/2799544?skuId=10215257",
+   "price": 1400000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TEXMIRA",
+    "rating": 4.7,
+    "reviews": 735,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d81ehni1146tv06vhou0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10257679",
+   "name": "Dreame R10S",
+   "full_name": "Беспроводной вертикальный пылесос Dreame R10S Pro, CelesTect LED, 150 АВт, 90 мин, чёрный",
+   "brand": "Dreame",
+   "url": "https://uzum.uz/ru/product/2810607?skuId=10257679",
+   "price": 4940900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Dreame Store - Фирменный Магазин",
+    "rating": 4.8,
+    "reviews": 22,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbfk47v9upds73d7l48g/t_product_540_high.jpg"
+  },
+  {
+   "id": "10265518",
+   "name": "Karcher T 14/1",
+   "full_name": "Профессиональные пылесосы Karcher T 7/1   и T 14/1 Classic для сухой уборки",
+   "brand": "Karcher",
+   "url": "https://uzum.uz/ru/product/2812486?skuId=10265518",
+   "price": 2425500,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "KARCHER",
+    "rating": 4.8,
+    "reviews": 2017,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d8f6edrsv8vo2t0ith40/t_product_540_high.jpg"
+  },
+  {
+   "id": "10269223",
+   "name": "Karcher T 15-1",
+   "full_name": "Karcher T 15-1 Adv HEPA 1.355-307.0 – профессиональный пылесос 15 л 500 Вт",
+   "brand": "Karcher",
+   "url": "https://uzum.uz/ru/product/2813426?skuId=10269223",
+   "price": 5742000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "KARCHER",
+    "rating": 4.8,
+    "reviews": 2017,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d8f6d2a1146tv074fud0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10375620",
+   "name": "Dyson V15S",
+   "full_name": "Пылесос Dyson V15s Detect Submarine",
+   "brand": "Dyson",
+   "url": "https://uzum.uz/ru/product/2839674?skuId=10375620",
+   "price": 11758800,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "dyson_Uzbekistan",
+    "rating": 5.0,
+    "reviews": 28,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dakjpn7vj3hq80c1io60/t_product_540_high.jpg"
+  },
+  {
+   "id": "10377850",
+   "name": "Dyson WASHG1",
+   "full_name": "Dyson WashG1 — это инновационный моющий пылесос",
+   "brand": "Dyson",
+   "url": "https://uzum.uz/ru/product/2840342?skuId=10377850",
+   "price": 7148900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "dyson_Uzbekistan",
+    "rating": 5.0,
+    "reviews": 28,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d882b4q1146tv0727uq0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10431333",
+   "name": "Premier PRM-VC20W4036/PB",
+   "full_name": "Пылесос Premier PRM-VC20W4036/PB",
+   "brand": "Premier",
+   "url": "https://uzum.uz/ru/product/2852072?skuId=10431333",
+   "price": 1055120,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d8ajgi21146tv0733cig/t_product_540_high.jpg"
+  },
+  {
+   "id": "10463359",
+   "name": "Samsung VC15K4136HB",
+   "full_name": "Пылесос Samsung VC15K4136HB CycloneForce™, Anti-Tangle, 390 Вт",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2859241?skuId=10463359",
+   "price": 1999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Samsung Electronics Uzbekistan",
+    "rating": 4.8,
+    "reviews": 2720,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d99msu3sv8vsdeu8hn50/t_product_540_high.jpg"
+  },
+  {
+   "id": "10598404",
+   "name": "Goodwell GVC-0120GR",
+   "full_name": "Пылесос контейнерный Goodwell GVC-0120GR 2000 Вт, циклонный + фильтр",
+   "brand": "Goodwell",
+   "url": "https://uzum.uz/ru/product/2885272?skuId=10598404",
+   "price": 1379000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Goodwell Uzbekistan",
+    "rating": 4.8,
+    "reviews": 490,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9gv8t21146g73hve4r0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10745943",
+   "name": "Sokany SK-3378",
+   "full_name": "Вертикальный пылесос Sokany SK-3378, 2000 Вт, для дома и автомобиля, комплект насадок",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/2929969?skuId=10745943",
+   "price": 492000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "SOKANY.UZ",
+    "rating": 4.7,
+    "reviews": 1642,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d8p2uuq1146phmqd7pa0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10790512",
+   "name": "Haley HY-9",
+   "full_name": "Пылесос HALEY HY-9: Мощность и эффективность для вашего дома",
+   "brand": "Haley",
+   "url": "https://uzum.uz/ru/product/2941138?skuId=10790512",
+   "price": 1364000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TEXMIRA",
+    "rating": 4.7,
+    "reviews": 735,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbkrs5n53nls73a0gosg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10850339",
+   "name": "Midea MVC5525",
+   "full_name": "Пылесос Midea MVC5525, мощность 2200Вт, контейнер 3,5л, регулировка мощности и HEPA-фильтр",
+   "brand": "Midea",
+   "url": "https://uzum.uz/ru/product/2955963?skuId=10850339",
+   "price": 1001010,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BOHN",
+    "rating": 4.6,
+    "reviews": 361,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db36ujd8tga56hoa4il0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11158953",
+   "name": "Magna VCH2020OG",
+   "full_name": "Пылесос MAGNA VCH2020OG 2000 Вт, контейнер 2.1 л, HEPA-фильтр, 3 насадки",
+   "brand": "Magna",
+   "url": "https://uzum.uz/ru/product/3040369?skuId=11158953",
+   "price": 13000000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "GLOBAL Tech Store",
+    "rating": 4.7,
+    "reviews": 799,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d991voc9g1ku9j5ic1hg/t_product_540_high.jpg"
+  },
+  {
+   "id": "11162374",
+   "name": "Magna VCH2020CH",
+   "full_name": "Пылесос Magna VCH2020CH, 2000 Вт, контейнер 2.1 л, HEPA-фильтр, 3 насадки в комплекте",
+   "brand": "Magna",
+   "url": "https://uzum.uz/ru/product/3041197?skuId=11162374",
+   "price": 13000000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "GLOBAL Tech Store",
+    "rating": 4.7,
+    "reviews": 799,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d994aoc9g1ku9j5idkqg/t_product_540_high.jpg"
+  },
+  {
+   "id": "11238441",
+   "name": "Karcher T 11/1",
+   "full_name": "Пылесос Karcher T 11/1 Classic Adv Re!Plast Promo 1.527-222.0 для сухой уборки",
+   "brand": "Karcher",
+   "url": "https://uzum.uz/ru/product/3063175?skuId=11238441",
+   "price": 2666070,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "KARCHER",
+    "rating": 4.8,
+    "reviews": 2017,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbbh7mpndubc73cl5rpg/t_product_540_high.jpg"
+  },
+  {
+   "id": "11240462",
+   "name": "Karcher NT 70/2",
+   "full_name": "Пылесос Karcher NT 70/2 Me Classic 1.667-224.0 для сухой и влажной уборки 70 л",
+   "brand": "Karcher",
+   "url": "https://uzum.uz/ru/product/3063899?skuId=11240462",
+   "price": 6930000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "KARCHER",
+    "rating": 4.8,
+    "reviews": 2017,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbbh907qc89s73fm0d30/t_product_540_high.jpg"
+  },
+  {
+   "id": "11240777",
+   "name": "Karcher NT 48/1",
+   "full_name": "Пылесос Karcher NT 48/1 1.428-620.0 для сухой и влажной уборки, бак 48 литров",
+   "brand": "Karcher",
+   "url": "https://uzum.uz/ru/product/3063996?skuId=11240777",
+   "price": 5296500,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "KARCHER",
+    "rating": 4.8,
+    "reviews": 2017,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbbha6e7vp7s73c135q0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11241266",
+   "name": "Karcher T 10/1",
+   "full_name": "Пылесос Karcher T 10/1 Adv HEPA Go!Further 1.527-310.0 для сухой уборки с HEPA",
+   "brand": "Karcher",
+   "url": "https://uzum.uz/ru/product/3064177?skuId=11241266",
+   "price": 5109390,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "KARCHER",
+    "rating": 4.8,
+    "reviews": 2017,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbbhaufqc89s73fm0du0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11241427",
+   "name": "Karcher NT 90/2",
+   "full_name": "Пылесос Karcher NT 90/2 Me Classic Edition 1.667-700.0 для сухой и влажной уборки",
+   "brand": "Karcher",
+   "url": "https://uzum.uz/ru/product/3064245?skuId=11241427",
+   "price": 8543700,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "KARCHER",
+    "rating": 4.8,
+    "reviews": 2017,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbbh9ae7vp7s73c135cg/t_product_540_high.jpg"
+  },
+  {
+   "id": "11333245",
+   "name": "Xiaomi S40C",
+   "full_name": "Пылесос Xiaomi Robot Vacuum S40C, 5000 Па, с лазерной навигацией LDS",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3084776?skuId=11333245",
+   "price": 2078910,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Официальный магазин UZ",
+    "rating": 4.8,
+    "reviews": 2054,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9fdu0c9g1ku9j5l72p0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11335350",
+   "name": "Karcher S 30/6/35/T",
+   "full_name": "Karcher WD 7 Control P S 30/6/35/T 1.628-385.0 – мощный пылесос для дома и мастерской",
+   "brand": "Karcher",
+   "url": "https://uzum.uz/ru/product/3085359?skuId=11335350",
+   "price": 5524990,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "KARCHER",
+    "rating": 4.8,
+    "reviews": 2017,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcb5gos8jgjs73er1sdg/t_product_540_high.jpg"
+  },
+  {
+   "id": "11360420",
+   "name": "Bench BVC-M22B35GR",
+   "full_name": "Пылесос Bench BVC-M22B35GR 2200 Вт, мешок 6 л, сухая уборка, 350 Вт",
+   "brand": "Bench",
+   "url": "https://uzum.uz/ru/product/3091638?skuId=11360420",
+   "price": 999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ROSTORE HOME",
+    "rating": 4.7,
+    "reviews": 105,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9gbmoc9g1ku9j5lmadg/t_product_540_high.jpg"
+  },
+  {
+   "id": "11488724",
+   "name": "Biyoti BYT-VC15",
+   "full_name": "Строительный промышленный пылесос BIYOTI BYT-VC15, 1300 Вт, бак 15 л из нержавейки, 16 кПа",
+   "brand": "Biyoti",
+   "url": "https://uzum.uz/ru/product/3125323?skuId=11488724",
+   "price": 792110,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Kamron Tools",
+    "rating": 4.7,
+    "reviews": 1266,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9l5iqq1146g73i1ctvg/t_product_540_high.jpg"
+  },
+  {
+   "id": "11488777",
+   "name": "Biyoti BYT-VC20",
+   "full_name": "Строительный промышленный пылесос BIYOTI BYT-VC20, 1400 Вт, бак 20 л из нержавейки, 19 кПа",
+   "brand": "Biyoti",
+   "url": "https://uzum.uz/ru/product/3125344?skuId=11488777",
+   "price": 1232660,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Kamron Tools",
+    "rating": 4.7,
+    "reviews": 1266,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9l5qabsv8vsdeudrcbg/t_product_540_high.jpg"
+  },
+  {
+   "id": "11488800",
+   "name": "Biyoti BYT-VC30",
+   "full_name": "Строительный промышленный пылесос BIYOTI BYT-VC30, 1400 Вт, бак 30 л из нержавейки, 19 кПа",
+   "brand": "Biyoti",
+   "url": "https://uzum.uz/ru/product/3125351?skuId=11488800",
+   "price": 1484010,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Kamron Tools",
+    "rating": 4.7,
+    "reviews": 1266,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9l5tqa1146g73i1d100/t_product_540_high.jpg"
+  },
+  {
+   "id": "11488831",
+   "name": "Biyoti BYT-VC60",
+   "full_name": "Строительный промышленный пылесос BIYOTI BYT-VC60, 1400 Вт, бак 60 л из нержавейки, 19 кПа",
+   "brand": "Biyoti",
+   "url": "https://uzum.uz/ru/product/3125359?skuId=11488831",
+   "price": 1970100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Kamron Tools",
+    "rating": 4.7,
+    "reviews": 1266,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9l61bk9g1ku9j5ntu10/t_product_540_high.jpg"
+  },
+  {
+   "id": "11516228",
+   "name": "Magna VCH306S",
+   "full_name": "Ручной вертикальный пылесос Magna VCH306S, проводной, HEPA фильтр, 600 Вт",
+   "brand": "Magna",
+   "url": "https://uzum.uz/ru/product/3133328?skuId=11516228",
+   "price": 699000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "GLOBAL Tech Store",
+    "rating": 4.7,
+    "reviews": 799,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9m846a1146g73i1sud0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11529395",
+   "name": "Magna VCH2020OG",
+   "full_name": "Мощный пылесос MAGNA VCH2020OG, 2000 Вт, 2,1 л, HEPA-фильтр",
+   "brand": "Magna",
+   "url": "https://uzum.uz/ru/product/3136025?skuId=11529395",
+   "price": 1189000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Zerox",
+    "rating": 4.7,
+    "reviews": 81,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9mosus9g1ku9j5ok1m0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11617047",
+   "name": "UAKEEN ZL-934",
+   "full_name": "UAKEEN ZL-934 – 3 в 1 теперь уборка – это легко и быстро",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3157889?skuId=11617047",
+   "price": 1440000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TEXMIRA",
+    "rating": 4.7,
+    "reviews": 735,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9pln7k9g1ku9j5q2jd0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13383728",
+   "name": "UAKEEN ZL 945",
+   "full_name": "ВЕРТИКАЛЬНЫЙ ПЫЛЕСОС ZL 945 UAKEEN",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3576071?skuId=13383728",
+   "price": 1084800,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TEXMIRA",
+    "rating": 4.7,
+    "reviews": 735,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbiqqc8ko6hs739qj330/t_product_540_high.jpg"
+  },
+  {
+   "id": "11666546",
+   "name": "Midea MVC5516-G",
+   "full_name": "Пылесос Midea MVC5516-G, 2000 Вт, с мешком для пыли",
+   "brand": "Midea",
+   "url": "https://uzum.uz/ru/product/3170364?skuId=11666546",
+   "price": 1465000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Texnohouse.uz",
+    "rating": 4.7,
+    "reviews": 110,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9retjq1146g73i4npcg/t_product_540_high.jpg"
+  },
+  {
+   "id": "11666856",
+   "name": "Midea MKY18KYGD",
+   "full_name": "Пылесос Midea MKY18KYGD, 1800 Вт, сухая уборка, циклонная система, HEPA-фильтр",
+   "brand": "Midea",
+   "url": "https://uzum.uz/ru/product/3170430?skuId=11666856",
+   "price": 1439040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Texnohouse.uz",
+    "rating": 4.7,
+    "reviews": 110,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9rf6cm1464llr8kjlqg/t_product_540_high.jpg"
+  },
+  {
+   "id": "11737312",
+   "name": "UAKEEN ZL-943",
+   "full_name": "Моющий пылесос UAKEEN ZL-943 1800 Вт, 23 л — для сухой и влажной уборки",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3189259?skuId=11737312",
+   "price": 1534500,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Megashop-888",
+    "rating": 4.7,
+    "reviews": 480,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9tobd61464llr8llorg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12011810",
+   "name": "LG PSS-433",
+   "full_name": "Пылесос LG PSS-433. 4000 Вт, безмешковый, с контейнером",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/3208057?skuId=12011810",
+   "price": 1108050,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BEKZOD HOME",
+    "rating": 4.7,
+    "reviews": 95,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db6vpti20kpc739rhf5g/t_product_540_high.jpg"
+  },
+  {
+   "id": "11822237",
+   "name": "Samsung VC18K5177HB/UZ",
+   "full_name": "Пылесос Samsung VC18K5177HB/UZ, 1800 Вт, контейнер 2 л, Anti-Tangle, Cyclone Force",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3211376?skuId=11822237",
+   "price": 2123100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Samsung Electronics Uzbekistan",
+    "rating": 4.8,
+    "reviews": 2720,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da0mst61464llr8n0l2g/t_product_540_high.jpg"
+  },
+  {
+   "id": "11877415",
+   "name": "Samsung VC18M21C0CN",
+   "full_name": "Samsung  VC18M21C0CN",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3224924?skuId=11877415",
+   "price": 1641400,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da2kf7a1146g73i81i30/t_product_540_high.jpg"
+  },
+  {
+   "id": "11904314",
+   "name": "Artel ART-CV-210",
+   "full_name": "Вертикальный пылесос, ручной, беспроводной Artel ART-CV-210",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/3231003?skuId=11904314",
+   "price": 1259100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ArtPremium",
+    "rating": 4.8,
+    "reviews": 7472,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da3a5ns9g1kicsgeugq0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11965363",
+   "name": "UAKEEN ZL-940",
+   "full_name": "Uakeen ZL-940 — мощный пылесос для чистки ковров и пола",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3246630?skuId=11965363",
+   "price": 2709980,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UAKEEN_DILLER",
+    "rating": 4.7,
+    "reviews": 191,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dam71c84u16t4d1sbrn0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12008326",
+   "name": "Ferre HVC-8213",
+   "full_name": "Вертикальный пылесос Ferre HVC-8213, 600 Вт",
+   "brand": "Ferre",
+   "url": "https://uzum.uz/ru/product/3258084?skuId=12008326",
+   "price": 296010,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dblcssg71o5c73f1r1mg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12183912",
+   "name": "Samsung PSR-400",
+   "full_name": "Пылесос Samsung PSR-400, 3000 Вт, 1,5 л, с телескопической трубкой, красный",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3267576?skuId=12183912",
+   "price": 1250000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Neyla Tech Home",
+    "rating": 4.6,
+    "reviews": 176,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da8mc6afa6ro5o4nb58g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12081991",
+   "name": "Sokany SK-13015",
+   "full_name": "Пылесос SOKANY SK-13015, 2000 Вт,1.5L",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3274809?skuId=12081991",
+   "price": 829990,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "DomaBiz",
+    "rating": 4.6,
+    "reviews": 39,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da9vumifa6ro5o4nqckg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12091513",
+   "name": "Samsung VCC4550SC/UZ",
+   "full_name": "Пылесос Samsung VCC4550SC/UZ, 1800 Вт",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3277105?skuId=12091513",
+   "price": 1299000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daf53cqfa6ro5o4q2oj0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12212476",
+   "name": "UAKEEN ZL 944",
+   "full_name": "Пылесос Uakeen ZL 944 для сухой и влажной уборки 1800W 23 л с мощным всасыванием",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3305124?skuId=12212476",
+   "price": 1548510,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UAKEEN_DILLER",
+    "rating": 4.7,
+    "reviews": 191,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daer651e6phbsqqo26p0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12218998",
+   "name": "AIWA AI-111",
+   "full_name": "Пылесос AIWA Ai-111 без мешка, с контейнером и телескопической трубкой для дома",
+   "brand": "AIWA",
+   "url": "https://uzum.uz/ru/product/3306865?skuId=12218998",
+   "price": 1875750,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "texnika_1",
+    "rating": 4.7,
+    "reviews": 123,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dco9ihfe6lnc73bcf56g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12305315",
+   "name": "Samsung SC885F",
+   "full_name": "Мощный пылесос SAMSUNG SC885F 2200 Вт.",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3329697?skuId=12305315",
+   "price": 2299000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TRONIX",
+    "rating": 4.6,
+    "reviews": 210,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dahvuqdkiblcbcb5m6b0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12305916",
+   "name": "Philips FC9735",
+   "full_name": "Пылесос Philips FC9735 changyutgich —Мощное и надежное чистящее средство мощностью 1800 Вт",
+   "brand": "Philips",
+   "url": "https://uzum.uz/ru/product/3329776?skuId=12305916",
+   "price": 2111040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TRONIX",
+    "rating": 4.6,
+    "reviews": 210,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dai09rdkiblcbcb5mdig/t_product_540_high.jpg"
+  },
+  {
+   "id": "12312832",
+   "name": "Samsung MX-193",
+   "full_name": "Пылесос Samsung MX-193 3000 Вт, 4 л, с инновационной телескопической трубкой",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3331508?skuId=12312832",
+   "price": 651840,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xurmacha_shoes",
+    "rating": 4.6,
+    "reviews": 290,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dar4lftglgl45abll3a0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12312993",
+   "name": "Samsung MX-193",
+   "full_name": "Пылесос Samsung MX-193 3000 Вт, 4 л, с инновационной телескопической трубкой",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3331542?skuId=12312993",
+   "price": 642240,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "T_D market",
+    "rating": 4.5,
+    "reviews": 2339,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dar4p6tglgl45abll5mg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12327789",
+   "name": "Bosch BGS412234A",
+   "full_name": "Пылесос Bosch BGS412234A",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/3334758?skuId=12327789",
+   "price": 3239100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "PRO I",
+    "rating": 4.7,
+    "reviews": 75,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daipgstkiblcbcb61phg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12327832",
+   "name": "Bosch BGS412000",
+   "full_name": "Пылесос Bosch BGS412000",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/3334775?skuId=12327832",
+   "price": 3920400,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "PRO I",
+    "rating": 4.7,
+    "reviews": 75,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daipjk84u16t4d1qfi70/t_product_540_high.jpg"
+  },
+  {
+   "id": "12328145",
+   "name": "Bosch BCS611P4A",
+   "full_name": "Пылесос Bosch Unlimited BCS611P4A POWER FOR ALL 18V",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/3334819?skuId=12328145",
+   "price": 5834430,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "PRO I",
+    "rating": 4.7,
+    "reviews": 75,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daipnutkiblcbcb61t3g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12328209",
+   "name": "Bosch BCH86PET1",
+   "full_name": "Пылесос Bosch Athlet ProAnimal BCH86PET1",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/3334832?skuId=12328209",
+   "price": 7963310,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "PRO I",
+    "rating": 4.7,
+    "reviews": 75,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daiprho4u16t4d1qflu0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12328593",
+   "name": "Bosch BGC21X300",
+   "full_name": "Пылесос Bosch BGC21X300",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/3334905?skuId=12328593",
+   "price": 2599000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "PRO I",
+    "rating": 4.7,
+    "reviews": 75,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daiq2rfvj3hq80c0mkg0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12329003",
+   "name": "Samsung VC2677",
+   "full_name": "Пылесос Samsung VC2677",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3334972?skuId=12329003",
+   "price": 2290000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Пылесос - Pilisoslar",
+    "rating": 4.9,
+    "reviews": 76,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daiqa6nvj3hq80c0mn0g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12361220",
+   "name": "Immer VC25WD",
+   "full_name": "Пылесос IMMER VC25WD, 25 л, для сухой уборки и сбора жидкости, с металлической трубой",
+   "brand": "Immer",
+   "url": "https://uzum.uz/ru/product/3342084?skuId=12361220",
+   "price": 2075000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daju9s04u16t4d1qva30/t_product_540_high.jpg"
+  },
+  {
+   "id": "12444578",
+   "name": "Midea MC14KYBG",
+   "full_name": "Пылесос Midea MC14KYBG, 2400 Вт, контейнер 3 л, Multi Cyclone, HEPA",
+   "brand": "Midea",
+   "url": "https://uzum.uz/ru/product/3361463?skuId=12444578",
+   "price": 1816600,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dam0ujlkiblcbcb7pg00/t_product_540_high.jpg"
+  },
+  {
+   "id": "12447787",
+   "name": "LG XS789BX",
+   "full_name": "Пылесос LG XS789BX , 4000w, 3.5 л, с телескопической трубкой, с HEPA фильтром",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/3362388?skuId=12447787",
+   "price": 1225120,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Техно Дом.",
+    "rating": 4.7,
+    "reviews": 313,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dam3os5kiblcbcb7r8p0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12456308",
+   "name": "Samsung SM-702",
+   "full_name": "Пылесос Samsung SM-702, 701, 3200 Вт, 4 л, циклонная система, HEPA-фильтр, LED-дисплей",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3362436?skuId=12456308",
+   "price": 1150000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Техно Дом.",
+    "rating": 4.7,
+    "reviews": 313,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dapbllmta8f7c95qeq00/t_product_540_high.jpg"
+  },
+  {
+   "id": "12460344",
+   "name": "Midea MKY18C",
+   "full_name": "Пылесос Midea MKY18C с контейнером для пыли, серо-голубой",
+   "brand": "Midea",
+   "url": "https://uzum.uz/ru/product/3366750?skuId=12460344",
+   "price": 1838400,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/damgcd84u16t4d1sgb7g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12498724",
+   "name": "Midea MVC5525",
+   "full_name": "Пылесос Midea MVC5525, 2200 Вт, циклонный, с контейнером для пыли",
+   "brand": "Midea",
+   "url": "https://uzum.uz/ru/product/3367075?skuId=12498724",
+   "price": 1867800,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/damgsqnvj3hq80c2npvg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12509238",
+   "name": "Midea VCB43C17M",
+   "full_name": "Пылесос Midea C-FORCE VCB43C17M с мешком для сухой уборки, фиолетовый",
+   "brand": "Midea",
+   "url": "https://uzum.uz/ru/product/3371762?skuId=12509238",
+   "price": 1850880,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/damjc0g4u16t4d1sj8d0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12541472",
+   "name": "Midea MVC5516-G",
+   "full_name": "Пылесос Midea MVC5516-G, с мешком 3 л, максимальная мощность 2000 Вт",
+   "brand": "Midea",
+   "url": "https://uzum.uz/ru/product/3376132?skuId=12541472",
+   "price": 1590880,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/damo6vfvj3hq80c2tbm0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12548483",
+   "name": "Midea M700",
+   "full_name": "Пылесос Midea M700, 2200 Вт, мешок 6 л, для сухой уборки, шнур 7 м",
+   "brand": "Midea",
+   "url": "https://uzum.uz/ru/product/3378066?skuId=12548483",
+   "price": 1871040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dan61itkiblcbcb8davg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12551847",
+   "name": "Artel B2800",
+   "full_name": "Мощный пылесос Artel B2800 2000Вт, сильное всасывание 450 Вт, HEPA фильтр, мешок 4л",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/3378782?skuId=12551847",
+   "price": 1187010,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Mediamag.Uz",
+    "rating": 4.7,
+    "reviews": 5089,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dan8fu84u16t4d1st0fg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12551869",
+   "name": "Midea MB09MEWH",
+   "full_name": "Пылесос Midea VCB MB09MEWH, 2000 Вт, белый, с регулировкой мощности",
+   "brand": "Midea",
+   "url": "https://uzum.uz/ru/product/3378787?skuId=12551869",
+   "price": 1765940,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dan8gcg4u16t4d1st0o0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12598921",
+   "name": "Philips FC9735/81",
+   "full_name": "Пылесос Philips FC9735/81 PowerPro Expert, 1800 Вт, 2 л, фильтр H13, мини-турбощётка",
+   "brand": "Philips",
+   "url": "https://uzum.uz/ru/product/3389156?skuId=12598921",
+   "price": 2427080,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dap12heta8f7c95q5p8g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12599339",
+   "name": "Philips XB2023",
+   "full_name": "Пылесос Philips XB2023, 1800 Вт, контейнер 1,3 л, PowerCyclone 4",
+   "brand": "Philips",
+   "url": "https://uzum.uz/ru/product/3389232?skuId=12599339",
+   "price": 1691330,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dap1dqqh5m4nem288gn0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12606052",
+   "name": "Artel B2900",
+   "full_name": "Мощный пылесос Artel B2900 2000Вт, сильное всасывание 380 Вт, HEPA фильтр, мешок 4л",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/3390765?skuId=12606052",
+   "price": 1044490,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Mediamag.Uz",
+    "rating": 4.7,
+    "reviews": 5089,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dap58eqh5m4nem28c0tg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12674563",
+   "name": "Loretto LVC-1601",
+   "full_name": "Пылесос Loretto LVC-1601, 1600 Вт",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/3404707?skuId=12674563",
+   "price": 970000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO.UZ",
+    "rating": 4.9,
+    "reviews": 28,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dar1qfc7i6q5bmdtng9g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12686362",
+   "name": "Loretto LVC-2405",
+   "full_name": "Пылесос LORETTO LVC-2405, Мешочный пылесос",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/3407115?skuId=12686362",
+   "price": 1420000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO.UZ",
+    "rating": 4.9,
+    "reviews": 28,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dar7dgdglgl45ablmo3g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12775123",
+   "name": "Midea MVC5525",
+   "full_name": "Пылесос Midea MVC5525, мощность 2200Вт, контейнер 3,5л, регулировка мощности и HEPA-фильтр",
+   "brand": "Midea",
+   "url": "https://uzum.uz/ru/product/3426011?skuId=12775123",
+   "price": 1149000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BOHN — Официальный магазин",
+    "rating": 4.6,
+    "reviews": 27,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db35eg43gh26gi7v33c0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12778183",
+   "name": "Hofmann HVC-C2217TRBK/HF",
+   "full_name": "Пылесос Hofmann HVC-C2217TRBK/HF",
+   "brand": "Hofmann",
+   "url": "https://uzum.uz/ru/product/3426362?skuId=12778183",
+   "price": 1640430,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "HOFMANN Uzbekistan",
+    "rating": 4.9,
+    "reviews": 229,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dauarp6hge73o197qdg0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12779834",
+   "name": "Hofmann HVC22TGBK/HF",
+   "full_name": "Пылесос Hofmann HVC22TGBK/HF",
+   "brand": "Hofmann",
+   "url": "https://uzum.uz/ru/product/3426936?skuId=12779834",
+   "price": 1637000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "HOFMANN Uzbekistan",
+    "rating": 4.9,
+    "reviews": 229,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daucrbuhge73o197r8h0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12780117",
+   "name": "Hofmann HVC1432CGR/HF",
+   "full_name": "Пылесос Hofmann HVC1432СGR/HF",
+   "brand": "Hofmann",
+   "url": "https://uzum.uz/ru/product/3426991?skuId=12780117",
+   "price": 1224630,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "HOFMANN Uzbekistan",
+    "rating": 4.9,
+    "reviews": 229,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daud5eehge73o197rcng/t_product_540_high.jpg"
+  },
+  {
+   "id": "12791000",
+   "name": "Tefal TY1R17F1",
+   "full_name": "Проводной вертикальный пылесос Tefal Vertical Vacuum Cleaner TY1R17F1",
+   "brand": "Tefal",
+   "url": "https://uzum.uz/ru/product/3429437?skuId=12791000",
+   "price": 599000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Официальный Магазин Uzum Market",
+    "rating": 4.8,
+    "reviews": 1655,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daukon1g2sgkmd9gsj50/t_product_540_high.jpg"
+  },
+  {
+   "id": "12869301",
+   "name": "Sokany SK-3389",
+   "full_name": "Пылесос 2-в-1 SOKANY SK-3389, мощный 1000Вт, вертикальный и ручной",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3447604?skuId=12869301",
+   "price": 611820,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ZHIQU pump Tools",
+    "rating": 4.8,
+    "reviews": 80,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db12m7uhge73o198m8ag/t_product_540_high.jpg"
+  },
+  {
+   "id": "12870647",
+   "name": "Sokany SK-3389",
+   "full_name": "Пылесос SOKANY SK-3389 сетевой 2-в-1 вертикальный и ручной, 1000 Вт",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3447898?skuId=12870647",
+   "price": 549330,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Soltex Home appliance",
+    "rating": 4.6,
+    "reviews": 139,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db13cqdtnmbo88ct5vr0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12872940",
+   "name": "Sokany SK-3389",
+   "full_name": "Пылесос SOKANY SK-3389 вертикальный 2-в-1, 1000 Вт, проводной для дома",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3448464?skuId=12872940",
+   "price": 492290,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "DomaBiz",
+    "rating": 4.6,
+    "reviews": 39,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db147nj4kamtgrh5c1vg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12873359",
+   "name": "Sokany SK-3389",
+   "full_name": "Пылесос SOKANY SK-3389 2-в-1 проводной 1000Вт с HEPA-фильтром и насадками",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3448603?skuId=12873359",
+   "price": 501350,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UYDA.",
+    "rating": 4.5,
+    "reviews": 24,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db14if1g2sgkmd9hl0a0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12897620",
+   "name": "Sokany SK-13036",
+   "full_name": "Пылесос SOKANY SK-13036 2-в-1 вертикальный и ручной, 3000 Вт, циклонный, HEPA-фильтр",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3457805?skuId=12897620",
+   "price": 612810,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UYDA.",
+    "rating": 4.5,
+    "reviews": 24,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db1opag789ron8g1j53g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12898939",
+   "name": "Sokany SK-13036",
+   "full_name": "Вертикальный пылесос SOKANY SK-13036 2-в-1 ручной, 3000Вт, HEPA-фильтр",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3458113?skuId=12898939",
+   "price": 551530,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "DomaBiz",
+    "rating": 4.6,
+    "reviews": 39,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db1pgohj1flqt2rtmt3g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12921329",
+   "name": "Sokany SK-13042",
+   "full_name": "Беспроводной пылесос 2-в-1 SOKANY SK-13042, 2200Вт, 12кПа, тихий, для дома и авто",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3462433?skuId=12921329",
+   "price": 920360,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ZHIQU pump Tools",
+    "rating": 4.8,
+    "reviews": 80,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db2dt443gh26gi7uqqn0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12923504",
+   "name": "Sokany SK-13036",
+   "full_name": "Пылесос SOKANY SK-13036 2-в-1 вертикальный ручной,3000 Вт, проводной, фильтр HEPA для дома",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3462853?skuId=12923504",
+   "price": 659340,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Soltex Home appliance",
+    "rating": 4.6,
+    "reviews": 139,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db2ersk3gh26gi7urah0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12932229",
+   "name": "Sokany SK-13042",
+   "full_name": "Пылесос SOKANY SK-13042 2200Вт, сила всасывания 12кПа, тихий 60дБ, 2в1 для квартиры",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3464645?skuId=12932229",
+   "price": 836350,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "DomaBiz",
+    "rating": 4.6,
+    "reviews": 39,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db2rr4m347r1j1ll5970/t_product_540_high.jpg"
+  },
+  {
+   "id": "12934411",
+   "name": "Sokany SK-13042",
+   "full_name": "Беспроводной пылесос SOKANY SK-13042 2-в-1 вертикальный-ручной, 12 кПа",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3465174?skuId=12934411",
+   "price": 1081080,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Soltex Home appliance",
+    "rating": 4.6,
+    "reviews": 139,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db2tsoc3gh26gi7uujqg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12958298",
+   "name": "Sonifer SF-2293",
+   "full_name": "Промышленный пылесос Sonifer SF-2293",
+   "brand": "Sonifer",
+   "url": "https://uzum.uz/ru/product/3470996?skuId=12958298",
+   "price": 1445400,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TEXMIRA",
+    "rating": 4.7,
+    "reviews": 735,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db4u4urct6rc739iv7ng/t_product_540_high.jpg"
+  },
+  {
+   "id": "12984693",
+   "name": "UAKEEN ZL-933PLUS",
+   "full_name": "Моющий пылесос UAKEEN ZL-933PLUS 2200 Вт 4 в 1",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3475487?skuId=12984693",
+   "price": 2774930,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UAKEEN_DILLER",
+    "rating": 4.7,
+    "reviews": 191,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcjctvlgksqs73dmb480/t_product_540_high.jpg"
+  },
+  {
+   "id": "13034985",
+   "name": "Hofmann HVC350HCAB/HF",
+   "full_name": "Беспроводной вертикальный пылесос Hofmann HVC350HCAB/HF",
+   "brand": "Hofmann",
+   "url": "https://uzum.uz/ru/product/3486212?skuId=13034985",
+   "price": 1971020,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "HOFMANN Uzbekistan",
+    "rating": 4.9,
+    "reviews": 229,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db717bmn0nkc73f4shr0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13282721",
+   "name": "Dreame METRI30",
+   "full_name": "Беспроводной моющий пылесос Dreame Select Metri 30, сухая и влажная уборка, 22 000 Па",
+   "brand": "Dreame",
+   "url": "https://uzum.uz/ru/product/3486725?skuId=13282721",
+   "price": 3810510,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Dreame Brand Store",
+    "rating": 4.8,
+    "reviews": 48,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbau4bnqc89s73flpo80/t_product_540_high.jpg"
+  },
+  {
+   "id": "13038575",
+   "name": "Hofmann HVC2203TCBK/HF",
+   "full_name": "Пылесос Hofmann HVC2203TCBK/HF",
+   "brand": "Hofmann",
+   "url": "https://uzum.uz/ru/product/3487114?skuId=13038575",
+   "price": 1666170,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "HOFMANN Uzbekistan",
+    "rating": 4.9,
+    "reviews": 229,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db736628gdbs73cive1g/t_product_540_high.jpg"
+  },
+  {
+   "id": "13066992",
+   "name": "Sokany SK-13042",
+   "full_name": "Беспроводной вертикальный пылесос SOKANY SK-13042, 2200Вт, 12кПа, съемный аккумулятор",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3493294?skuId=13066992",
+   "price": 929610,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TexOila",
+    "rating": 4.6,
+    "reviews": 87,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db85l263g3rc73agqdf0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13078126",
+   "name": "Ziffler FVC-15F4G",
+   "full_name": "Ziffler FVC-15F4G — 1600 W quvvatli, 15 litrli, quruq va nam tozalash uchun 3 tasi 1 da",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3496028?skuId=13078126",
+   "price": 1728000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db8d48u9mgqc738a0lr0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13090595",
+   "name": "Duvel DL 251",
+   "full_name": "DUVEL DL 251 1400W Комбинированный пылесос для влажной и сухой уборки 15 л",
+   "brand": "Duvel",
+   "url": "https://uzum.uz/ru/product/3499041?skuId=13090595",
+   "price": 2059000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UAKEEN_DILLER",
+    "rating": 4.7,
+    "reviews": 191,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db8t86rcs49c73d984sg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13096396",
+   "name": "Dreame R10S",
+   "full_name": "Беспроводной пылесос Dreame R10S/ R10S Pro, 20 кПа, три режима",
+   "brand": "Dreame",
+   "url": "https://uzum.uz/ru/product/3500467?skuId=13096396",
+   "price": 3400000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "JOYBOX",
+    "rating": 4.8,
+    "reviews": 8756,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db914fnqc89s73fl6o4g/t_product_540_high.jpg"
+  },
+  {
+   "id": "13105465",
+   "name": "Sokany SK-13036",
+   "full_name": "Вертикальный пылесос SOKANY SK-13036 2-в-1 ручной, 3000Вт, HEPA-фильтр",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3502795?skuId=13105465",
+   "price": 608850,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UY100",
+    "rating": 4.7,
+    "reviews": 9622,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db98m02jv54c73d6qk7g/t_product_540_high.jpg"
+  },
+  {
+   "id": "13128312",
+   "name": "AIWA VC-2401",
+   "full_name": "Вертикальный беспроводной пылесос AIWA VC-2401, 2 аккумулятора, подсветка щётки",
+   "brand": "AIWA",
+   "url": "https://uzum.uz/ru/product/3508628?skuId=13128312",
+   "price": 2334140,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dba51a1ndubc73ckn96g/t_product_540_high.jpg"
+  },
+  {
+   "id": "13138875",
+   "name": "Sokany SK-13036",
+   "full_name": "Вертикальный пылесос SOKANY SK-13036 2-в-1 ручной, 3000Вт, HEPA-фильтр",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3511001?skuId=13138875",
+   "price": 602760,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QOZONI",
+    "rating": 4.5,
+    "reviews": 148,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbae182jv54c73argsg0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13138874",
+   "name": "Sokany SK-13036",
+   "full_name": "Вертикальный пылесос SOKANY SK-13036 2-в-1 ручной, 3000Вт, HEPA-фильтр",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3511002?skuId=13138874",
+   "price": 602760,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BLENDER1",
+    "rating": 4.7,
+    "reviews": 66,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbae182jv54c73argsfg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13138882",
+   "name": "Sokany SK-13036",
+   "full_name": "Вертикальный пылесос SOKANY SK-13036 2-в-1 ручной, 3000Вт, HEPA-фильтр",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3511005?skuId=13138882",
+   "price": 602760,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "KUXINNI10",
+    "rating": 4.6,
+    "reviews": 58,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbae1de7vp7s73c0o2sg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13138897",
+   "name": "Sokany SK-13036",
+   "full_name": "Вертикальный пылесос SOKANY SK-13036 2-в-1 ручной, 3000Вт, HEPA-фильтр",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3511012?skuId=13138897",
+   "price": 602760,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "CHINNIL",
+    "rating": 4.7,
+    "reviews": 777,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbae1k2jv54c73argt10/t_product_540_high.jpg"
+  },
+  {
+   "id": "13141806",
+   "name": "Sokany SK-3378",
+   "full_name": "Пылесос SOKANY SK-3378 вертикальный 2 в 1 проводной 2000Вт, циклонный, графит",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3511732?skuId=13141806",
+   "price": 663250,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UY100",
+    "rating": 4.7,
+    "reviews": 9622,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbafrs67vp7s73c0p5gg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13141807",
+   "name": "Sokany SK-3378",
+   "full_name": "Пылесос SOKANY SK-3378 вертикальный 2 в 1 проводной 2000Вт, циклонный, графит",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3511733?skuId=13141807",
+   "price": 663250,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QOZONI",
+    "rating": 4.5,
+    "reviews": 148,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbafrsfqc89s73flm900/t_product_540_high.jpg"
+  },
+  {
+   "id": "13530889",
+   "name": "Sokany SK-3378",
+   "full_name": "Проводной пылесос SOKANY SK-3378 2-в-1, большая мощность, полный комплект насадок",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3615643?skuId=13530889",
+   "price": 662310,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BLENDER1",
+    "rating": 4.7,
+    "reviews": 66,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db11mbhg2sgkmd9hjm80/t_product_540_high.jpg"
+  },
+  {
+   "id": "13141811",
+   "name": "Sokany SK-3378",
+   "full_name": "Пылесос SOKANY SK-3378 вертикальный 2 в 1 проводной 2000Вт, циклонный, графит",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3511738?skuId=13141811",
+   "price": 663250,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "CHINNIL",
+    "rating": 4.7,
+    "reviews": 777,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbafs367vabc738ehpd0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13141971",
+   "name": "Sokany SK-3381",
+   "full_name": "Пылесос напольный SOKANY SK-3381, 2600 Вт, сухая уборка, HEPA-фильтр, смотка шнура",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3511815?skuId=13141971",
+   "price": 743480,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QOZONI",
+    "rating": 4.5,
+    "reviews": 148,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbag179ndubc73cks0rg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13141972",
+   "name": "Sokany SK-3381",
+   "full_name": "Пылесос напольный SOKANY SK-3381, 2600 Вт, сухая уборка, HEPA-фильтр, смотка шнура",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3511816?skuId=13141972",
+   "price": 743480,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BLENDER1",
+    "rating": 4.7,
+    "reviews": 66,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbag17fqc89s73flmcfg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13141973",
+   "name": "Sokany SK-3381",
+   "full_name": "Пылесос напольный SOKANY SK-3381, 2600 Вт, сухая уборка, HEPA-фильтр, смотка шнура",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3511817?skuId=13141973",
+   "price": 743480,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UY100",
+    "rating": 4.7,
+    "reviews": 9622,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbag17fqc89s73flmcg0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13142008",
+   "name": "Sokany SK-3381",
+   "full_name": "Пылесос напольный SOKANY SK-3381, 2600 Вт, сухая уборка, HEPA-фильтр, смотка шнура",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3511823?skuId=13142008",
+   "price": 743480,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "CHINNIL",
+    "rating": 4.7,
+    "reviews": 777,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbag1i1ndubc73cks19g/t_product_540_high.jpg"
+  },
+  {
+   "id": "13142068",
+   "name": "Sokany SK-13048",
+   "full_name": "SOKANY SK-13048, ручной пылесос, вертикальный pilesos, сухая уборка",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3511843?skuId=13142068",
+   "price": 507860,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QOZONI",
+    "rating": 4.5,
+    "reviews": 148,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbag2s1ndubc73cks24g/t_product_540_high.jpg"
+  },
+  {
+   "id": "13142069",
+   "name": "Sokany SK-13048",
+   "full_name": "SOKANY SK-13048, ручной пылесос, вертикальный pilesos, сухая уборка",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3511844?skuId=13142069",
+   "price": 507860,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BLENDER1",
+    "rating": 4.7,
+    "reviews": 66,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbag2rqjv54c73ari260/t_product_540_high.jpg"
+  },
+  {
+   "id": "13142070",
+   "name": "Sokany SK-13048",
+   "full_name": "SOKANY SK-13048, ручной пылесос, вертикальный pilesos, сухая уборка",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3511845?skuId=13142070",
+   "price": 507860,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UY100",
+    "rating": 4.7,
+    "reviews": 9622,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbag2rvqc89s73flmdqg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13142086",
+   "name": "Sokany SK-13048",
+   "full_name": "SOKANY SK-13048, ручной пылесос, вертикальный pilesos, сухая уборка",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3511854?skuId=13142086",
+   "price": 507860,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "CHINNIL",
+    "rating": 4.7,
+    "reviews": 777,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbag3867vp7s73c0p9tg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13198505",
+   "name": "Bench BD-K2522WR",
+   "full_name": "Пылесос Bench BD-K2522WR, 2200 Вт, 25 л, металлический корпус",
+   "brand": "Bench",
+   "url": "https://uzum.uz/ru/product/3526637?skuId=13198505",
+   "price": 1285000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbcaibaud09c73a7bd80/t_product_540_high.jpg"
+  },
+  {
+   "id": "13203933",
+   "name": "Samsung VCC5251K3R",
+   "full_name": "Пылесос Samsung VCC5251K3R, 1800 Вт, с регулировкой мощности, красный",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3527876?skuId=13203933",
+   "price": 1599200,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbcf4d79upds73d6li00/t_product_540_high.jpg"
+  },
+  {
+   "id": "13204051",
+   "name": "Avalon AVL-VCB2250G",
+   "full_name": "Пылесос Avalon AVL-VCB2250G, 2200 Вт, с металлической трубкой, коричневый",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/3527919?skuId=13204051",
+   "price": 2550200,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbcf952lckrc738fhg50/t_product_540_high.jpg"
+  },
+  {
+   "id": "13204570",
+   "name": "Avalon AVL-VCC2077",
+   "full_name": "Пылесос Avalon AVL-VCC2077 P, 2000 Вт, контейнерный, для сухой уборки",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/3528020?skuId=13204570",
+   "price": 2312600,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbcflq35mkts73e9n5hg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13225714",
+   "name": "Xiaomi AW 25",
+   "full_name": "Вертикальный пылесос Xiaomi Vacuum Cleaner G30 Max, 280 AW, 25 000 Па, до 90 мин",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3533464?skuId=13225714",
+   "price": 4506240,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi-Uzbekistan",
+    "rating": 4.8,
+    "reviews": 15208,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbdjfsqud09c73a7mi10/t_product_540_high.jpg"
+  },
+  {
+   "id": "13228693",
+   "name": "Samsung VC18M31A0HP",
+   "full_name": "Пылесос Samsung VC18M31A0HP, 1800 Вт, контейнер 2 л, управление на рукоятке",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3534147?skuId=13228693",
+   "price": 2134400,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbdjd7iud09c73a7mg0g/t_product_540_high.jpg"
+  },
+  {
+   "id": "13236471",
+   "name": "LG VC73189NHTR",
+   "full_name": "Пылесос LG VC73189NHTR, 1800 Вт, с контейнером, для сухой уборки, красно-белый",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/3535238?skuId=13236471",
+   "price": 2234400,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbdkd7jsr4js73fs5nug/t_product_540_high.jpg"
+  },
+  {
+   "id": "13249871",
+   "name": "LG VC89209UHAV",
+   "full_name": "Пылесос LG VC89209UHAV, 2000 Вт, контейнерный",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/3541543?skuId=13249871",
+   "price": 3599000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "GLOBAL Tech Store",
+    "rating": 4.7,
+    "reviews": 799,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbe86vqlq9qc73fe3to0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13254881",
+   "name": "Sokany SK-13065",
+   "full_name": "Моющий пылесос SOKANY SK-13065, 1800 Вт, очиститель ковров и диванов, 16 кПа, 1,08 л",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3543030?skuId=13254881",
+   "price": 1138500,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UY100",
+    "rating": 4.7,
+    "reviews": 9622,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbebmnilq9qc73fe5qk0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13272485",
+   "name": "UAKEEN ZL-909PLUS",
+   "full_name": "Пылесос UAKEEN ZL-909PLUS 2400 Вт, 25 л, для сухой уборки, гарантия 2 года",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3548532?skuId=13272485",
+   "price": 1625900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UAKEEN_DILLER",
+    "rating": 4.7,
+    "reviews": 191,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbeveqrsr4js73fskcq0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13273413",
+   "name": "UAKEEN ZL-943",
+   "full_name": "Моющий пылесос UAKEEN ZL-943 1800 Вт, 23 л, для ковров, диванов, пола и автомобиля",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3548795?skuId=13273413",
+   "price": 1940310,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UAKEEN_DILLER",
+    "rating": 4.7,
+    "reviews": 191,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbf03sn9upds73d7egag/t_product_540_high.jpg"
+  },
+  {
+   "id": "13351051",
+   "name": "Sonifer SF-228S",
+   "full_name": "Моющий пылесос Sonifer SF-228S 4 в 1, 2200 Вт, паровая очистка ковров, мебели, пола и штор",
+   "brand": "Sonifer",
+   "url": "https://uzum.uz/ru/product/3567566?skuId=13351051",
+   "price": 3485000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UAKEEN_DILLER",
+    "rating": 4.7,
+    "reviews": 191,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbhl5428gdbs73e6tuj0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13389433",
+   "name": "Sokany SK-13059",
+   "full_name": "Моющий пылесос Sokany SK-13059, 1500 Вт, HEPA, черный",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3577421?skuId=13389433",
+   "price": 1386000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UY100",
+    "rating": 4.7,
+    "reviews": 9622,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbiv9dmpr5mc73fgk7pg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13389557",
+   "name": "Hofmann VC-22RCETG/HF",
+   "full_name": "Пылесосы от Hofmann - VC-22RCETG/HF",
+   "brand": "Hofmann",
+   "url": "https://uzum.uz/ru/product/3577469?skuId=13389557",
+   "price": 2999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "HOFMANN официальный магазин",
+    "rating": 4.8,
+    "reviews": 1677,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dccmofh45vvs73dtqi00/t_product_540_high.jpg"
+  },
+  {
+   "id": "13389684",
+   "name": "Sokany SK-13023",
+   "full_name": "Моющая машина для ковров и полов SOKANY SK-13023, подходящая для 2 различных поверхностей, 6 м кабеля",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3577509?skuId=13389684",
+   "price": 2079000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UY100",
+    "rating": 4.7,
+    "reviews": 9622,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbivkehd176c73ftfe0g/t_product_540_high.jpg"
+  },
+  {
+   "id": "13412876",
+   "name": "Sokany SK-13043",
+   "full_name": "Вертикальный пылесос SOKANY SK-13043, 2 в 1, 2000 Вт, кабель 5 м",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3584579?skuId=13412876",
+   "price": 891000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UY100",
+    "rating": 4.7,
+    "reviews": 9622,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db9i0qe7vp7s73c0eeu0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13436093",
+   "name": "UAKEEN ZL-940",
+   "full_name": "Моющий пылесос UAKEEN ZL-940 2600 Вт с баком 35 л для чистки ковров и мягкой мебели",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3590943?skuId=13436093",
+   "price": 2700000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TEXMIRA",
+    "rating": 4.7,
+    "reviews": 735,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbkoqqpi8djc738u8hl0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13475747",
+   "name": "Sokany SK-13042",
+   "full_name": "Ручной вертикальный пылесос беспроводной SOKANY SK-13042",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3601773?skuId=13475747",
+   "price": 959310,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ishonch Tex",
+    "rating": 4.5,
+    "reviews": 33,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbm24v871o5c73f239a0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13490866",
+   "name": "DOMASSI DVC-915",
+   "full_name": "Пылесос DOMASSI DVC-915 с водяным фильтром 15 л 1400 Вт",
+   "brand": "DOMASSI",
+   "url": "https://uzum.uz/ru/product/3605139?skuId=13490866",
+   "price": 2760000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UAKEEN_DILLER",
+    "rating": 4.7,
+    "reviews": 191,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbm8ben53nls73a12h00/t_product_540_high.jpg"
+  },
+  {
+   "id": "13495904",
+   "name": "UAKEEN ZL-921",
+   "full_name": "Пылесос UAKEEN ZL-921 2400 Вт, 5 л, с HEPA-фильтром и циклонной системой очистки",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3606746?skuId=13495904",
+   "price": 1831500,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TEXMIRA",
+    "rating": 4.7,
+    "reviews": 735,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbmc47bgc6hc739b7oq0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14137345",
+   "name": "LG VK7320NHTQ",
+   "full_name": "Пылесос LG VK7320NHTQ, 2000 Вт, пылесборник, 2,1 л",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/3608519?skuId=14137345",
+   "price": 2859000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbmmajj6mlrs738rmev0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13530755",
+   "name": "Sokany SK-13015",
+   "full_name": "Пылесос SOKANY SK-13015 2000Вт циклонный, сухая уборка, автосматывание шнура",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3615599?skuId=13530755",
+   "price": 831600,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BLENDER1",
+    "rating": 4.7,
+    "reviews": 66,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daprmqih5m4nem28ot00/t_product_540_high.jpg"
+  },
+  {
+   "id": "13530899",
+   "name": "Sokany SK-3389",
+   "full_name": "Пылесос вертикальный SOKANY SK-3389 2-в-1, 1000 Вт, Hepa фильтр, 5 м",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3615651?skuId=13530899",
+   "price": 539550,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BLENDER1",
+    "rating": 4.7,
+    "reviews": 66,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db14e01g2sgkmd9hkup0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13548902",
+   "name": "Arshia VC1600-20L",
+   "full_name": "ARSHIA VC1600-20L Моющий пылесос 1600 Вт 20 л Сухая и влажная уборка",
+   "brand": "Arshia",
+   "url": "https://uzum.uz/ru/product/3619607?skuId=13548902",
+   "price": 2850000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UAKEEN_DILLER",
+    "rating": 4.7,
+    "reviews": 191,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbo8rcp3eqcc7385uvj0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13726006",
+   "name": "Samsung VCC5660X3K/UZ",
+   "full_name": "Пылесос с мешком Samsung GENIE VCC5660X3K/UZ, 1800 Вт, 3,5 л, чёрный",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3670770?skuId=13726006",
+   "price": 1549000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ROSTORE HOME",
+    "rating": 4.7,
+    "reviews": 105,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbu0lup45vvs73dofmu0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13729516",
+   "name": "Bench BD-K2522WR",
+   "full_name": "Пылесос Bench BD-K2522WR, 2200 Вт, металлический бак 25 л, функция выдува",
+   "brand": "Bench",
+   "url": "https://uzum.uz/ru/product/3671879?skuId=13729516",
+   "price": 879000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ROSTORE HOME",
+    "rating": 4.7,
+    "reviews": 105,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbu2qp8ncjuc73ed2gk0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13768078",
+   "name": "Bayoma BM-5040GR",
+   "full_name": "Пылесос Bayoma BM-5040GR, 2000 Вт, мешковый, синий, для дома",
+   "brand": "Bayoma",
+   "url": "https://uzum.uz/ru/product/3678233?skuId=13768078",
+   "price": 1187010,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TEXNO PARK 1",
+    "rating": 4.8,
+    "reviews": 20,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbulni3f7bnc73c8mo1g/t_product_540_high.jpg"
+  },
+  {
+   "id": "13779987",
+   "name": "UAKEEN ZL-926",
+   "full_name": "UAKEEN ZL-926 — современный электрический прибор для влажной и сухой уборки пола",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3681987?skuId=13779987",
+   "price": 2560000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TEXMIRA",
+    "rating": 4.7,
+    "reviews": 735,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbutn5c8jgjs73emqge0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13786483",
+   "name": "Xiaomi S40C",
+   "full_name": "Робот-пылесос Xiaomi Robot Vacuum S40C, 5000 Па, лазерная навигация LDS, влажная уборка",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3683655?skuId=13786483",
+   "price": 2430000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ci Tech Group",
+    "rating": 4.7,
+    "reviews": 77,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbv9ccbf7bnc73c8v6f0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13837118",
+   "name": "Sokany SK-3386",
+   "full_name": "Пылесос SOKANY SK-3386, 3600 Вт, контейнер 3,5 л, мощное всасывание для дома",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3694539?skuId=13837118",
+   "price": 1148400,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TexOila",
+    "rating": 4.6,
+    "reviews": 87,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc0m5tp45vvs73dpgno0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13852089",
+   "name": "Sokany SK-13002",
+   "full_name": "Пылесос SOKANY SK-13002 3200 Вт, контейнер 1,5 л, антиклещевая уборка",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3697760?skuId=13852089",
+   "price": 720820,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TexOila",
+    "rating": 4.6,
+    "reviews": 87,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc17srp45vvs73dpnc0g/t_product_540_high.jpg"
+  },
+  {
+   "id": "13853718",
+   "name": "Sokany SK-13087",
+   "full_name": "Пылесос SOKANY SK-13087 контейнерный, 4000 Вт, шнур 5 м, сухая уборка",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3698011?skuId=13853718",
+   "price": 1197900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ishonch Tex",
+    "rating": 4.5,
+    "reviews": 33,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc19avs8jgjs73enk560/t_product_540_high.jpg"
+  },
+  {
+   "id": "13854136",
+   "name": "Sokany SK-13067",
+   "full_name": "Пылесос беспроводной SOKANY SK-13067, 2 в 1, ручной и напольный, 2200 Вт, для дома и авто",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3698121?skuId=13854136",
+   "price": 950400,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ishonch Tex",
+    "rating": 4.5,
+    "reviews": 33,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc19r4j48nfc738epu3g/t_product_540_high.jpg"
+  },
+  {
+   "id": "13874998",
+   "name": "Sokany SK-13054",
+   "full_name": "Пылесос SOKANY SK-13054 4000 Вт, 28 кПа, контейнер 3,5 л, 4 в 1",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3702800?skuId=13874998",
+   "price": 1217700,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ishonch Tex",
+    "rating": 4.5,
+    "reviews": 33,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc21g6945vvs73dpvqhg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14006326",
+   "name": "Sokany SK-13067",
+   "full_name": "Вертикальный пылесос для дома SOKANY SK-13067, проводной, ручной",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3716436?skuId=14006326",
+   "price": 1123800,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Suvmash",
+    "rating": 4.5,
+    "reviews": 51,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc3bq1jf7bnc73cag5v0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14008050",
+   "name": "Sokany SK-13054",
+   "full_name": "Пылесос 4-в-1 SOKANY SK-13054 горизонтальный, 4000 Вт",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3716643?skuId=14008050",
+   "price": 1236800,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Soltex Home appliance",
+    "rating": 4.6,
+    "reviews": 139,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc3c4jk8jgjs73eodk10/t_product_540_high.jpg"
+  },
+  {
+   "id": "14008205",
+   "name": "Sokany SK-13060",
+   "full_name": "Пылесос 3-в-1 SOKANY SK-13060 горизонтальный, 5000 Вт, 30 кПа",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3716698?skuId=14008205",
+   "price": 1711400,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Soltex Home appliance",
+    "rating": 4.6,
+    "reviews": 139,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc3c7u348nfc738fja30/t_product_540_high.jpg"
+  },
+  {
+   "id": "14059177",
+   "name": "Sokany SK-13026",
+   "full_name": "Беспроводной пылесос SOKANY SK-13026, 3-в-1, 3300 Вт, ручной",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3730349?skuId=14059177",
+   "price": 1276110,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ishonch Tex",
+    "rating": 4.5,
+    "reviews": 33,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc549hjf7bnc73cb42j0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14059446",
+   "name": "Sokany SK-13060",
+   "full_name": "Пылесос SOKANY SK-13060 5000Вт, 3 в 1, пылесборник 5 л, 30 кПа, LED-дисплей",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3730448?skuId=14059446",
+   "price": 1732500,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ishonch Tex",
+    "rating": 4.5,
+    "reviews": 33,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc55ngh45vvs73dr4kv0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14061058",
+   "name": "Sokany SK-13067",
+   "full_name": "Пылесос лёгкий беспроводной дом квартира мебель ковёр, 2-в-1, SOKANY SK-13067",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3730779?skuId=14061058",
+   "price": 1232550,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ZORB TOOL",
+    "rating": 4.7,
+    "reviews": 44,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc57jjoncjuc73efnbb0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14061702",
+   "name": "Sokany SK-13003",
+   "full_name": "Пылесос SOKANY SK-13003, 4000 Вт, контейнер 3.5 л, мощное всасывание",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3730991?skuId=14061702",
+   "price": 2574000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TexOila",
+    "rating": 4.6,
+    "reviews": 87,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc58kas8jgjs73ep2eeg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14062781",
+   "name": "Sokany SK-13005",
+   "full_name": "Пылесос SOKANY SK-13005 мощный 4000Вт контейнерный 3.5л для дома и ковров",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3731168?skuId=14062781",
+   "price": 1028610,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TexOila",
+    "rating": 4.6,
+    "reviews": 87,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc59l0s8jgjs73ep2s4g/t_product_540_high.jpg"
+  },
+  {
+   "id": "14121170",
+   "name": "Samsung VCC5356C3C/UZ",
+   "full_name": "Пылесос Samsung TWIN VCC5356C3C/UZ с мешком, 1800 Вт, 2,4 л",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3731390?skuId=14121170",
+   "price": 1499000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ROSTORE HOME",
+    "rating": 4.7,
+    "reviews": 105,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc5ajloncjuc73efoma0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14079191",
+   "name": "Sokany SK-13067",
+   "full_name": "Пылесос беспроводной 2-в-1 шерсть животных волосы ковёр дом, лёгкий, SOKANY SK-13067",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3735137?skuId=14079191",
+   "price": 1225620,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "StarPump",
+    "rating": 4.6,
+    "reviews": 132,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc5tpf8ncjuc73efuvn0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14079371",
+   "name": "Sokany SK-13067",
+   "full_name": "Пылесос вертикальный аккумуляторный квартира пол мебель, 2-в-1, SOKANY SK-13067",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3735180?skuId=14079371",
+   "price": 1245420,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "DomaBiz",
+    "rating": 4.6,
+    "reviews": 39,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc5tug8ncjuc73efv1k0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14079815",
+   "name": "Sokany SK-13067",
+   "full_name": "Пылесос беспроводной ковёр пол стол подоконник быстрая уборка дом, 2-в-1, SOKANY SK-13067",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3735264?skuId=14079815",
+   "price": 1211760,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UYDA.",
+    "rating": 4.5,
+    "reviews": 24,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc5ua2r48nfc738gevmg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14127020",
+   "name": "Sokany SK-3389",
+   "full_name": "Пылесос SOKANY SK-3389 2 в 1, 1000 Вт, шнур 5 м, фильтр HEPA, от пыли и пылевого клеща",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3746504?skuId=14127020",
+   "price": 523710,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "StarPump",
+    "rating": 4.6,
+    "reviews": 132,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7ctmc8jgjs73eprd90/t_product_540_high.jpg"
+  },
+  {
+   "id": "14133905",
+   "name": "Sokany SK-13046",
+   "full_name": "Вертикальный пылесос SOKANY SK-13046 3 в 1, 2200Вт, беспроводной, для дома и авто",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3748087?skuId=14133905",
+   "price": 1267200,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ishonch Tex",
+    "rating": 4.5,
+    "reviews": 33,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7ojhrf7bnc73cc0j9g/t_product_540_high.jpg"
+  },
+  {
+   "id": "14134119",
+   "name": "Sokany SK-13045",
+   "full_name": "Пылесос SOKANY SK-13045 4500 Вт, 2 в 1, циклонная фильтрация, для дома — 70 символов",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3748147?skuId=14134119",
+   "price": 1133550,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ishonch Tex",
+    "rating": 4.5,
+    "reviews": 33,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7pfvh45vvs73ds0usg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14134461",
+   "name": "Sokany SK-13005",
+   "full_name": "Пылесос SOKANY SK-13005 3600Вт, 3.5л, сухая уборка, сильная тяга для дома",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3748238?skuId=14134461",
+   "price": 1028610,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ishonch Tex",
+    "rating": 4.5,
+    "reviews": 33,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7qfijf7bnc73cc11lg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14135176",
+   "name": "Sokany SK-13004",
+   "full_name": "Пылесос SOKANY SK-13004 контейнерный, 4200 Вт, шнур 5 м, сухая уборка, контейнер, 3,5 л",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3748370?skuId=14135176",
+   "price": 1157310,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TexOila",
+    "rating": 4.6,
+    "reviews": 87,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7r2prf7bnc73cc19jg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14135769",
+   "name": "Sokany SK-3389",
+   "full_name": "Вертикальный пылесос SOKANY SK-3389 ручной 2 в 1, 1000 Вт, контейнер 1 л, HEPA",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3748531?skuId=14135769",
+   "price": 523710,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TexOila",
+    "rating": 4.6,
+    "reviews": 87,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7rkp8ncjuc73egjodg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14136280",
+   "name": "Sokany SK-13036",
+   "full_name": "Ручной портативный пылесос SOKANY SK-13036, мощный двигатель, HEPA, 5 метров",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3748673?skuId=14136280",
+   "price": 622710,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TexOila",
+    "rating": 4.6,
+    "reviews": 87,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7s43h45vvs73ds2080/t_product_540_high.jpg"
+  },
+  {
+   "id": "14146887",
+   "name": "Sonifer SF 2268S",
+   "full_name": "Sonifer SF 2268S 4 в 1 паровой моющий пылесос",
+   "brand": "Sonifer",
+   "url": "https://uzum.uz/ru/product/3751717?skuId=14146887",
+   "price": 3300000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TEXMIRA",
+    "rating": 4.7,
+    "reviews": 735,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc85lmc8jgjs73eq4bv0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14213350",
+   "name": "Sokany SK-3386",
+   "full_name": "Пылесос SOKANY SK-3386 3600Вт, контейнер 3,5 л, циклонный фильтр, для дома и авто",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3771192?skuId=14213350",
+   "price": 1148400,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ishonch Tex",
+    "rating": 4.5,
+    "reviews": 33,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcb4ugoncjuc73ehm8lg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14214186",
+   "name": "Sokany SK-3386",
+   "full_name": "Пылесос SOKANY SK-3386 горизонтальный, 3600 Вт, контейнер 3,5 л, кабель 6 м",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3771398?skuId=14214186",
+   "price": 1155800,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Soltex Home appliance",
+    "rating": 4.6,
+    "reviews": 139,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcb5kcb48nfc738i6q4g/t_product_540_high.jpg"
+  },
+  {
+   "id": "14214328",
+   "name": "Sokany SK-13067",
+   "full_name": "Беспроводной пылесос 2-в-1 SOKANY SK-13067, 2200 Вт, аккумулятор 2200 мА·ч",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3771430?skuId=14214328",
+   "price": 969900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Soltex Home appliance",
+    "rating": 4.6,
+    "reviews": 139,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcb5mbk8jgjs73er1ve0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14222883",
+   "name": "Sokany SK-13046",
+   "full_name": "Беспроводной пылесос 3-в-1 SOKANY SK-13046, 2200 Вт, аккумулятор 22,2 В",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3776199?skuId=14222883",
+   "price": 1306400,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Soltex Home appliance",
+    "rating": 4.6,
+    "reviews": 139,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcb9vr3f7bnc73cd884g/t_product_540_high.jpg"
+  },
+  {
+   "id": "14241888",
+   "name": "Sokany SK-13005",
+   "full_name": "Горизонтальный проводной пылесос SOKANY SK-13005, 4000 Вт, контейнер 3,5 л",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3786547?skuId=14241888",
+   "price": 1040100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Soltex Home appliance",
+    "rating": 4.6,
+    "reviews": 139,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcbt9n8ncjuc73ei2jq0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14241949",
+   "name": "Sokany SK-13003",
+   "full_name": "Горизонтальный проводной пылесос SOKANY SK-13003, 4000 Вт, контейнер 3,5 л, кабель 5 м",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3786575?skuId=14241949",
+   "price": 1062900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Soltex Home appliance",
+    "rating": 4.6,
+    "reviews": 139,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcbtbe8ncjuc73ei2khg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14242014",
+   "name": "Sokany SK-13002",
+   "full_name": "Пылесос SOKANY SK-13002 горизонтальный, 3200 Вт, 1,5 л, антибактериальная функция",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3786589?skuId=14242014",
+   "price": 822350,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Soltex Home appliance",
+    "rating": 4.6,
+    "reviews": 139,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcbtd2b48nfc738iiqvg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14260800",
+   "name": "Sokany SK-13026",
+   "full_name": "Беспроводной пылесос 3-в-1 SOKANY SK-13026, 3300 Вт, аккумулятор 2200 мА·ч 22,2 В",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3791857?skuId=14260800",
+   "price": 1290000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Soltex Home appliance",
+    "rating": 4.6,
+    "reviews": 139,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dccjaa3f7bnc73cdoc60/t_product_540_high.jpg"
+  },
+  {
+   "id": "14339366",
+   "name": "UAKEEN ZZ25007",
+   "full_name": "Пылесос беспроводной UAKEEN ZZ25007, станция самоочистки, HEPA, LED-подсветка",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3813074?skuId=14339366",
+   "price": 2823480,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TEXNO PARK 1",
+    "rating": 4.8,
+    "reviews": 20,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcfroup45vvs73duqtig/t_product_540_high.jpg"
+  },
+  {
+   "id": "14377692",
+   "name": "Sokany SK-13026",
+   "full_name": "Пылесос беспроводной SOKANY SK-13026, 3300W, 22.2V, 3 в 1, для дома и авто",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3825039?skuId=14377692",
+   "price": 1267200,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TexOila",
+    "rating": 4.6,
+    "reviews": 87,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dch472jf7bnc73cf9bmg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14379633",
+   "name": "Sokany SK-13045",
+   "full_name": "Пылесос SOKANY SK-13045, 4500 Вт, циклонный, 2 в 1, контейнер",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3825603?skuId=14379633",
+   "price": 1133550,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TexOila",
+    "rating": 4.6,
+    "reviews": 87,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dch5o2s8jgjs73et7ho0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14384750",
+   "name": "UAKEEN ZL-909PLUS",
+   "full_name": "Пылесос UAKEEN ZL-909PLUS — мощная сухая уборка для дома",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3827348?skuId=14384750",
+   "price": 1350000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TEXMIRA",
+    "rating": 4.7,
+    "reviews": 735,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dch9css8jgjs73eta0sg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14384770",
+   "name": "Philips FC9735",
+   "full_name": "Безмешковый пылесос Philips PowerPro Expert FC9735",
+   "brand": "Philips",
+   "url": "https://uzum.uz/ru/product/3827360?skuId=14384770",
+   "price": 2465000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Technohouse.uz",
+    "rating": 4.7,
+    "reviews": 1746,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dch98roncjuc73ejuu30/t_product_540_high.jpg"
+  },
+  {
+   "id": "14398084",
+   "name": "Philips XB2023",
+   "full_name": "Безмешковый пылесос Philips XB2023, чистота без аллергии для вашей семьи",
+   "brand": "Philips",
+   "url": "https://uzum.uz/ru/product/3831732?skuId=14398084",
+   "price": 1700000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Technohouse.uz",
+    "rating": 4.7,
+    "reviews": 1746,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dchshqfe6lnc73ba557g/t_product_540_high.jpg"
+  },
+  {
+   "id": "14398967",
+   "name": "Philips FC8632",
+   "full_name": "Безмешковый пылесос Philips FC8632, высокая мощность всасывания",
+   "brand": "Philips",
+   "url": "https://uzum.uz/ru/product/3832023?skuId=14398967",
+   "price": 2166000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Technohouse.uz",
+    "rating": 4.7,
+    "reviews": 1746,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dchtiofe6lnc73ba5oig/t_product_540_high.jpg"
+  },
+  {
+   "id": "14399888",
+   "name": "Philips XD8022",
+   "full_name": "Пылесос с мешком для сбора пыли Philips XD8022",
+   "brand": "Philips",
+   "url": "https://uzum.uz/ru/product/3832240?skuId=14399888",
+   "price": 3183000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Technohouse.uz",
+    "rating": 4.7,
+    "reviews": 1746,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dchudcttssac73edqf00/t_product_540_high.jpg"
+  },
+  {
+   "id": "14411682",
+   "name": "Ardesto RVC-S1300W",
+   "full_name": "Робот-пылесос Ardesto RVC-S1300W",
+   "brand": "Ardesto",
+   "url": "https://uzum.uz/ru/product/3835364?skuId=14411682",
+   "price": 2548260,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Магазин icd.uz",
+    "rating": 4.9,
+    "reviews": 88,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcifs6ve6lnc73babmq0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14411684",
+   "name": "Ardesto RVC-S600W",
+   "full_name": "Робот-пылесос Ardesto RVC-S600W белый, серебристый",
+   "brand": "Ardesto",
+   "url": "https://uzum.uz/ru/product/3835365?skuId=14411684",
+   "price": 2484900,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Магазин icd.uz",
+    "rating": 4.9,
+    "reviews": 88,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcifs75tssac73edvs1g/t_product_540_high.jpg"
+  },
+  {
+   "id": "14412706",
+   "name": "Philips XD8052",
+   "full_name": "Пылесос с мешком для сбора пыли Philips Performer LED 8000 XD8052",
+   "brand": "Philips",
+   "url": "https://uzum.uz/ru/product/3835705?skuId=14412706",
+   "price": 3595000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Technohouse.uz",
+    "rating": 4.7,
+    "reviews": 1746,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcig4n7e6lnc73babri0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14443206",
+   "name": "Sokany SK-13003",
+   "full_name": "Пылесос SOKANY SK-13003, 4000 Вт, контейнер 3,5 л, мощный всасывание, шнур 5 м",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3843610?skuId=14443206",
+   "price": 1029600,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ishonch Tex",
+    "rating": 4.5,
+    "reviews": 33,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcjnm5s2pdmc73f86nq0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14443614",
+   "name": "Sokany SK-13004",
+   "full_name": "Пылесос SOKANY SK-13004 контейнерный 4200 Вт, бак 3,5 л, мощный для дома и ковров",
+   "brand": "Sokany",
+   "url": "https://uzum.uz/ru/product/3843718?skuId=14443614",
+   "price": 1157310,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ishonch Tex",
+    "rating": 4.5,
+    "reviews": 33,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcjo9edgksqs73dmd1d0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14455880",
+   "name": "UAKEEN ZL-921",
+   "full_name": "UAKEEN ZL-921 мощный пылесос 2400 Вт",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3847395?skuId=14455880",
+   "price": 1782000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TechHous",
+    "rating": 5.0,
+    "reviews": 48,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dck29nttssac73eehru0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14455965",
+   "name": "UAKEEN ZL-944",
+   "full_name": "UAKEEN ZL-944 мощный пылесос 1800 Вт с большим баком 23 л для влажной и сухой уборки",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3847464?skuId=14455965",
+   "price": 1496000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TechHous",
+    "rating": 5.0,
+    "reviews": 48,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dck2buk2pdmc73f8c1lg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14456118",
+   "name": "UAKEEN ZL 909PLUS",
+   "full_name": "Uakeen ZL 909PLUS пылесос мощностью 2400 Вт с баком",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3847545?skuId=14456118",
+   "price": 1350000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TechHous",
+    "rating": 5.0,
+    "reviews": 48,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dck2e6ne6lnc73batr5g/t_product_540_high.jpg"
+  },
+  {
+   "id": "14473568",
+   "name": "UAKEEN ZL 933",
+   "full_name": "Uakeen ZL 933 моющий пылесос 4 в 1 для глубокой очистки ковров пола мебели и диванов",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3854127?skuId=14473568",
+   "price": 2850000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TechHous",
+    "rating": 5.0,
+    "reviews": 48,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dckkqeb48nfc73avlah0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14498259",
+   "name": "Arshia VC180",
+   "full_name": "ARSHIA VC180 3767 мощный пылесос для влажной и сухой уборки Мощность 1600 Вт",
+   "brand": "Arshia",
+   "url": "https://uzum.uz/ru/product/3862959?skuId=14498259",
+   "price": 1800000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TechHous",
+    "rating": 5.0,
+    "reviews": 48,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dclctus2pdmc73f8t7r0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14557115",
+   "name": "Xiaomi S60+",
+   "full_name": "Умный робот-пылесос Xiaomi Robot Vacuum S60 и S60+",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3882306?skuId=14557115",
+   "price": 2999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "iFox",
+    "rating": 4.8,
+    "reviews": 3521,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcnbpkdtssac73efrg3g/t_product_540_high.jpg"
+  }
+ ]
+}

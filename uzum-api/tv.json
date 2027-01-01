@@ -1,0 +1,703 @@
+{
+ "shop": "uzum.uz",
+ "generated_at": "2027-01-02T00:09:33+05:00",
+ "items": [
+  {
+   "id": "1977941",
+   "name": "JVC 43N5115",
+   "full_name": "Телевизор JVC 43N5115 Full HD Smart TV, Android 11, Bluetooth, Wi-Fi",
+   "brand": "JVC",
+   "url": "https://uzum.uz/ru/product/806491?skuId=1977941",
+   "price": 4500000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "JVC",
+    "rating": 4.8,
+    "reviews": 1005,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cl4bm7nn7c6qm23hup7g/t_product_540_high.jpg"
+  },
+  {
+   "id": "6315874",
+   "name": "Premier PRM705SV 43\"",
+   "full_name": "Телевизор PREMIER PRM705SV, 43\", Smart TV, Full HD, 1920x1080",
+   "brand": "Premier",
+   "url": "https://uzum.uz/ru/product/1811269?skuId=6315874",
+   "price": 2687040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d355c4b4eu2p3po2g6sg/t_product_540_high.jpg"
+  },
+  {
+   "id": "6323593",
+   "name": "Artel A32MH4300",
+   "full_name": "Телевизор Artel A32MH4300",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/1812799?skuId=6323593",
+   "price": 1860000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ArtHumayroPremum",
+    "rating": 4.8,
+    "reviews": 1262,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d2m6q0d2llnd6juj370g/t_product_540_high.jpg"
+  },
+  {
+   "id": "6323858",
+   "name": "Artel A32NHCH001",
+   "full_name": "Телевизор Artel A32NHCH001",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/1812815?skuId=6323858",
+   "price": 1804800,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ArtHumayroPremum",
+    "rating": 4.8,
+    "reviews": 1262,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d2nbvrb4eu2h0tmp6e5g/t_product_540_high.jpg"
+  },
+  {
+   "id": "6323823",
+   "name": "Artel A43NFCH001",
+   "full_name": "Smart TV Artel A43NFCH001",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/1812852?skuId=6323823",
+   "price": 3170000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ArtHumayroPremum",
+    "rating": 4.8,
+    "reviews": 1262,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d2nbnvr4eu2h0tmp6a70/t_product_540_high.jpg"
+  },
+  {
+   "id": "6897543",
+   "name": "Artel A32NHCH001 32\"",
+   "full_name": "Телевизор Smart Artel A32NHCH001 32\" HD, пульт с голосовым поиском",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/1953587?skuId=6897543",
+   "price": 1721610,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Mediamag.Uz",
+    "rating": 4.7,
+    "reviews": 5089,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d60aov6f4hvsl3r2gir0/t_product_540_high.jpg"
+  },
+  {
+   "id": "7470939",
+   "name": "Artel A43NFCH001 43\"",
+   "full_name": "Телевизор Smart Artel A43NFCH001 43\" Android tv FHD, пульт с голосовым поиском",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/2089688?skuId=7470939",
+   "price": 2631060,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Mediamag.Uz",
+    "rating": 4.7,
+    "reviews": 5089,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dapmnbglnvr75t5ru75g/t_product_540_high.jpg"
+  },
+  {
+   "id": "10138810",
+   "name": "TCL 55T6D 55\"",
+   "full_name": "Телевизор TCL 55T6D QLED 4K Google TV Dolby Vision Atmos Smart TV, 55 дюймов с HDR10+ WiFi",
+   "brand": "TCL",
+   "url": "https://uzum.uz/ru/product/2777353?skuId=10138810",
+   "price": 5399000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Zillion - Магазин Электроники",
+    "rating": 4.8,
+    "reviews": 1506,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d8638fa1146tv071eihg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10668781",
+   "name": "LG QNED70B6C 55\"",
+   "full_name": "Телевизор LG Smart TV LG QNED AI QNED70B6C Mini LED 4K 2026, 55 дюйма",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/2911791?skuId=10668781",
+   "price": 6999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Официальный Магазин Uzum Market",
+    "rating": 4.8,
+    "reviews": 1655,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d8tpl0a1146phmqf776g/t_product_540_high.jpg"
+  },
+  {
+   "id": "11481259",
+   "name": "Tuvio TD43UFBCV5 43\"",
+   "full_name": "43” Телевизор Tuvio 4К ULTRA HD DLED Frameless на платформе Google TV, TD43UFBCV5, черный",
+   "brand": "Tuvio",
+   "url": "https://uzum.uz/ru/product/3123319?skuId=11481259",
+   "price": 4001130,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Yandex Factory",
+    "rating": 4.8,
+    "reviews": 1561,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9m80pa1146g73i1srpg/t_product_540_high.jpg"
+  },
+  {
+   "id": "11790927",
+   "name": "Artel A43PUB100 43\"",
+   "full_name": "Телевизор Artel A43PUB100 43″ 4K UHD Google Tv, Dolby Digital, Wi-Fi, Bluetooth",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/3204311?skuId=11790927",
+   "price": 3006030,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Mediamag.Uz",
+    "rating": 4.7,
+    "reviews": 5089,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc0l1fp45vvs73dpg6m0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12066299",
+   "name": "Premier 43PRM3010FSV 43\"",
+   "full_name": "Телевизор Premier 43PRM3010FSV, Full HD Smart (1920x1080), Tizen",
+   "brand": "Premier",
+   "url": "https://uzum.uz/ru/product/3270824?skuId=12066299",
+   "price": 2999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da975fpe6phbsqqlihlg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12140532",
+   "name": "SSMART 75VI01QL 75\"",
+   "full_name": "Телевизор Ssmart 75VI01QL, 4K Ultra HD Smart TV (3840x2160), webOS",
+   "brand": "SSMART",
+   "url": "https://uzum.uz/ru/product/3270946?skuId=12140532",
+   "price": 9999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da97lg9e6phbsqqliq5g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12140493",
+   "name": "SSMART 65FAV23 65\"",
+   "full_name": "Телевизор Ssmart 65FAV23, Full HD Smart (3840x2160)",
+   "brand": "SSMART",
+   "url": "https://uzum.uz/ru/product/3271008?skuId=12140493",
+   "price": 6499000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da97tvnac9cc164l6lbg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12140350",
+   "name": "SSMART 43WSV22 43\"",
+   "full_name": "Телевизор Ssmart 43WSV22, Full HD Smart (1920x1080), webOS",
+   "brand": "SSMART",
+   "url": "https://uzum.uz/ru/product/3271105?skuId=12140350",
+   "price": 2999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da98an1e6phbsqqlj5j0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12578204",
+   "name": "Avalon B32MH4800",
+   "full_name": "Телевизор Avalon B32MH4800, TV, подключение по Bluetooth и Wi-Fi, Smart TV, телевизор",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/3384546?skuId=12578204",
+   "price": 2145000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "VESTAHUMAYROPREMUM",
+    "rating": 4.5,
+    "reviews": 272,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daod4tvvj3hq80c3kcug/t_product_540_high.jpg"
+  },
+  {
+   "id": "12579595",
+   "name": "Artel A43PFCH010",
+   "full_name": "Телевизор Artel A43PFCH010 TV,подключение по Bluetooth и Wi-Fi,Smart TV телевизор,смарт ТВ",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/3384980?skuId=12579595",
+   "price": 3290000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ArtHumayroPremum",
+    "rating": 4.8,
+    "reviews": 1262,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daoea1lkiblcbcb90r10/t_product_540_high.jpg"
+  },
+  {
+   "id": "12581161",
+   "name": "Artel A32PHB100",
+   "full_name": "Телевизор Artel A32PHB100 ,TV,подключение по Bluetooth и Wi-Fi,Smart TV телевизор,смарт ТВ",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/3385236?skuId=12581161",
+   "price": 2050000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ArtHumayroPremum",
+    "rating": 4.8,
+    "reviews": 1262,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dca2b2bf7bnc73ccq2bg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12581749",
+   "name": "Artel A43PUB100",
+   "full_name": "Телевизор Artel A43PUB100 ,TV,подключение по Bluetooth и Wi-Fi,Smart TV телевизор,смарт ТВ",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/3385306?skuId=12581749",
+   "price": 3290000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ArtHumayroPremum",
+    "rating": 4.8,
+    "reviews": 1262,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daof2lo4u16t4d1tffug/t_product_540_high.jpg"
+  },
+  {
+   "id": "13048075",
+   "name": "LG HD 1920 43\"",
+   "full_name": "Телевизор LG 43LB65006LA, SMART TV, AI, FHD, 2026",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/3395017?skuId=13048075",
+   "price": 4415040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dar25h0a9gatpn1hr0ig/t_product_540_high.jpg"
+  },
+  {
+   "id": "13048004",
+   "name": "Premier PRM3010QSV 58\"",
+   "full_name": "Телевизор Premier PRM3010QSV, 58\", Smart TV, 4K UHD, IPS",
+   "brand": "Premier",
+   "url": "https://uzum.uz/ru/product/3413346?skuId=13048004",
+   "price": 4999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dase1cfm6mg6a1bqlch0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13135265",
+   "name": "Ziffler B50G760U",
+   "full_name": "Телевизор ZIFFLER  B50G760U — 4K UHD, Google TV, Dolby Vision, Dolby Atmos, 60 Гц",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3510197?skuId=13135265",
+   "price": 4950000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbabhu67vp7s73c0n2cg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13135712",
+   "name": "Immer Q65W 65\"",
+   "full_name": "Телевизор IMMER Q65W, 65″, QLED, 4K UHD, Smart TV webOS, HDR10, Dolby Audio",
+   "brand": "Immer",
+   "url": "https://uzum.uz/ru/product/3510265?skuId=13135712",
+   "price": 7350740,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbaba62jv54c73arfp0g/t_product_540_high.jpg"
+  },
+  {
+   "id": "13141887",
+   "name": "Immer U86F11 86\"",
+   "full_name": "Телевизор IMMER U86F11, 86″, 4K UHD, Google TV, HDR10, Dolby Audio",
+   "brand": "Immer",
+   "url": "https://uzum.uz/ru/product/3511730?skuId=13141887",
+   "price": 12830000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbafr5qjv54c73arhtpg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13163301",
+   "name": "Ziffler B55G750U",
+   "full_name": "Телевизор ZIFFLER B55G750U — 4K UHD, Google TV, Dolby Vision, Dolby Atmos, 60 Гц",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3516942?skuId=13163301",
+   "price": 5445000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbb57de7vp7s73c118fg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13500638",
+   "name": "LG 65NU900B6LA 65\"",
+   "full_name": "Телевизор LG 65NU900B6LA Smart, 65 дюймов, 4K UHD, webOS",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/3608521?skuId=13500638",
+   "price": 9743040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbmmb23gc6hc739b9qn0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13501874",
+   "name": "LG 55NU900B6LA 55\"",
+   "full_name": "Телевизор LG 55NU900B6LA Smart, 55 дюймов, 4K UHD, webOS",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/3608522?skuId=13501874",
+   "price": 7026240,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbmmaqg71o5c73f2c0f0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14333896",
+   "name": "DOMASSI 43-Q43I 43\"",
+   "full_name": "Domassi 43-q43i — современный smart tv 43 дюйма с android 14",
+   "brand": "DOMASSI",
+   "url": "https://uzum.uz/ru/product/3811866?skuId=14333896",
+   "price": 3008000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TEXMIRA",
+    "rating": 4.7,
+    "reviews": 735,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcfeqf3f7bnc73cenh80/t_product_540_high.jpg"
+  },
+  {
+   "id": "14442594",
+   "name": "Ziffler B55G750U",
+   "full_name": "Телевизор Ziffler B55G750U, 4K UHD, Google TV, Dolby Vision, Dolby Atmos, 60 Гц",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3843416?skuId=14442594",
+   "price": 4857700,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Many Tech",
+    "rating": 4.7,
+    "reviews": 163,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcjmqej48nfc73av8gmg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14456758",
+   "name": "TCL 43V6C 43\"",
+   "full_name": "Телевизор TCL 43V6C 43 дюйма 4K UHD HDR Smart Google TV",
+   "brand": "TCL",
+   "url": "https://uzum.uz/ru/product/3847689?skuId=14456758",
+   "price": 4949990,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "UYROZ",
+    "rating": 4.6,
+    "reviews": 52,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dck2v2ne6lnc73bau15g/t_product_540_high.jpg"
+  },
+  {
+   "id": "14508260",
+   "name": "Hisense 85E7S 85\"",
+   "full_name": "Телевизор Hisense 85E7S QLED, 85″,4K Ultra HD, Smart TV, HDR10+, Dolby Vision, Dolby Atmos",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/3866903?skuId=14508260",
+   "price": 8905050,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Megashop-888",
+    "rating": 4.7,
+    "reviews": 480,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dclpms42pdmc73f90s6g/t_product_540_high.jpg"
+  },
+  {
+   "id": "14624528",
+   "name": "Samsung S90H 77\"",
+   "full_name": "Умный тонкий телевизор Samsung OLED S90H 77″, 4K Ultra HD, Smart TV, домашний кинотеатр",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3897435?skuId=14624528",
+   "price": 39999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "interBrands elektronika do'koni",
+    "rating": 4.7,
+    "reviews": 4545,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcpn5fs2pdmc73fadfqg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14645818",
+   "name": "Sony K-65XR70 65\"",
+   "full_name": "Телевизор Sony BRAVIA 7 K-65XR70, 65 дюймов, Mini LED, 4K, Google TV, чёрный",
+   "brand": "Sony",
+   "url": "https://uzum.uz/ru/product/3903444?skuId=14645818",
+   "price": 40708800,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Магазин icd.uz",
+    "rating": 4.9,
+    "reviews": 88,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcqef1ne6lnc73bd6l20/t_product_540_high.jpg"
+  },
+  {
+   "id": "14645819",
+   "name": "Sony K-65XR70M2 65\"",
+   "full_name": "Телевизор Sony BRAVIA 7 II K-65XR70M2, 65 дюймов, RGB Mini LED, 4K, Google TV, чёрный",
+   "brand": "Sony",
+   "url": "https://uzum.uz/ru/product/3903445?skuId=14645819",
+   "price": 43352100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Магазин icd.uz",
+    "rating": 4.9,
+    "reviews": 88,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcqef1ve6lnc73bd6l2g/t_product_540_high.jpg"
+  },
+  {
+   "id": "14645820",
+   "name": "Sony K-50S30 50\"",
+   "full_name": "Телевизор Sony BRAVIA 3 K-50S30, 50 дюймов, LED, 4K, Google TV, чёрный",
+   "brand": "Sony",
+   "url": "https://uzum.uz/ru/product/3903446?skuId=14645820",
+   "price": 12210660,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Магазин icd.uz",
+    "rating": 4.9,
+    "reviews": 88,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcqef25gksqs73doqshg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14645821",
+   "name": "Sony K-65XR50 65\"",
+   "full_name": "Телевизор Sony BRAVIA 5 K-65XR50, 65 дюймов, Mini LED, 4K, Google TV, чёрный",
+   "brand": "Sony",
+   "url": "https://uzum.uz/ru/product/3903447?skuId=14645821",
+   "price": 33209550,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Магазин icd.uz",
+    "rating": 4.9,
+    "reviews": 88,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcqef2dtssac73egqsn0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14645822",
+   "name": "Sony K-65XR80M2 65\"",
+   "full_name": "Телевизор Sony BRAVIA 8 II K-65XR80M2, 65 дюймов, QD-OLED, 4K, Google TV, чёрный",
+   "brand": "Sony",
+   "url": "https://uzum.uz/ru/product/3903448?skuId=14645822",
+   "price": 57230000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Магазин icd.uz",
+    "rating": 4.9,
+    "reviews": 88,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcqef2ne6lnc73bd6l30/t_product_540_high.jpg"
+  },
+  {
+   "id": "14645823",
+   "name": "Sony K-55XR50 55\"",
+   "full_name": "Телевизор Sony BRAVIA 5 K-55XR50, 55 дюймов, Mini LED, 4K, Google TV, чёрный",
+   "brand": "Sony",
+   "url": "https://uzum.uz/ru/product/3903449?skuId=14645823",
+   "price": 27888300,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Магазин icd.uz",
+    "rating": 4.9,
+    "reviews": 88,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcqef2r48nfc73b1n8ag/t_product_540_high.jpg"
+  },
+  {
+   "id": "14645824",
+   "name": "Sony KD-65X85L 65\"",
+   "full_name": "Телевизор Sony BRAVIA KD-65X85L, 65 дюймов, Full Array LED, 4K, Google TV, чёрный",
+   "brand": "Sony",
+   "url": "https://uzum.uz/ru/product/3903450?skuId=14645824",
+   "price": 21338460,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Магазин icd.uz",
+    "rating": 4.9,
+    "reviews": 88,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcqef2r48nfc73b1n8b0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14645825",
+   "name": "Sony K-65S30 65\"",
+   "full_name": "Телевизор Sony BRAVIA 3 K-65S30, 65 дюймов, LED, 4K, Google TV, чёрный",
+   "brand": "Sony",
+   "url": "https://uzum.uz/ru/product/3903451?skuId=14645825",
+   "price": 18818910,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Магазин icd.uz",
+    "rating": 4.9,
+    "reviews": 88,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcqef37e6lnc73bd6l3g/t_product_540_high.jpg"
+  },
+  {
+   "id": "14645826",
+   "name": "Sony K-55XR80M2 55\"",
+   "full_name": "Телевизор Sony BRAVIA 8 II K-55XR80M2, 55 дюймов, QD-OLED, 4K, Google TV, чёрный",
+   "brand": "Sony",
+   "url": "https://uzum.uz/ru/product/3903452?skuId=14645826",
+   "price": 45515250,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Магазин icd.uz",
+    "rating": 4.9,
+    "reviews": 88,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcqef3dtssac73egqso0/t_product_540_high.jpg"
+  }
+ ]
+}

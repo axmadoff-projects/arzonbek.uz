@@ -71,7 +71,7 @@ $config = [
             'dim' => 'none', 'word' => 'duxovka duxovoy shkaf', 'one_uz' => 'duxovka', 'one_ru' => 'духовой шкаф', 'bands' => [[0, 2000000], [2000000, 4000000], [4000000, 7000000], [7000000, 12000000], [12000000, 0]]],
     ],
     // Stores whose cheapest-offer photo is never used on the home showcase (text-filled infographics).
-    'home_photo_skip' => ['alifshop'],
+    'home_photo_skip' => ['alifshop', 'uzum'],
     // Stores we read. Only public pages allowed by the store's robots.txt, plain User-Agent, a pause between requests.
     'stores' => [
         'texnomart' => [
@@ -357,6 +357,15 @@ $config = [
             'name_skip' => '~б/у|восстановл|refurb|чехол|стекло~iu',
             'pause_ms' => 0,
         ],
+        // Uzum is not read by the site either: tools/uzum/update.py brings uzum-api/<kind>.json, same format as Mediapark.
+        'uzum' => [
+            'name' => 'Uzum',
+            'site' => 'https://uzum.uz',
+            'color' => '#7000ff',
+            'feed_file' => 'uzum-api/phones.json',
+            'name_skip' => '~б/у|восстановл|refurb|чехол|стекло~iu',
+            'pause_ms' => 0,
+        ],
         'openshop' => [
             'name' => 'OpenShop',
             'site' => 'https://openshop.uz',
@@ -429,6 +438,9 @@ $config = (require __DIR__ . '/more_sections.php')($config);
 foreach (array_keys($config['kinds']) as $kind) {
     if ($kind !== 'phones' && is_file(__DIR__ . "/../mediapark/$kind.json")) {
         $config['stores']['mediapark'][$kind] = ['feed_file' => "mediapark/$kind.json", 'name_skip' => $config['stores']['mediapark']['name_skip']];
+    }
+    if ($kind !== 'phones' && is_file(__DIR__ . "/../uzum-api/$kind.json")) {
+        $config['stores']['uzum'][$kind] = ['feed_file' => "uzum-api/$kind.json", 'name_skip' => $config['stores']['uzum']['name_skip']];
     }
 }
 return $config;

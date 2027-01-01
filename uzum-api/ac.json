@@ -1,0 +1,618 @@
+{
+ "shop": "uzum.uz",
+ "generated_at": "2027-01-02T01:02:24+05:00",
+ "items": [
+  {
+   "id": "3548005",
+   "name": "Avalon AVL-AC18R32",
+   "full_name": "Инверторный кондиционер AVALON AVL-AC18R32 W",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/1157269?skuId=3548005",
+   "price": 10126780,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cqfk9l4qvss6ad8j8oh0/t_product_540_high.jpg"
+  },
+  {
+   "id": "3587958",
+   "name": "Bosch AOO09NW10U",
+   "full_name": "Кондиционер Bosch AOONW10U 9/12/18, On/OFF",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/1167674?skuId=3587958",
+   "price": 5600360,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc9697rf7bnc73ccg83g/t_product_540_high.jpg"
+  },
+  {
+   "id": "3587959",
+   "name": "Bosch AOO12NW10U",
+   "full_name": "Кондиционер Bosch AOONW10U 9/12/18, On/OFF",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/1167674?skuId=3587959",
+   "price": 6332140,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc9697rf7bnc73ccg83g/t_product_540_high.jpg"
+  },
+  {
+   "id": "3587960",
+   "name": "Bosch AOO18NW10U",
+   "full_name": "Кондиционер Bosch AOONW10U 9/12/18, On/OFF",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/1167674?skuId=3587960",
+   "price": 9652250,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc9697rf7bnc73ccg83g/t_product_540_high.jpg"
+  },
+  {
+   "id": "4561914",
+   "name": "SITRONIC ASW-H24A4/JIR3DI",
+   "full_name": "Кондиционер SITRONIC ASW-H24A4/JIR3DI",
+   "brand": "SITRONIC",
+   "url": "https://uzum.uz/ru/product/1404755?skuId=4561914",
+   "price": 8499000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1v49pd2llnbjcof7msg/t_product_540_high.jpg"
+  },
+  {
+   "id": "5301348",
+   "name": "SITRONIC ASW-H12A4/JIR3DI",
+   "full_name": "Кондиционер Sitronic ASW-H12A4, ASW-H18A4 / JIR3DI, Invertor",
+   "brand": "SITRONIC",
+   "url": "https://uzum.uz/ru/product/1595214?skuId=5301348",
+   "price": 5435100,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d211ep7iub3cuo9drfi0/t_product_540_high.jpg"
+  },
+  {
+   "id": "5301349",
+   "name": "SITRONIC ASW-H18A4/JIR3DI",
+   "full_name": "Кондиционер Sitronic ASW-H12A4, ASW-H18A4 / JIR3DI, Invertor",
+   "brand": "SITRONIC",
+   "url": "https://uzum.uz/ru/product/1595214?skuId=5301349",
+   "price": 6194600,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d211ep7iub3cuo9drfi0/t_product_540_high.jpg"
+  },
+  {
+   "id": "9627417",
+   "name": "AUX ASW-H12A4/QDR",
+   "full_name": "Кондиционер AUX ASW-H12A4/QDR — это современное климатическое оборудование",
+   "brand": "AUX",
+   "url": "https://uzum.uz/ru/product/2635165?skuId=9627417",
+   "price": 4900500,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7d2nnjsv8vlb6mnltag/t_product_540_high.jpg"
+  },
+  {
+   "id": "9659266",
+   "name": "Midea ALBAWF-12LV",
+   "full_name": "MIDEA INVERTER 12 (ALBAWF-12LV) – Современный и энергоэффективный кондиционер",
+   "brand": "Midea",
+   "url": "https://uzum.uz/ru/product/2641968?skuId=9659266",
+   "price": 4992000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7dq5absv8vlb6mnv6ag/t_product_540_high.jpg"
+  },
+  {
+   "id": "9877253",
+   "name": "Samsung AR09TXHQASIXUA",
+   "full_name": "Кондиционер Samsung AR09TXHQASIXUA",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2698686?skuId=9877253",
+   "price": 4450000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7lktaq1146tv06qh600/t_product_540_high.jpg"
+  },
+  {
+   "id": "10005045",
+   "name": "Hisense WINGS 12",
+   "full_name": "Кондиционер Hisense WINGS 12 DC Inverter",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/2738424?skuId=10005045",
+   "price": 5950000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7ourli1146tv06s2rng/t_product_540_high.jpg"
+  },
+  {
+   "id": "10007150",
+   "name": "AUX ASW-H36A4/AKFR1",
+   "full_name": "Кондиционер AUX APA ASW-H36A4/AKFR1 36000 BTU напольный инверторный",
+   "brand": "AUX",
+   "url": "https://uzum.uz/ru/product/2738829?skuId=10007150",
+   "price": 23000000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "CHARGE",
+    "rating": 4.8,
+    "reviews": 1212,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7p0c3i1146tv06s43i0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10120314",
+   "name": "AUX ASW-H12A4/LR1DI",
+   "full_name": "Кондиционер AUX J Inverter ASW-H12A4/LR1DI — современная инверторная сплит-система для",
+   "brand": "AUX",
+   "url": "https://uzum.uz/ru/product/2770802?skuId=10120314",
+   "price": 4944000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7tgf7q1146tv06tv850/t_product_540_high.jpg"
+  },
+  {
+   "id": "10129447",
+   "name": "AUX ASW-H12A4LRD1",
+   "full_name": "Кондиционер AUX ASW-H12A4LRD1 серия J инвертор + Тен",
+   "brand": "AUX",
+   "url": "https://uzum.uz/ru/product/2774280?skuId=10129447",
+   "price": 4623860,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "PRO I",
+    "rating": 4.7,
+    "reviews": 75,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7tmtta1146tv06u3lng/t_product_540_high.jpg"
+  },
+  {
+   "id": "10158572",
+   "name": "Ziffler LAC-A12M2CG",
+   "full_name": "Ziffler LAC-A12M2CG",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/2782287?skuId=10158572",
+   "price": 5000000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dchqkqj48nfc73aukgdg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10300888",
+   "name": "LG AG12BK",
+   "full_name": "Кондиционер LG ARTCOOL  AG12BK Dual Inverter Wi-Fi до 35 м²",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/2820652?skuId=10300888",
+   "price": 8529000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Extra Electronics",
+    "rating": 4.8,
+    "reviews": 1538,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9mr9ps9g1ku9j5olk70/t_product_540_high.jpg"
+  },
+  {
+   "id": "10699810",
+   "name": "Aufit H12A4",
+   "full_name": "Кондиционер AUFIT ASW-H12A4/QHR3DI-IE, INVERTOR",
+   "brand": "Aufit",
+   "url": "https://uzum.uz/ru/product/2904285?skuId=10699810",
+   "price": 4319040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbmo48871o5c73f2cuq0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10885311",
+   "name": "Hisense AS-12UW4RYRKF04",
+   "full_name": "Кондиционер инверторный Hisense, R32, AS-12UW4RYRKF04",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/2964357?skuId=10885311",
+   "price": 4002240,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7ri30ncjuc73egjmgg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10885801",
+   "name": "Hisense AST-12UW4RXUHB00",
+   "full_name": "Кондиционер Hisense AST-12UW4RXUHB00(B)",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/2964457?skuId=10885801",
+   "price": 6399000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7badb48nfc738gvea0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11101476",
+   "name": "UAKEEN ZL-1209",
+   "full_name": "Мобильный кондиционер UAKEEN ZL-1209, 9000 БТЕ, охлаждение, осушение, пульт ДУ",
+   "brand": "UAKEEN",
+   "url": "https://uzum.uz/ru/product/3023651?skuId=11101476",
+   "price": 3998000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "DEFT",
+    "rating": 4.6,
+    "reviews": 181,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9701ia1146phmqj6v2g/t_product_540_high.jpg"
+  },
+  {
+   "id": "11301013",
+   "name": "Immer IN36FL",
+   "full_name": "Напольный кондиционер IMMER IN36FL, Инвертор, охлаждение и обогрев, R32, 380В",
+   "brand": "Immer",
+   "url": "https://uzum.uz/ru/product/3076361?skuId=11301013",
+   "price": 25000000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Zerox",
+    "rating": 4.7,
+    "reviews": 81,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9e731rsv8vsdeuaj1m0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12009375",
+   "name": "Premier 12SHSPA",
+   "full_name": "Кондиционер Premier PRM-12SHSPA-INV/G, INVERTER",
+   "brand": "Premier",
+   "url": "https://uzum.uz/ru/product/3147478?skuId=12009375",
+   "price": 4299000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9o96mc9g1ku9j5pbhvg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12683209",
+   "name": "Accent AC09LKW41",
+   "full_name": "Кондиционер Инвертор ACCENT Low Voltage 3 года гарантия",
+   "brand": "Accent",
+   "url": "https://uzum.uz/ru/product/3384372?skuId=12683209",
+   "price": 6575800,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db7g862jv54c73f19ud0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12683210",
+   "name": "Accent AC24LKW41",
+   "full_name": "Кондиционер Инвертор ACCENT Low Voltage 3 года гарантия",
+   "brand": "Accent",
+   "url": "https://uzum.uz/ru/product/3384372?skuId=12683210",
+   "price": 12468400,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db7g862jv54c73f19ud0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12683211",
+   "name": "Accent AC18LKW41",
+   "full_name": "Кондиционер Инвертор ACCENT Low Voltage 3 года гарантия",
+   "brand": "Accent",
+   "url": "https://uzum.uz/ru/product/3384372?skuId=12683211",
+   "price": 9735600,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db7g862jv54c73f19ud0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12683212",
+   "name": "Accent AC12LKW41",
+   "full_name": "Кондиционер Инвертор ACCENT Low Voltage 3 года гарантия",
+   "brand": "Accent",
+   "url": "https://uzum.uz/ru/product/3384372?skuId=12683212",
+   "price": 6832000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db7g862jv54c73f19ud0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13660864",
+   "name": "Avalon AC1232",
+   "full_name": "Инверторный кондиционер AVALON-AC1232 Escalade",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/3651882?skuId=13660864",
+   "price": 10699000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcppnnve6lnc73bd0mmg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13661011",
+   "name": "Avalon AC1832S",
+   "full_name": "Инверторный кондиционер AVALON-AC1832S Escalade",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/3651950?skuId=13661011",
+   "price": 12949000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcppgf348nfc73b1h7ug/t_product_540_high.jpg"
+  },
+  {
+   "id": "13815629",
+   "name": "AUX ASW-H12A4/IAR",
+   "full_name": "Кондиционер AUX ShinFlow ASW-H12A4/IAR, инверторный, 12 000 BTU, охлаждение и обогрев, R32",
+   "brand": "AUX",
+   "url": "https://uzum.uz/ru/product/3689599?skuId=13815629",
+   "price": 4929000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc00me145vvs73dp937g/t_product_540_high.jpg"
+  },
+  {
+   "id": "13889234",
+   "name": "Avalon AVL-AC18R32",
+   "full_name": "Кондиционер Avalon AVL-AC18R32 W, инверторный 18, до 50 м², охлаждение и обогрев",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/3693299?skuId=13889234",
+   "price": 10098000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ARGINALCHI",
+    "rating": 4.7,
+    "reviews": 319,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc0h7mk8jgjs73enb6o0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14079908",
+   "name": "Ziffler BAC-J18V1W",
+   "full_name": "Кондиционер Ziffler BAC-J18V1W",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3735297?skuId=14079908",
+   "price": 5750000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc5ucbjf7bnc73cbckd0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14080154",
+   "name": "Ziffler BAC-J24V1W",
+   "full_name": "Ziffler BAC-J24V1W — кондиционер Full DC Inverter объемом 24 000 BTU",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3735360?skuId=14080154",
+   "price": 7950000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc5uiop45vvs73drcvrg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14162898",
+   "name": "TCL TAC-BR12HSV/TC",
+   "full_name": "Кондиционер TCL BreezeIN 12 TAC-BR12HSV/TC Full DC Inverter, R32, PTC Heater",
+   "brand": "TCL",
+   "url": "https://uzum.uz/ru/product/3756437?skuId=14162898",
+   "price": 4073030,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "PRO I",
+    "rating": 4.7,
+    "reviews": 75,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc8qo7c8jgjs73eqbkm0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14217311",
+   "name": "Immer BARSA 12",
+   "full_name": "Инверторный кондиционер IMMER BARSA 12, 12 000 BTU, до 35 м², охлаждение и обогрев",
+   "brand": "Immer",
+   "url": "https://uzum.uz/ru/product/3772268?skuId=14217311",
+   "price": 4285450,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcb83ebf7bnc73cd5n1g/t_product_540_high.jpg"
+  },
+  {
+   "id": "14395902",
+   "name": "Goodwell GP16-12N8GP",
+   "full_name": "Кондиционер Goodwell GP16-12N8GP, 12, Inverter, Wi-Fi, +ТЭН",
+   "brand": "Goodwell",
+   "url": "https://uzum.uz/ru/product/3831126?skuId=14395902",
+   "price": 5111000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Goodwell Uzbekistan",
+    "rating": 4.8,
+    "reviews": 490,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dchp5idtssac73edn5k0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14422531",
+   "name": "Immer REAL 12",
+   "full_name": "IMMER REAL 12 Full DC Inverter — современный кондиционер",
+   "brand": "Immer",
+   "url": "https://uzum.uz/ru/product/3837743?skuId=14422531",
+   "price": 4267030,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "PRO I",
+    "rating": 4.7,
+    "reviews": 75,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcimnbr48nfc73av08e0/t_product_540_high.jpg"
+  }
+ ]
+}

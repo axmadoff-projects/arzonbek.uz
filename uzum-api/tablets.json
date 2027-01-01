@@ -1,0 +1,3445 @@
+{
+ "shop": "uzum.uz",
+ "generated_at": "2027-01-01T23:01:50+05:00",
+ "items": [
+  {
+   "id": "3520482",
+   "name": "Xiaomi Redmi Pad Pro 8/256GB",
+   "full_name": "Планшет Xiaomi Redmi Pad Pro 8Гб 256Гб, 12.1\" 2.5К дисплей 120Гц, 33Вт быстрая зарядка",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1150941?skuId=3520482",
+   "price": 3149000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi-Uzbekistan",
+    "rating": 4.8,
+    "reviews": 15208,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/cqchmoksslotj05l2fmg/t_product_540_high.jpg"
+  },
+  {
+   "id": "3628912",
+   "name": "Xiaomi Redmi Pad SE 8.7 4/64GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad SE 4G, 8,7 дюйма, 1340 x 800, 90 Гц, 6650 мА/ч, Dual SIM",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1177104?skuId=3628912",
+   "price": 3718000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "mzone",
+    "rating": 4.8,
+    "reviews": 19376,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/cqocrj4qvsse8leulqe0/t_product_540_high.jpg"
+  },
+  {
+   "id": "3628913",
+   "name": "Xiaomi Redmi Pad SE 8.7 4/128GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad SE 4G, 8,7 дюйма, 1340 x 800, 90 Гц, 6650 мА/ч, Dual SIM",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1177104?skuId=3628913",
+   "price": 2009000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "mzone",
+    "rating": 4.8,
+    "reviews": 19376,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/cqochr7frr8a72r76rr0/t_product_540_high.jpg"
+  },
+  {
+   "id": "3629036",
+   "name": "Xiaomi Redmi Pad SE 8.7 4/64GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad SE 4G, 8,7 дюйма, 1340 x 800, 90 Гц, 6650 мАч, Dual SIM",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1177148?skuId=3629036",
+   "price": 3730000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Mobile Oasis",
+    "rating": 4.8,
+    "reviews": 19400,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/csvcqcb4nkdilc6bu3eg/t_product_540_high.jpg"
+  },
+  {
+   "id": "3629035",
+   "name": "Xiaomi Redmi Pad SE 8.7 4/128GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad SE 4G, 8,7 дюйма, 1340 x 800, 90 Гц, 6650 мАч, Dual SIM",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1177148?skuId=3629035",
+   "price": 2009000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Mobile Oasis",
+    "rating": 4.8,
+    "reviews": 19400,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/csvcq0r4nkdilc6bu38g/t_product_540_high.jpg"
+  },
+  {
+   "id": "3832416",
+   "name": "Xiaomi Redmi Pad SE 8.7 4/128GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad SE 4G, 8,7\", 1340 * 800, 90 Гц, 6650 мА/ч, Dual SIM",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1177172?skuId=3832416",
+   "price": 2009000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi-Uzbekistan",
+    "rating": 4.8,
+    "reviews": 15208,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/cr1jq9dbnta1ogm68ia0/t_product_540_high.jpg"
+  },
+  {
+   "id": "3697101",
+   "name": "Xiaomi Redmi Pad SE 8.7 4/64GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad SE 4G, 8,7\", 1340 * 800, 90 Гц, 6650 мА/ч, Dual SIM",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1177172?skuId=3697101",
+   "price": 4300000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi-Uzbekistan",
+    "rating": 4.8,
+    "reviews": 15208,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/cr1jqdfiraat934q1oug/t_product_540_high.jpg"
+  },
+  {
+   "id": "3697102",
+   "name": "Xiaomi Redmi Pad SE 8.7 6/128GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad SE 4G, 8,7\", 1340 * 800, 90 Гц, 6650 мА/ч, Dual SIM",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1177172?skuId=3697102",
+   "price": 4300000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi-Uzbekistan",
+    "rating": 4.8,
+    "reviews": 15208,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/cr1jqdfiraat934q1oug/t_product_540_high.jpg"
+  },
+  {
+   "id": "4163467",
+   "name": "Xiaomi Redmi Pad SE 6/128GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad SE 256/128ГБ,11\" FullHD+ IPS 1920 x 1200",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1301248?skuId=4163467",
+   "price": 4950000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/ct6v0gviub3d1eok1ja0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4588408",
+   "name": "Xiaomi Redmi Pad SE 6/128GB Wi-Fi",
+   "full_name": "Планшет Xiaomi Redmi Pad SE 256/128ГБ,11\" FullHD+ IPS 1920 x 1200",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1301248?skuId=4588408",
+   "price": 8000000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/ct6v1m6i4n3ehka1t0v0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4572757",
+   "name": "Xiaomi Redmi Pad SE 8/256GB Wi-Fi",
+   "full_name": "Планшет Xiaomi Redmi Pad SE 256/128ГБ,11\" FullHD+ IPS 1920 x 1200",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1301248?skuId=4572757",
+   "price": 2631060,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/ct6v0gviub3d1eok1ja0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4536410",
+   "name": "Xiaomi Redmi Pad SE 8.7 4/64GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad SE 4G, 8.7 дюйма, 1340 x 800, 90 Гц, 6650 мА/ч, Dual SIM",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1401272?skuId=4536410",
+   "price": 2699000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "First Mobile",
+    "rating": 4.8,
+    "reviews": 12796,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/ctc2qu7iub3d1eolg3k0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4536413",
+   "name": "Xiaomi Redmi Pad SE 8.7 4/128GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad SE 4G, 8.7 дюйма, 1340 x 800, 90 Гц, 6650 мА/ч, Dual SIM",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1401272?skuId=4536413",
+   "price": 2009000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "First Mobile",
+    "rating": 4.8,
+    "reviews": 12796,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/ctc2r3lpb7f7ago87vc0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4623900",
+   "name": "Xiaomi Redmi Pad SE 8.7 6/128GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad SE 4G, 8.7 дюйма, 1340 x 800, 90 Гц, 6650 мА/ч, Dual SIM",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1401272?skuId=4623900",
+   "price": 3399000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "First Mobile",
+    "rating": 4.8,
+    "reviews": 12796,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/ctc2qu7iub3d1eolg3k0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4604321",
+   "name": "Samsung Galaxy Tab S10 Plus 12/256GB LTE",
+   "full_name": "Планшет Samsung Galaxy Tab S10 Plus 5G,S Pen,12.4\" Dynamic AMOLED, 10090мАч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1419079?skuId=4604321",
+   "price": 14599000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 12,
+   "image": "https://images.uzum.uz/ctmqca5ht56qpot8u08g/t_product_540_high.jpg"
+  },
+  {
+   "id": "8624815",
+   "name": "Samsung Galaxy Tab S10 Plus 12/256GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab S10 Plus 5G,S Pen,12.4\" Dynamic AMOLED, 10090мАч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1419079?skuId=8624815",
+   "price": 9999000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 12,
+   "image": "https://images.uzum.uz/d5qctuej76og35gkcqrg/t_product_540_high.jpg"
+  },
+  {
+   "id": "4817515",
+   "name": "Samsung Galaxy Tab S10 Ultra 12/256GB LTE",
+   "full_name": "Планшет Samsung Galaxy TAB S10 Ultra, 5G, 14.6\", 12/256GB",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1474896?skuId=4817515",
+   "price": 25000000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Farah Electronics",
+    "rating": 4.7,
+    "reviews": 148,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 12,
+   "image": "https://images.uzum.uz/cu6g6ftht56ksubeb5kg/t_product_540_high.jpg"
+  },
+  {
+   "id": "5135388",
+   "name": "Huawei MatePad 8/256GB Wi-Fi",
+   "full_name": "Планшет Huawei MatePad 11.5\",Wi-Fi,6/128,8/256ГБ,клавиатура есть на 256ГБ, гарантия 1 год",
+   "brand": "Huawei",
+   "url": "https://uzum.uz/ru/product/1560587?skuId=5135388",
+   "price": 4417060,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/cv2pm3bvgbkm5ehhu0q0/t_product_540_high.jpg"
+  },
+  {
+   "id": "5135391",
+   "name": "Huawei MatePad 6/128GB Wi-Fi",
+   "full_name": "Планшет Huawei MatePad 11.5\",Wi-Fi,6/128,8/256ГБ,клавиатура есть на 256ГБ, гарантия 1 год",
+   "brand": "Huawei",
+   "url": "https://uzum.uz/ru/product/1560587?skuId=5135391",
+   "price": 8100000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/cv2pms5pb7f9qcnfgln0/t_product_540_high.jpg"
+  },
+  {
+   "id": "5524892",
+   "name": "Xiaomi Pad 7 8/128GB",
+   "full_name": "Планшет Xiaomi Pad 7 12+256Гб, плавный 3.2К дисплей 144 Гц, Snapdragon 7+ Gen 3, 8850 мАч",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1643942?skuId=5524892",
+   "price": 3999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "mzone",
+    "rating": 4.8,
+    "reviews": 19376,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/cvqdd1dpb7fbmqmmvkb0/t_product_540_high.jpg"
+  },
+  {
+   "id": "5524896",
+   "name": "Xiaomi Pad 7 8/256GB",
+   "full_name": "Планшет Xiaomi Pad 7 12+256Гб, плавный 3.2К дисплей 144 Гц, Snapdragon 7+ Gen 3, 8850 мАч",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1643942?skuId=5524896",
+   "price": 4399000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "mzone",
+    "rating": 4.8,
+    "reviews": 19376,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/cvqdcaei4n37npanl83g/t_product_540_high.jpg"
+  },
+  {
+   "id": "5605265",
+   "name": "Xiaomi Pad 7 8/256GB",
+   "full_name": "Планшет Xiaomi Pad 7, 11.2\" IPS LCD,дисплей 144Гц, Snapdragon® 7+Gen 3, аккум 8850 мАч 45w",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1658548?skuId=5605265",
+   "price": 4417060,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d02jqrc7fd1p445tk8s0/t_product_540_high.jpg"
+  },
+  {
+   "id": "5605266",
+   "name": "Xiaomi Pad 7 8/128GB",
+   "full_name": "Планшет Xiaomi Pad 7, 11.2\" IPS LCD,дисплей 144Гц, Snapdragon® 7+Gen 3, аккум 8850 мАч 45w",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1658548?skuId=5605266",
+   "price": 4579000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d02jttei4n37npapgd7g/t_product_540_high.jpg"
+  },
+  {
+   "id": "8605004",
+   "name": "Xiaomi Redmi Pad 2 6/128GB LTE",
+   "full_name": "Планшет Redmi Pad 2 4G, 11\"IPS LCD QHD 90Гц, 9000мА/ч,быстрое зарядка 18Вт, гарантия 1 год",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1737350?skuId=8605004",
+   "price": 2849000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/dc0ngc945vvs73dphc20/t_product_540_high.jpg"
+  },
+  {
+   "id": "8605007",
+   "name": "Xiaomi Redmi Pad 2 6/128GB Wi-Fi",
+   "full_name": "Планшет Redmi Pad 2 4G, 11\"IPS LCD QHD 90Гц, 9000мА/ч,быстрое зарядка 18Вт, гарантия 1 год",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1737350?skuId=8605007",
+   "price": 7000000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/dc0ngc945vvs73dphc20/t_product_540_high.jpg"
+  },
+  {
+   "id": "6459467",
+   "name": "Xiaomi Redmi Pad 2 8/256GB Wi-Fi",
+   "full_name": "Планшет Redmi Pad 2 4G, 11\"IPS LCD QHD 90Гц, 9000мА/ч,быстрое зарядка 18Вт, гарантия 1 год",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1737350?skuId=6459467",
+   "price": 3021570,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dc0neg348nfc738eje5g/t_product_540_high.jpg"
+  },
+  {
+   "id": "6459466",
+   "name": "Xiaomi Redmi Pad 2 8/256GB LTE",
+   "full_name": "Планшет Redmi Pad 2 4G, 11\"IPS LCD QHD 90Гц, 9000мА/ч,быстрое зарядка 18Вт, гарантия 1 год",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1737350?skuId=6459466",
+   "price": 3830670,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dc0neg348nfc738eje5g/t_product_540_high.jpg"
+  },
+  {
+   "id": "10465886",
+   "name": "Xiaomi Redmi Pad 2 4/256GB LTE",
+   "full_name": "Планшет Redmi Pad 2 4G, 11\"IPS LCD QHD 90Гц, 9000мА/ч,быстрое зарядка 18Вт, гарантия 1 год",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1737350?skuId=10465886",
+   "price": 3679000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dc0nfkj48nfc738ejesg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14119743",
+   "name": "Xiaomi Redmi Pad 2 4/256GB Wi-Fi",
+   "full_name": "Планшет Redmi Pad 2 4G, 11\"IPS LCD QHD 90Гц, 9000мА/ч,быстрое зарядка 18Вт, гарантия 1 год",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1737350?skuId=14119743",
+   "price": 2928430,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dc0neg348nfc738eje5g/t_product_540_high.jpg"
+  },
+  {
+   "id": "6945919",
+   "name": "Xiaomi Redmi Pad 2 4/128GB LTE",
+   "full_name": "Планшет Redmi Pad 2 4G, 11\"IPS LCD QHD 90Гц, 9000мА/ч,быстрое зарядка 18Вт, гарантия 1 год",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1737350?skuId=6945919",
+   "price": 2947170,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dc0nfkj48nfc738ejesg/t_product_540_high.jpg"
+  },
+  {
+   "id": "5970605",
+   "name": "Xiaomi Redmi Pad 2 4/128GB Wi-Fi",
+   "full_name": "Планшет Redmi Pad 2 4G, 11\"IPS LCD QHD 90Гц, 9000мА/ч,быстрое зарядка 18Вт, гарантия 1 год",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1737350?skuId=5970605",
+   "price": 2435670,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dc0neg348nfc738eje5g/t_product_540_high.jpg"
+  },
+  {
+   "id": "6886223",
+   "name": "Huawei MatePad 8/256GB",
+   "full_name": "Планшет HUAWEI MatePad, 11.5\",частота 120 Гц экран, PaperMatte дисплей, HiSiliconKirinT82B",
+   "brand": "Huawei",
+   "url": "https://uzum.uz/ru/product/1950583?skuId=6886223",
+   "price": 4777500,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "CARVON",
+    "rating": 4.6,
+    "reviews": 40,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d7hrhkjsv8vghom1bdpg/t_product_540_high.jpg"
+  },
+  {
+   "id": "6886221",
+   "name": "Huawei MatePad 6/128GB",
+   "full_name": "Планшет HUAWEI MatePad, 11.5\",частота 120 Гц экран, PaperMatte дисплей, HiSiliconKirinT82B",
+   "brand": "Huawei",
+   "url": "https://uzum.uz/ru/product/1950583?skuId=6886221",
+   "price": 3098360,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "CARVON",
+    "rating": 4.6,
+    "reviews": 40,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d7hrhkjsv8vghom1bdpg/t_product_540_high.jpg"
+  },
+  {
+   "id": "6923350",
+   "name": "Xiaomi Redmi Pad 2 4/128GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad 2 4G, экран 11″ IPS-дисплей, 8000 мА·ч",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1959941?skuId=6923350",
+   "price": 3099000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "JOYBOX",
+    "rating": 4.8,
+    "reviews": 8756,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d33qunviub35i07l8h10/t_product_540_high.jpg"
+  },
+  {
+   "id": "13032156",
+   "name": "Xiaomi Redmi Pad 2 4/256GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad 2 4G, экран 11″ IPS-дисплей, 8000 мА·ч",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1959941?skuId=13032156",
+   "price": 3299000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "JOYBOX",
+    "rating": 4.8,
+    "reviews": 8756,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d33qunviub35i07l8h10/t_product_540_high.jpg"
+  },
+  {
+   "id": "13032157",
+   "name": "Xiaomi Redmi Pad 2 8/256GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad 2 4G, экран 11″ IPS-дисплей, 8000 мА·ч",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/1959941?skuId=13032157",
+   "price": 3699000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "JOYBOX",
+    "rating": 4.8,
+    "reviews": 8756,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/db6vl1i20kpc739rhc9g/t_product_540_high.jpg"
+  },
+  {
+   "id": "7060056",
+   "name": "Samsung Galaxy Tab S10 Lite 6/128GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab S10 Lite, с S Pen, 10.9\", 8000 мАч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1994614?skuId=7060056",
+   "price": 4529860,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/dc1c0ir48nfc738eqs0g/t_product_540_high.jpg"
+  },
+  {
+   "id": "7060055",
+   "name": "Samsung Galaxy Tab S10 Lite 6/128GB LTE",
+   "full_name": "Планшет Samsung Galaxy Tab S10 Lite, с S Pen, 10.9\", 8000 мАч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1994614?skuId=7060055",
+   "price": 5999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/dc1c0ir48nfc738eqs0g/t_product_540_high.jpg"
+  },
+  {
+   "id": "7527778",
+   "name": "Samsung Galaxy Tab S10 Lite 8/256GB LTE",
+   "full_name": "Планшет Samsung Galaxy Tab S10 Lite, с S Pen, 10.9\", 8000 мАч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1994614?skuId=7527778",
+   "price": 7199000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dc1c8sc8jgjs73enlcb0/t_product_540_high.jpg"
+  },
+  {
+   "id": "7527780",
+   "name": "Samsung Galaxy Tab S10 Lite 8/256GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab S10 Lite, с S Pen, 10.9\", 8000 мАч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1994614?skuId=7527780",
+   "price": 5499000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dc1c8sc8jgjs73enlcb0/t_product_540_high.jpg"
+  },
+  {
+   "id": "7316885",
+   "name": "Xiaomi Redmi Pad 2 Pro 6/128GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad 2 Pro 5G 12.1″ 2.5K 120Гц, Snapdragon 7s Gen 4, 12000 мА·ч",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2054113?skuId=7316885",
+   "price": 3899000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "mzone",
+    "rating": 4.8,
+    "reviews": 19376,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d3tkl1lsp2tj49o6htc0/t_product_540_high.jpg"
+  },
+  {
+   "id": "7316888",
+   "name": "Xiaomi Redmi Pad 2 Pro 8/256GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad 2 Pro 5G 12.1″ 2.5K 120Гц, Snapdragon 7s Gen 4, 12000 мА·ч",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2054113?skuId=7316888",
+   "price": 30000000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "mzone",
+    "rating": 4.8,
+    "reviews": 19376,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d3tkgo6j76ol453ccipg/t_product_540_high.jpg"
+  },
+  {
+   "id": "7317891",
+   "name": "Xiaomi Redmi Pad 2 Pro 6/128GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad 2 Pro 5G 12.1″ 2.5K 120Гц, Snapdragon 7s Gen 4, 12000 мА·ч, 13 MP",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2054300?skuId=7317891",
+   "price": 3899000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi-Uzbekistan",
+    "rating": 4.8,
+    "reviews": 15208,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d3tkl1lsp2tj49o6htc0/t_product_540_high.jpg"
+  },
+  {
+   "id": "7317892",
+   "name": "Xiaomi Redmi Pad 2 Pro 8/256GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad 2 Pro 5G 12.1″ 2.5K 120Гц, Snapdragon 7s Gen 4, 12000 мА·ч, 13 MP",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2054300?skuId=7317892",
+   "price": 30000000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi-Uzbekistan",
+    "rating": 4.8,
+    "reviews": 15208,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d3tkgo6j76ol453ccipg/t_product_540_high.jpg"
+  },
+  {
+   "id": "7526264",
+   "name": "Xiaomi Redmi Pad 2 Pro 8/256GB Wi-Fi",
+   "full_name": "Планшет Xiaomi Redmi Pad 2 Pro,аккум 12000мАч,12.1\" дисплей 2.5K,120Гц,SIM-карта 5G,Wi-Fi",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2103661?skuId=7526264",
+   "price": 4041060,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d4t4isbtqdhua1url1c0/t_product_540_high.jpg"
+  },
+  {
+   "id": "7526265",
+   "name": "Xiaomi Redmi Pad 2 Pro 6/128GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad 2 Pro,аккум 12000мАч,12.1\" дисплей 2.5K,120Гц,SIM-карта 5G,Wi-Fi",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2103661?skuId=7526265",
+   "price": 4999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d4t4isbtqdhua1url1c0/t_product_540_high.jpg"
+  },
+  {
+   "id": "7748895",
+   "name": "Xiaomi Redmi Pad 2 Pro 6/128GB Wi-Fi",
+   "full_name": "Планшет Xiaomi Redmi Pad 2 Pro,аккум 12000мАч,12.1\" дисплей 2.5K,120Гц,SIM-карта 5G,Wi-Fi",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2103661?skuId=7748895",
+   "price": 3799000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d4t4i5gjsv1o95chksbg/t_product_540_high.jpg"
+  },
+  {
+   "id": "8032004",
+   "name": "Xiaomi Redmi Pad 2 Pro 8/256GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad 2 Pro,аккум 12000мАч,12.1\" дисплей 2.5K,120Гц,SIM-карта 5G,Wi-Fi",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2103661?skuId=8032004",
+   "price": 5509050,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d4t4isbtqdhua1url1c0/t_product_540_high.jpg"
+  },
+  {
+   "id": "8214727",
+   "name": "Xiaomi Redmi Pad 2 Pro 6/128GB Wi-Fi",
+   "full_name": "Планшет Xiaomi Redmi Pad 2 Pro (2025) 12,1 дюйма 2,5K, 12000 мАч, 8/256 ГБ",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2139460?skuId=8214727",
+   "price": 4174000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "CARVON",
+    "rating": 4.6,
+    "reviews": 40,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d5ps7dej76og35gk7ft0/t_product_540_high.jpg"
+  },
+  {
+   "id": "8214725",
+   "name": "Xiaomi Redmi Pad 2 Pro 8/256GB Wi-Fi",
+   "full_name": "Планшет Xiaomi Redmi Pad 2 Pro (2025) 12,1 дюйма 2,5K, 12000 мАч, 8/256 ГБ",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2139460?skuId=8214725",
+   "price": 3930000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "CARVON",
+    "rating": 4.6,
+    "reviews": 40,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d5ps7dej76og35gk7ft0/t_product_540_high.jpg"
+  },
+  {
+   "id": "8314841",
+   "name": "Xiaomi Redmi Pad 2 Pro 8/256GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad 2 Pro (2025) 12,1 дюйма 2,5K, 12000 мАч, 8/256 ГБ",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2139460?skuId=8314841",
+   "price": 5623000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "CARVON",
+    "rating": 4.6,
+    "reviews": 40,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d5ps7dej76og35gk7ft0/t_product_540_high.jpg"
+  },
+  {
+   "id": "8214726",
+   "name": "Xiaomi Redmi Pad 2 Pro 6/128GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad 2 Pro (2025) 12,1 дюйма 2,5K, 12000 мАч, 8/256 ГБ",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2139460?skuId=8214726",
+   "price": 5182000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "CARVON",
+    "rating": 4.6,
+    "reviews": 40,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d5ps7dej76og35gk7ft0/t_product_540_high.jpg"
+  },
+  {
+   "id": "7706622",
+   "name": "Samsung Galaxy Tab A11 8/128GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab A11, 8.7\", 1340x800 (WXGA+), TFT, 90 Гц, MicroSD до 2 ТБ, 5100 мА·ч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2151646?skuId=7706622",
+   "price": 2255060,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d516h6ojsv1neacpjs00/t_product_540_high.jpg"
+  },
+  {
+   "id": "7706620",
+   "name": "Samsung Galaxy Tab A11 8/128GB LTE",
+   "full_name": "Планшет Samsung Galaxy Tab A11, 8.7\", 1340x800 (WXGA+), TFT, 90 Гц, MicroSD до 2 ТБ, 5100 мА·ч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2151646?skuId=7706620",
+   "price": 3007060,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d516h6ojsv1neacpjs00/t_product_540_high.jpg"
+  },
+  {
+   "id": "9803953",
+   "name": "Samsung Galaxy Tab A11 6/128GB LTE",
+   "full_name": "Планшет Samsung Galaxy Tab A11, 8.7\", 1340x800 (WXGA+), TFT, 90 Гц, MicroSD до 2 ТБ, 5100 мА·ч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2151646?skuId=9803953",
+   "price": 9000000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d516h6ojsv1neacpjs00/t_product_540_high.jpg"
+  },
+  {
+   "id": "9803954",
+   "name": "Samsung Galaxy Tab A11 8/256GB LTE",
+   "full_name": "Планшет Samsung Galaxy Tab A11, 8.7\", 1340x800 (WXGA+), TFT, 90 Гц, MicroSD до 2 ТБ, 5100 мА·ч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2151646?skuId=9803954",
+   "price": 9000000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d516h6ojsv1neacpjs00/t_product_540_high.jpg"
+  },
+  {
+   "id": "9803959",
+   "name": "Samsung Galaxy Tab A11 6/128GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab A11, 8.7\", 1340x800 (WXGA+), TFT, 90 Гц, MicroSD до 2 ТБ, 5100 мА·ч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2151646?skuId=9803959",
+   "price": 9000000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d51m6grtqdhua1ut64f0/t_product_540_high.jpg"
+  },
+  {
+   "id": "9803960",
+   "name": "Samsung Galaxy Tab A11 8/256GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab A11, 8.7\", 1340x800 (WXGA+), TFT, 90 Гц, MicroSD до 2 ТБ, 5100 мА·ч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2151646?skuId=9803960",
+   "price": 9000000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d51m6grtqdhua1ut64f0/t_product_540_high.jpg"
+  },
+  {
+   "id": "7706619",
+   "name": "Samsung Galaxy Tab A11 4/64GB LTE",
+   "full_name": "Планшет Samsung Galaxy Tab A11, 8.7\", 1340x800 (WXGA+), TFT, 90 Гц, MicroSD до 2 ТБ, 5100 мА·ч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2151646?skuId=7706619",
+   "price": 2255060,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d516h6ojsv1neacpjs00/t_product_540_high.jpg"
+  },
+  {
+   "id": "7706621",
+   "name": "Samsung Galaxy Tab A11 4/64GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab A11, 8.7\", 1340x800 (WXGA+), TFT, 90 Гц, MicroSD до 2 ТБ, 5100 мА·ч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2151646?skuId=7706621",
+   "price": 1738170,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d516h6ojsv1neacpjs00/t_product_540_high.jpg"
+  },
+  {
+   "id": "7867683",
+   "name": "Samsung Galaxy Tab S11 Ultra 12/256GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab S11 Ultra, экран 14.6\" Dynamic AMOLED 2X, 11600 мА/ч, S Pen есть",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2195647?skuId=7867683",
+   "price": 15299000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 12,
+   "image": "https://images.uzum.uz/d4tgvbbtqdhua1urraf0/t_product_540_high.jpg"
+  },
+  {
+   "id": "7867682",
+   "name": "Samsung Galaxy Tab S11 Ultra 12/256GB LTE",
+   "full_name": "Планшет Samsung Galaxy Tab S11 Ultra, экран 14.6\" Dynamic AMOLED 2X, 11600 мА/ч, S Pen есть",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2195647?skuId=7867682",
+   "price": 17999000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 12,
+   "image": "https://images.uzum.uz/d4tgvbbtqdhua1urraf0/t_product_540_high.jpg"
+  },
+  {
+   "id": "9331447",
+   "name": "Samsung Galaxy Tab A11 Plus 8/256GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab A11 Plus 5G,11\" TFT LCD,7040мАч,Wi-Fi,SIM-карта, гарантия 1 год",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2218179?skuId=9331447",
+   "price": 3989050,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d6k1ipa1146th72sjdkg/t_product_540_high.jpg"
+  },
+  {
+   "id": "7948659",
+   "name": "Samsung Galaxy Tab A11 Plus 6/128GB LTE",
+   "full_name": "Планшет Samsung Galaxy Tab A11 Plus 5G,11\" TFT LCD,7040мАч,Wi-Fi,SIM-карта, гарантия 1 год",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2218179?skuId=7948659",
+   "price": 3704050,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d6k1lp5sp2tohdbc813g/t_product_540_high.jpg"
+  },
+  {
+   "id": "8595174",
+   "name": "Samsung Galaxy Tab A11 Plus 8/256GB LTE",
+   "full_name": "Планшет Samsung Galaxy Tab A11 Plus 5G,11\" TFT LCD,7040мАч,Wi-Fi,SIM-карта, гарантия 1 год",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2218179?skuId=8595174",
+   "price": 5099000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d6k1lp5sp2tohdbc813g/t_product_540_high.jpg"
+  },
+  {
+   "id": "7948658",
+   "name": "Samsung Galaxy Tab A11 Plus 6/128GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab A11 Plus 5G,11\" TFT LCD,7040мАч,Wi-Fi,SIM-карта, гарантия 1 год",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2218179?skuId=7948658",
+   "price": 3199000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d6k1ipa1146th72sjdkg/t_product_540_high.jpg"
+  },
+  {
+   "id": "8293584",
+   "name": "Xiaomi Redmi Pad 2 Pro 8/256GB Wi-Fi",
+   "full_name": "Xiaomi Redmi Pad 2 Pro 5G е-сим,+ чехол, аккумулятор 12000мАч, дисплей 12.1 дюймовым",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2295776?skuId=8293584",
+   "price": 4499000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d9mu48c9g1ku9j5oo3bg/t_product_540_high.jpg"
+  },
+  {
+   "id": "8293583",
+   "name": "Xiaomi Redmi Pad 2 Pro 8/256GB LTE",
+   "full_name": "Xiaomi Redmi Pad 2 Pro 5G е-сим,+ чехол, аккумулятор 12000мАч, дисплей 12.1 дюймовым",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2295776?skuId=8293583",
+   "price": 5999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d9mu48c9g1ku9j5oo3bg/t_product_540_high.jpg"
+  },
+  {
+   "id": "8293581",
+   "name": "Xiaomi Redmi Pad 2 Pro 6/128GB LTE",
+   "full_name": "Xiaomi Redmi Pad 2 Pro 5G е-сим,+ чехол, аккумулятор 12000мАч, дисплей 12.1 дюймовым",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2295776?skuId=8293581",
+   "price": 5099000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d9mu48c9g1ku9j5oo3bg/t_product_540_high.jpg"
+  },
+  {
+   "id": "8293582",
+   "name": "Xiaomi Redmi Pad 2 Pro 6/128GB Wi-Fi",
+   "full_name": "Xiaomi Redmi Pad 2 Pro 5G е-сим,+ чехол, аккумулятор 12000мАч, дисплей 12.1 дюймовым",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2295776?skuId=8293582",
+   "price": 3976030,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d9mu48c9g1ku9j5oo3bg/t_product_540_high.jpg"
+  },
+  {
+   "id": "8238687",
+   "name": "Poco Pad M1 8/256GB Wi-Fi",
+   "full_name": "Планшет Xiaomi Poco Pad M1,Бонус Чехол и стилус,12.1\" дисплей 120Гц 2.5K,Wi-Fi,12000мАч",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2300789?skuId=8238687",
+   "price": 4399000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d7nl2ek9g1ktqmli0jgg/t_product_540_high.jpg"
+  },
+  {
+   "id": "8303363",
+   "name": "Samsung Galaxy Tab A11 4/64GB Wi-Fi",
+   "full_name": "Samsung Galaxy Tab A11 5G, 8,7дюйм (WXGA+), TFT, MicroSD 2ТБ, 5100мАч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2316944?skuId=8303363",
+   "price": 1756860,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d9r1nca1146g73i4jrq0/t_product_540_high.jpg"
+  },
+  {
+   "id": "8303364",
+   "name": "Samsung Galaxy Tab A11 8/128GB Wi-Fi",
+   "full_name": "Samsung Galaxy Tab A11 5G, 8,7дюйм (WXGA+), TFT, MicroSD 2ТБ, 5100мАч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2316944?skuId=8303364",
+   "price": 2389860,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d9r1nca1146g73i4jrq0/t_product_540_high.jpg"
+  },
+  {
+   "id": "8303362",
+   "name": "Samsung Galaxy Tab A11 8/128GB LTE",
+   "full_name": "Samsung Galaxy Tab A11 5G, 8,7дюйм (WXGA+), TFT, MicroSD 2ТБ, 5100мАч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2316944?skuId=8303362",
+   "price": 2975040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d9r1nca1146g73i4jrq0/t_product_540_high.jpg"
+  },
+  {
+   "id": "8303361",
+   "name": "Samsung Galaxy Tab A11 4/64GB LTE",
+   "full_name": "Samsung Galaxy Tab A11 5G, 8,7дюйм (WXGA+), TFT, MicroSD 2ТБ, 5100мАч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2316944?skuId=8303361",
+   "price": 2399000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d9r1nca1146g73i4jrq0/t_product_540_high.jpg"
+  },
+  {
+   "id": "8875717",
+   "name": "Samsung Galaxy Tab A11 Plus 8/256GB LTE",
+   "full_name": "Samsung Galaxy Tab A11 PLUS,  11-д TFT LCD, 6/128 ГБ, 7040мАч, 4динамика, 90 Гц",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2323981?skuId=8875717",
+   "price": 5499000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dch344oncjuc73ejr33g/t_product_540_high.jpg"
+  },
+  {
+   "id": "8327445",
+   "name": "Samsung Galaxy Tab A11 Plus 6/128GB Wi-Fi",
+   "full_name": "Samsung Galaxy Tab A11 PLUS,  11-д TFT LCD, 6/128 ГБ, 7040мАч, 4динамика, 90 Гц",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2323981?skuId=8327445",
+   "price": 3199000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/dch344oncjuc73ejr33g/t_product_540_high.jpg"
+  },
+  {
+   "id": "8875715",
+   "name": "Samsung Galaxy Tab A11 Plus 6/128GB LTE",
+   "full_name": "Samsung Galaxy Tab A11 PLUS,  11-д TFT LCD, 6/128 ГБ, 7040мАч, 4динамика, 90 Гц",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2323981?skuId=8875715",
+   "price": 3665060,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/dch344oncjuc73ejr33g/t_product_540_high.jpg"
+  },
+  {
+   "id": "8875716",
+   "name": "Samsung Galaxy Tab A11 Plus 8/256GB Wi-Fi",
+   "full_name": "Samsung Galaxy Tab A11 PLUS,  11-д TFT LCD, 6/128 ГБ, 7040мАч, 4динамика, 90 Гц",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2323981?skuId=8875716",
+   "price": 3989050,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dch344oncjuc73ejr33g/t_product_540_high.jpg"
+  },
+  {
+   "id": "8341571",
+   "name": "Poco Pad M1 8/256GB Wi-Fi",
+   "full_name": "Xiaomi Poco Pad M1, +chexol, 12,1-д IPS LCD-, 120 Гц, 12000 мАч, 8/256 ГБ, гарoнтия 1 год",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2327246?skuId=8341571",
+   "price": 5000000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d5r8236j76og35gkn88g/t_product_540_high.jpg"
+  },
+  {
+   "id": "9125271",
+   "name": "Xiaomi Redmi Pad 2 8/256GB LTE",
+   "full_name": "Xiaomi Redmi Pad 2, 4G WI-FI, 11 IPS LCD-дисплей, QHD 90 Гц, 9000 мАч, гарантия 1 год",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2354740?skuId=9125271",
+   "price": 4073030,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d7775o43obpufnh8po5g/t_product_540_high.jpg"
+  },
+  {
+   "id": "8924615",
+   "name": "Xiaomi Redmi Pad 2 6/128GB LTE",
+   "full_name": "Xiaomi Redmi Pad 2, 4G WI-FI, 11 IPS LCD-дисплей, QHD 90 Гц, 9000 мАч, гарантия 1 год",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2354740?skuId=8924615",
+   "price": 2699000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d5vn16vqkmamvfqs3tjg/t_product_540_high.jpg"
+  },
+  {
+   "id": "9125584",
+   "name": "Xiaomi Redmi Pad 2 4/128GB LTE",
+   "full_name": "Xiaomi Redmi Pad 2, 4G WI-FI, 11 IPS LCD-дисплей, QHD 90 Гц, 9000 мАч, гарантия 1 год",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2354740?skuId=9125584",
+   "price": 2999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d7775o43obpufnh8po5g/t_product_540_high.jpg"
+  },
+  {
+   "id": "10181257",
+   "name": "Xiaomi Redmi Pad 2 8/256GB Wi-Fi",
+   "full_name": "Xiaomi Redmi Pad 2, 4G WI-FI, 11 IPS LCD-дисплей, QHD 90 Гц, 9000 мАч, гарантия 1 год",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2354740?skuId=10181257",
+   "price": 3120490,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d5vn317qkmamvfqs3ukg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13374542",
+   "name": "Xiaomi Redmi Pad 2 4/128GB Wi-Fi",
+   "full_name": "Xiaomi Redmi Pad 2, 4G WI-FI, 11 IPS LCD-дисплей, QHD 90 Гц, 9000 мАч, гарантия 1 год",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2354740?skuId=13374542",
+   "price": 2443060,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d5vn317qkmamvfqs3ukg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10685222",
+   "name": "Xiaomi Redmi Pad 2 4/256GB Wi-Fi",
+   "full_name": "Xiaomi Redmi Pad 2, 4G WI-FI, 11 IPS LCD-дисплей, QHD 90 Гц, 9000 мАч, гарантия 1 год",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2354740?skuId=10685222",
+   "price": 2799000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d5vn317qkmamvfqs3ukg/t_product_540_high.jpg"
+  },
+  {
+   "id": "11275671",
+   "name": "Xiaomi Redmi Pad 2 4/256GB LTE",
+   "full_name": "Xiaomi Redmi Pad 2, 4G WI-FI, 11 IPS LCD-дисплей, QHD 90 Гц, 9000 мАч, гарантия 1 год",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2354740?skuId=11275671",
+   "price": 3491030,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d5vn317qkmamvfqs3ukg/t_product_540_high.jpg"
+  },
+  {
+   "id": "8597020",
+   "name": "Samsung Galaxy Tab A11 Plus 6/128GB",
+   "full_name": "Планшет Samsung Galaxy Tab A11+ 11″ экран, мощный аккумулятор 7040 mA/h",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2395286?skuId=8597020",
+   "price": 25000000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Cyber-x",
+    "rating": 4.8,
+    "reviews": 80,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d662p0tsp2tk1m7hq0mg/t_product_540_high.jpg"
+  },
+  {
+   "id": "8597022",
+   "name": "Samsung Galaxy Tab A11 Plus 8/256GB",
+   "full_name": "Планшет Samsung Galaxy Tab A11+ 11″ экран, мощный аккумулятор 7040 mA/h",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2395286?skuId=8597022",
+   "price": 25000000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Cyber-x",
+    "rating": 4.8,
+    "reviews": 80,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d662p0tsp2tk1m7hq0mg/t_product_540_high.jpg"
+  },
+  {
+   "id": "8818748",
+   "name": "Honor Pad X8b 4/128GB Wi-Fi",
+   "full_name": "Планшет HONOR Pad X8b,11 дюймов,IPS-экран,90Гц, батарея Ultra 10100мАч, Snapdragon 680 6нм",
+   "brand": "Honor",
+   "url": "https://uzum.uz/ru/product/2447964?skuId=8818748",
+   "price": 2325570,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ci GROUP",
+    "rating": 4.8,
+    "reviews": 1592,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d6k182i1146th72sj530/t_product_540_high.jpg"
+  },
+  {
+   "id": "10885452",
+   "name": "Honor Pad X8b 4/128GB LTE",
+   "full_name": "Планшет HONOR Pad X8b,11 дюймов,IPS-экран,90Гц, батарея Ultra 10100мАч, Snapdragon 680 6нм",
+   "brand": "Honor",
+   "url": "https://uzum.uz/ru/product/2447964?skuId=10885452",
+   "price": 2899000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Ci GROUP",
+    "rating": 4.8,
+    "reviews": 1592,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d6k182i1146th72sj530/t_product_540_high.jpg"
+  },
+  {
+   "id": "8866326",
+   "name": "Blackview Tab 60 Pro 8/128GB LTE",
+   "full_name": "Планшет Blackview Tab 60 Pro 8/128GB 10.1\" 4G LTE",
+   "brand": "Blackview",
+   "url": "https://uzum.uz/ru/product/2455692?skuId=8866326",
+   "price": 2699000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Blackview планшеты, смартфоны, часы и наушники",
+    "rating": 4.8,
+    "reviews": 367,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d6prvl21146th72uvuk0/t_product_540_high.jpg"
+  },
+  {
+   "id": "8968134",
+   "name": "Xiaomi Pad 8 Pro 8/256GB",
+   "full_name": "Планшет Xiaomi Pad 8 Pro, В бонус стилус,11.2\",3.2K,144Гц,9200мАч, 45Вт, Snapdragon® 8 Elite",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2475051?skuId=8968134",
+   "price": 6974070,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d6olcbq1146th72ufm60/t_product_540_high.jpg"
+  },
+  {
+   "id": "8926185",
+   "name": "Xiaomi Pad 8 Pro 12/512GB",
+   "full_name": "Планшет Xiaomi Pad 8 Pro, В бонус стилус,11.2\",3.2K,144Гц,9200мАч, 45Вт, Snapdragon® 8 Elite",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2475051?skuId=8926185",
+   "price": 8281410,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 512,
+   "ram_gb": 12,
+   "image": "https://images.uzum.uz/d6olcbq1146th72ufm60/t_product_540_high.jpg"
+  },
+  {
+   "id": "8926791",
+   "name": "Xiaomi Pad 8 8/256GB",
+   "full_name": "Планшет Xiaomi Pad 8, в комплекте стилус,9200мАч,45Вт,камера 50Мп,экран 11.2\" 3.2K,144Гц",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2475251?skuId=8926791",
+   "price": 5579070,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d7kquf21146ojv9h2330/t_product_540_high.jpg"
+  },
+  {
+   "id": "8926794",
+   "name": "Xiaomi Pad 8 8/128GB",
+   "full_name": "Планшет Xiaomi Pad 8, в комплекте стилус,9200мАч,45Вт,камера 50Мп,экран 11.2\" 3.2K,144Гц",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2475251?skuId=8926794",
+   "price": 8820900,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d7kqva43obpkks11t1v0/t_product_540_high.jpg"
+  },
+  {
+   "id": "9100002",
+   "name": "Samsung Galaxy Tab S10 Ultra 12/256GB",
+   "full_name": "Планшет Samsung Galaxy Tab S10 Ultra 12/512GB, 14.6″ AMOLED",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2523525?skuId=9100002",
+   "price": 16899000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ON STORE PREMIUM",
+    "rating": 5.0,
+    "reviews": 93,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 12,
+   "image": "https://images.uzum.uz/d6pe1q21146th72urcu0/t_product_540_high.jpg"
+  },
+  {
+   "id": "9100004",
+   "name": "Samsung Galaxy Tab S10 Ultra 12/256GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab S10 Ultra 12/512GB, 14.6″ AMOLED",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2523525?skuId=9100004",
+   "price": 12958000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ON STORE PREMIUM",
+    "rating": 5.0,
+    "reviews": 93,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 12,
+   "image": "https://images.uzum.uz/d6pe1q21146th72urcu0/t_product_540_high.jpg"
+  },
+  {
+   "id": "9384565",
+   "name": "Blackview Tab 60 Pro 8/128GB LTE",
+   "full_name": "Планшет Blackview Tab 60 Pro 10.1\" 8GB 128GB LTE, серый",
+   "brand": "Blackview",
+   "url": "https://uzum.uz/ru/product/2579353?skuId=9384565",
+   "price": 2686860,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Магазин icd.uz",
+    "rating": 4.9,
+    "reviews": 88,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d73qd6jsv8vlb6mjq570/t_product_540_high.jpg"
+  },
+  {
+   "id": "10017617",
+   "name": "Samsung Galaxy Tab S10 Lite 6/128GB",
+   "full_name": "Планшет Samsung Galaxy Tab S10 Lite, с S Pen, 10.9\", 8000 мАч, гарант 1 год",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2741825?skuId=10017617",
+   "price": 5939010,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Smart Line",
+    "rating": 4.7,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d7pg7mrsv8vo2t0ami10/t_product_540_high.jpg"
+  },
+  {
+   "id": "10017618",
+   "name": "Samsung Galaxy Tab S10 Lite 8/256GB",
+   "full_name": "Планшет Samsung Galaxy Tab S10 Lite, с S Pen, 10.9\", 8000 мАч, гарант 1 год",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2741825?skuId=10017618",
+   "price": 5939010,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Smart Line",
+    "rating": 4.7,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d7pg7mrsv8vo2t0ami10/t_product_540_high.jpg"
+  },
+  {
+   "id": "10516448",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/64GB LTE",
+   "full_name": "Планшет Redmi Pad 2 9.7\" 4/64/128 ГБ, с SIM, 4G, 7600 мА·ч, HyperOS",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2831925?skuId=10516448",
+   "price": 2649000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Brand Shop",
+    "rating": 4.8,
+    "reviews": 4437,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d86k5ai1146tv071kqf0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10516449",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/128GB LTE",
+   "full_name": "Планшет Redmi Pad 2 9.7\" 4/64/128 ГБ, с SIM, 4G, 7600 мА·ч, HyperOS",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2831925?skuId=10516449",
+   "price": 2799000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Brand Shop",
+    "rating": 4.8,
+    "reviews": 4437,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d86k5ai1146tv071kqf0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10434651",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/128GB LTE",
+   "full_name": "Планшет REDMI Pad 2,Бонус Чехол и стекло,9.7\",Snapdragon® 6s 4G Gen2,2K Ultra ,120Гц,экран",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2852784?skuId=10434651",
+   "price": 3099000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d90fobs9g1ku9j5egt00/t_product_540_high.jpg"
+  },
+  {
+   "id": "10434650",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/64GB LTE",
+   "full_name": "Планшет REDMI Pad 2,Бонус Чехол и стекло,9.7\",Snapdragon® 6s 4G Gen2,2K Ultra ,120Гц,экран",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2852784?skuId=10434650",
+   "price": 2729000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d90fobs9g1ku9j5egt00/t_product_540_high.jpg"
+  },
+  {
+   "id": "10465768",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/64GB Wi-Fi",
+   "full_name": "Планшет REDMI Pad 2,Бонус Чехол и стекло,9.7\",Snapdragon® 6s 4G Gen2,2K Ultra ,120Гц,экран",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2852784?skuId=10465768",
+   "price": 2169000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d90fobs9g1ku9j5egt00/t_product_540_high.jpg"
+  },
+  {
+   "id": "10465766",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/128GB Wi-Fi",
+   "full_name": "Планшет REDMI Pad 2,Бонус Чехол и стекло,9.7\",Snapdragon® 6s 4G Gen2,2K Ultra ,120Гц,экран",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2852784?skuId=10465766",
+   "price": 2331840,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d90fobs9g1ku9j5egt00/t_product_540_high.jpg"
+  },
+  {
+   "id": "10449100",
+   "name": "Xiaomi Redmi Pad 2 4/256GB LTE",
+   "full_name": "Планшетный компьютер REDMI Pad 2 (4G), 9000 мАч (тип.), 11\", 8Мп, Wi-Fi",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2856031?skuId=10449100",
+   "price": 2903660,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Официальный магазин UZ",
+    "rating": 4.8,
+    "reviews": 2054,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dc93df0ncjuc73eh1isg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10449105",
+   "name": "Xiaomi Redmi Pad 2 4/128GB LTE",
+   "full_name": "Планшетный компьютер REDMI Pad 2 (4G), 9000 мАч (тип.), 11\", 8Мп, Wi-Fi",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2856031?skuId=10449105",
+   "price": 2799000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Официальный магазин UZ",
+    "rating": 4.8,
+    "reviews": 2054,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dc93da0ncjuc73eh1irg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10449110",
+   "name": "Xiaomi Redmi Pad 2 6/128GB LTE",
+   "full_name": "Планшетный компьютер REDMI Pad 2 (4G), 9000 мАч (тип.), 11\", 8Мп, Wi-Fi",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2856031?skuId=10449110",
+   "price": 3059000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Официальный магазин UZ",
+    "rating": 4.8,
+    "reviews": 2054,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/dc93da0ncjuc73eh1irg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10449103",
+   "name": "Xiaomi Redmi Pad 2 8/256GB LTE",
+   "full_name": "Планшетный компьютер REDMI Pad 2 (4G), 9000 мАч (тип.), 11\", 8Мп, Wi-Fi",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2856031?skuId=10449103",
+   "price": 3514470,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Официальный магазин UZ",
+    "rating": 4.8,
+    "reviews": 2054,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dc93df0ncjuc73eh1isg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10449532",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/64GB LTE",
+   "full_name": "Планшетный компьютер REDMI Pad 2 9.7 (4G)  , 7600 мАч (тип.), 9.7\", 8Мп, Wi-Fi",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2856135?skuId=10449532",
+   "price": 2729000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Официальный магазин UZ",
+    "rating": 4.8,
+    "reviews": 2054,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dc93efrf7bnc73ccfbd0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10449538",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/128GB LTE",
+   "full_name": "Планшетный компьютер REDMI Pad 2 9.7 (4G)  , 7600 мАч (тип.), 9.7\", 8Мп, Wi-Fi",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2856135?skuId=10449538",
+   "price": 2668170,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Официальный магазин UZ",
+    "rating": 4.8,
+    "reviews": 2054,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dc93eioncjuc73eh1j60/t_product_540_high.jpg"
+  },
+  {
+   "id": "10449760",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/128GB Wi-Fi",
+   "full_name": "Планшетный компьютер REDMI Pad 2 9.7, 7600 мАч, 9.7\", 8Мп, Wi-Fi",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2856164?skuId=10449760",
+   "price": 2245440,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Официальный магазин UZ",
+    "rating": 4.8,
+    "reviews": 2054,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d9jjb3jsv8vsdeud1a90/t_product_540_high.jpg"
+  },
+  {
+   "id": "10449757",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/64GB Wi-Fi",
+   "full_name": "Планшетный компьютер REDMI Pad 2 9.7, 7600 мАч, 9.7\", 8Мп, Wi-Fi",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2856164?skuId=10449757",
+   "price": 1979000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Официальный магазин UZ",
+    "rating": 4.8,
+    "reviews": 2054,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d8g0c5rsv8vo2t0j968g/t_product_540_high.jpg"
+  },
+  {
+   "id": "10564576",
+   "name": "Samsung Galaxy Tab A11 8/128GB LTE",
+   "full_name": "Планшет Samsung Galaxy Tab A11, 8.7\", 1340x800, TFT, 90 Гц, MicroSD до 2 ТБ, 5100 мА·ч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2883587?skuId=10564576",
+   "price": 3499000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ci GROUP",
+    "rating": 4.8,
+    "reviews": 1592,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dblh07jgc6hc739ar9j0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10564574",
+   "name": "Samsung Galaxy Tab A11 4/64GB LTE",
+   "full_name": "Планшет Samsung Galaxy Tab A11, 8.7\", 1340x800, TFT, 90 Гц, MicroSD до 2 ТБ, 5100 мА·ч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2883587?skuId=10564574",
+   "price": 9000000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Ci GROUP",
+    "rating": 4.8,
+    "reviews": 1592,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dblh07jgc6hc739ar9j0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10564577",
+   "name": "Samsung Galaxy Tab A11 8/256GB LTE",
+   "full_name": "Планшет Samsung Galaxy Tab A11, 8.7\", 1340x800, TFT, 90 Гц, MicroSD до 2 ТБ, 5100 мА·ч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2883587?skuId=10564577",
+   "price": 9000000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Ci GROUP",
+    "rating": 4.8,
+    "reviews": 1592,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dblh07jgc6hc739ar9j0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10564578",
+   "name": "Samsung Galaxy Tab A11 4/64GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab A11, 8.7\", 1340x800, TFT, 90 Гц, MicroSD до 2 ТБ, 5100 мА·ч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2883587?skuId=10564578",
+   "price": 9000000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Ci GROUP",
+    "rating": 4.8,
+    "reviews": 1592,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dblh07jgc6hc739ar9j0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10564579",
+   "name": "Samsung Galaxy Tab A11 6/128GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab A11, 8.7\", 1340x800, TFT, 90 Гц, MicroSD до 2 ТБ, 5100 мА·ч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2883587?skuId=10564579",
+   "price": 9000000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Ci GROUP",
+    "rating": 4.8,
+    "reviews": 1592,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/dblh07jgc6hc739ar9j0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10564581",
+   "name": "Samsung Galaxy Tab A11 8/256GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab A11, 8.7\", 1340x800, TFT, 90 Гц, MicroSD до 2 ТБ, 5100 мА·ч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2883587?skuId=10564581",
+   "price": 9000000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Ci GROUP",
+    "rating": 4.8,
+    "reviews": 1592,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dblh07jgc6hc739ar9j0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10564580",
+   "name": "Samsung Galaxy Tab A11 8/128GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab A11, 8.7\", 1340x800, TFT, 90 Гц, MicroSD до 2 ТБ, 5100 мА·ч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2883587?skuId=10564580",
+   "price": 2799000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ci GROUP",
+    "rating": 4.8,
+    "reviews": 1592,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dblh07jgc6hc739ar9j0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10564575",
+   "name": "Samsung Galaxy Tab A11 6/128GB LTE",
+   "full_name": "Планшет Samsung Galaxy Tab A11, 8.7\", 1340x800, TFT, 90 Гц, MicroSD до 2 ТБ, 5100 мА·ч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2883587?skuId=10564575",
+   "price": 9000000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Ci GROUP",
+    "rating": 4.8,
+    "reviews": 1592,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/dblh07jgc6hc739ar9j0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10564908",
+   "name": "Samsung Galaxy Tab A11 Plus 6/128GB LTE",
+   "full_name": "Планшет Samsung Galaxy Tab A11 Plus 5G,11\" TFT LCD,7040мАч,Wi-Fi,SIM-карта, гарантия 1 год",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2883649?skuId=10564908",
+   "price": 4599000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ci GROUP",
+    "rating": 4.8,
+    "reviews": 1592,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/dcbsll48jgjs73erdhe0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10564911",
+   "name": "Samsung Galaxy Tab A11 Plus 8/256GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab A11 Plus 5G,11\" TFT LCD,7040мАч,Wi-Fi,SIM-карта, гарантия 1 год",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2883649?skuId=10564911",
+   "price": 8500000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Ci GROUP",
+    "rating": 4.8,
+    "reviews": 1592,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dcbsll48jgjs73erdhe0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10564909",
+   "name": "Samsung Galaxy Tab A11 Plus 6/128GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab A11 Plus 5G,11\" TFT LCD,7040мАч,Wi-Fi,SIM-карта, гарантия 1 год",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2883649?skuId=10564909",
+   "price": 3599000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ci GROUP",
+    "rating": 4.8,
+    "reviews": 1592,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/dcbsll48jgjs73erdhe0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10564910",
+   "name": "Samsung Galaxy Tab A11 Plus 8/256GB LTE",
+   "full_name": "Планшет Samsung Galaxy Tab A11 Plus 5G,11\" TFT LCD,7040мАч,Wi-Fi,SIM-карта, гарантия 1 год",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/2883649?skuId=10564910",
+   "price": 4999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ci GROUP",
+    "rating": 4.8,
+    "reviews": 1592,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dcbsll48jgjs73erdhe0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10686613",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/64GB LTE",
+   "full_name": "Redmi Pad 2, 9,7 дюйма, 4G WI-FI, 7600 мА/с, быстрая зарядка 18 Вт",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2915699?skuId=10686613",
+   "price": 3599000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d8mls6k9g1ktqmlu0kkg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10686614",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/128GB LTE",
+   "full_name": "Redmi Pad 2, 9,7 дюйма, 4G WI-FI, 7600 мА/с, быстрая зарядка 18 Вт",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2915699?skuId=10686614",
+   "price": 3799000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d8mls6k9g1ktqmlu0kkg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10686615",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/64GB Wi-Fi",
+   "full_name": "Redmi Pad 2, 9,7 дюйма, 4G WI-FI, 7600 мА/с, быстрая зарядка 18 Вт",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2915699?skuId=10686615",
+   "price": 3299000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d8mls6k9g1ktqmlu0kkg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10686616",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/128GB Wi-Fi",
+   "full_name": "Redmi Pad 2, 9,7 дюйма, 4G WI-FI, 7600 мА/с, быстрая зарядка 18 Вт",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2915699?skuId=10686616",
+   "price": 3499000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d8mls6k9g1ktqmlu0kkg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10802713",
+   "name": "Xiaomi Pad 7 8/256GB Wi-Fi",
+   "full_name": "Xiaomi Pad 7, 11,2\" IPS LCD-дисплей, 144Гц, процессор Snapdragon® 7+Gen 3, 8850мАч 45 Вт",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/2943873?skuId=10802713",
+   "price": 4556070,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dc65i9oncjuc73eg2ep0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11049784",
+   "name": "Samsung Galaxy Tab A11 Plus 6/128GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab A11 Plus 5G,6/128GB 11\", Dimensity 7300, 7040 мАч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3008112?skuId=11049784",
+   "price": 13000000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Cyber-x",
+    "rating": 4.8,
+    "reviews": 80,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d951ub21146phmqicg2g/t_product_540_high.jpg"
+  },
+  {
+   "id": "11049785",
+   "name": "Samsung Galaxy Tab A11 Plus 6/128GB LTE",
+   "full_name": "Планшет Samsung Galaxy Tab A11 Plus 5G,6/128GB 11\", Dimensity 7300, 7040 мАч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3008112?skuId=11049785",
+   "price": 13000000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Cyber-x",
+    "rating": 4.8,
+    "reviews": 80,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d951ub21146phmqicg2g/t_product_540_high.jpg"
+  },
+  {
+   "id": "11458392",
+   "name": "Blackview Tab 60 4/128GB LTE",
+   "full_name": "Планшет Blackview Tab 60 WiFi 10.1\", 4GB 128GB, 5100 мАч, Android 14",
+   "brand": "Blackview",
+   "url": "https://uzum.uz/ru/product/3117639?skuId=11458392",
+   "price": 1673070,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "modum tech",
+    "rating": 4.7,
+    "reviews": 4371,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d9k87ibsv8vsdeudb0a0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11460133",
+   "name": "Blackview Tab 20 Kids 4/64GB LTE",
+   "full_name": "Детский планшет Blackview Tab 20 Kids 10.1\", 4GB 64GB, 6600 мАч, Android 15",
+   "brand": "Blackview",
+   "url": "https://uzum.uz/ru/product/3118038?skuId=11460133",
+   "price": 1453230,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "modum tech",
+    "rating": 4.7,
+    "reviews": 4371,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d9k909jsv8vsdeudbmrg/t_product_540_high.jpg"
+  },
+  {
+   "id": "11460438",
+   "name": "Blackview Tab A6 Kids 4/128GB LTE",
+   "full_name": "Детский планшет Blackview Tab A6 Kids 10.1\", 4GB 128GB, 5100 мАч, Android 14",
+   "brand": "Blackview",
+   "url": "https://uzum.uz/ru/product/3118111?skuId=11460438",
+   "price": 1799000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "modum tech",
+    "rating": 4.7,
+    "reviews": 4371,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d9k97vi1146g73i0t7vg/t_product_540_high.jpg"
+  },
+  {
+   "id": "11877455",
+   "name": "Xiaomi Redmi Pad 2 8/256GB LTE",
+   "full_name": "Планшет REDMI Pad 2 4G 11\" 4/8/128/256, c SIM, 2.5K 90 Гц, 4G LTE, 9000 мА·ч, HyperOS 2",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3185462?skuId=11877455",
+   "price": 3600960,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Brand Shop",
+    "rating": 4.8,
+    "reviews": 4437,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d9tem9m1464llr8lg0lg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13052866",
+   "name": "Xiaomi Redmi Pad 2 4/128GB LTE",
+   "full_name": "Планшет REDMI Pad 2 4G 11\" 4/8/128/256, c SIM, 2.5K 90 Гц, 4G LTE, 9000 мА·ч, HyperOS 2",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3185462?skuId=13052866",
+   "price": 3263000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Brand Shop",
+    "rating": 4.8,
+    "reviews": 4437,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d9tem9m1464llr8lg0lg/t_product_540_high.jpg"
+  },
+  {
+   "id": "11878065",
+   "name": "Xiaomi Redmi Pad 2 Pro 6/128GB LTE",
+   "full_name": "Планшет REDMI Pad 2 Pro 5G 12.1\" 6/8/128/256 ГБ, c SIM, 2.5K 120Гц, 5G eSIM, 12000 mAh",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3187097?skuId=11878065",
+   "price": 4490130,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Brand Shop",
+    "rating": 4.8,
+    "reviews": 4437,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 6,
+   "image": "https://images.uzum.uz/d9th1cu1464llr8li5d0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11878067",
+   "name": "Xiaomi Redmi Pad 2 Pro 8/256GB LTE",
+   "full_name": "Планшет REDMI Pad 2 Pro 5G 12.1\" 6/8/128/256 ГБ, c SIM, 2.5K 120Гц, 5G eSIM, 12000 mAh",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3187097?skuId=11878067",
+   "price": 5186000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Brand Shop",
+    "rating": 4.8,
+    "reviews": 4437,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/d9th1cu1464llr8li5d0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11744715",
+   "name": "Blackview Tab 60 4/128GB Wi-Fi",
+   "full_name": "Планшет Blackview Tab 60 WiFi, 10.1″ HD IPS, AllWinner A523, 4/128 ГБ, 5100 мА·ч, Wi-Fi",
+   "brand": "Blackview",
+   "url": "https://uzum.uz/ru/product/3191388?skuId=11744715",
+   "price": 10000000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAGA ELECTRONICS",
+    "rating": 4.7,
+    "reviews": 377,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/d9u4hcm1464llr8lqdv0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11858216",
+   "name": "Blackview Tab 20 Kids 4/64GB Wi-Fi",
+   "full_name": "Детский планшет Blackview Tab 20 Kids 4/64GB, Wi-Fi,  10.1\", 6600 мАч, для учебы",
+   "brand": "Blackview",
+   "url": "https://uzum.uz/ru/product/3203595?skuId=11858216",
+   "price": 1828000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Blackview планшеты, смартфоны, часы и наушники",
+    "rating": 4.8,
+    "reviews": 367,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/damgts7vj3hq80c2nrd0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11828032",
+   "name": "Honor Pad X8b 4/128GB LTE",
+   "full_name": "HONOR Pad X8b 11.0 LTE 4/128GB Gray планшет, 11\", 90 Гц, Snapdragon 680",
+   "brand": "Honor",
+   "url": "https://uzum.uz/ru/product/3212609?skuId=11828032",
+   "price": 6120000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Original House",
+    "rating": 4.8,
+    "reviews": 662,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/da0qt7e1464l8lvmba20/t_product_540_high.jpg"
+  },
+  {
+   "id": "11864818",
+   "name": "Blackview Tab A6 Kids 4/128GB Wi-Fi",
+   "full_name": "Детский планшет Blackview Tab A6 Kids 4/128ГБ, без Сим-карты, Wi-Fi, 10.1\", 5100 мАч",
+   "brand": "Blackview",
+   "url": "https://uzum.uz/ru/product/3220764?skuId=11864818",
+   "price": 2024000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Blackview планшеты, смартфоны, часы и наушники",
+    "rating": 4.8,
+    "reviews": 367,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/daqd3hk7i0safppgggi0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12072367",
+   "name": "Xiaomi Redmi Pad 2 8/256GB",
+   "full_name": "Redmi Pad 2 8/256GB Graphite Gray планшет с 11\" 2.5K экраном 90 Гц и батареей 9000 мА·ч",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3272370?skuId=12072367",
+   "price": 5100000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Original House",
+    "rating": 4.8,
+    "reviews": 662,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/da9d8dnac9cc164la17g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12072321",
+   "name": "Honor Pad X8b 4/128GB Wi-Fi",
+   "full_name": "HONOR Pad X8b 4G 11\", 90 Гц, 10100 мА·ч, 128/256 ГБ, Snapdragon 680",
+   "brand": "Honor",
+   "url": "https://uzum.uz/ru/product/3272375?skuId=12072321",
+   "price": 2599000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/da9d8uhe6phbsqqlmbng/t_product_540_high.jpg"
+  },
+  {
+   "id": "12072320",
+   "name": "Honor Pad X8b 4/128GB LTE",
+   "full_name": "HONOR Pad X8b 4G 11\", 90 Гц, 10100 мА·ч, 128/256 ГБ, Snapdragon 680",
+   "brand": "Honor",
+   "url": "https://uzum.uz/ru/product/3272375?skuId=12072320",
+   "price": 2909030,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/da9d8uhe6phbsqqlmbng/t_product_540_high.jpg"
+  },
+  {
+   "id": "12195379",
+   "name": "Samsung Galaxy Tab S10 Plus 12/256GB Wi-Fi",
+   "full_name": "Планшет Samsung Galaxy Tab S10+ 12/256GB Wi-Fi 12.4″ AMOLED, S Pen, 10090 мАч",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3300948?skuId=12195379",
+   "price": 9681060,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 12,
+   "image": "https://images.uzum.uz/dae4j2fac9cc164nbs7g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12403940",
+   "name": "Samsung Galaxy Tab A11 8/128GB",
+   "full_name": "Планшет Samsung Galaxy Tab A11 8/128 ГБ",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3352900?skuId=12403940",
+   "price": 2424030,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "JOYBOX",
+    "rating": 4.8,
+    "reviews": 8756,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dal5uidkiblcbcb77jl0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12579019",
+   "name": "Xiaomi Pad 8 8/256GB Wi-Fi",
+   "full_name": "Xiaomi Pad 8 8/256 ГБ, бонус в комплекте: 11,2″ 3.2K 144 Гц, Snapdragon 8s Gen 4, Wi-Fi",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3384848?skuId=12579019",
+   "price": 5858070,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dbch5kj5mkts73e9nnl0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12593366",
+   "name": "Xiaomi Pad 8 Pro 8/256GB Wi-Fi",
+   "full_name": "Xiaomi Pad 8 Pro 8/256 ГБ, бонус в комплекте, 11,2″ 3.2K 144 Гц, Snapdragon 8 Elite, Wi-Fi",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3387895?skuId=12593366",
+   "price": 7799000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dbch06b5mkts73e9nma0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12847291",
+   "name": "Xiaomi Pad 8 Pro 12/512GB Wi-Fi",
+   "full_name": "Xiaomi Pad 8 Pro 8/256 ГБ, бонус в комплекте, 11,2″ 3.2K 144 Гц, Snapdragon 8 Elite, Wi-Fi",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3387895?skuId=12847291",
+   "price": 8899000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 512,
+   "ram_gb": 12,
+   "image": "https://images.uzum.uz/dbch06b5mkts73e9nma0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12669921",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/64GB Wi-Fi",
+   "full_name": "Планшет Xiaomi Redmi Pad 2, 9,7 дюйма (2026), 120 Гц, Snapdragon® 6s 4G Gen 2, 7600 мАч",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3403791?skuId=12669921",
+   "price": 1900000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Carvon_store",
+    "rating": 4.5,
+    "reviews": 67,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/daqpjega9gatpn1hpco0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12669924",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/128GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad 2, 9,7 дюйма (2026), 120 Гц, Snapdragon® 6s 4G Gen 2, 7600 мАч",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3403791?skuId=12669924",
+   "price": 2724480,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Carvon_store",
+    "rating": 4.5,
+    "reviews": 67,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/daqpjega9gatpn1hpco0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12669923",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/64GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad 2, 9,7 дюйма (2026), 120 Гц, Snapdragon® 6s 4G Gen 2, 7600 мАч",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3403791?skuId=12669923",
+   "price": 2624000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Carvon_store",
+    "rating": 4.5,
+    "reviews": 67,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/daqpjega9gatpn1hpco0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12669922",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/128GB Wi-Fi",
+   "full_name": "Планшет Xiaomi Redmi Pad 2, 9,7 дюйма (2026), 120 Гц, Snapdragon® 6s 4G Gen 2, 7600 мАч",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3403791?skuId=12669922",
+   "price": 2229120,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Carvon_store",
+    "rating": 4.5,
+    "reviews": 67,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/daqpjega9gatpn1hpco0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12800113",
+   "name": "Honor Pad X8b 4/128GB Wi-Fi",
+   "full_name": "Планшет Honor Pad X8b 4/128gb Wi-Fi/4G, 11″ IPS 90 Гц, Snapdragon 680, 10100 мАч",
+   "brand": "Honor",
+   "url": "https://uzum.uz/ru/product/3431583?skuId=12800113",
+   "price": 2572000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "JOYBOX",
+    "rating": 4.8,
+    "reviews": 8756,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dav3cs7m6mg6a1bri520/t_product_540_high.jpg"
+  },
+  {
+   "id": "12800112",
+   "name": "Honor Pad X8b 4/128GB LTE",
+   "full_name": "Планшет Honor Pad X8b 4/128gb Wi-Fi/4G, 11″ IPS 90 Гц, Snapdragon 680, 10100 мАч",
+   "brand": "Honor",
+   "url": "https://uzum.uz/ru/product/3431583?skuId=12800112",
+   "price": 3125000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "JOYBOX",
+    "rating": 4.8,
+    "reviews": 8756,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dav3cs7m6mg6a1bri520/t_product_540_high.jpg"
+  },
+  {
+   "id": "12851468",
+   "name": "Xiaomi Redmi Pad 2 9.7 4/128GB",
+   "full_name": "Планшет Redmi Pad 2 9.7, Graphite Gray, 4/128 GB",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3443909?skuId=12851468",
+   "price": 3069000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Smart Line",
+    "rating": 4.7,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/db0f6ndtnmbo88ct0ulg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12851837",
+   "name": "Honor Pad X8b 4/128GB LTE",
+   "full_name": "Планшет Honor Pad X8b LTE, Space Gray, 4/128 GB",
+   "brand": "Honor",
+   "url": "https://uzum.uz/ru/product/3444002?skuId=12851837",
+   "price": 3762000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Smart Line",
+    "rating": 4.7,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/db0fffb4kamtgrh56n10/t_product_540_high.jpg"
+  },
+  {
+   "id": "13057273",
+   "name": "Xiaomi Pad 8 Pro 12/512GB Wi-Fi",
+   "full_name": "Планшет Xiaomi Pad 8 Pro 11.2\" 8/12/256/512 ГБ, без SIM, 3.2K 144Гц, 9200 mAh, HyperOS 3",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3490927?skuId=13057273",
+   "price": 10688000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Brand Shop",
+    "rating": 4.8,
+    "reviews": 4437,
+    "official": false
+   },
+   "storage_gb": 512,
+   "ram_gb": 12,
+   "image": "https://images.uzum.uz/db7macs3ib8s73e59350/t_product_540_high.jpg"
+  },
+  {
+   "id": "13057272",
+   "name": "Xiaomi Pad 8 Pro 8/256GB Wi-Fi",
+   "full_name": "Планшет Xiaomi Pad 8 Pro 11.2\" 8/12/256/512 ГБ, без SIM, 3.2K 144Гц, 9200 mAh, HyperOS 3",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3490927?skuId=13057272",
+   "price": 9248000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Xiaomi Brand Shop",
+    "rating": 4.8,
+    "reviews": 4437,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/db7mabs3ib8s73e59340/t_product_540_high.jpg"
+  },
+  {
+   "id": "13610586",
+   "name": "Honor Pad X7b 4/128GB Wi-Fi",
+   "full_name": "Планшет HONOR Pad X7b 4/128ГБ, 9.7\" 2K 90Гц, LTE/Wi-Fi, 8000мАч",
+   "brand": "Honor",
+   "url": "https://uzum.uz/ru/product/3637680?skuId=13610586",
+   "price": 2459000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dbtsr2gncjuc73ecvcf0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13610587",
+   "name": "Honor Pad X7b 4/128GB LTE",
+   "full_name": "Планшет HONOR Pad X7b 4/128ГБ, 9.7\" 2K 90Гц, LTE/Wi-Fi, 8000мАч",
+   "brand": "Honor",
+   "url": "https://uzum.uz/ru/product/3637680?skuId=13610587",
+   "price": 2899000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "SATISFACTION",
+    "rating": 4.7,
+    "reviews": 3411,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dbtsr2gncjuc73ecvcf0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13619873",
+   "name": "Honor Pad X7b 4/128GB Wi-Fi",
+   "full_name": "Планшет HONOR Pad X7b 4/128ГБ, 9.7\" 2K 90Гц, LTE/Wi-Fi, 8000мАч",
+   "brand": "Honor",
+   "url": "https://uzum.uz/ru/product/3640064?skuId=13619873",
+   "price": 2503710,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ci GROUP",
+    "rating": 4.8,
+    "reviews": 1592,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dbtuum3f7bnc73c8datg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13619872",
+   "name": "Honor Pad X7b 4/128GB LTE",
+   "full_name": "Планшет HONOR Pad X7b 4/128ГБ, 9.7\" 2K 90Гц, LTE/Wi-Fi, 8000мАч",
+   "brand": "Honor",
+   "url": "https://uzum.uz/ru/product/3640064?skuId=13619872",
+   "price": 2939310,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ci GROUP",
+    "rating": 4.8,
+    "reviews": 1592,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dbtuum3f7bnc73c8datg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13692030",
+   "name": "Honor Pad X7b 4/128GB LTE",
+   "full_name": "Планшет HONOR Pad X7b 4/128ГБ, 9.7\" 2K 90Гц, LTE/Wi-Fi, 8000мАч, гарантия 1 год",
+   "brand": "Honor",
+   "url": "https://uzum.uz/ru/product/3660244?skuId=13692030",
+   "price": 2687040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dc0nk6b48nfc738ejgt0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13692029",
+   "name": "Honor Pad X7b 4/128GB Wi-Fi",
+   "full_name": "Планшет HONOR Pad X7b 4/128ГБ, 9.7\" 2K 90Гц, LTE/Wi-Fi, 8000мАч, гарантия 1 год",
+   "brand": "Honor",
+   "url": "https://uzum.uz/ru/product/3660244?skuId=13692029",
+   "price": 2299000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "MAXPOWER",
+    "rating": 4.8,
+    "reviews": 2670,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dc0nk6b48nfc738ejgt0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13813662",
+   "name": "Xiaomi Pad 8 8/128GB",
+   "full_name": "Планшет Xiaomi Pad 8, экран 11.2\", IPS, ёмкость 9200 мАч, Snapdragon 8s Gen4,Bluetooth 5.4",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3688907?skuId=13813662",
+   "price": 6075000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "JOYBOX",
+    "rating": 4.8,
+    "reviews": 8756,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dbvun4b48nfc738ea5dg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13813661",
+   "name": "Xiaomi Pad 8 8/256GB",
+   "full_name": "Планшет Xiaomi Pad 8, экран 11.2\", IPS, ёмкость 9200 мАч, Snapdragon 8s Gen4,Bluetooth 5.4",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3688907?skuId=13813661",
+   "price": 6750000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "JOYBOX",
+    "rating": 4.8,
+    "reviews": 8756,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dbvudqh45vvs73dp81c0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14050341",
+   "name": "Samsung Galaxy Tab A11 4/64GB",
+   "full_name": "Планшет Samsung Galaxy Tab A11 с большим экраном",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3728515?skuId=14050341",
+   "price": 2337300,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Aif Mobile",
+    "rating": 4.6,
+    "reviews": 56,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dc4n3qgncjuc73efj8cg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14050340",
+   "name": "Samsung Galaxy Tab A11 8/128GB",
+   "full_name": "Планшет Samsung Galaxy Tab A11 с большим экраном",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3728515?skuId=14050340",
+   "price": 2945000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Aif Mobile",
+    "rating": 4.6,
+    "reviews": 56,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dc4n3qgncjuc73efj8cg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14106817",
+   "name": "Honor Pad X7b 4/128GB LTE",
+   "full_name": "Планшет HONOR Pad X7b 4/128 ГБ, 4G LTE, 9,7\" 2K, 90 Гц, 8000мА·ч",
+   "brand": "Honor",
+   "url": "https://uzum.uz/ru/product/3741484?skuId=14106817",
+   "price": 2743020,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dc81qn48jgjs73eq2g50/t_product_540_high.jpg"
+  },
+  {
+   "id": "14106818",
+   "name": "Honor Pad X7b 4/128GB Wi-Fi",
+   "full_name": "Планшет HONOR Pad X7b 4/128 ГБ, 4G LTE, 9,7\" 2K, 90 Гц, 8000мА·ч",
+   "brand": "Honor",
+   "url": "https://uzum.uz/ru/product/3741484?skuId=14106818",
+   "price": 2399000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dc81qn48jgjs73eq2g50/t_product_540_high.jpg"
+  },
+  {
+   "id": "14240822",
+   "name": "Black Shark Pad SE 4/128GB LTE",
+   "full_name": "Планшет Black Shark Pad SE 4G 4/128 GB, 10.1″, Android 16",
+   "brand": "Black Shark",
+   "url": "https://uzum.uz/ru/product/3786257?skuId=14240822",
+   "price": 1999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "In Touch",
+    "rating": 4.9,
+    "reviews": 27477,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dcbsa2c8jgjs73erdba0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14340238",
+   "name": "Blackview Tab 20 Kids 4/64GB Wi-Fi",
+   "full_name": "Детский планшет Blackview Tab 20 Kids, 10,1″ IPS, 4/64 ГБ, Wi-Fi, 6600 мА·ч",
+   "brand": "Blackview",
+   "url": "https://uzum.uz/ru/product/3813421?skuId=14340238",
+   "price": 1699000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Oferta",
+    "rating": 4.8,
+    "reviews": 618,
+    "official": false
+   },
+   "storage_gb": 64,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dcfp5l0ncjuc73ejbee0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14532966",
+   "name": "Xiaomi Redmi Pad 2 4/128GB Wi-Fi",
+   "full_name": "Планшет Xiaomi Redmi Pad 2, 11-д кристально чистый дисплей 2.5K, до 16 ГБ памяти, 9000 мАч",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3874073?skuId=14532966",
+   "price": 2591000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Carvon_store",
+    "rating": 4.5,
+    "reviews": 67,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dcmkurtgksqs73dnir70/t_product_540_high.jpg"
+  },
+  {
+   "id": "14532969",
+   "name": "Xiaomi Redmi Pad 2 8/256GB Wi-Fi",
+   "full_name": "Планшет Xiaomi Redmi Pad 2, 11-д кристально чистый дисплей 2.5K, до 16 ГБ памяти, 9000 мАч",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3874073?skuId=14532969",
+   "price": 3274000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Carvon_store",
+    "rating": 4.5,
+    "reviews": 67,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 8,
+   "image": "https://images.uzum.uz/dcmkuitgksqs73dniqvg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14532970",
+   "name": "Xiaomi Redmi Pad 2 4/256GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad 2, 11-д кристально чистый дисплей 2.5K, до 16 ГБ памяти, 9000 мАч",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3874073?skuId=14532970",
+   "price": 3455000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Carvon_store",
+    "rating": 4.5,
+    "reviews": 67,
+    "official": false
+   },
+   "storage_gb": 256,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dcmkurtgksqs73dnir70/t_product_540_high.jpg"
+  },
+  {
+   "id": "14532972",
+   "name": "Xiaomi Redmi Pad 2 4/128GB LTE",
+   "full_name": "Планшет Xiaomi Redmi Pad 2, 11-д кристально чистый дисплей 2.5K, до 16 ГБ памяти, 9000 мАч",
+   "brand": "Xiaomi",
+   "url": "https://uzum.uz/ru/product/3874073?skuId=14532972",
+   "price": 3220000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Carvon_store",
+    "rating": 4.5,
+    "reviews": 67,
+    "official": false
+   },
+   "storage_gb": 128,
+   "ram_gb": 4,
+   "image": "https://images.uzum.uz/dcmkuitgksqs73dniqvg/t_product_540_high.jpg"
+  }
+ ]
+}

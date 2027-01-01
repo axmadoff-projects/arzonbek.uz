@@ -136,7 +136,10 @@ final class Catalog
     /** Photo of the store with the best price; the next cheapest store's photo if it has none, else the old one. */
     public static function image(array $p): ?string
     {
-        foreach (self::offers($p) as $o) if (!empty($o['image'])) return $o['image'];
+        $offers = self::offers($p);
+        // Uzum sellers often upload advertising collages: their photo is used only when no other store has one.
+        foreach ($offers as $s => $o) if ($s !== 'uzum' && !empty($o['image'])) return $o['image'];
+        foreach ($offers as $o) if (!empty($o['image'])) return $o['image'];
         return $p['image'] ?? null;
     }
 

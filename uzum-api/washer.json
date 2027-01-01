@@ -1,0 +1,2760 @@
+{
+ "shop": "uzum.uz",
+ "generated_at": "2027-01-01T23:02:19+05:00",
+ "items": [
+  {
+   "id": "638603",
+   "name": "Loretto LRT-737",
+   "full_name": "Стиральная машина полуавтомат, Loretto LRT-737, 7 кг",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/368425?skuId=638603",
+   "price": 1335000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO",
+    "rating": 4.8,
+    "reviews": 1072,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cgh81j7g49devoabsu7g/t_product_540_high.jpg"
+  },
+  {
+   "id": "638640",
+   "name": "Loretto LRT-738",
+   "full_name": "Полуавтоматическая cтиральная машина Loretto LRT-738, 7 кг",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/368451?skuId=638640",
+   "price": 1335000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO",
+    "rating": 4.8,
+    "reviews": 1072,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d2e56ht2lln03jpj0mug/t_product_540_high.jpg"
+  },
+  {
+   "id": "638824",
+   "name": "Loretto LRT-907SS",
+   "full_name": "Стиральная машинка Loretto LRT-907SS, полуавтомат, 9 кг",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/368542?skuId=638824",
+   "price": 2120000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO",
+    "rating": 4.8,
+    "reviews": 1072,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d2e59jniub3brtuago80/t_product_540_high.jpg"
+  },
+  {
+   "id": "1067068",
+   "name": "Avalon AVL-WM 1610",
+   "full_name": "Стиральные машины Avalon AVL-WM 1610 - (8 кг)",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/540514?skuId=1067068",
+   "price": 6999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cvdpghui4n36ls3vqqr0/t_product_540_high.jpg"
+  },
+  {
+   "id": "1069054",
+   "name": "Avalon AVL-WM 6010",
+   "full_name": "Стиральная машина AVALON AVL-WM 6010 - (6 кг)",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/540713?skuId=1069054",
+   "price": 4499000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cs2feq3i153t30uorc70/t_product_540_high.jpg"
+  },
+  {
+   "id": "11205837",
+   "name": "Hofmann WM610BWH2/HF",
+   "full_name": "Стиральная машина Hofmann WM610BWH2/HF, 12 программ, 6 кг, BLDC Inverter мотор",
+   "brand": "Hofmann",
+   "url": "https://uzum.uz/ru/product/758732?skuId=11205837",
+   "price": 3308320,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Hofmann Official",
+    "rating": 4.8,
+    "reviews": 1071,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9bogei1146g73ht30t0/t_product_540_high.jpg"
+  },
+  {
+   "id": "3433627",
+   "name": "Rosso R90WM",
+   "full_name": "Стиральная машинка Rosso R90WM, полуавтоматическая, 9 кг",
+   "brand": "Rosso",
+   "url": "https://uzum.uz/ru/product/782894?skuId=3433627",
+   "price": 1999000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Rosso",
+    "rating": 4.8,
+    "reviews": 1918,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cv58qiui4n36ls3tfadg/t_product_540_high.jpg"
+  },
+  {
+   "id": "1957840",
+   "name": "ELITE WM-4198",
+   "full_name": "Полуавтоматическая стиральная машина Elite WM-4198, 7,5 кг 3 года гарантии",
+   "brand": "ELITE",
+   "url": "https://uzum.uz/ru/product/801477?skuId=1957840",
+   "price": 1212380,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ERGY Official",
+    "rating": 4.6,
+    "reviews": 2915,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9m2j8i1146g73i1omd0/t_product_540_high.jpg"
+  },
+  {
+   "id": "1971656",
+   "name": "Artel ART-TG70FP",
+   "full_name": "Стиральная машина полуавтомат, Artel ART-TG70FP Water 01, 7 кг",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/805056?skuId=1971656",
+   "price": 1341960,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Artel Brand Shop",
+    "rating": 4.8,
+    "reviews": 11405,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d0o110j3uvph509vf4k0/t_product_540_high.jpg"
+  },
+  {
+   "id": "1994716",
+   "name": "Loretto LW-8102",
+   "full_name": "Стиральная машина LORETTO LW-8102, 8 кг",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/810565?skuId=1994716",
+   "price": 5049000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO",
+    "rating": 4.8,
+    "reviews": 1072,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cl74bp56sfhgee0l9010/t_product_540_high.jpg"
+  },
+  {
+   "id": "2098088",
+   "name": "ELITE WM-4202",
+   "full_name": "Стиральная машина ELITE WM-4202, полуавтомат, 7.5 кг, гарантия 3 года",
+   "brand": "ELITE",
+   "url": "https://uzum.uz/ru/product/835995?skuId=2098088",
+   "price": 1409000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ERGY Official",
+    "rating": 4.6,
+    "reviews": 2915,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cnfg9ddbl7rtgkb86edg/t_product_540_high.jpg"
+  },
+  {
+   "id": "2183575",
+   "name": "Loretto LW-6004-DDS",
+   "full_name": "Стиральная машина Loretto LW-6004-DDS, инвертор, 6 кг",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/855876?skuId=2183575",
+   "price": 3815000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO",
+    "rating": 4.8,
+    "reviews": 1072,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cr4p8o7iraat934qpaug/t_product_540_high.jpg"
+  },
+  {
+   "id": "2219397",
+   "name": "TCL P808FL",
+   "full_name": "Стиральная машина TCL P808FL Turbo Inverter Smart++, 8 кг, 2 цвета",
+   "brand": "TCL",
+   "url": "https://uzum.uz/ru/product/864063?skuId=2219397",
+   "price": 3699000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TCL Ssmart.Online",
+    "rating": 4.6,
+    "reviews": 12769,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7ce6ibsv8vlb6mne880/t_product_540_high.jpg"
+  },
+  {
+   "id": "2281431",
+   "name": "Avalon AVL-WM 6020",
+   "full_name": "Стиральная машина Avalon AVL-WM 6020 - (6 кг)",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/877701?skuId=2281431",
+   "price": 3599100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cs2dnjc0u44g6jor2uq0/t_product_540_high.jpg"
+  },
+  {
+   "id": "3250672",
+   "name": "Vesta TP60-05",
+   "full_name": "Стиральная машина автомат Vesta tp60-05",
+   "brand": "Vesta",
+   "url": "https://uzum.uz/ru/product/1075087?skuId=3250672",
+   "price": 2990000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Artel Brand Shop",
+    "rating": 4.8,
+    "reviews": 11405,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1j3khojsv1jqvb7jjeg/t_product_540_high.jpg"
+  },
+  {
+   "id": "3284496",
+   "name": "Vesta TP60-03",
+   "full_name": "Стиральная машина автомат Vesta TP60-03, белая",
+   "brand": "Vesta",
+   "url": "https://uzum.uz/ru/product/1084280?skuId=3284496",
+   "price": 2990000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Artel Brand Shop",
+    "rating": 4.8,
+    "reviews": 11405,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/davj41ltnmbo88cslba0/t_product_540_high.jpg"
+  },
+  {
+   "id": "3355613",
+   "name": "LG F2V9FW9W",
+   "full_name": "Стиральная машина LG F2V9FW9W",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1105575?skuId=3355613",
+   "price": 7699000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cpuk108sarnfdo99j8p0/t_product_540_high.jpg"
+  },
+  {
+   "id": "3355729",
+   "name": "LG F4V3ES6S",
+   "full_name": "Стиральная машина LG F4V3ES6S",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1105576?skuId=3355729",
+   "price": 8408640,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7r4e0ncjuc73egjgdg/t_product_540_high.jpg"
+  },
+  {
+   "id": "3435961",
+   "name": "Bench BT-N1203DS",
+   "full_name": "Стиральная машина с вертикальной загрузкой Bench BT-N1203DS, 12 кг, автомат без подогрева",
+   "brand": "Bench",
+   "url": "https://uzum.uz/ru/product/1129186?skuId=3435961",
+   "price": 3839040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bench Uzbekistan",
+    "rating": 4.8,
+    "reviews": 4146,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dapqepmta8f7c95ql150/t_product_540_high.jpg"
+  },
+  {
+   "id": "3738302",
+   "name": "Loretto LW-6104DD-G",
+   "full_name": "Стиральная машина LORETTO LW-6104DD-G инвертор, 6 кг",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/1200285?skuId=3738302",
+   "price": 3811000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO",
+    "rating": 4.8,
+    "reviews": 1072,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/crmkp2ijot51rkb25sp0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4267605",
+   "name": "Loretto LW-6007BLDC",
+   "full_name": "Стиральная машина автомат Loretto LW-6007BLDC 6 кг, инвертор",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/1296365?skuId=4267605",
+   "price": 2249100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbmmlq753nls73a16jv0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4218319",
+   "name": "LG F2V5PS2S",
+   "full_name": "Стиральная машина LG F2V5PS2S Inverter, 8 кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1315128?skuId=4218319",
+   "price": 5459090,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/damk9to4u16t4d1sk1g0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4218679",
+   "name": "LG F2V9FW9",
+   "full_name": "Стиральная машина LG F2V9FW9 Inverter, 9 кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1315229?skuId=4218679",
+   "price": 7199040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cu50d6dht56ksubdt39g/t_product_540_high.jpg"
+  },
+  {
+   "id": "4220323",
+   "name": "LG F2V7FS1W",
+   "full_name": "Стиральная машина LG F2V7FS1W Inverter, 9 кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1315671?skuId=4220323",
+   "price": 6599000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cu50f4s5j42bjc48ojj0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4220635",
+   "name": "LG TW4V5ES2S",
+   "full_name": "Стиральная машина LG TW4V5ES2S Inverter, 11 кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1315763?skuId=4220635",
+   "price": 8639040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cu4g4ps5j42bjc48l3l0/t_product_540_high.jpg"
+  },
+  {
+   "id": "4319428",
+   "name": "LG F2T9GW9P",
+   "full_name": "Стиральная машина LG F2T9GW9P Inverter, 8.5 кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1340963?skuId=4319428",
+   "price": 7371030,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cu4endlht56ksubdotsg/t_product_540_high.jpg"
+  },
+  {
+   "id": "4369411",
+   "name": "Avalon AVL-WM 6020",
+   "full_name": "Стиральная машина AVALON AVL-WM 6020 6KG",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/1353957?skuId=4369411",
+   "price": 3647040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ArtPremium",
+    "rating": 4.8,
+    "reviews": 7470,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dapnk6olnvr75t5ruurg/t_product_540_high.jpg"
+  },
+  {
+   "id": "4372454",
+   "name": "Artel ART-TG70FP",
+   "full_name": "Стиральная машина полуавтомат Artel ART-TG70FP 7 КГ Abstract 03\"Natura 01\"Warter 01",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/1354727?skuId=4372454",
+   "price": 1364090,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ArtPremium",
+    "rating": 4.8,
+    "reviews": 7470,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dapm4u6ta8f7c95qh82g/t_product_540_high.jpg"
+  },
+  {
+   "id": "5160331",
+   "name": "Artel SE25",
+   "full_name": "Стиральная машина Artel SE25 Mini, 2,5 кг, белый",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/1359390?skuId=5160331",
+   "price": 599000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Artel Brand Shop",
+    "rating": 4.8,
+    "reviews": 11405,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cv0k6sui4n36ls3s6tbg/t_product_540_high.jpg"
+  },
+  {
+   "id": "4505746",
+   "name": "LG F2V5PS0W",
+   "full_name": "Стиральная машина LG F2V5PS0W Inverter, 8 кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1391781?skuId=4505746",
+   "price": 5039100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cu4dfkmi4n324lr4f720/t_product_540_high.jpg"
+  },
+  {
+   "id": "4946699",
+   "name": "LG F2V5HS2S",
+   "full_name": "Стиральная машина LG F2V5HS2S, Inverter, AI DD, 7 кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1506421?skuId=4946699",
+   "price": 5799000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cug60e6i4n324lr7spgg/t_product_540_high.jpg"
+  },
+  {
+   "id": "5058461",
+   "name": "LG F2V3PS6",
+   "full_name": "Стиральная машина LG F2V3PS6, Inverter, AI DD, 8 кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1535600?skuId=5058461",
+   "price": 4988710,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/cupgerdht56sc95fbf70/t_product_540_high.jpg"
+  },
+  {
+   "id": "5290145",
+   "name": "Avalon AVL-WM1212",
+   "full_name": "Стиральная машина Avalon AVL-WM1212 DD PRIME - (12 кг)",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/1596178?skuId=5290145",
+   "price": 10526670,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d0rvvd27s4fo7mqbdd4g/t_product_540_high.jpg"
+  },
+  {
+   "id": "5630159",
+   "name": "Artel ART-WM 6002-PURE",
+   "full_name": "Стиральная машина ARTEL ART-WM 6002-PURE - (6 кг)",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/1657270?skuId=5630159",
+   "price": 3679950,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d0rdl333uvph50a075g0/t_product_540_high.jpg"
+  },
+  {
+   "id": "5969840",
+   "name": "LG F4V3ES6W",
+   "full_name": "Стиральная машина LG F4V3ES6W, 11 кг, INVERTER, AIDD Steam",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1737157?skuId=5969840",
+   "price": 7999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d0s1iegn274j5scoubdg/t_product_540_high.jpg"
+  },
+  {
+   "id": "6022941",
+   "name": "Artel SE25",
+   "full_name": "Artel SE25 Mini стиральная машина,Мини стиральная машина, стиральная машина Artel",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/1749636?skuId=6022941",
+   "price": 720000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ArtHumayroPremum",
+    "rating": 4.8,
+    "reviews": 1262,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbbia267vp7s73c13q8g/t_product_540_high.jpg"
+  },
+  {
+   "id": "6375517",
+   "name": "Shivaki SHIV-WM 0108",
+   "full_name": "Стиральная машина SHIVAKI SHIV-WM 0108 Kaito - (8 kg)",
+   "brand": "Shivaki",
+   "url": "https://uzum.uz/ru/product/1825153?skuId=6375517",
+   "price": 5772690,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1sbsi2l822j1ojb18jg/t_product_540_high.jpg"
+  },
+  {
+   "id": "6373110",
+   "name": "Shivaki SHIV-WM 0110",
+   "full_name": "Стиральная машина SHIVAKI SHIV-WM 0110 Kaito - (10 кг)",
+   "brand": "Shivaki",
+   "url": "https://uzum.uz/ru/product/1825194?skuId=6373110",
+   "price": 6956730,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d1sc3ct2llnbjcoeht60/t_product_540_high.jpg"
+  },
+  {
+   "id": "6570395",
+   "name": "Samsung WW70AGAS22",
+   "full_name": "Стиральная машина Samsung 7 кг, WW70AGAS22",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1866594?skuId=6570395",
+   "price": 5129100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d28uaml2lln1rmfjilf0/t_product_540_high.jpg"
+  },
+  {
+   "id": "6570451",
+   "name": "Samsung WW80AG6L28",
+   "full_name": "Стиральная машина Samsung 8 кг, WW80AG6L28",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/1866781?skuId=6570451",
+   "price": 6569100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d28v2uj4eu2ndi3rmpk0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10007259",
+   "name": "LG F2T9FW9W",
+   "full_name": "Стиральная машина LG F2T9FW9W, 9 кг, AI DD, TurboWash",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1982597?skuId=10007259",
+   "price": 8499000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d39v5ja1146g78h3hic0/t_product_540_high.jpg"
+  },
+  {
+   "id": "7031490",
+   "name": "LG F2V5HS2S",
+   "full_name": "Стиральная машина LG F2V5HS2S",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1987255?skuId=7031490",
+   "price": 5375040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7qvh145vvs73ds1e30/t_product_540_high.jpg"
+  },
+  {
+   "id": "7987700",
+   "name": "Premier PRMWM-CCP3",
+   "full_name": "Полуавтоматическая стиральная машина Premier PRMWM-CCP3, 7-8-10 кг",
+   "brand": "Premier",
+   "url": "https://uzum.uz/ru/product/1988229?skuId=7987700",
+   "price": 1399000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d558mcih0asneli71ds0/t_product_540_high.jpg"
+  },
+  {
+   "id": "7056403",
+   "name": "LG F2T9GW9P",
+   "full_name": "Стиральная машина LG F2T9GW9P",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1993702?skuId=7056403",
+   "price": 8049000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7quu48jgjs73epul80/t_product_540_high.jpg"
+  },
+  {
+   "id": "7068912",
+   "name": "LG F2V7FS2P",
+   "full_name": "Стиральная машина LG F2V7FS2P",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1996562?skuId=7068912",
+   "price": 7679000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d3drcrd2lln30qq4d8k0/t_product_540_high.jpg"
+  },
+  {
+   "id": "7069209",
+   "name": "LG F2V9FW9P",
+   "full_name": "Стиральная машина LG F2V9FW9P",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/1996636?skuId=7069209",
+   "price": 7968510,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7qtur48nfc738h3lhg/t_product_540_high.jpg"
+  },
+  {
+   "id": "7475791",
+   "name": "Avalon AVL-WM 6040",
+   "full_name": "Стиральная машина Avalon AVL-WM 6040 Flat - (6 кг)",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/2089571?skuId=7475791",
+   "price": 4355010,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d6qhdmi1146th72v8hqg/t_product_540_high.jpg"
+  },
+  {
+   "id": "7475873",
+   "name": "Avalon AVL-WM 7040",
+   "full_name": "Стиральная машина Avalon AVL-WM 7040 Flat - (7 кг)",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/2089611?skuId=7475873",
+   "price": 4704510,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7o808s9g1ktqmli85ag/t_product_540_high.jpg"
+  },
+  {
+   "id": "7775052",
+   "name": "LG F2V3PS6W",
+   "full_name": "Стиральная машина LG F2V3PS6W",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/2169918?skuId=7775052",
+   "price": 5889000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7qtc3f7bnc73cc17d0/t_product_540_high.jpg"
+  },
+  {
+   "id": "7775021",
+   "name": "LG F2V5PS2S",
+   "full_name": "Стиральная машина LG F2V5PS2S, 8 кг, инвертер",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/2169919?skuId=7775021",
+   "price": 5345010,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daqchg2e21i6cag2au3g/t_product_540_high.jpg"
+  },
+  {
+   "id": "7774994",
+   "name": "LG F2Y1HS5W",
+   "full_name": "Стиральная машина LG F2Y1HS5W",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/2169920?skuId=7774994",
+   "price": 5709000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7qsubf7bnc73cc177g/t_product_540_high.jpg"
+  },
+  {
+   "id": "7775679",
+   "name": "Haier HW105-BP14336",
+   "full_name": "Стиральная машина Haier HW105-BP14336",
+   "brand": "Haier",
+   "url": "https://uzum.uz/ru/product/2170097?skuId=7775679",
+   "price": 8089000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d4p7aebtqdhgicas96ug/t_product_540_high.jpg"
+  },
+  {
+   "id": "7938894",
+   "name": "Premier PRM60F1003SIN",
+   "full_name": "Стиральная машина Premier PRM60F1003SIN, 6 кг, INVERTER",
+   "brand": "Premier",
+   "url": "https://uzum.uz/ru/product/2170947?skuId=7938894",
+   "price": 2591040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d5aa7qjs2tab83s98tl0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11517762",
+   "name": "Loretto LW-6016BLDC",
+   "full_name": "Стиральная машина автомат Loretto LW-6016BLDC 6 кг, инверторная стиральная машинка",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/2196841?skuId=11517762",
+   "price": 2456090,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dap3cjqh5m4nem28abr0/t_product_540_high.jpg"
+  },
+  {
+   "id": "7953712",
+   "name": "LG F2V7FS2P",
+   "full_name": "Стиральная машина LG F2V7FS2P, 9 кг, INVERTER, узкая с функцией пара",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/2219572?skuId=7953712",
+   "price": 6299100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d6rtlrlsp2tohdbffuj0/t_product_540_high.jpg"
+  },
+  {
+   "id": "8005355",
+   "name": "Artel WF70O3012",
+   "full_name": "Стиральная машина Artel WF70O3012 с автоматической системой подачи пара и инвертором",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/2234647?skuId=8005355",
+   "price": 3074880,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Artel Brand Shop",
+    "rating": 4.8,
+    "reviews": 11405,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dal2bunvj3hq80c1oi40/t_product_540_high.jpg"
+  },
+  {
+   "id": "8013366",
+   "name": "Bosch WDS28460ME",
+   "full_name": "BOSCH Стирально-сушильная машина WDS28460ME",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/2235350?skuId=8013366",
+   "price": 11488910,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc96hh3f7bnc73ccgbrg/t_product_540_high.jpg"
+  },
+  {
+   "id": "8205898",
+   "name": "Bosch WLS2846SME",
+   "full_name": "Стиральная машина BOSCH WLS2846SME",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/2269249?skuId=8205898",
+   "price": 7614870,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bosch",
+    "rating": 4.8,
+    "reviews": 2689,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc96hm348nfc738hit2g/t_product_540_high.jpg"
+  },
+  {
+   "id": "8289636",
+   "name": "Avalon AVL-WM 6050",
+   "full_name": "Стиральная машина AVALON AVL-WM 6050 Wave - (6 кг)",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/2285198?skuId=8289636",
+   "price": 4249000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d6rs9atsp2tohdbfeth0/t_product_540_high.jpg"
+  },
+  {
+   "id": "9003141",
+   "name": "LG F2Y1NS6W",
+   "full_name": "Стиральная машина LG F2Y1NS6W с паром, 6 кг, INVERTER, Smart Diagnosis™",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/2496270?skuId=9003141",
+   "price": 4654050,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d6rte1q1146th72vql00/t_product_540_high.jpg"
+  },
+  {
+   "id": "9188936",
+   "name": "Bench BW-S61J/52FG/52FS/52FW/72FG",
+   "full_name": "Стиральная машина Bench BW-S61J/52FG/52FS/52FW/72FG, Inverter BLDC Motor 3D Steam Prewash",
+   "brand": "Bench",
+   "url": "https://uzum.uz/ru/product/2533489?skuId=9188936",
+   "price": 2552640,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Bench Uzbekistan",
+    "rating": 4.8,
+    "reviews": 4146,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbph4iarp6gc73ad8h7g/t_product_540_high.jpg"
+  },
+  {
+   "id": "9197303",
+   "name": "LG F2V5PS0W",
+   "full_name": "Стиральная машина LG 8 кг F2V5PS0W - AI DD™ , Steam™, ThinQ™",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/2540857?skuId=9197303",
+   "price": 6499000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LG Electronics",
+    "rating": 4.8,
+    "reviews": 24,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d6sk7t21146lmcd38e20/t_product_540_high.jpg"
+  },
+  {
+   "id": "9449483",
+   "name": "Hisense WF3S1043BB",
+   "full_name": "Стиральная машина Hisense WF3S1043BB",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/2593180?skuId=9449483",
+   "price": 5132160,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7611jq1146ojv9ap5t0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12352302",
+   "name": "Goodwell GWM-600G-W",
+   "full_name": "Стиральная машина Goodwell GWM-600G-W, 6 кг, INVERTER, A++, 15 программ",
+   "brand": "Goodwell",
+   "url": "https://uzum.uz/ru/product/2594021?skuId=12352302",
+   "price": 2783040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dasfqcb4kamtgrh3qro0/t_product_540_high.jpg"
+  },
+  {
+   "id": "9492727",
+   "name": "LG F2V3FS4W",
+   "full_name": "Стиральная машина LG F2V3FS4W",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/2602798?skuId=9492727",
+   "price": 6208000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d77agtc3obpufnh8slqg/t_product_540_high.jpg"
+  },
+  {
+   "id": "9497449",
+   "name": "LG F2T9FW9W",
+   "full_name": "Стиральная машина LG F2T9FW9W, 9кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/2603805?skuId=9497449",
+   "price": 7399000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Официальный Магазин Uzum Market",
+    "rating": 4.8,
+    "reviews": 1655,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9o8m83sv8vsdeuf8ea0/t_product_540_high.jpg"
+  },
+  {
+   "id": "9515223",
+   "name": "Ziffler T100-F1ING",
+   "full_name": "Стиральная машина Ziffler T100-F1ING — это сочетание современного дизайна",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/2607509?skuId=9515223",
+   "price": 3896640,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d78apd21146ojv9bofjg/t_product_540_high.jpg"
+  },
+  {
+   "id": "9676072",
+   "name": "Hisense WF3S7021BB",
+   "full_name": "Стиральная машина Hisense WF3S7021BB — современное решение для вашего дома",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/2646639?skuId=9676072",
+   "price": 4009500,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7ehu9jsv8vlb6mo9ifg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13867515",
+   "name": "Artel WF70O3012",
+   "full_name": "Автоматическая стиральная машина Artel WF70O3012, инверторный, с паром, 7 кг",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/2680082?skuId=13867515",
+   "price": 2879100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ArtPremium",
+    "rating": 4.8,
+    "reviews": 7470,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc6kins8jgjs73ephd4g/t_product_540_high.jpg"
+  },
+  {
+   "id": "10025779",
+   "name": "Hisense WF1I6022BW",
+   "full_name": "Стиральная машина Hisense WF1I6022BW Steam Inverter 6,7KG 1200 RPM",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/2743523?skuId=10025779",
+   "price": 13000000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "GLOBAL Tech Store",
+    "rating": 4.7,
+    "reviews": 799,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7pl9cs9g1ktqmlitkhg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10026146",
+   "name": "Hisense WF1I7022BWJ2/C",
+   "full_name": "Стиральная машина Hisense WF1I7022BWJ2/C Steam Inverter 7KG 1200 RPM",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/2743579?skuId=10026146",
+   "price": 15000000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "GLOBAL Tech Store",
+    "rating": 4.7,
+    "reviews": 799,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7plgfa1146tv06sds0g/t_product_540_high.jpg"
+  },
+  {
+   "id": "10228688",
+   "name": "Avalon AVL-WM1010",
+   "full_name": "Стиральная машина Avalon AVL-WM1010 DD PRIME - 10 кг",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/2763357?skuId=10228688",
+   "price": 9899000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcma3i5gksqs73dnc9p0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10141907",
+   "name": "LG W4W8LVPK",
+   "full_name": "Стиральная машина + Сушка LG WashTower W4W8LVPK, AI DD™ 13, 10 кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/2778112?skuId=10141907",
+   "price": 31999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LG Electronics",
+    "rating": 4.8,
+    "reviews": 24,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7u7i7rsv8vo2t0cn18g/t_product_540_high.jpg"
+  },
+  {
+   "id": "10142477",
+   "name": "LG W1S1CVKK2HM",
+   "full_name": "Стиральная машина с сушкой LG W1S1CVKK2HM WashTower, AI DD™ 18-16 кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/2778260?skuId=10142477",
+   "price": 42799000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LG Electronics",
+    "rating": 4.8,
+    "reviews": 24,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d7u7sr49g1ktqmlkqdug/t_product_540_high.jpg"
+  },
+  {
+   "id": "10289485",
+   "name": "Rulls WR6114BS",
+   "full_name": "Rulls WR6114BS — современная автоматическая стиральная машина",
+   "brand": "Rulls",
+   "url": "https://uzum.uz/ru/product/2817919?skuId=10289485",
+   "price": 2920500,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d8455249g1ktqmln7bh0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10303798",
+   "name": "Rulls WR6114BS",
+   "full_name": "Стиральная машина Rulls WR6114BS Нагрузочный объем 6 кг Инверторный двигатель тихая надежная работа",
+   "brand": "Rulls",
+   "url": "https://uzum.uz/ru/product/2821460?skuId=10303798",
+   "price": 2950000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TRONIX",
+    "rating": 4.6,
+    "reviews": 210,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d84r4521146tv070v67g/t_product_540_high.jpg"
+  },
+  {
+   "id": "10368469",
+   "name": "Bench BW-S70Z12DS",
+   "full_name": "Стиральная машина Bench BW-S70Z12DS, 7 кг, BLDC-инвертор, паровая стирка",
+   "brand": "Bench",
+   "url": "https://uzum.uz/ru/product/2837916?skuId=10368469",
+   "price": 4455000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "Bench Uzbekistan",
+    "rating": 4.8,
+    "reviews": 4146,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9uoefc9g1ku9j5spl20/t_product_540_high.jpg"
+  },
+  {
+   "id": "10462938",
+   "name": "Ziffler LWMO-12T4GDD",
+   "full_name": "Стиральная машина ZIFFLER LWMO-12T4GDD 12 кг",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/2859139?skuId=10462938",
+   "price": 5700000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d8cn5bbsv8vo2t0i3jc0/t_product_540_high.jpg"
+  },
+  {
+   "id": "10712744",
+   "name": "LG TURBOWASH360",
+   "full_name": "Стиральная машина узкая LG F2V5HS2S с паром, 7 кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/2921829?skuId=10712744",
+   "price": 6499000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LG Electronics",
+    "rating": 4.8,
+    "reviews": 24,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d8nsg021146tv077tlgg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10726449",
+   "name": "LG F2V5PS2S",
+   "full_name": "Стиральная машина узкая LG F2V5PS2S с паром, 8 кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/2925684?skuId=10726449",
+   "price": 6999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LG Electronics",
+    "rating": 4.8,
+    "reviews": 24,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d8ofb4jsv8vo2t0milug/t_product_540_high.jpg"
+  },
+  {
+   "id": "10726641",
+   "name": "LG F2V7FR2P",
+   "full_name": "Узкая стирально-сушильная машина LG F2V7FR2P с паром, 9/5 кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/2925742?skuId=10726641",
+   "price": 9499000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LG Electronics",
+    "rating": 4.8,
+    "reviews": 24,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d8ofgursv8vo2t0miqhg/t_product_540_high.jpg"
+  },
+  {
+   "id": "10727219",
+   "name": "LG F2V9FW9P",
+   "full_name": "Стиральная машина узкая LG F2V9FW9P с паром, 9 кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/2925871?skuId=10727219",
+   "price": 8438030,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LG Electronics",
+    "rating": 4.8,
+    "reviews": 24,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d8oft0k9g1ktqmlumh3g/t_product_540_high.jpg"
+  },
+  {
+   "id": "11126042",
+   "name": "Hisense WF1I6022BWTU2/A",
+   "full_name": "Hisense WF1I6022BWTU2/A — современная автоматическая стиральная машина с загрузкой 6 кг",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/3031251?skuId=11126042",
+   "price": 3564000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d97n8is9g1ku9j5hnv5g/t_product_540_high.jpg"
+  },
+  {
+   "id": "11146257",
+   "name": "LG F2Y1NS5W",
+   "full_name": "Стиральная машина LG F2Y1NS5W, 6кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/3036526?skuId=11146257",
+   "price": 5199000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9atddi1146g73hsk20g/t_product_540_high.jpg"
+  },
+  {
+   "id": "11441403",
+   "name": "Artel ART-WM 9002-PURE",
+   "full_name": "Стиральная машина ARTEL ART-WM 9002-PURE - (9 кг)",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/3069082?skuId=11441403",
+   "price": 5849000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9d1jgq1146g73htm4i0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11308293",
+   "name": "Tuvio WFS76HW1",
+   "full_name": "Стиральная машина с инвертором и паром Tuvio WFS76HW1, белый",
+   "brand": "Tuvio",
+   "url": "https://uzum.uz/ru/product/3078293?skuId=11308293",
+   "price": 3479130,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Yandex Factory",
+    "rating": 4.8,
+    "reviews": 1561,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9edb5rsv8vsdeuan4v0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11370154",
+   "name": "LG F2V5PS2S",
+   "full_name": "Стиральная машина LG F2V5HS2S, Inverter, AI DD, 7 кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/3094374?skuId=11370154",
+   "price": 9599040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "GLOBAL Tech Store",
+    "rating": 4.7,
+    "reviews": 799,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9grmnk9g1ku9j5lrup0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11370155",
+   "name": "LG F2V5HS2S",
+   "full_name": "Стиральная машина LG F2V5HS2S, Inverter, AI DD, 7 кг",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/3094374?skuId=11370155",
+   "price": 9999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "GLOBAL Tech Store",
+    "rating": 4.7,
+    "reviews": 799,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9grmnk9g1ku9j5lrup0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11453799",
+   "name": "LG F2V3PS6J",
+   "full_name": "Стиральная машина LG F2V3PS6J",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/3116363?skuId=11453799",
+   "price": 6189000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7b8d0ncjuc73egfang/t_product_540_high.jpg"
+  },
+  {
+   "id": "11930258",
+   "name": "LG F2T9GW9P",
+   "full_name": "Стиральная машина LG F2V9GW9P / F2T9GW9P, 8.5 кг, AI DD, Steam+, TurboWash 360, ThinQ",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/3120503?skuId=11930258",
+   "price": 6692030,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ROSTORE HOME",
+    "rating": 4.7,
+    "reviews": 105,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da83g11e6phbsqql4l0g/t_product_540_high.jpg"
+  },
+  {
+   "id": "11930259",
+   "name": "LG F2V9GW9P",
+   "full_name": "Стиральная машина LG F2V9GW9P / F2T9GW9P, 8.5 кг, AI DD, Steam+, TurboWash 360, ThinQ",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/3120503?skuId=11930259",
+   "price": 6439000,
+   "available": false,
+   "condition": "new",
+   "seller": {
+    "name": "ROSTORE HOME",
+    "rating": 4.7,
+    "reviews": 105,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da83g11e6phbsqql4l0g/t_product_540_high.jpg"
+  },
+  {
+   "id": "11487499",
+   "name": "Bosch WAN24200ME",
+   "full_name": "Стиральная машина Bosch WAN24200ME",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/3125114?skuId=11487499",
+   "price": 10890000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "PRO I",
+    "rating": 4.7,
+    "reviews": 75,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9l4p6rsv8vsdeudr0e0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11487724",
+   "name": "Bosch WAN2420XME",
+   "full_name": "Стиральная машина Bosch WAN2420XME",
+   "brand": "Bosch",
+   "url": "https://uzum.uz/ru/product/3125156?skuId=11487724",
+   "price": 13860000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "PRO I",
+    "rating": 4.7,
+    "reviews": 75,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9l4rq3sv8vsdeudr1i0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11495250",
+   "name": "TCL WF8014S30BG",
+   "full_name": "TCL WF8014S30BG — современная автоматическая стиральная машина с загрузкой до 8 кг,",
+   "brand": "TCL",
+   "url": "https://uzum.uz/ru/product/3126868?skuId=11495250",
+   "price": 4200000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9lh0da1146g73i1gjtg/t_product_540_high.jpg"
+  },
+  {
+   "id": "11531241",
+   "name": "Hitachi BD-802HVOS",
+   "full_name": "Стиральная машина Hitachi BD-802HVOS 8 кг, Inverter, 1200 об/мин, Hygiene Programme",
+   "brand": "Hitachi",
+   "url": "https://uzum.uz/ru/product/3136496?skuId=11531241",
+   "price": 7700000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "GLOBAL Tech Store",
+    "rating": 4.7,
+    "reviews": 799,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9mqdb49g1ku9j5ol3ig/t_product_540_high.jpg"
+  },
+  {
+   "id": "11628062",
+   "name": "Immer BLACK 10DD",
+   "full_name": "IMMER BLACK 10DD, 10 кг, Сенсорная стиральная машина",
+   "brand": "Immer",
+   "url": "https://uzum.uz/ru/product/3160204?skuId=11628062",
+   "price": 4949010,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Zerox",
+    "rating": 4.7,
+    "reviews": 81,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9q43ci1146g73i3lvqg/t_product_540_high.jpg"
+  },
+  {
+   "id": "11633318",
+   "name": "Immer BLACK 10DD",
+   "full_name": "IMMER BLACK 10DD 10 кг DD Моторная стиральная машина",
+   "brand": "Immer",
+   "url": "https://uzum.uz/ru/product/3161219?skuId=11633318",
+   "price": 4074000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9q6tb61464llr8jjsn0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11688066",
+   "name": "Ziffler T80-A2DG",
+   "full_name": "Стиральная машина ZIFFLER T80-A2DG, 8 кг, BLDC Inverter, 1200 об/мин, Steam Wash",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3175619?skuId=11688066",
+   "price": 4600000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ziffler offical",
+    "rating": 4.8,
+    "reviews": 42,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9s4jdq1146g73i50p00/t_product_540_high.jpg"
+  },
+  {
+   "id": "11688476",
+   "name": "Ziffler BWM8-B2BL",
+   "full_name": "Стиральная машина Ziffler BWM8-B2BL, 8 кг, BLDC Inverter, Steam Wash, 1200 об/мин",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3175685?skuId=11688476",
+   "price": 9500000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ziffler offical",
+    "rating": 4.8,
+    "reviews": 42,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9s4rgu1464llr8kslug/t_product_540_high.jpg"
+  },
+  {
+   "id": "11688600",
+   "name": "Ziffler BWMC-8J2GL",
+   "full_name": "Стиральная машина Ziffler BWMC-8J2GL, 8 кг, BLDC Inverter, Steam Wash, 1200 об/мин",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3175744?skuId=11688600",
+   "price": 4600000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Ziffler offical",
+    "rating": 4.8,
+    "reviews": 42,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9s4sfm1464llr8ksmi0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11763020",
+   "name": "Ziffler BWM10-A2DG",
+   "full_name": "ZIFFLER BWM10-A2DG Современная автоматическая стиральная машина 10 кг",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3196877?skuId=11763020",
+   "price": 3841200,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9upigs9g1ku9j5sqmig/t_product_540_high.jpg"
+  },
+  {
+   "id": "11764623",
+   "name": "Ziffler LWM12-R12CDDG",
+   "full_name": "ZIFFLER LWM12-R12CDDG - для стирки больших объемов белья с нагрузочной емкостью 12 кг",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3197423?skuId=11764623",
+   "price": 4752000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/d9uqgqm1464llr8m5o8g/t_product_540_high.jpg"
+  },
+  {
+   "id": "11819980",
+   "name": "Rulls WR8241BDG",
+   "full_name": "Стиральная машина Rulls, 8 кг, 1200 об/мин, стирка с паром, 16 программ",
+   "brand": "Rulls",
+   "url": "https://uzum.uz/ru/product/3210904?skuId=11819980",
+   "price": 5799000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Zerox",
+    "rating": 4.7,
+    "reviews": 81,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da0l5dk9g1ku9j5tlo20/t_product_540_high.jpg"
+  },
+  {
+   "id": "11819981",
+   "name": "Rulls WR8214BDG",
+   "full_name": "Стиральная машина Rulls, 8 кг, 1200 об/мин, стирка с паром, 16 программ",
+   "brand": "Rulls",
+   "url": "https://uzum.uz/ru/product/3210904?skuId=11819981",
+   "price": 5799000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Zerox",
+    "rating": 4.7,
+    "reviews": 81,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da0l5dk9g1ku9j5tlo20/t_product_540_high.jpg"
+  },
+  {
+   "id": "11904055",
+   "name": "Ziffler LWM10-H1439S",
+   "full_name": "Стиральная машина Ziffler LWM10-H1439S, 10 кг, BLDC Inverter, Steam Wash, 1400 об/мин",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3230962?skuId=11904055",
+   "price": 4950500,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Many Tech",
+    "rating": 4.7,
+    "reviews": 163,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da39vcc9g1kicsgeucp0/t_product_540_high.jpg"
+  },
+  {
+   "id": "11954178",
+   "name": "Artel SE25",
+   "full_name": "Стиральная машина Artel SE25 Mini, 2,5 кг, компактная, активаторная",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/3243605?skuId=11954178",
+   "price": 652500,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ARGINALCHI",
+    "rating": 4.7,
+    "reviews": 319,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da4u2mvncsnbbghprpog/t_product_540_high.jpg"
+  },
+  {
+   "id": "12034892",
+   "name": "LG F4V5VG2S",
+   "full_name": "Стиральная машина LG F4V5VG2S с сушкой, 9/6 кг, Функция пара Steam, AI DD",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/3264369?skuId=12034892",
+   "price": 9499000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da80vpafa6ro5o4n0n30/t_product_540_high.jpg"
+  },
+  {
+   "id": "12068866",
+   "name": "Premier PRM80F1203SIN",
+   "full_name": "Стиральная машина Premier PRM80F1203SIN, 8 кг, INVERTER, A+++",
+   "brand": "Premier",
+   "url": "https://uzum.uz/ru/product/3271522?skuId=12068866",
+   "price": 3101060,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbqocrr48nfc738cdcl0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12076766",
+   "name": "Hisense WF5S1043BB",
+   "full_name": "Стиральная машина Hisense WF5S1043BB 10.5 кг, 1400 об/мин, инвертор, пар, Wi-Fi",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/3273373?skuId=12076766",
+   "price": 5642060,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da9iodnac9cc164lcjv0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12076802",
+   "name": "Hisense WF3S7021BB",
+   "full_name": "Стиральная машина Hisense WF3S7021BB 7 кг, 1200 об/мин, инвертор, пар, 16 программ",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/3273387?skuId=12076802",
+   "price": 3999000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da9ir67ac9cc164lckog/t_product_540_high.jpg"
+  },
+  {
+   "id": "12076970",
+   "name": "Hisense WF1I7022BTJ2/A",
+   "full_name": "Стиральная машина Hisense WF1I7022BTJ2/A 7 кг, 1200 об/мин, класс A+++",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/3273430?skuId=12076970",
+   "price": 3899000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da9j59vac9cc164lcp7g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12079023",
+   "name": "Hisense WF1I6022BWU2/A",
+   "full_name": "Стиральная машина Hisense WF1I6022BWU2/A 6 кг, Inverter, SteamTech, AutoMix, 1200 об/мин",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/3273961?skuId=12079023",
+   "price": 4500000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/da9sgafac9cc164le2pg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12186240",
+   "name": "Ziffler BWMC-8J2GL",
+   "full_name": "Ziffler BWMC-8J2GL — современный дизайн, большой объём и удобство для повседневного использования.",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3298788?skuId=12186240",
+   "price": 3400000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dadtabvac9cc164n6qgg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12205552",
+   "name": "Rulls WR102DC10TG",
+   "full_name": "Стиральная машина Rulls WR102DC10TG . Скорость сжатия до 1200 об/мин",
+   "brand": "Rulls",
+   "url": "https://uzum.uz/ru/product/3303542?skuId=12205552",
+   "price": 3663000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/daekm8nac9cc164nhn1g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12323072",
+   "name": "Hisense WF1I8022BTP2/A",
+   "full_name": "Hisense WF1I8022BTP2/A - автоматическая стиральная машина весом 8 кг",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/3333792?skuId=12323072",
+   "price": 3937230,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dail1gnvj3hq80c0k11g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12429807",
+   "name": "Shivaki WM0506-TAIRO",
+   "full_name": "Стиральная машина SHIVAKI-WM0506-Tairo (6 кг)",
+   "brand": "Shivaki",
+   "url": "https://uzum.uz/ru/product/3342663?skuId=12429807",
+   "price": 4199000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dajvsinvj3hq80c17ld0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12430717",
+   "name": "Shivaki WM0510-TAIRO",
+   "full_name": "Стиральная машина SHIVAKI-WM0510-Tairo (10 кг)",
+   "brand": "Shivaki",
+   "url": "https://uzum.uz/ru/product/3346012?skuId=12430717",
+   "price": 6399000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dakfabnvj3hq80c1ehj0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12414350",
+   "name": "Ziffler BWM8-B2BL",
+   "full_name": "Стиральная машина Ziffler BWM8-B2BL, 8 кг, инвертор, 1200 об/мин, Steam Wash",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3353471?skuId=12414350",
+   "price": 3762960,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dal71t7vj3hq80c1tf2g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12415034",
+   "name": "Ziffler BWM8-A5DBG",
+   "full_name": "Стиральная машина Ziffler BWM8-A5DBG, 8 кг, BLDC Inverter, Steam Wash, 1200 об/мин",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3355525?skuId=12415034",
+   "price": 4062960,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dalc63vvj3hq80c225sg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12431787",
+   "name": "Ziffler BWM8-A4SDBG",
+   "full_name": "Стиральная машина Ziffler BWM8-A4SDBG, 8 кг, инвертор, пар, 1200 об/мин",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3359068?skuId=12431787",
+   "price": 3475000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dals1t5kiblcbcb7l4h0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12506254",
+   "name": "Loretto LW-1015BLDC-B/IN",
+   "full_name": "Инверторная стиральная машина LORETTO LW-1015BLDC-B/IN — 10 кг",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/3359675?skuId=12506254",
+   "price": 5200000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO",
+    "rating": 4.8,
+    "reviews": 1072,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/danpcro4u16t4d1t34pg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12504332",
+   "name": "Loretto LW-7712BLDC-G/S",
+   "full_name": "Инверторная стиральная машина LORETTO LW-7712BLDC-G/S — 7 кг",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/3360573?skuId=12504332",
+   "price": 3270000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO",
+    "rating": 4.8,
+    "reviews": 1072,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dalvc5vvj3hq80c2covg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12501529",
+   "name": "Loretto LW-8811DD-G",
+   "full_name": "Инверторная стиральная машина LORETTO LW-8811DD-G — 8 кг",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/3360920?skuId=12501529",
+   "price": 5090000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO",
+    "rating": 4.8,
+    "reviews": 1072,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/danqagtkiblcbcb8mvog/t_product_540_high.jpg"
+  },
+  {
+   "id": "12545850",
+   "name": "Rulls JR61A6BL",
+   "full_name": "Стиральная машина Rulls JR61A6BL Нагрузочный объем 6кг Инверторный двигатель тихая надежная работа",
+   "brand": "Rulls",
+   "url": "https://uzum.uz/ru/product/3377383?skuId=12545850",
+   "price": 2950000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TRONIX",
+    "rating": 4.6,
+    "reviews": 210,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dan3n1o4u16t4d1spiq0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12550766",
+   "name": "Rulls JR61A6DG",
+   "full_name": "Стиральная машина Rulls JR61A6DG, 6 кг, 1000 об/мин, 16 программ, Steam, DC Inverter",
+   "brand": "Rulls",
+   "url": "https://uzum.uz/ru/product/3378602?skuId=12550766",
+   "price": 3000300,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Many Tech",
+    "rating": 4.7,
+    "reviews": 163,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dan7gq5kiblcbcb8ek2g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12688269",
+   "name": "Rulls JR12A14DG",
+   "full_name": "Стиральная машина Rulls JR12A14DG, 12 кг, 1200 об/мин, с функцией пара",
+   "brand": "Rulls",
+   "url": "https://uzum.uz/ru/product/3394988?skuId=12688269",
+   "price": 4036200,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dapogt8lnvr75t5rvmg0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12719322",
+   "name": "Samsung WW60AG4S00CELD",
+   "full_name": "Стиральная машина Samsung WW60AG4S00CELD, 6 кг, INVERTER",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3413371?skuId=12719322",
+   "price": 4499000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ProTexno",
+    "rating": 4.8,
+    "reviews": 3751,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dascslmhge73o19753hg/t_product_540_high.jpg"
+  },
+  {
+   "id": "12783279",
+   "name": "Ziffler BWM8-A5DBG",
+   "full_name": "Ziffler BWM8-A5DBG — 8 kg sig‘imli, zamonaviy frontal avtomatik kir yuvish mashinasi",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3427542?skuId=12783279",
+   "price": 3366000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dauei9j4kamtgrh4gub0/t_product_540_high.jpg"
+  },
+  {
+   "id": "12802956",
+   "name": "Rulls KR102DD16S",
+   "full_name": "Rulls KR102DD16S - современная автоматическая стиральная машина большой емкости",
+   "brand": "Rulls",
+   "url": "https://uzum.uz/ru/product/3432153?skuId=12802956",
+   "price": 3900000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dav5afuhge73o198331g/t_product_540_high.jpg"
+  },
+  {
+   "id": "12956458",
+   "name": "Artel TG80FP",
+   "full_name": "Полуавтоматическая стиральная машина Artel TG80FP 8 кг 3.6 кг 15 мин",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/3470638?skuId=12956458",
+   "price": 1439100,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ArtPremium",
+    "rating": 4.8,
+    "reviews": 7470,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/db4slf6n0nkc73f48d9g/t_product_540_high.jpg"
+  },
+  {
+   "id": "14461345",
+   "name": "Midea MF0161OUS40/W",
+   "full_name": "Стиральная машина Midea MF0161OUS40/W, фронтальная загрузка, 6 кг, 1000 об/мин",
+   "brand": "Midea",
+   "url": "https://uzum.uz/ru/product/3512914?skuId=14461345",
+   "price": 4547660,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Mideapro",
+    "rating": 5.0,
+    "reviews": 337,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbaqr6ajv54c73arjldg/t_product_540_high.jpg"
+  },
+  {
+   "id": "13197395",
+   "name": "Loretto LW-8811DD-G",
+   "full_name": "Инверторная стиральная машина LORETTO LW-8811DD-G — 8 кг",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/3526190?skuId=13197395",
+   "price": 5090000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO.UZ",
+    "rating": 4.9,
+    "reviews": 28,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbc9snqud09c73a7b0i0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13199866",
+   "name": "Loretto LW-7712BLDC-G/S",
+   "full_name": "Инверторная стиральная машина LORETTO LW-7712BLDC-G/S — 7 кг",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/3526986?skuId=13199866",
+   "price": 3270000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO.UZ",
+    "rating": 4.9,
+    "reviews": 28,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbcbjs2ud09c73a7bvc0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13252613",
+   "name": "Loretto LW-8102",
+   "full_name": "Стиральная машина LORETTO LW-8102, 8 кг",
+   "brand": "Loretto",
+   "url": "https://uzum.uz/ru/product/3541497?skuId=13252613",
+   "price": 7400000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "LORETTO.UZ",
+    "rating": 4.9,
+    "reviews": 28,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbe8405jbuds73952jag/t_product_540_high.jpg"
+  },
+  {
+   "id": "13302945",
+   "name": "Artel SE25",
+   "full_name": "Стиральная машина ARTEL SE25 Mini, 2,5 кг, компактная",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/3555912?skuId=13302945",
+   "price": 630000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ИМПЕРИЯ))",
+    "rating": 4.8,
+    "reviews": 63,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbg52vljbuds7395mrm0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13383717",
+   "name": "Ziffler BWMD-8J2GD",
+   "full_name": "Ziffler BWMD-8J2GD - вместимостью 8 кг, с современным инверторным двигателем BLDC",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3576069?skuId=13383717",
+   "price": 3415500,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbiqqdoko6hs739qj350/t_product_540_high.jpg"
+  },
+  {
+   "id": "13387241",
+   "name": "Hisense WF7I1248BBR",
+   "full_name": "Стиральная машина Hisense WF7I1248BBR, 12 кг, 1400 об/мин, Wi-Fi, с паром, чёрная",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/3576927?skuId=13387241",
+   "price": 7357680,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbitfegko6hs739qkbn0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13398907",
+   "name": "LG F2V5HS2S",
+   "full_name": "Стиральная машина LG F2V5HS2S, 7 кг, AI DD, Steam, Inverter, 1200 об/мин, Wi-Fi",
+   "brand": "LG",
+   "url": "https://uzum.uz/ru/product/3579571?skuId=13398907",
+   "price": 6620500,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Many Tech",
+    "rating": 4.7,
+    "reviews": 163,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbjdh20ko6hs739qoec0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13590237",
+   "name": "Avalon WM6060",
+   "full_name": "Стиральная машина AVALON-WM6060 Neo (6 кг)",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/3595671?skuId=13590237",
+   "price": 4549000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbld10f53nls73a0lhig/t_product_540_high.jpg"
+  },
+  {
+   "id": "13583779",
+   "name": "Avalon WM7060",
+   "full_name": "Стиральная машина AVALON-WM7060 Neo 7 кг",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/3595802?skuId=13583779",
+   "price": 4899000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbldanv53nls73a0lmug/t_product_540_high.jpg"
+  },
+  {
+   "id": "13583631",
+   "name": "Avalon WM8060",
+   "full_name": "Стиральная машина AVALON-WM8060 Neo (8 кг)",
+   "brand": "Avalon",
+   "url": "https://uzum.uz/ru/product/3595883?skuId=13583631",
+   "price": 5399000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "AVALON RASMIY SHOWROOM",
+    "rating": 4.8,
+    "reviews": 3992,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbldinjgc6hc739ap6b0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13497693",
+   "name": "Accent AWM1014GFL1",
+   "full_name": "Стиральная машина ACCENT AWM1014GFL1, 10 кг инверторный мотор, интеллектуальное управление",
+   "brand": "Accent",
+   "url": "https://uzum.uz/ru/product/3607434?skuId=13497693",
+   "price": 5900500,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Many Tech",
+    "rating": 4.7,
+    "reviews": 163,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbmdi43gc6hc739b8ha0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13521652",
+   "name": "ELITE AWM 8001",
+   "full_name": "Автоматическая стиральная машина 8 кг ELITE AWM 8001",
+   "brand": "ELITE",
+   "url": "https://uzum.uz/ru/product/3613524?skuId=13521652",
+   "price": 3781800,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ERGY Official",
+    "rating": 4.6,
+    "reviews": 2915,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc5bo2145vvs73dr7bi0/t_product_540_high.jpg"
+  },
+  {
+   "id": "13542630",
+   "name": "Accent AWM0612GSL1",
+   "full_name": "ACCENT AWM0612GSL1 — загрузка 6 кг, инверторный мотор, функция стирки паром",
+   "brand": "Accent",
+   "url": "https://uzum.uz/ru/product/3618264?skuId=13542630",
+   "price": 4356000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "FOZTECH",
+    "rating": 4.8,
+    "reviews": 412,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dbo4jmhi8djc738vfg5g/t_product_540_high.jpg"
+  },
+  {
+   "id": "13852451",
+   "name": "Hisense WF3I9043BTFS2",
+   "full_name": "Стиральная машина Hisense WF3I9043BTFS2, 9 кг, с паром и Wi-Fi, 1400 об/мин",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/3697794?skuId=13852451",
+   "price": 6083400,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "QUBIQ",
+    "rating": 4.5,
+    "reviews": 35,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc185o145vvs73dpndr0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14137966",
+   "name": "Samsung WW60AG4S00CELD",
+   "full_name": "Стиральная машина Samsung WW60AG4S00CELD, 6 кг, стирка с паром, 1000 об/мин, белая",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3749171?skuId=14137966",
+   "price": 4259000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ROSTORE HOME",
+    "rating": 4.7,
+    "reviews": 105,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7tto8ncjuc73egkqog/t_product_540_high.jpg"
+  },
+  {
+   "id": "14138360",
+   "name": "Samsung WW65AG4S21CXLD",
+   "full_name": "Стиральная машина Samsung WW65AG4S21CXLD, 6,5 кг, EcoBubble, 1200 об/мин, серый инокс",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3749311?skuId=14138360",
+   "price": 4459000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ROSTORE HOME",
+    "rating": 4.7,
+    "reviews": 105,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7u9r3f7bnc73cc2r30/t_product_540_high.jpg"
+  },
+  {
+   "id": "14139231",
+   "name": "Samsung WW70AG5S21CXLD",
+   "full_name": "Стиральная машина Samsung WW70AG5S21CXLD, 7 кг, EcoBubble, стирка с паром, серый инокс",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3749533?skuId=14139231",
+   "price": 4899000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ROSTORE HOME",
+    "rating": 4.7,
+    "reviews": 105,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc7uubs8jgjs73eq0mig/t_product_540_high.jpg"
+  },
+  {
+   "id": "14140727",
+   "name": "Samsung WW5100A",
+   "full_name": "Стиральная машина Samsung WW5100A, 8 кг, EcoBubble, стирка с паром, 1200 об/мин",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3750071?skuId=14140727",
+   "price": 5183040,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ROSTORE HOME",
+    "rating": 4.7,
+    "reviews": 105,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc8095945vvs73ds4dpg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14140983",
+   "name": "Samsung WW70AGAS22AXLD",
+   "full_name": "Стиральная машина Samsung WW70AGAS22AXLD, 7 кг, EcoBubble, стирка паром",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3750142?skuId=14140983",
+   "price": 5159000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ROSTORE HOME",
+    "rating": 4.7,
+    "reviews": 105,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc80fi348nfc738h6pgg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14181606",
+   "name": "Samsung WW80AGAS26AXLD",
+   "full_name": "Стиральная машина Samsung WW80AGAS26AXLD, 8 кг, EcoBubble, стирка с паром",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3753495?skuId=14181606",
+   "price": 5959000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ROSTORE HOME",
+    "rating": 4.7,
+    "reviews": 105,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc8hav48jgjs73eq6j0g/t_product_540_high.jpg"
+  },
+  {
+   "id": "14152847",
+   "name": "Samsung WW80AG6S28AXLD",
+   "full_name": "Стиральная машина Samsung WW80AG6S28AXLD, 8 кг, EcoBubble, AI Control, 1200 об/мин",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3753709?skuId=14152847",
+   "price": 6459000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "ROSTORE HOME",
+    "rating": 4.7,
+    "reviews": 105,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dc8i2vgncjuc73egrm90/t_product_540_high.jpg"
+  },
+  {
+   "id": "14255235",
+   "name": "Artel WF70O3013",
+   "full_name": "Автоматическая стиральная машина Artel WF70O3013, инверторный, с паром, 7 кг",
+   "brand": "Artel",
+   "url": "https://uzum.uz/ru/product/3790287?skuId=14255235",
+   "price": 3266010,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Mediamag.Uz",
+    "rating": 4.7,
+    "reviews": 5089,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dchr3altssac73edobhg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14261825",
+   "name": "Hisense WF3I7027BTJ/A",
+   "full_name": "Стиральная машина Hisense WF3I7027BTJ/A",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/3791532?skuId=14261825",
+   "price": 4679000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcckk78ncjuc73eibgo0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14261875",
+   "name": "Samsung WW65AG4S21CXLD",
+   "full_name": "Стиральная машина Samsung WW65AG4S21CXLD",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3791533?skuId=14261875",
+   "price": 6389000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcckkip45vvs73dtpf30/t_product_540_high.jpg"
+  },
+  {
+   "id": "14262235",
+   "name": "Hisense WF3I9043BTFS2/A",
+   "full_name": "Стиральная машина Hisense WF3I9043BTFS2/A",
+   "brand": "Hisense",
+   "url": "https://uzum.uz/ru/product/3791535?skuId=14262235",
+   "price": 5299000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcckkv3f7bnc73cdp3u0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14262507",
+   "name": "Samsung WW80AGAS26AELD",
+   "full_name": "Стиральная машина Samsung WW80AGAS26AELD",
+   "brand": "Samsung",
+   "url": "https://uzum.uz/ru/product/3791544?skuId=14262507",
+   "price": 7169000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "BrandMall",
+    "rating": 4.8,
+    "reviews": 5607,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dccklkrf7bnc73cdp4ag/t_product_540_high.jpg"
+  },
+  {
+   "id": "14298330",
+   "name": "Goodwell GWM-820G",
+   "full_name": "Стиральная машина Goodwell GWM-820G, 8 кг, Direct Drive, с паром",
+   "brand": "Goodwell",
+   "url": "https://uzum.uz/ru/product/3802267?skuId=14298330",
+   "price": 6333000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Goodwell Uzbekistan",
+    "rating": 4.8,
+    "reviews": 490,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcdvicp45vvs73du8ik0/t_product_540_high.jpg"
+  },
+  {
+   "id": "14342298",
+   "name": "Goodwell GWM-720G",
+   "full_name": "Стиральная машина Goodwell GWM-720G, - кг, Direct Drive, с паром",
+   "brand": "Goodwell",
+   "url": "https://uzum.uz/ru/product/3814161?skuId=14342298",
+   "price": 5555000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "Goodwell Uzbekistan",
+    "rating": 4.8,
+    "reviews": 490,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcfr1l145vvs73duqm6g/t_product_540_high.jpg"
+  },
+  {
+   "id": "14483637",
+   "name": "Ziffler LWM8-H1416S",
+   "full_name": "Kir yuvish mashinasi  BLDC invertor, Steam Wash Ziffler_LWM8-H1416S BY Haier",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3857652?skuId=14483637",
+   "price": 4800000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TRONIX",
+    "rating": 4.6,
+    "reviews": 210,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcl290ve6lnc73bb8qog/t_product_540_high.jpg"
+  },
+  {
+   "id": "14484063",
+   "name": "Ziffler LWM10-H1416S",
+   "full_name": "Стиральная машина BLDC инвертор, Steam Wash Ziffler_LWM10-H1416S BY Haier",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3857785?skuId=14484063",
+   "price": 5140000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TRONIX",
+    "rating": 4.6,
+    "reviews": 210,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcl2j0ne6lnc73bb90qg/t_product_540_high.jpg"
+  },
+  {
+   "id": "14484656",
+   "name": "Ziffler BWM8-A4SDBG",
+   "full_name": "Стиральная машина BLDC инверторная, с функцией паровой стирки Ziffler BWM8-A4SDBG — 8 кг",
+   "brand": "Ziffler",
+   "url": "https://uzum.uz/ru/product/3857998?skuId=14484656",
+   "price": 3200000,
+   "available": true,
+   "condition": "new",
+   "seller": {
+    "name": "TRONIX",
+    "rating": 4.6,
+    "reviews": 210,
+    "official": false
+   },
+   "image": "https://images.uzum.uz/dcl31q5tssac73eetgig/t_product_540_high.jpg"
+  }
+ ]
+}
