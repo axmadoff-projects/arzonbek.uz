@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-31T02:14:24+05:00",
+ "generated_at": "2027-01-01T02:22:47+05:00",
  "items": [
   {
    "id": "26893",
@@ -102,13 +102,13 @@
    "storage_gb": null
   },
   {
-   "id": "23592",
-   "name": "Стиральная машина полуавтомат SHIVAKI TG100FP Nature 02",
+   "id": "23593",
+   "name": "Стиральная машина полуавтомат SHIVAKI TG70P City 01",
    "brand": "SHIVAKI",
-   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-poluavtomat-shivaki-tg100fp-nature-02-23592",
-   "price": 2065000,
+   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-poluavtomat-shivaki-tg70p-city-01-23593",
+   "price": 1475000,
    "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/6ea5a8a1-bc00-40d4-b0e0-881041b5d1b6.webp",
+   "image": "https://cdn.mediapark.uz/imgs/42978d15-09dc-47f8-8438-2010727abe7c.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -267,6 +267,17 @@
    "storage_gb": null
   },
   {
+   "id": "17463",
+   "name": "Стиральная машина SAMSUNG WW70AGAS22AX/LD",
+   "brand": "Samsung",
+   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-samsung-ww70agas22ax-ld-17463",
+   "price": 5450000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/84269deb-992c-403c-85c0-e898f0763af5.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "17466",
    "name": "Стиральная машина SAMSUNG WW70AG5S21CXLD",
    "brand": "Samsung",
@@ -274,17 +285,6 @@
    "price": 5250000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/cee28b88-cd09-4a49-8ea4-e95185dcbd2c.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "17464",
-   "name": "Стиральная машина SAMSUNG WW70AGAS22AE/LD",
-   "brand": "Samsung",
-   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-samsung-ww70agas22ae-ld-17464",
-   "price": 5350000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/e54ccb80-ee3c-437d-8565-2107dc3688a5.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -509,17 +509,6 @@
    "storage_gb": null
   },
   {
-   "id": "17463",
-   "name": "Стиральная машина SAMSUNG WW70AGAS22AX/LD",
-   "brand": "Samsung",
-   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-samsung-ww70agas22ax-ld-17463",
-   "price": 5450000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/84269deb-992c-403c-85c0-e898f0763af5.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "26454",
    "name": "Стиральная машина SAMSUNG WW80AGAS26AXLD",
    "brand": "Samsung",
@@ -564,6 +553,17 @@
    "storage_gb": null
   },
   {
+   "id": "17464",
+   "name": "Стиральная машина SAMSUNG WW70AGAS22AE/LD",
+   "brand": "Samsung",
+   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-samsung-ww70agas22ae-ld-17464",
+   "price": 5350000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/e54ccb80-ee3c-437d-8565-2107dc3688a5.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
    "id": "26455",
    "name": "Стиральная машина SAMSUNG WW80AGAS22AE/LD",
    "brand": "Samsung",
@@ -593,17 +593,6 @@
    "price": 1452000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/724cba3d-2b34-4fa2-bd57-03639f2d32ad.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "30509",
-   "name": "Стиральная машина LG TW4V5EG2S",
-   "brand": "LG",
-   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-lg-tw4v5eg2s-30509",
-   "price": 10125000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/146f938c-f511-4a02-90ba-edd3e725c9cd_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -670,6 +659,17 @@
    "price": 8190000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/176a9bdb-efe4-4f00-960a-2aa7639a24f3_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "23592",
+   "name": "Стиральная машина полуавтомат SHIVAKI TG100FP Nature 02",
+   "brand": "SHIVAKI",
+   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-poluavtomat-shivaki-tg100fp-nature-02-23592",
+   "price": 2065000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/6ea5a8a1-bc00-40d4-b0e0-881041b5d1b6.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -747,17 +747,6 @@
    "price": 3780000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/a1e41e8b-c8f3-4956-b5bc-7da44c4c1edd_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "23593",
-   "name": "Стиральная машина полуавтомат SHIVAKI TG70P City 01",
-   "brand": "SHIVAKI",
-   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-poluavtomat-shivaki-tg70p-city-01-23593",
-   "price": 1475000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/42978d15-09dc-47f8-8438-2010727abe7c.webp",
    "ram_gb": null,
    "storage_gb": null
   },

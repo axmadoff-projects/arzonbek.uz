@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-31T02:14:24+05:00",
+ "generated_at": "2027-01-01T02:22:48+05:00",
  "items": [
   {
    "id": "19368",
@@ -109,17 +109,6 @@
    "price": 2799000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/0093d6ce-0027-4e44-9b7a-1ad27c5dad0e_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "13037",
-   "name": "Комбайн Kenwood KMX 750 kMix",
-   "brand": "Kenwood",
-   "url": "https://mediapark.uz/products/view/kombayn-kenwood-kmx-750-13037",
-   "price": 447000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/d8be20a9-84e1-4900-b96b-a38ba6a189fb_Artboard1-1300.webp",
    "ram_gb": null,
    "storage_gb": null
   },

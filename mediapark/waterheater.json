@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-31T02:14:24+05:00",
+ "generated_at": "2027-01-01T02:22:47+05:00",
  "items": [
   {
    "id": "29061",
@@ -146,28 +146,6 @@
    "storage_gb": null
   },
   {
-   "id": "569",
-   "name": "Водонагреватель Royal R WH 2.0 150L",
-   "brand": "ROYAL",
-   "url": "https://mediapark.uz/products/view/vodonagrevatel-royal-r-wh-2-0-150l-569",
-   "price": 2386000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/c203b102-323b-4373-8e63-452f7c34adee_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "570",
-   "name": "Водонагреватель Royal R WH 1.5 50L",
-   "brand": "ROYAL",
-   "url": "https://mediapark.uz/products/view/vodonagrevatel-royal-r-wh-1-5-50l-570",
-   "price": 1478000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/f8b531a0-0bc0-4045-8c9e-acd91eecd5b5_Artboard1-1300(2).webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "573",
    "name": "Водонагреватель Royal R WH 2.0 80L",
    "brand": "ROYAL",
@@ -186,6 +164,28 @@
    "price": 1356000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/fc18deb0-d691-4181-8bcc-d11697ce6956_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "570",
+   "name": "Водонагреватель Royal R WH 1.5 50L",
+   "brand": "ROYAL",
+   "url": "https://mediapark.uz/products/view/vodonagrevatel-royal-r-wh-1-5-50l-570",
+   "price": 1478000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/f8b531a0-0bc0-4045-8c9e-acd91eecd5b5_Artboard1-1300(2).webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "569",
+   "name": "Водонагреватель Royal R WH 2.0 150L",
+   "brand": "ROYAL",
+   "url": "https://mediapark.uz/products/view/vodonagrevatel-royal-r-wh-2-0-150l-569",
+   "price": 2386000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/c203b102-323b-4373-8e63-452f7c34adee_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

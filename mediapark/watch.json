@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-31T02:14:24+05:00",
+ "generated_at": "2027-01-01T02:22:47+05:00",
  "items": [
   {
    "id": "15938",
@@ -373,17 +373,6 @@
    "price": 501000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/3320e7a3-0bdb-4bbc-abb9-fc33a52f313a_Mi-band-9-Active-Black.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "30878",
-   "name": "Фитнес-браслет Samsung Galaxy Fit 3 Silver",
-   "brand": "Samsung",
-   "url": "https://mediapark.uz/products/view/fitnes-braslet-samsung-galaxy-fit-3-silver-30878",
-   "price": 891000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/f2c01ad4-f354-40d8-ad95-8d306bf860ed_Galaxy-Fit-3-Silver.webp",
    "ram_gb": null,
    "storage_gb": null
   },

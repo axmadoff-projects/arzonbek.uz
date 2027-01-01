@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-31T02:14:24+05:00",
+ "generated_at": "2027-01-01T02:22:48+05:00",
  "items": [
   {
    "id": "14317",
@@ -21,17 +21,6 @@
    "price": 439000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/37cf18b5-30ec-48cf-a343-caf814e982a0_49a4edf2d2ec98922b7ff9b77f26e09cec46e31c927ccb7799f47ee1ca8e9d77.jpg.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "23966",
-   "name": "Миксер BRAUN HM1070WH",
-   "brand": "BRAUN",
-   "url": "https://mediapark.uz/products/view/mikser-braun-hm1070wh-23966",
-   "price": 679000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/fbff44f0-c691-4a55-b48c-969c4115e31c.webp",
    "ram_gb": null,
    "storage_gb": null
   },

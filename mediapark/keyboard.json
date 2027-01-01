@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-31T02:14:24+05:00",
+ "generated_at": "2027-01-01T02:22:48+05:00",
  "items": [
   {
    "id": "15853",
@@ -175,17 +175,6 @@
    "price": 188000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/40614ed3-72c9-4c39-a2c2-22e651144511_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "27712",
-   "name": "Механическая клавиатура RAPOO V520 RGB ALLOY",
-   "brand": "Rapoo",
-   "url": "https://mediapark.uz/products/view/mehanicheskaya-klaviatura-rapoo-v520-rgb-alloy-27712",
-   "price": 859000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/aa9b4b04-132c-4b72-abbb-e089e1a3a9e9_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

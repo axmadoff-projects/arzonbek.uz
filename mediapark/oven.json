@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-31T02:14:24+05:00",
+ "generated_at": "2027-01-01T02:22:47+05:00",
  "items": [
   {
    "id": "6411",
@@ -223,17 +223,6 @@
    "storage_gb": null
   },
   {
-   "id": "17180",
-   "name": "Духовой шкаф Goodwell 7822XM",
-   "brand": "Goodwell",
-   "url": "https://mediapark.uz/products/view/duhovoy-shkaf-goodwell-7822xm-17180",
-   "price": 3638000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/1b6b59de-5099-40df-96ce-79c4b4d7753c_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "17178",
    "name": "Духовой шкаф Goodwell 8083X6",
    "brand": "Goodwell",
@@ -241,6 +230,17 @@
    "price": 3774000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/c2e45c1b-3073-49e1-9e5d-f8beba053f33_WELL-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "17180",
+   "name": "Духовой шкаф Goodwell 7822XM",
+   "brand": "Goodwell",
+   "url": "https://mediapark.uz/products/view/duhovoy-shkaf-goodwell-7822xm-17180",
+   "price": 3638000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/1b6b59de-5099-40df-96ce-79c4b4d7753c_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-31T02:14:24+05:00",
+ "generated_at": "2027-01-01T02:22:48+05:00",
  "items": [
   {
    "id": "19377",
@@ -487,17 +487,6 @@
    "storage_gb": null
   },
   {
-   "id": "28909",
-   "name": "Принтер Canon PIXMA G3416",
-   "brand": "Canon",
-   "url": "https://mediapark.uz/products/view/printer-canon-pixma-g3416-28909",
-   "price": 2436000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/f32d646e-15b4-4ada-9326-21e5415b6681_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "8212",
    "name": "Принтер Canon GM2040",
    "brand": "Canon",
@@ -824,6 +813,17 @@
    "price": 3013000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/2932c9aa-6dd2-451c-86c4-4eae71e2c225_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "8235",
+   "name": "Принтер Canon Pixma G3410",
+   "brand": "Canon",
+   "url": "https://mediapark.uz/products/view/printer-canon-pixma-g3410-8235",
+   "price": 2313000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/307043cd-cbe0-4399-bc61-d9cb67075286_Artboard-3.webp",
    "ram_gb": null,
    "storage_gb": null
   },

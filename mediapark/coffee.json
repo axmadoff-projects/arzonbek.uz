@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-31T02:14:24+05:00",
+ "generated_at": "2027-01-01T02:22:48+05:00",
  "items": [
   {
    "id": "15300",
@@ -348,7 +348,7 @@
    "name": "Кофемашина BQ CM6000 Steel-Black",
    "brand": "BQ",
    "url": "https://mediapark.uz/products/view/kofemashina-bq-cm6000-steel-black-29402",
-   "price": 5753000,
+   "price": 5943000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/1823d256-08ab-4dfb-b0c8-67777a72fb16_Artboard-1.webp",
    "ram_gb": null,
@@ -472,17 +472,6 @@
    "price": 3952000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/a6316e06-4195-4cfc-ac4b-13d485fbbb69_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "37976",
-   "name": "Кофемашина KRUPS Intuition Experience+ EA877D10",
-   "brand": "KRUPS",
-   "url": "https://mediapark.uz/products/view/kofemashina-krups-intuition-experience-ea877d10-37976",
-   "price": 11999000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/693f65b6-6fe3-4e16-b9fd-9f1e54526b3d_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -1019,7 +1008,7 @@
    "name": "Кофеварка Polaris PCM 1540 WIFI IQ Home",
    "brand": "Polaris",
    "url": "https://mediapark.uz/products/view/kofevarka-polaris-pcm-1540-wifi-iq-home-28096",
-   "price": 2920000,
+   "price": 4490000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/31f4f611-ddf8-4919-a812-a1bae78287f1_12c45400ed5f15d59f9e0b1d5ccf5c6fd6fa8826745dbcb03e3704aa504ba4ec.jpg.webp",
    "ram_gb": null,
@@ -1151,7 +1140,7 @@
    "name": "Кофеварка DELONGHI EC890.WI",
    "brand": "DeLonghi",
    "url": "https://mediapark.uz/products/view/kofevarka-delonghi-ec890-wi-34868",
-   "price": 2799000,
+   "price": 3299000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/22b9379a-1d65-4c73-a4bf-2945fd355b88_2cbee028a0dad447fa726e6cea05bac3cb76643dcfc8ce84cffa3f683ec25caf.jpg.webp",
    "ram_gb": null,
@@ -1459,7 +1448,7 @@
    "name": "Кофеварка De’Longhi Dedica Arte EC885.M",
    "brand": "DeLonghi",
    "url": "https://mediapark.uz/products/view/kofevarka-de-longhi-dedica-arte-ec885-m-40762",
-   "price": 2499000,
+   "price": 2999000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/6e638f82-3954-47f2-8c83-b89f2f663161_ChatGPT-Image-14-%D1%81%D0%B5%D0%BD%D1%82.webp",
    "ram_gb": null,
@@ -1473,6 +1462,17 @@
    "price": 2799000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/378f06ea-5a2b-4f11-96e2-2f744d698700_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "64306",
+   "name": "Кофеварка DeLonghi Stilosa EC260.BK",
+   "brand": "DeLonghi",
+   "url": "https://mediapark.uz/products/view/kofevarka-delonghi-stilosa-ec260-bk-64306",
+   "price": 1299000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/eafa3d21-1c3f-44c5-a3e1-ddea534b3aa7_5612938a6bc2771b0e9f36aeccb88a5c0cffcd6e21dda2ae5bccc9f0c3a79096.jpg.webp",
    "ram_gb": null,
    "storage_gb": null
   }

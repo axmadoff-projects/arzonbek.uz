@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2026-12-31T02:14:24+05:00",
+ "generated_at": "2027-01-01T02:22:48+05:00",
  "items": [
   {
    "id": "3294",
@@ -932,7 +932,7 @@
    "brand": "Polaris",
    "url": "https://mediapark.uz/products/view/fen-polaris-phd-3004-64593",
    "price": 1999000,
-   "available": false,
+   "available": true,
    "image": "https://cdn.mediapark.uz/imgs/b257a53f-b13f-454e-8924-5e86bd5e99b1_050000000000088242-packaging-1841.webp",
    "ram_gb": null,
    "storage_gb": null
