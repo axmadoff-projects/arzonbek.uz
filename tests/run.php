@@ -473,6 +473,8 @@ check(str_contains($sent[0][1]['text'], 'obuna') && $sent[1][1]['text'] === 'x',
 require_once __DIR__ . '/../app/Card.php';
 W::$lang = 'uz';
 $gp = Channel::compose('gap', [], '');
+foreach (array_keys(W::$config['stores']) as $sid) check(is_file(__DIR__ . "/../assets/logos/stores/$sid.png"), "store logo: $sid");
+check(Card::logo(W::$config['stores']['uzum']['name']) !== '' && Card::logo('nobody') === '', 'card: store logo by name');
 foreach (['card', 'light'] as $th) check(($j = Card::render($gp['card'], $th)) !== null && getimagesizefromstring($j)[0] === 1080, "card: $th gap picture is drawn");
 check(Card::render(['label' => 'TOP-5', 'items' => array_fill(0, 5, $gp['card']['items'][0])], 'card') !== null && Card::render(Channel::compose('duel', [], '')['card'], 'light') !== null, 'card: list and duel layouts');
 foreach (['four', 'five'] as $k) W::$cats['phones']['products'][$k] = $ph('Honor ' . ucfirst($k), 4100000, 4300000);

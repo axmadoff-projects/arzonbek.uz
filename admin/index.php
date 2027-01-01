@@ -380,7 +380,7 @@ if ($in) {
         foreach ($config['kinds'] as $kind => $kc) $body .= '<th>' . $e(W::kindName($kind)) . '</th>';
         $body .= '</tr>';
         foreach ($config['stores'] as $sid => $s) {
-            $body .= '<tr><td><b>' . $e($s['name']) . '</b><br><a class="muted" href="' . $e($s['site']) . '" rel="noopener" target="_blank">' . $e(preg_replace('~^https?://~', '', $s['site'])) . '</a></td>';
+            $body .= '<tr><td><img class="slogo" src="' . W::asset("logos/stores/$sid.png") . '" alt="" width="20" height="20"><b>' . $e($s['name']) . '</b><br><a class="muted" href="' . $e($s['site']) . '" rel="noopener" target="_blank">' . $e(preg_replace('~^https?://~', '', $s['site'])) . '</a></td>';
             foreach ($config['kinds'] as $kind => $kc) {
                 if ($kind !== 'phones' && !isset($s[$kind])) { $body .= '<td class="muted">не продаёт / не подключено</td>'; continue; }
                 $st = W::$statuses[$kind][$sid] ?? [];

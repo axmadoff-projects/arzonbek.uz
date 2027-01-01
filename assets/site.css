@@ -760,7 +760,6 @@ main{min-height:50vh}
 .shop::before{content:'';position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
 .shop:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,20,43,.10);border-color:var(--line2)}
 .shop__top{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center}
-.shop__av{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--c);color:#fff;font-size:22px;font-weight:700}
 .shop h2{font-size:19px}
 .state{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#fff4e5;color:#a15c00;font-weight:700;font-size:12px;white-space:nowrap}
 .state i{width:7px;height:7px;border-radius:50%;background:#e08a00}
@@ -1298,8 +1297,6 @@ form.lead{max-width:none;margin-top:0;font-size:15px}
 .foot__col{gap:11px}
 .foot__col a{font-size:14px}
 .foot__store{gap:8px}
-.foot__store i{width:7px;height:7px;border-radius:50%;background:var(--line2);flex:none}
-.foot__store i.is-ok{background:var(--green);box-shadow:0 0 0 3px var(--green-s)}
 .soc{display:flex;gap:10px;margin-top:6px}
 .soc__a{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;background:#7a6cff;transition:transform .2s,box-shadow .2s}
 .soc__a svg{width:24px;height:24px}
@@ -1811,3 +1808,9 @@ html:not(.v-rows) #list .addcmp{display:none}
 
 .cathead .intro{flex-basis:100%;max-width:78ch;margin:-4px 0 4px;font-size:14px;line-height:1.55;color:var(--sub)}
 @media(max-width:720px){html:not(.v-rows) #list .cp li.is-low{flex-wrap:wrap;row-gap:0;padding:4px 6px}html:not(.v-rows) #list .cp li.is-low b{flex-basis:100%}}
+
+/* Store logos */
+.dots .av{width:16px;height:16px;border-radius:5px;font-size:10px}
+.shop__top .av{width:52px;height:52px;border-radius:16px;font-size:22px}
+.compare__card small .av,.sticky small .av{width:18px;height:18px;border-radius:5px;font-size:10px;vertical-align:-4px;margin-right:5px}
+.foot__store .av{width:24px;height:24px;border-radius:7px;font-size:12px}

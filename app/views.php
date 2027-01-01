@@ -55,7 +55,7 @@ function v_stores_mini(array $p): string
 function v_dots(array $p): string
 {
     $h = '<p class="dots' . (count($p['offers']) < 2 ? ' dots--one' : '') . '">';
-    foreach (Catalog::offers($p) as $s => $o) $h .= '<span style="--c:' . e(W::store($s)['color']) . '"><i></i>' . e(W::store($s)['name']) . ' <b>' . e(W::mln($o['price'])) . '</b></span>';
+    foreach (Catalog::offers($p) as $s => $o) $h .= '<span>' . W::av($s) . e(W::store($s)['name']) . ' <b>' . e(W::mln($o['price'])) . '</b></span>';
     return $h . '</p>';
 }
 
@@ -601,7 +601,7 @@ function v_product(string $key): string
         foreach (array_slice($sim, 0, 4, true) as $k => $q) $h .= v_card($k, $q);
         $h .= '</div></section>';
     }
-    $h .= '<div class="sticky"><span><b>' . W::price($best['price']) . '</b><small>' . e(W::store($sid)['name']) . ' · ' . e(W::ago((int) $best['seen'])) . '</small></span><a class="pill pill--blue" href="' . W::go($sid, $key) . '" rel="nofollow noopener" target="_blank">' . e(W::t('Do‘konga o‘tish ↗', 'В магазин ↗')) . '</a></div>';
+    $h .= '<div class="sticky"><span><b>' . W::price($best['price']) . '</b><small>' . W::av($sid) . e(W::store($sid)['name']) . ' · ' . e(W::ago((int) $best['seen'])) . '</small></span><a class="pill pill--blue" href="' . W::go($sid, $key) . '" rel="nofollow noopener" target="_blank">' . e(W::t('Do‘konga o‘tish ↗', 'В магазин ↗')) . '</a></div>';
     return $h;
 }
 
@@ -638,7 +638,7 @@ function v_compare(array $keys): string
         $h .= '<div class="compare__card' . (W::low($p) === min($lows) ? ' is-best' : '') . '">' . (W::low($p) === min($lows) ? '<span class="badge">' . e(W::t('Eng arzoni', 'Дешевле всех')) . '</span>' : '')
             . '<button type="button" class="compare__x" data-cmp-remove="' . e($k) . '" aria-label="' . e(W::t('Olib tashlash', 'Убрать')) . '">×</button>'
             . '<a href="' . W::item($k) . '" class="compare__img">' . W::img($p, 200, 200) . '</a><a class="compare__n" href="' . W::item($k) . '">' . e($p['name']) . ' <span>' . e(W::size($p)) . '</span></a>'
-            . '<b class="compare__p">' . W::price($o['price']) . '</b><small class="muted">' . e(W::store($sid)['name']) . ' · ' . e(W::ago((int) $o['seen'])) . '</small>'
+            . '<b class="compare__p">' . W::price($o['price']) . '</b><small class="muted">' . W::av($sid) . e(W::store($sid)['name']) . ' · ' . e(W::ago((int) $o['seen'])) . '</small>'
             . '<a class="pill pill--blue pill--sm" href="' . W::go($sid, $k) . '" rel="nofollow noopener" target="_blank">' . e(W::t('Do‘konga ↗', 'В магазин ↗')) . '</a></div>';
     }
     $h .= '</div>';
@@ -710,7 +710,7 @@ function v_stores(): string
         $ok = !empty($st['ok']);
         $share = $total ? max(2, (int) round($n / $total * 100)) : 0;
         $h .= '<article class="shop reveal" id="' . e($id) . '" style="--c:' . e($s['color']) . '">'
-            . '<div class="shop__top"><span class="shop__av">' . e(mb_substr($s['name'], 0, 1)) . '</span><div><h2>' . e($s['name']) . '</h2><a href="' . e($s['site']) . '" rel="nofollow noopener" target="_blank" class="muted">' . e((string) parse_url($s['site'], PHP_URL_HOST)) . ' ↗</a></div>'
+            . '<div class="shop__top">' . W::av($id) . '<div><h2>' . e($s['name']) . '</h2><a href="' . e($s['site']) . '" rel="nofollow noopener" target="_blank" class="muted">' . e((string) parse_url($s['site'], PHP_URL_HOST)) . ' ↗</a></div>'
             . '<span class="state' . ($ok ? ' is-ok' : '') . '"><i aria-hidden="true"></i>' . e($ok ? W::t('Ishlayapti', 'Работает') : W::t('Ulanmoqda', 'Подключается')) . '</span></div>'
             . '<div class="shop__nums"><div><b>' . $n . '</b><small>' . e(W::t('model', W::plural($n, 'модель', 'модели', 'моделей'))) . '</small></div><div><b>' . $cheap . '</b><small>' . e(W::t('eng arzoni shu yerda', 'здесь дешевле всех')) . '</small></div><div><b>' . $secs . '</b><small>' . e(W::t('bo‘lim', W::plural($secs, 'раздел', 'раздела', 'разделов'))) . '</small></div></div>'
             . '<div class="shop__bar" title="' . e(W::t('Katalogdagi ulushi', 'Доля в каталоге')) . '"><i style="width:' . $share . '%"></i></div>'

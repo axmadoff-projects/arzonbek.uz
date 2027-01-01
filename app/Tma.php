@@ -77,7 +77,7 @@ final class Tma
         $p['key'] = $key;
         $offers = [];
         foreach (Catalog::offers($p) as $sid => $o) {
-            $offers[] = ['store' => W::store($sid)['name'], 'price' => $o['price'], 'avail' => $o['avail'], 'seen' => W::ago((int) $o['seen']),
+            $offers[] = ['store' => W::store($sid)['name'], 'logo' => is_file(dirname(__DIR__) . "/assets/logos/stores/$sid.png") ? W::asset("logos/stores/$sid.png") : '', 'price' => $o['price'], 'avail' => $o['avail'], 'seen' => W::ago((int) $o['seen']),
                 'url' => rtrim(W::$config['site_url'], '/') . (W::$lang === 'ru' ? '/ru' : '') . W::go($sid, $key) . '?src=tg'];
         }
         return self::item($p) + ['offers' => $offers, 'specs' => W::specs($p), 'kind' => $p['kind']];

@@ -186,6 +186,7 @@
         h('p.best', {}, sum(p.price)),
         p.diff ? h('p.gain', {}, t('Eng qimmatidan ' + sum(p.diff) + ' arzon', 'Дешевле самой дорогой на ' + sum(p.diff))) : false,
         h('div.offers', {}, p.offers.map((o, i) => h('button.offer' + (i === 0 && o.avail ? '.is-best' : ''), { onclick: () => (tg.openLink ? tg.openLink(o.url) : window.open(o.url, '_blank', 'noopener')) },
+          o.logo ? h('img.slogo', { src: o.logo, alt: '', width: 32, height: 32 }) : false,
           h('span', {}, h('b', {}, o.store), h('small', {}, (o.avail ? '' : t('sotuvda yo‘q · ', 'нет в наличии · ')) + o.seen)),
           h('span', {}, h('b', {}, sum(o.price)), h('small', {}, i === 0 ? t('eng arzon', 'минимум') : '+' + num(o.price - best.price))), h('i', { 'aria-hidden': 'true' }, '↗')))),
         h('button.btn.btn--main', { onclick: async () => { if (sub) { await post({ act: 'unwatch', key: p.key }).catch(() => {}); render(); } else follow(p.key, 0); } },

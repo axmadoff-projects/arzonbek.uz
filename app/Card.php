@@ -39,7 +39,7 @@ final class Card
             $c->photo($i, 90, 214, 900, 390);
             $y = $c->lines(540, 658, 28, $i['name'], $ink, 900);
             $c->text(540, $y + 70, 56, $i['price'], $accent, true, 900);
-            $c->text(540, $y + 118, 24, $i['store'], $muted, false, 900);
+            $c->store(540, $y + 118, 24, $i['store'], $muted, 900);
             $boxes = array_slice($card['boxes'] ?? [], 0, 2);
             $bw = count($boxes) === 1 ? 900 : 440;
             foreach ($boxes as $n => [$title, $value]) {
@@ -55,7 +55,7 @@ final class Card
                 $c->photo($i, $x + 30, 224, 430, 440);
                 $c->lines($x + 245, 730, 25, $i['name'], $ink, 440);
                 $c->text($x + 245, 890, 36, $i['price'], $accent, true, 440);
-                $c->text($x + 245, 942, 21, $i['store'], $muted, false, 440);
+                $c->store($x + 245, 942, 21, $i['store'], $muted, 440);
             }
             $c->rect(492, 396, 96, 96, 48, $pill);
             $c->text(540, 458, 30, 'VS', $pillInk);
@@ -76,7 +76,7 @@ final class Card
                 $two = count($c->wrap(21, $i['name'], $room)) > 1;
                 $c->lines($left + $room / 2, $mid + ($two ? -9 : 12), 21, $i['name'], $ink, $room);
                 $c->text(1000, $mid - 3, 28, $i['price'], $accent, true, 270, 'right');
-                $c->text(1000, $mid + 39, 19, $i['store'], $muted, false, 270, 'right');
+                $c->store(1000, $mid + 39, 19, $i['store'], $muted, 270, 'right');
             }
         }
         $c->text(540, 1048, 22, 'arzonbek.uz  ·  @arzonbek_uz', $head, false);
@@ -109,6 +109,30 @@ final class Card
         while ($size > 10 && $this->width($size, $s, $bold) > $max) $size -= 1;
         $w = $this->width($size, $s, $bold);
         imagettftext($this->im, $size * self::S, 0, (int) (($x - ($align === 'right' ? $w : $w / 2)) * self::S), (int) ($y * self::S), $color, self::font($bold), $s);
+    }
+
+    /** The logo file of the store with this name, or ''. */
+    public static function logo(string $name): string
+    {
+        foreach (W::$config['stores'] ?? [] as $id => $s) {
+            if ($s['name'] === $name && is_file($f = dirname(__DIR__) . "/assets/logos/stores/$id.png")) return $f;
+        }
+        return '';
+    }
+
+    /** A store's name with its logo in front; only the name when we have no logo. */
+    private function store(float $x, float $y, float $size, string $name, int $color, float $max, string $align = 'center'): void
+    {
+        $file = self::logo($name);
+        $logo = $file !== '' ? @imagecreatefrompng($file) : false;
+        if (!$logo) { $this->text($x, $y, $size, $name, $color, false, $max, $align); return; }
+        $d = round($size * 1.6); $gap = 8;
+        $w = min($this->width($size, $name, false), $max - $d - $gap);
+        $left = $align === 'right' ? $x - $w - $d - $gap : $x - ($w + $d + $gap) / 2;
+        $ly = $y - $size / 2 - $d / 2;
+        $this->rect($left, $ly, $d, $d, 0, 0xffffff);
+        imagecopyresampled($this->im, $logo, (int) ($left * self::S), (int) ($ly * self::S), 0, 0, (int) ($d * self::S), (int) ($d * self::S), imagesx($logo), imagesy($logo));
+        $this->text($left + $d + $gap + $w / 2, $y, $size, $name, $color, false, $w + 1);
     }
 
     /** @return string[] at most two lines, the second cut with an ellipsis */

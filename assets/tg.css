@@ -39,7 +39,8 @@ em{font-style:normal;font-weight:700;font-size:12px;color:var(--sun);background:
 .offers{display:grid;gap:6px;margin-top:10px}
 .offer{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;min-height:56px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 .offer span{display:grid}
-.offer span:first-child{flex:1}
+.offer span:first-of-type{flex:1}
+.offer .slogo{flex:none;width:32px;height:32px;border-radius:9px;background:#fff;object-fit:contain}
 .offer span+span{text-align:right}
 .offer.is-best{background:var(--green-s);border-color:var(--green)}
 .offer i{font-style:normal;color:var(--blue);font-weight:700}
