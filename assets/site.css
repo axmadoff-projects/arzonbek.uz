@@ -1812,5 +1812,5 @@ html:not(.v-rows) #list .addcmp{display:none}
 /* Store logos */
 .dots .av{width:16px;height:16px;border-radius:5px;font-size:10px}
 .shop__top .av{width:52px;height:52px;border-radius:16px;font-size:22px}
-.compare__card small .av,.sticky small .av{width:18px;height:18px;border-radius:5px;font-size:10px;vertical-align:-4px;margin-right:5px}
+.compare__card small .av,.sticky small .av{display:inline-flex;flex-direction:row;width:18px;height:18px;border-radius:5px;font-size:10px;vertical-align:-4px;margin-right:5px}
 .foot__store .av{width:24px;height:24px;border-radius:7px;font-size:12px}
