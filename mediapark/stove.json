@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2027-01-01T02:22:47+05:00",
+ "generated_at": "2027-01-02T02:16:26+05:00",
  "items": [
   {
    "id": "12288",
@@ -571,17 +571,6 @@
    "price": 5386000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/dc7def00-cc6e-436b-84da-ecfdd4350e49_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "9020",
-   "name": "Газовая плита Artel Apetito 01G GK White",
-   "brand": "ARTEL",
-   "url": "https://mediapark.uz/products/view/gazovaya-plita-artel-apetito-01g-gk-white-9020",
-   "price": 2563000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/e9487955-4680-4533-86fd-c6415dd05670.webp",
    "ram_gb": null,
    "storage_gb": null
   }

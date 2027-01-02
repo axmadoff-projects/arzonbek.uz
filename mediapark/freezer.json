@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2027-01-01T02:22:47+05:00",
+ "generated_at": "2027-01-02T02:16:26+05:00",
  "items": [
   {
    "id": "36142",
@@ -91,17 +91,6 @@
    "storage_gb": null
   },
   {
-   "id": "12211",
-   "name": "Морозильник Artel AFB300",
-   "brand": "ARTEL",
-   "url": "https://mediapark.uz/products/view/morozilnik-artel-afb300-12211",
-   "price": 3660000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/17f1333f-d05b-48c9-b5ec-8813159e6c6b_Artboard-1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "12222",
    "name": "Морозильные камера ART - AFC300",
    "brand": "ARTEL",
@@ -109,6 +98,17 @@
    "price": 3802000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/5e84d969-8316-459d-84aa-aaeb3660feb4_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "12211",
+   "name": "Морозильник Artel AFB300",
+   "brand": "ARTEL",
+   "url": "https://mediapark.uz/products/view/morozilnik-artel-afb300-12211",
+   "price": 3660000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/17f1333f-d05b-48c9-b5ec-8813159e6c6b_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2027-01-01T02:22:47+05:00",
+ "generated_at": "2027-01-02T02:16:26+05:00",
  "items": [
   {
    "id": "811",
@@ -194,7 +194,7 @@
    "name": "Микроволновая печь BQ MWO-20004SM/W Black",
    "brand": "BQ",
    "url": "https://mediapark.uz/products/view/mikrovolnovaya-pech-bq-mwo-20004sm-w-black-34164",
-   "price": 978000,
+   "price": 1078000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/0861d32e-2dd3-4735-b3c0-0c5c63b722b1_1.webp",
    "ram_gb": null,
@@ -502,7 +502,7 @@
    "name": "Микроволновая печь BQ MWO-20004SM/W White",
    "brand": "BQ",
    "url": "https://mediapark.uz/products/view/mikrovolnovaya-pech-bq-mwo-20004sm-w-white-28721",
-   "price": 1015000,
+   "price": 1115000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/a73a0410-e915-4afd-83f3-78d2d86211dc_Artboard-1.webp",
    "ram_gb": null,
@@ -513,7 +513,7 @@
    "name": "Микроволновая печь BQ MWO-23013ST Black",
    "brand": "BQ",
    "url": "https://mediapark.uz/products/view/mikrovolnovaya-pech-bq-mwo-23013st-black-28723",
-   "price": 1412000,
+   "price": 1542000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/61f0916b-502f-4f99-a40a-766261506fc8_Artboard-1.webp",
    "ram_gb": null,

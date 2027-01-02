@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2027-01-01T02:22:47+05:00",
+ "generated_at": "2027-01-02T02:16:26+05:00",
  "items": [
   {
    "id": "26893",
@@ -106,7 +106,7 @@
    "name": "Стиральная машина полуавтомат SHIVAKI TG70P City 01",
    "brand": "SHIVAKI",
    "url": "https://mediapark.uz/products/view/stiralnaya-mashina-poluavtomat-shivaki-tg70p-city-01-23593",
-   "price": 1475000,
+   "price": 2050000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/42978d15-09dc-47f8-8438-2010727abe7c.webp",
    "ram_gb": null,
@@ -120,17 +120,6 @@
    "price": 8322000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/ca2e5bbb-67e3-41be-8c23-94d38ce9a1e3_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "26224",
-   "name": "Стиральная машина автомат LG F2V5PS2S",
-   "brand": "LG",
-   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-lg-f2v5ps2s-avtomat-26224",
-   "price": 5550000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/0a1f65e9-fb05-4e19-a34a-ab1169230664_Artboard-1.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -208,6 +197,17 @@
    "price": 5767000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/d62f51b3-4d20-4e55-8297-215f509badc1_Artboard-1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "5139",
+   "name": "Стиральная машина LG F4V5VG2S",
+   "brand": "LG",
+   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-lg-f4v5vg2s-5139",
+   "price": 8510000,
+   "available": true,
+   "image": "https://cdn.mediapark.uz/imgs/8c4026f4-3e44-4260-9465-056cfb7b528f.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -461,17 +461,6 @@
    "price": 6250000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/947573e3-089a-4a99-a8c9-092944791362_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-11300.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "5139",
-   "name": "Стиральная машина LG F4V5VG2S",
-   "brand": "LG",
-   "url": "https://mediapark.uz/products/view/stiralnaya-mashina-lg-f4v5vg2s-5139",
-   "price": 8510000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/8c4026f4-3e44-4260-9465-056cfb7b528f.webp",
    "ram_gb": null,
    "storage_gb": null
   },
@@ -744,7 +733,7 @@
    "name": "Стиральная машина Artel WF80L2324G White",
    "brand": "ARTEL",
    "url": "https://mediapark.uz/products/view/stiralnaya-mashina-artel-wf80l2324g-white-16875",
-   "price": 3780000,
+   "price": 5400000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/a1e41e8b-c8f3-4956-b5bc-7da44c4c1edd_Artboard-1.webp",
    "ram_gb": null,

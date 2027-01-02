@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2027-01-01T02:22:47+05:00",
+ "generated_at": "2027-01-02T02:16:26+05:00",
  "items": [
   {
    "id": "33720",
@@ -498,83 +498,6 @@
    "storage_gb": null
   },
   {
-   "id": "33721",
-   "name": "Кондиционер Welkin ZIZOO-12",
-   "brand": "",
-   "url": "https://mediapark.uz/products/view/konditsioner-welkin-zizoo-12-33721",
-   "price": 6949000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/8d56d9b3-e2f0-45a7-aff4-2072976a8945_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "33722",
-   "name": "Кондиционер Welkin ZIZOO-18",
-   "brand": "",
-   "url": "https://mediapark.uz/products/view/konditsioner-welkin-zizoo-18-33722",
-   "price": 9691000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/420fdc95-7f1e-463f-a0c4-dcf900d6413b_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "33723",
-   "name": "Кондиционер Welkin ZIZOO-24",
-   "brand": "",
-   "url": "https://mediapark.uz/products/view/konditsioner-welkin-zizoo-24-33723",
-   "price": 11886000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/746ec3d6-7ade-4577-bdcf-8728ceb63dd8_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "33724",
-   "name": "Кондиционер Welkin AURA-09",
-   "brand": "",
-   "url": "https://mediapark.uz/products/view/konditsioner-welkin-aura-09-33724",
-   "price": 6949000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/75c59a70-39b5-4b81-b76d-769493007051_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "33725",
-   "name": "Кондиционер Welkin AURA-12",
-   "brand": "",
-   "url": "https://mediapark.uz/products/view/konditsioner-welkin-aura-12-33725",
-   "price": 7497000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/99cb5149-fdf2-4f7a-b716-0b5594881498_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "33726",
-   "name": "Кондиционер Welkin AURA-18",
-   "brand": "",
-   "url": "https://mediapark.uz/products/view/konditsioner-welkin-aura-18-33726",
-   "price": 10240000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/64ff47ab-11d2-481d-953e-0091720e833b_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
-   "id": "33727",
-   "name": "Кондиционер Welkin AURA-24",
-   "brand": "",
-   "url": "https://mediapark.uz/products/view/konditsioner-welkin-aura-24-33727",
-   "price": 12983000,
-   "available": false,
-   "image": "https://cdn.mediapark.uz/imgs/7458d3b1-51f6-4007-9174-cd4c53938898_1.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "33684",
    "name": "Кондиционер Welkin SIRIUS-09",
    "brand": "",
@@ -791,6 +714,83 @@
    "price": 10057000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/62402c9a-8b83-4a96-aa71-b1e1543f0275_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "33721",
+   "name": "Кондиционер Welkin ZIZOO-12",
+   "brand": "",
+   "url": "https://mediapark.uz/products/view/konditsioner-welkin-zizoo-12-33721",
+   "price": 6949000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/8d56d9b3-e2f0-45a7-aff4-2072976a8945_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "33722",
+   "name": "Кондиционер Welkin ZIZOO-18",
+   "brand": "",
+   "url": "https://mediapark.uz/products/view/konditsioner-welkin-zizoo-18-33722",
+   "price": 9691000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/420fdc95-7f1e-463f-a0c4-dcf900d6413b_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "33723",
+   "name": "Кондиционер Welkin ZIZOO-24",
+   "brand": "",
+   "url": "https://mediapark.uz/products/view/konditsioner-welkin-zizoo-24-33723",
+   "price": 11886000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/746ec3d6-7ade-4577-bdcf-8728ceb63dd8_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "33724",
+   "name": "Кондиционер Welkin AURA-09",
+   "brand": "",
+   "url": "https://mediapark.uz/products/view/konditsioner-welkin-aura-09-33724",
+   "price": 6949000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/75c59a70-39b5-4b81-b76d-769493007051_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "33725",
+   "name": "Кондиционер Welkin AURA-12",
+   "brand": "",
+   "url": "https://mediapark.uz/products/view/konditsioner-welkin-aura-12-33725",
+   "price": 7497000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/99cb5149-fdf2-4f7a-b716-0b5594881498_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "33726",
+   "name": "Кондиционер Welkin AURA-18",
+   "brand": "",
+   "url": "https://mediapark.uz/products/view/konditsioner-welkin-aura-18-33726",
+   "price": 10240000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/64ff47ab-11d2-481d-953e-0091720e833b_1.webp",
+   "ram_gb": null,
+   "storage_gb": null
+  },
+  {
+   "id": "33727",
+   "name": "Кондиционер Welkin AURA-24",
+   "brand": "",
+   "url": "https://mediapark.uz/products/view/konditsioner-welkin-aura-24-33727",
+   "price": 12983000,
+   "available": false,
+   "image": "https://cdn.mediapark.uz/imgs/7458d3b1-51f6-4007-9174-cd4c53938898_1.webp",
    "ram_gb": null,
    "storage_gb": null
   },

@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2027-01-01T02:22:47+05:00",
+ "generated_at": "2027-01-02T02:16:26+05:00",
  "items": [
   {
    "id": "33844",
@@ -806,17 +806,6 @@
    "storage_gb": null
   },
   {
-   "id": "31092",
-   "name": "Телевизор LG QNED AI 4K 75QNED80A6A",
-   "brand": "LG",
-   "url": "https://mediapark.uz/products/view/televizor-lg-75qned80a6a-31092",
-   "price": 18797000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/e85f76de-5558-4c2c-880f-658361071ff9_Televizor-LG-75QNED80A6A.webp",
-   "ram_gb": null,
-   "storage_gb": null
-  },
-  {
    "id": "34257",
    "name": "Телевизор Samsung UE75U8001FUXUZ Crystal UHD 4K Smart TV",
    "brand": "Samsung",
@@ -942,7 +931,7 @@
    "name": "Телевизор BQ 43FS36B Black",
    "brand": "BQ",
    "url": "https://mediapark.uz/products/view/televizor-bq-43fs36b-black-28678",
-   "price": 4639000,
+   "price": 4829000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/69afb530-f290-4d1f-950f-6375c3a2a034_Artboard-1.webp",
    "ram_gb": null,
@@ -953,7 +942,7 @@
    "name": "Телевизор BQ 55FU32B Black",
    "brand": "BQ",
    "url": "https://mediapark.uz/products/view/televizor-bq-55fu32b-black-28680",
-   "price": 7220000,
+   "price": 7410000,
    "available": false,
    "image": "https://cdn.mediapark.uz/imgs/0cd53c5e-9fc5-42a9-8808-9a134cfa55fb_Artboard-1.webp",
    "ram_gb": null,

@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2027-01-01T02:22:48+05:00",
+ "generated_at": "2027-01-02T02:16:26+05:00",
  "items": [
   {
    "id": "9415",
@@ -656,7 +656,7 @@
    "name": "Портативный Wi-Fi роутер Hoco HI42 4G LTE Wi-Fi 6",
    "brand": "hoco.",
    "url": "https://mediapark.uz/products/view/portativnyy-wi-fi-router-hoco-hi42-4g-lte-wi-fi-6-62309",
-   "price": 420000,
+   "price": 546000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/e65fdf74-fe11-44bc-84af-d73c8641888f_hoco-hi42-mobile-portable-wifi.webp",
    "ram_gb": null,
@@ -667,7 +667,7 @@
    "name": "Портативный Wi-Fi роутер ZTE Router Pro 4G LTE WiFi 6",
    "brand": "ZTE",
    "url": "https://mediapark.uz/products/view/portativnyy-wi-fi-router-zte-router-pro-4g-lte-wifi-6-62395",
-   "price": 650000,
+   "price": 845000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/ec8fa18f-db24-44bd-a32a-55fe994c76ff_1.webp",
    "ram_gb": null,
