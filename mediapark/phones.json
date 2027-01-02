@@ -1,6 +1,6 @@
 {
  "shop": "mediapark",
- "generated_at": "2027-01-02T16:00:40+05:00",
+ "generated_at": "2027-01-02T17:00:44+05:00",
  "items": [
   {
    "id": "32417",
@@ -2683,17 +2683,6 @@
    "price": 22199000,
    "available": true,
    "image": "https://cdn.mediapark.uz/imgs/86b4dc8c-a284-43dc-ad60-ffa9d0c16ae5_1.webp",
-   "ram_gb": null,
-   "storage_gb": 256
-  },
-  {
-   "id": "40538",
-   "name": "Apple iPhone 18 Pro 256GB",
-   "brand": "Apple",
-   "url": "https://mediapark.uz/products/view/smartfon-apple-iphone-18-pro-256gb-black-40538",
-   "price": 19992000,
-   "available": true,
-   "image": "https://cdn.mediapark.uz/imgs/5889199f-92cf-4039-a1a5-bc07d6939242_1.webp",
    "ram_gb": null,
    "storage_gb": 256
   },
